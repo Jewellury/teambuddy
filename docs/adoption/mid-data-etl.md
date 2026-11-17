@@ -26,7 +26,7 @@
 ```markdown
 ## 团队方法接入
 
-本项目在team-governance父仓登记，代码和Git历史继续独立。共同方法按本项目安装的锁定版本使用，项目具体约束和有效授权优先。原docs/00_state/CURRENT.md仍是唯一实时状态入口，原DECISIONS和问题台账继续维护；不另建ai-workplace/work.json或第二CURRENT。
+本项目在teambuddy父仓（稳定项目ID：team-governance）登记，代码和Git历史继续独立。共同方法按本项目安装的锁定版本使用，项目具体约束和有效授权优先。原docs/00_state/CURRENT.md仍是唯一实时状态入口，原DECISIONS和问题台账继续维护；不另建ai-workplace/work.json或第二CURRENT。
 
 新增AI过程材料按需要进入ai-workplace，稳定工程说明仍按用途保存；旧材料不批量迁移。方法安装、实际采用与团队共享分别核验，例外由父登记引用。
 ```

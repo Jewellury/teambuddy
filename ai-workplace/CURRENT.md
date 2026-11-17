@@ -2,10 +2,10 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: 47138762a7d975ddb5cbe073df970cc8fd37eaa5
-active_task: GOV-START-01，本地父项目与两主六共用十Skill启动包建设
-last_completed: 两主六共用、十Skill及四工具完成；74项检查与独立教练/初始化交接演练通过，实际父仓十入口被Codex识别；ETL只读登记与固定入口快照、26阅读副本同步检查完成。
-next_action: 用户审阅并手工push；随后核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
+baseline_commit: 814d1dfcf421231adf2d481be1304250dc32d691
+active_task: 父仓更名teambuddy并同步26号；GOV-START-01仍待用户接受与共享核验
+last_completed: 本地目录及origin更名teambuddy；此前两主六共用、十Skill及四工具完成；74项检查与独立教练/初始化交接演练通过，实际父仓十入口被Codex识别；ETL只读登记与固定入口快照、26阅读副本同步检查完成。
+next_action: 用户完成Gitee库名更改、审阅并手工push；随后核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
 
 ## 唯一入口与边界
@@ -32,3 +32,9 @@ GOV-START-01成果提交供用户审阅；技术检查与用户接受分开，�
 26号已累计十一视角：首页与原点视角突出共同原则，会议为主要线下信息来源，工作群、口头与电话安排均可作为AI登记依据。人已经沟通并明确承接的，直接按事实记录，不为了系统再通知或确认；缺少系统回执不能推断现实没有沟通。来源提交及同步摘要见docs/design/SOURCE.json。
 
 本轮同步更新README和设计规则入口；工具与0.1.0方法包保持已发布版本，通用检查步骤的简化尚未实施。后续用真实工作中的负担与可接续程度检验设计。
+
+## 父仓更名 teambuddy
+
+用户要求父项目改名teambuddy，并自行处理Gitee远端库名。本地目录现为 `C:/Users/metareco/EX-LUJINGPING083/teambuddy`，origin及work.json的authority.remote改为 `https://gitee.com/jewel-lu/teambuddy.git`。稳定project_id继续使用team-governance；原工作操作、PROJECTS关系、.team-governance方法安装机制与0.1.0不可变包保持身份，ETL原址映射继续有效。历史验证记录中的旧路径表示当时位置。
+
+26号名称与引用从研究源同步；本轮仅核验本地文件链、工作账历史重放及方法包摘要，未推送、未访问新远端、未代作用户验收。后续Thoth改造目前处于源码/实页讨论，尚未落入本仓正式任务。
