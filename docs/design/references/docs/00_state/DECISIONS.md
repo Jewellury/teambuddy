@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/2fa65f6f9ae07a09f85728ca3b7a436dd8be5236/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/d9bd5aee22f2625a807267a292d3a361c5a9817d/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -22,7 +22,7 @@ record_schema: decision/v2
     }
   ],
   "selected_option": "O1",
-  "decision": "项目信息以所属项目仓库自己的记录为依据，AI回答项目问题要有依据。地图和正式登记应保留来源关系，让人能够追溯原记录。",
+  "decision": "项目信息以所属项目仓库自己的记录为依据；前端展示的每个业务信息都要有出处，AI回答使用这些依据。地图和正式登记保留来源关系，让人能够追溯具体原记录。",
   "decided_by": "用户（明确补充项目记录与回答依据要求）",
   "decided_at": "2026-11-17",
   "rationale": "避免地图摘要、AI记忆或推演脱离真实项目记录，让回答可以复核。",
@@ -49,10 +49,11 @@ record_schema: decision/v2
     "DEC-025",
     "DEC-028"
   ],
-  "record_note": "文件／版本／片段格式、工作区内容指纹、差异呈现及接口是助手展开的建议。当前只有合成草图，未读取thoth-dev真实业务记录、未接入模型或修改Thoth。",
+  "record_note": "文件／版本／片段格式、工作区内容指纹、差异呈现及接口是助手展开的建议。当前只有合成草图，未读取thoth-dev真实业务记录、未接入模型或修改Thoth。 用户随后澄清范围覆盖前端每条信息，不只AI回答引用；字段级出处、计算过程展示与个人动作布局按此继续共创。",
   "evidence": [
     "docs/01_logs/26号设计理念共创记录.md#frontend-draft-01",
-    "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#repository-evidence"
+    "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#repository-evidence",
+    "docs/01_logs/26号设计理念共创记录.md#frontend-every-information"
   ],
   "actions": [
     {
@@ -86,6 +87,19 @@ record_schema: decision/v2
       "assessment": "unknown",
       "evidence": [
         "docs/01_logs/26号设计理念共创记录.md#frontend-draft-01"
+      ]
+    },
+    {
+      "id": "F2",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-17T22:34:20Z",
+      "observation": "用户澄清前端每个业务信息都要有出处；草图03提供合成原记录的字段定位、统计组成及个人动作安排依据，真实子仓与模型尚未接入。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#frontend-every-information"
       ]
     }
   ]
