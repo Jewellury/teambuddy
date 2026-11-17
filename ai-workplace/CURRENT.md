@@ -2,11 +2,17 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: 6238b5990227f4de8f8a14d2f1e471c016d45a62
-active_task: 同步26号认知流动与两种执行共存的设计澄清，维护父项目阅读入口
-last_completed: 26号十四视角及其直接依赖已从研究源同步，来源提交0a1e43f8bfa892621b10dc96a4a92e3fef1562b5；sync/check通过，README同步核心表达。本轮仅文档，未改方法包、程序或正式工作账。此前启动包验证继续保留。
+baseline_commit: 26677c5fc651dd7c36149c986b7611ea6825f561
+active_task: 同步teambuddy全局探索方向的26号阅读依赖，继续共同方法与Thoth建设讨论
+last_completed: 研究源建立17号共创与建设台账，明确全局组织协作探索与Thoth实践载体关系；本仓按既有sync/check同步26号六份阅读文件，来源提交ec0340a5a6688993a2b1898166f3d577725797f9。17号完整台账维护在研究源，本仓未复制新的独立清单。本轮仅文档，未改方法包、程序或工作账。
 next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 当前接续：全局探索与建设
+
+用户明确：teambuddy探索AI时代团队组织协作思想，Thoth是重要实践载体；敢于提出大问题，从实际经历逐步形成并修正自己的共同方法。研究源17号连接组织探索、具体建设、未展开问题与实践，三种视图共用一份台账；五个新增命题为助手建议，尚待共创。当前不据此安排新开发或升级Skill。
+
+阅读[本轮共创摘存](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#teambuddy-method-exploration)了解来由及台账入口。26号正文仍为十四视角，本轮更新直接依赖和来源版本；深层引用由原工具固定到研究Git提交，未推送前不承诺远端可打开。sync/check通过，父仓本轮版本仅保存上述阅读资料、README和本入口；此前远端403与ETL采用边界继续保留。
 
 ## 本次26号共创同步
 

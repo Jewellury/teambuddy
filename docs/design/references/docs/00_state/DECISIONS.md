@@ -1,8 +1,51 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/0a1e43f8bfa892621b10dc96a4a92e3fef1562b5/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ec0340a5a6688993a2b1898166f3d577725797f9/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-027"></a>
+
+## DEC-027
+
+```json
+{
+  "id": "DEC-027",
+  "subject": "teambuddy/management-exploration",
+  "question": "新台账只管理Thoth适配，还是同时承载teambuddy全局建设与AI时代团队组织协作探索？",
+  "context": "用户要求汇总适配议题形成小作战地图，随后明确这也是全局建设台账，是大胆探索自己的管理方法论的第一步。",
+  "options": [
+    {"id": "O1", "description": "以teambuddy探索与建设为主体，保留Thoth相关视图，连接问题、当前认识、建设与实践反馈。", "assessment": "符合用户明确补充的范围与探索愿望。"},
+    {"id": "O2", "description": "只收集Thoth软件开发功能。", "assessment": "不足以承载用户此次明确的全局探索范围。"}
+  ],
+  "selected_option": "O1",
+  "decision": "将台账作为teambuddy全局建设与AI时代团队组织协作思想的探索起点；Thoth是重要实践载体。敢于提出大问题，允许从设想和分歧出发，在真实实践中逐步形成并修正共同方法。",
+  "decided_by": "用户（明确补充台账的全局定位与探索愿望）",
+  "decided_at": "2026-11-17",
+  "rationale": "组织协作的诉求涉及人的判断、共同认识、方法与工具，单纯功能清单无法完整保留。",
+  "assumptions": [
+    {"id": "H1", "statement": "从真实IT团队实践起步；现有思想和新命题仍需讨论、检验与修正，不宣称成熟或普适。"}
+  ],
+  "expected_results": [
+    {"id": "E1", "expected": "同一份台账保留原适配点与全局探索，信息可追溯、可展开、可筛选。", "check_when": "本轮台账交付"},
+    {"id": "E2", "expected": "后续实际经历能够回到原问题，帮助判断保留、限定、简化或推翻哪些认识。", "check_when": "后续真实实践与共创反馈"}
+  ],
+  "status": "accepted",
+  "related_decisions": ["DEC-022", "DEC-025", "DEC-026"],
+  "record_note": "确认的是用户的探索范围与方向。TB-29—33五个具体命题、三视图及记录格式由助手提出，不据此全部视为已认可；没有新开发排期或平台架构批准。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#teambuddy-method-exploration",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"
+  ],
+  "actions": [
+    {"id": "A1", "action": "保存全局台账及同源阅读视图，保留原讨论和证据边界。", "status": "completed", "updated_at": "2026-11-17T20:03:49Z", "evidence": ["docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"]},
+    {"id": "A2", "action": "在后续共创中选择实际问题或建设事项，用反馈修正认识和共同方法。", "status": "planned", "updated_at": "2026-11-17T20:03:49Z", "evidence": ["docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"]}
+  ],
+  "feedback": [
+    {"id": "F1", "target_id": "E2", "action_ids": ["A2"], "observed_at": "2026-11-17T20:03:49Z", "observation": "本轮形成探索入口与建设台账，尚未执行这些新检验情境，未获得真实团队长期反馈。", "assessment": "unknown", "evidence": ["docs/01_logs/26号设计理念共创记录.md#teambuddy-method-exploration"]}
+  ]
+}
+```
 
 <a id="dec-022"></a>
 
