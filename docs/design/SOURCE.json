@@ -1,24 +1,24 @@
 {
   "schema": "design-mirror/v1",
   "source_repository": "https://gitee.com/jewel-lu/tase-006-agent-architecture",
-  "source_commit": "b0bc655f969009785eba0c1d4a46f693825a3c8c",
+  "source_commit": "bf32a19b32fc416d13835ee65152337335ffd592",
   "source_entry": "output/26_协同平台一页纸_架构与待讨论问题.html",
   "target_entry": "docs/design/26_协同平台一页纸_架构与待讨论问题.html",
   "source_files": {
-    "docs/00_state/DECISIONS.md": "12b32984b2ab68498393b62d7ad7cd8c791d6369d7e7f1b4aaa7ceae9c79e9ee",
-    "docs/01_logs/26号设计理念共创记录.md": "9af5b5cbe6e9942d970254b3b281c16649b406166415abcd6ad14356b6c3c943",
+    "docs/00_state/DECISIONS.md": "6c46decdde224bd1c033e383e34b785fcc63864b82ab525d6c5b34a222e6e2be",
+    "docs/01_logs/26号设计理念共创记录.md": "2d2cf6132c3c4cd063e98e95a00c05ae146229269ee6090d327d0d153446d955",
     "docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md": "0c914abaeaf0a23393f8a082767448f071350dc2cd5c191fd3c907736138231c",
     "docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md": "e2dfd12904fac131571abda0c73cb1003eec81ac275aeecd757fe8243778e7a7",
     "docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md": "b260e8bcd61ad55200d0ea402ff38525e747582d5cc9cc7bd46a66647474acd1",
-    "output/26_协同平台一页纸_架构与待讨论问题.html": "240af4b218d43525a7af3a04dc70cc6b97a76c0240a91ffac5b2b0a78fa76706"
+    "output/26_协同平台一页纸_架构与待讨论问题.html": "4cac549051a4f72faae251e2691319d69a160905ea47cf6749072ff6630c7811"
   },
   "generated_files": {
-    "docs/design/26_协同平台一页纸_架构与待讨论问题.html": "0803af29b13d52c133e5f58343a72c1f330234bbcd946b6f288c8a14e714530d",
-    "docs/design/references/docs/00_state/DECISIONS.md": "e0f536bc9d3ae21d9bfe66617d053a243742fc6f5bbe8ae0d8e44dd82e4ee3e6",
-    "docs/design/references/docs/01_logs/26号设计理念共创记录.md": "d4d041595b78203aff0d5538835dcb1fe1035e3470ae8f9cf6d3bfad887a2095",
-    "docs/design/references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md": "0a4bbae6a3f1fd0db5fd4d3b4d4f5c168d365e0d27104b578b0f45d978cebb21",
-    "docs/design/references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md": "84b4fb3b68d9a95d3584f03595ea4574531ff5a2d3e49fb5a53c8c8b14c2cd7c",
-    "docs/design/references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md": "b339b86bd463c3445683dea4cf55931a415cc43dbb2ba24117db170e7ea2d22a"
+    "docs/design/26_协同平台一页纸_架构与待讨论问题.html": "6c75d37f793b7ffb30532652dd33396e8cb77591ade35da29ecafda57acea331",
+    "docs/design/references/docs/00_state/DECISIONS.md": "4d360b0f7e4aa4e314b3e826d1482adbb9ec8767c35171b2df6f273144ca3f8a",
+    "docs/design/references/docs/01_logs/26号设计理念共创记录.md": "24057e00b286a0e0003981d471af54d2e22025291244379e3d1c68d9af20b1aa",
+    "docs/design/references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md": "d99ca66ceb442481783962735d48a1c6531ba1c11d7c343628c69684460bbad3",
+    "docs/design/references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md": "d43d7f13889b4d5e8c1743c62ef341baf37b75f6df008331676d79f2fa645bff",
+    "docs/design/references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md": "652f28d23fa26ad8b564b5933a08fb680ab3be75b598bb7a02d729740c1b124e"
   },
   "policy": "source_only; direct references offline, deeper history pinned to source Git; no background sync"
 }

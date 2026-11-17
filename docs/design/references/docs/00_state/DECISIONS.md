@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b0bc655f969009785eba0c1d4a46f693825a3c8c/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bf32a19b32fc416d13835ee65152337335ffd592/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -2452,6 +2452,101 @@ record_schema: decision/v2
       "observation": "74项工具检查、十Skill格式及实际Codex发现通过，独立Agent完成教练正反情境与初始化到交接的合成试用。ETL仅人工例外登记固定提交的五个入口，不改现场；未验证远端共享和真实团队效果。",
       "assessment": "partial",
       "evidence": ["docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md"]
+    }
+  ]
+}
+```
+
+<a id="dec-025"></a>
+
+## DEC-025
+
+```json
+{
+  "id": "DEC-025",
+  "subject": "governance/natural-work-and-human-experience",
+  "question": "后续协作设计与实现应遵循什么原则，怎样理解人的沟通与AI登记的关系？",
+  "context": "用户反思无感体验、AI过程管理与复杂度，要求把上一轮阐述特别是“道”写入26号；补充主要线下信息来源是会议，交接由人安排并让AI登记，可能已通过工作群、口头、电话或会议约定。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "顺着真实工作完成管理，复用已有沟通安排，AI整理接续，步骤与任务和风险相称。",
+      "assessment": "用户明确要求记住的方向；维持共同依据和责任，同时减少重复维护、重复确认。"
+    },
+    {
+      "id": "O2",
+      "description": "以记录或流程是否齐全作为体验结论，系统登记后统一再通知、签收并运行全部检查。",
+      "assessment": "不采用；可能忽略已发生的人际协作，并让AI或人承担不必要步骤。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "后续设计与实现牢记：顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。机械维护尽量无感，目标、承诺、责任与结果变化清楚可见；保持完整处理能力，实际步骤与工作相称。会议是主要线下信息来源，工作群、口头与电话中的安排也应被接住。人作安排并让AI登记，登记反映已有事实；已明确承接可直接依据原沟通记录，无须为了系统流程重新通知或确认。缺少系统回执不能证明未沟通，AI的写入也不等于人的安排或接受。设计重心是有效目标、下一承担者与成果依据，真实使用中的减负效果另行检验。",
+  "decided_by": "用户（要求写入上述原则，并明确补充实际沟通情境）",
+  "decided_at": "2026-11-17",
+  "rationale": "保留接续、共同经验与人作判断的目标，使会议和日常协作自然进入管理，防止以规范数量或工具通过代替真实省心。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "会议纪要、沟通记录或人的简短说明能够在适当时点进入AI上下文；当前未完成自动采集链，也未验证真实团队效果。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26号首页和原点视角清楚表达原则，身份交接视角准确反映先沟通后登记及已承接不重复确认。",
+      "check_when": "本次文档交付时"
+    },
+    {
+      "id": "E2",
+      "expected": "真实工作中减少重复说明、记录提醒与无关步骤，关键变化仍可见、可纠正。",
+      "check_when": "后续需求变化、会议安排与跨人交接实践时"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-017",
+    "DEC-022",
+    "DEC-024"
+  ],
+  "record_note": "累积补充已有方向，不替代父子职责、Git过渡或Thoth定位。具体会议条件性交接案例是助手解释且已标合成；本次文档修订不表示工作工具门槛、身份权限或已发布Skill包已经修改。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#principle",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#handoff",
+    "docs/01_logs/26号设计理念共创记录.md#principle-and-human-arrangements"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "将原则和实际沟通边界纳入26、设计阅读入口及本地父仓同步副本。",
+      "status": "completed",
+      "updated_at": "2026-11-17T12:32:44Z",
+      "evidence": [
+        "output/26_协同平台一页纸_架构与待讨论问题.html"
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "后续设计和实际使用时按三个核心问题审视流程，用负担反馈决定简化与方法调整。",
+      "status": "pending",
+      "updated_at": "2026-11-17T12:32:44Z",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#principle-and-human-arrangements"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E2",
+      "action_ids": [
+        "A2"
+      ],
+      "observed_at": "2026-11-17T12:32:44Z",
+      "observation": "当前仅已有工具与合成情境验证，尚无真实团队是否省心的证据；会议来源与沟通顺序来自用户本次明确补充。",
+      "assessment": "unknown",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#principle-and-human-arrangements"
+      ]
     }
   ]
 }

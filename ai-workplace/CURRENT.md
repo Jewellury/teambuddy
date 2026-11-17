@@ -2,7 +2,7 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: none
+baseline_commit: 47138762a7d975ddb5cbe073df970cc8fd37eaa5
 active_task: GOV-START-01，本地父项目与两主六共用十Skill启动包建设
 last_completed: 两主六共用、十Skill及四工具完成；74项检查与独立教练/初始化交接演练通过，实际父仓十入口被Codex识别；ETL只读登记与固定入口快照、26阅读副本同步检查完成。
 next_action: 用户审阅并手工push；随后核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
@@ -26,3 +26,9 @@ blocked_by: 当前未推送，不能称团队已启用；ETL有活跃写端和�
 - [使用与手工推送](../docs/使用与发布.md)：远端若有历史先整合，不强推。WorkBuddy／Claude、Thoth云端、Wiki与企微尚未接通。
 
 GOV-START-01成果提交供用户审阅；技术检查与用户接受分开，未代作验收。下一负责人仍是项目发起人，ETL具体采用由其原整合端承担。
+
+## 26号设计原则与真实沟通
+
+26号已累计十一视角：首页与原点视角突出共同原则，会议为主要线下信息来源，工作群、口头与电话安排均可作为AI登记依据。人已经沟通并明确承接的，直接按事实记录，不为了系统再通知或确认；缺少系统回执不能推断现实没有沟通。来源提交及同步摘要见docs/design/SOURCE.json。
+
+本轮同步更新README和设计规则入口；工具与0.1.0方法包保持已发布版本，通用检查步骤的简化尚未实施。后续用真实工作中的负担与可接续程度检验设计。
