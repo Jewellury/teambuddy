@@ -1,0 +1,33 @@
+{
+  "schema": "team-projects/v2",
+  "parent_project_id": "team-governance",
+  "projects": [
+    {
+      "project_id": "mid-data-etl",
+      "display_name": "Mid-Data 数据入库",
+      "remote_url": "https://gitee.com/zgq456/mid-data-etl.git",
+      "read_ref": "1e926a8813a74f291eed322ea3490232dea1cc81",
+      "owner": "etl-integrator",
+      "entries": {
+        "readme": "README.md",
+        "rules": "AGENTS.md",
+        "current": "docs/00_state/CURRENT.md",
+        "decisions": "docs/00_state/DECISIONS.md",
+        "work": "docs/01_logs/联调测试/问题台账.json"
+      },
+      "authority": {"mode": "legacy", "status": "local_candidate", "branch": "refs/heads/feature/integration-testing", "remote": "origin"},
+      "adoption": {
+        "version": null,
+        "status": "registered_readonly_manual_exception",
+        "exceptions": [
+          "已有项目保持原址；原CURRENT、决定及问题台账继续有效；未安装团队包或创建平行工作账。",
+          "严格inspect在未知嵌套独立仓处拒绝；主会话与独立审阅者核对后仅人工登记外层固定提交入口，未宣称register通过。证据及采用差异见docs/adoption/mid-data-etl.md。",
+          "排除mid-data-console/.fof-local/perf-push/PERF-PUSH-01-clone与PERF-SCOPE-01-clone；它们是原整合端的历史接包、诊断与验证独立工作副本，本次不纳管、不遍历、不修改。其他未知仓不自动豁免。",
+          "保留Git登记的desktop-fix-integration和desktop-review-195a61b两个内部linked worktree。",
+          "read_ref是本次只读观察基线；原项目后续进展须重新固定其提交并审查登记差异，不据此冒充远端最新状态。负责人角色与真人映射仍待原整合端补齐。"
+        ]
+      },
+      "checkout_rel": "projects/mid-data-etl"
+    }
+  ]
+}

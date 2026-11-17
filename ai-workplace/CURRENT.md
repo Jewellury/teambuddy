@@ -1,0 +1,28 @@
+# CURRENT
+
+project_id: team-governance
+status: local_ready_shared_pending
+baseline_commit: none
+active_task: GOV-START-01，本地父项目与两主六共用十Skill启动包建设
+last_completed: 两主六共用、十Skill及四工具完成；74项检查与独立教练/初始化交接演练通过，实际父仓十入口被Codex识别；ETL只读登记与固定入口快照、26阅读副本同步检查完成。
+next_action: 用户审阅并手工push；随后核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
+blocked_by: 当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 唯一入口与边界
+
+- [项目登记](../PROJECTS.json)保存平级子项目关系；本机checkout映射在忽略的`.local/checkouts.json`。
+- 父级自己的工作记录在[work.json](work.json)；各子项目继续使用登记的状态、决定与工作入口，不在父级抄第二份任务状态。
+- 初期工作模式为Git本地候选；是否已共享以远端指定分支的实际核验为准，不能拿本机commit替代。
+- `mid-data-etl`是既有独立子仓；原址/历史/业务入口/当前修改均保留。父级当前只读纳管，原整合端负责业务和入口改动。
+- [26号副本](../docs/design/26_协同平台一页纸_架构与待讨论问题.html)来自研究源，来源与校验在同目录SOURCE.json；理念更新从源端开始。
+
+用户明确本轮远端不通则先完成本地，后续手工push。本入口的完成情况不等于已经通知团队使用或所有客户端已通过。
+
+## 交付与验证入口
+
+- [启动包验证](evidence/启动包验证.json)、[自动化检查](evidence/自动化检查.txt)、[实际Codex发现](evidence/Codex发现.json)：本地代码、文件链与合成情境证据；不代表真实多人效果。
+- [ETL采用说明](../docs/adoption/mid-data-etl.md)、[固定入口快照](evidence/ETL入口快照.json)：严格inspect拒绝嵌套独立仓，人工仅登记外层固定入口并明确排除；没有改ETL工作区。
+- [来源清单](../docs/design/SOURCE.json)：26源提交与副本摘要，后续修改继续单向同步。
+- [使用与手工推送](../docs/使用与发布.md)：远端若有历史先整合，不强推。WorkBuddy／Claude、Thoth云端、Wiki与企微尚未接通。
+
+GOV-START-01成果提交供用户审阅；技术检查与用户接受分开，未代作验收。下一负责人仍是项目发起人，ETL具体采用由其原整合端承担。

@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "status": "observed",
+  "schema": "project-snapshot/v1",
+  "registry_sha256": "2d426154508ad8eafe3d1e619676d92cbd872f78ee0376c41c5de3545535b091",
+  "network_used": false,
+  "projects": [
+    {
+      "project_id": "mid-data-etl",
+      "read_ref": "1e926a8813a74f291eed322ea3490232dea1cc81",
+      "commit": "1e926a8813a74f291eed322ea3490232dea1cc81",
+      "authority_declared": {
+        "mode": "legacy",
+        "status": "local_candidate",
+        "branch": "refs/heads/feature/integration-testing",
+        "remote": "origin"
+      },
+      "remote_verified": false,
+      "entries": {
+        "readme": {
+          "path": "README.md",
+          "blob": "1a7fbd310f61df666ffe18d84cda74a0233b93e1",
+          "sha256": "c60331fea8dc2104a49018c4b5f5e2c28ff58f2f4f6c101cd514a12294620fc9",
+          "bytes": 9856
+        },
+        "rules": {
+          "path": "AGENTS.md",
+          "blob": "3fa02c92bcbb38b276a3c62d6141275d80110d7f",
+          "sha256": "cbd14850ba2c2ac9e344d9ec47783aba70209ebb80da8f85a0c9439f8369a624",
+          "bytes": 7057
+        },
+        "current": {
+          "path": "docs/00_state/CURRENT.md",
+          "blob": "fca3f9978926e672f6ff49297c98847f0501ca48",
+          "sha256": "9359e7091e908c3c6dc997827b037410c1896a91dc2e1766778a71b536a60f1e",
+          "bytes": 68657
+        },
+        "decisions": {
+          "path": "docs/00_state/DECISIONS.md",
+          "blob": "48f7681905663550243126be1b8207e41297b393",
+          "sha256": "11722d26141212c995e7521dc62d17fb95e8e61bda706dec4839042dbc188571",
+          "bytes": 37141
+        },
+        "work": {
+          "path": "docs/01_logs/联调测试/问题台账.json",
+          "blob": "4bcd170921fd6b6ce1570960a82cd3b639ca16b2",
+          "sha256": "4874080ce13a5fb361cf6d79c0ba1c230449c0a212c2e1114934aec194758217",
+          "bytes": 379641
+        }
+      },
+      "findings": [],
+      "ok": true
+    }
+  ],
+  "scope": "每子仓ref仅解析一次并固定自身commit；不证明远端新鲜、正式验收或语义正确，不回退到工作区。"
+}

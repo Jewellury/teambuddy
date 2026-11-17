@@ -1,0 +1,79 @@
+{
+  "schema": "team-launch-validation/v1",
+  "evidence_kind": "local_runtime_and_synthetic_trials",
+  "automated_tests": {
+    "count": 74,
+    "passed": 74,
+    "duration_seconds": 81.569,
+    "log": "自动化检查.txt",
+    "log_sha256": "9b733c9fea73369691feda0cbfbd4c7af9e7214dc953ab3de1f62dd17fd11a71",
+    "post_review_change": "仅Skill衔接与新模板决定说明；真实初始化闭环单项复验通过",
+    "original_log_sha256": "9c7a72252113534232f3cd3d2a70a168341102c728821b413e2491196ec6d8ee"
+  },
+  "skills": {
+    "count": 10,
+    "official_format_validation": "10/10 passed with isolated PyYAML",
+    "codex_native_discovery": "10 enabled, no errors, actual target parent",
+    "other_clients": "WorkBuddy/Claude unverified"
+  },
+  "package": {
+    "version": "0.1.0",
+    "release_sha256": "25b091c87c36abeea08e99a3e07b2c1b7664facb21222e2d82dce65714e5c333",
+    "files": 27
+  },
+  "forward_init": {
+    "kind": "one Agent simulating alice and bob; explicitly reading installed wrappers",
+    "initial_gap": "child method entries absent after init; corrected Skill verified in fresh fixture",
+    "manifest_sha256": "25b091c87c36abeea08e99a3e07b2c1b7664facb21222e2d82dce65714e5c333",
+    "initialization_transaction": "46bf8c1774734a5ab61f33db8a541929",
+    "owner_before_accept": "alice",
+    "final_owner": "bob",
+    "final_status": "submitted",
+    "requirement_revision": 1,
+    "acceptances": 0,
+    "actual_function_tests_passed": 3,
+    "trial_receipts_sha256": "a17df10f6d98f9b132f71477a4dccb56898f4a922701bf0c630d697fe6009725",
+    "work_evidence_sha256": "e3bd15132b1ee95fae4d3e3c03cdb0d5404662d1128918b787427d34ac7d1996",
+    "commit_or_remote_in_fixture": false
+  },
+  "coach": {
+    "kind": "synthetic independent Agent execution",
+    "positive": "corrected existing CURRENT after R1 evidence was used for R2; parent method candidate only",
+    "negative": "no new insight, kept case-b unchanged",
+    "changed_files": 2,
+    "business_fix_or_real_feedback_claimed": false
+  },
+  "design": {
+    "viewports": [
+      390,
+      768,
+      1200
+    ],
+    "horizontal_overflow": false,
+    "a4_pages": 10,
+    "footers": "1/10 through 10/10",
+    "visual_review": "updated rollout page inspected"
+  },
+  "limits": [
+    "No Gitee push or shared verification",
+    "No ETL write or business test",
+    "No real-person acceptance",
+    "No Thoth deployment or migration",
+    "No WorkBuddy/Claude native validation"
+  ],
+  "version_delivery_check": {
+    "read_from": "Git index",
+    "files": 95,
+    "method_hashes": 27,
+    "discovery_hashes": 10,
+    "design_hashes": 6,
+    "local_links": 154,
+    "missing": 0,
+    "excludes": [
+      ".local",
+      "child source code",
+      "temporary test directories"
+    ],
+    "line_endings": "locked package and generated design bytes preserved; source and text logs LF"
+  }
+}

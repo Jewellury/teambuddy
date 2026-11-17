@@ -1,0 +1,55 @@
+{
+  "skills": [
+    {
+      "name": "coach-review",
+      "path": ".agents/skills/coach-review/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "method-release",
+      "path": ".agents/skills/method-release/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "portfolio-review",
+      "path": ".agents/skills/portfolio-review/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "project-init",
+      "path": ".agents/skills/project-init/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "team-onboard",
+      "path": ".agents/skills/team-onboard/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "work-change",
+      "path": ".agents/skills/work-change/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "work-deliver",
+      "path": ".agents/skills/work-deliver/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "work-handoff",
+      "path": ".agents/skills/work-handoff/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "work-resume",
+      "path": ".agents/skills/work-resume/SKILL.md",
+      "enabled": true
+    },
+    {
+      "name": "work-save",
+      "path": ".agents/skills/work-save/SKILL.md",
+      "enabled": true
+    }
+  ],
+  "errors": []
+}

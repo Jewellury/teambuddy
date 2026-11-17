@@ -1,0 +1,11 @@
+.local/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+/projects/*
+!/projects/README.md
+ai-workplace/scratch/
+.work-*.tmp
+.work-verify-*/
+work.json.lock

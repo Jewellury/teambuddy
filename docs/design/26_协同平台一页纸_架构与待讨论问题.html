@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26 · 人与多 AI 协作设计理念 · 接续、作战地图与能力培养</title>
+<style>
+  @page { size: A4; margin: 9mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: #25242A; background: #fff; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { max-width: 192mm; margin: 0 auto; padding: 3mm 1mm; }
+  .page-break { break-before: page; page-break-before: always; }
+  h1 { font-size: 20px; font-weight: 650; color: #26215C; line-height: 1.35;
+    border-bottom: 2px solid #534AB7; padding-bottom: 6px; margin-bottom: 4px; }
+  .subtitle { font-size: 11.5px; color: #706F7C; margin-bottom: 10px; }
+  .lead { font-size: 12.5px; color: #34323E; background: #F4F3FA; border-left: 4px solid #534AB7;
+    padding: 9px 11px; margin: 8px 0 12px; }
+  .lead b { color: #3C3489; }
+  .section-title { font-size: 14px; color: #26215C; margin: 12px 0 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card { border: 1px solid #DDDCE5; border-top: 4px solid #888; border-radius: 8px;
+    padding: 10px 11px; background: #FAFAF8; }
+  .card.continuity { border-top-color: #0F6E56; }
+  .card.coach { border-top-color: #534AB7; }
+  .card h2, .card h3 { font-size: 15px; margin-bottom: 4px; }
+  .card.continuity h2, .card.continuity h3 { color: #085041; }
+  .card.coach h2, .card.coach h3 { color: #3C3489; }
+  .card .role { font-size: 11px; color: #6F6E77; margin-bottom: 7px; }
+  .card p { font-size: 11.5px; margin-bottom: 6px; }
+  ul { padding-left: 17px; font-size: 11.2px; }
+  li { margin-bottom: 4px; }
+  .loop { display: grid; grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr; gap: 3px;
+    align-items: stretch; margin: 8px 0; }
+  .loop .node { border: 1px solid #CECBF6; border-radius: 7px; padding: 8px 6px;
+    background: #F4F3FA; text-align: center; font-size: 10.8px; }
+  .loop .node b { display: block; color: #3C3489; font-size: 11.5px; margin-bottom: 3px; }
+  .loop .arrow { align-self: center; text-align: center; color: #534AB7; font-size: 17px; }
+  .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .questions div { background: #FAFAF8; border: 1px solid #E4E2EC; border-radius: 6px;
+    padding: 7px 9px; font-size: 11.2px; }
+  .questions b { color: #3C3489; }
+  .goal { text-align: center; font-size: 13px; font-weight: 600; color: #26215C;
+    background: #EEEDFE; border: 1px solid #AFA9EC; border-radius: 8px; padding: 9px; margin-top: 10px; }
+  .keyline { font-size: 12px; color: #085041; font-weight: 600; margin: 8px 0; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 10.8px; margin: 5px 0 8px; }
+  .compare th, .compare td { border: 1px solid #D9D7E5; padding: 6px 7px; vertical-align: top; }
+  .compare th { background: #EEEDFE; color: #3C3489; text-align: left; font-weight: 600; }
+  .compare td:first-child { width: 19%; background: #FAFAF8; font-weight: 600; color: #444; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 7px 0; }
+  .step { border: 1px solid #DDD; border-radius: 7px; padding: 7px; background: #FAFAF8; font-size: 10.4px; }
+  .step b { display: block; color: #3C3489; font-size: 11px; margin-bottom: 3px; }
+  .decision { background: #FFFBEB; border: 1px solid #FAC775; border-left: 4px solid #BA7517;
+    border-radius: 7px; padding: 8px 10px; margin: 8px 0; font-size: 11.2px; }
+  .decision b { color: #633806; }
+  .scenario { border-left: 4px solid #0F6E56; background: #E1F5EE; border-radius: 0 7px 7px 0;
+    padding: 9px 11px; margin: 8px 0; font-size: 11.3px; }
+  .scenario b { color: #085041; }
+  .note { font-size: 10px; color: #68666F; border-top: 1px solid #E5E5E5; margin-top: 9px; padding-top: 6px; }
+  .foot { font-size: 9.5px; color: #9997A0; text-align: right; margin-top: 5px; }
+  a { color: #3C3489; text-underline-offset: 3px; }
+  .nav { max-width: 980px; margin: 16px auto; padding: 12px 20px; display: flex;
+    flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
+  .nav a { text-decoration: none; }
+  .tag { display: inline-block; background: #E1F5EE; color: #085041; border-radius: 4px;
+    padding: 1px 5px; font-size: 10px; margin-right: 4px; }
+  .tag.proposed { background: #FFEDCD; color: #633806; }
+  .map { border: 1px solid #AFA9EC; background: #F4F3FA; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .map-top { text-align: center; font-size: 13px; color: #3C3489; padding-bottom: 8px; }
+  .map-children { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .map-child { background: #fff; border: 1px solid #D9D7E5; border-radius: 6px; padding: 8px; font-size: 11px; }
+  .map-child b { display: block; color: #26215C; margin-bottom: 3px; }
+  .map-child p { margin-top: 4px; }
+  .tree { font-family: Consolas, "Microsoft YaHei", monospace; white-space: pre-wrap;
+    font-size: 11px; line-height: 1.7; padding: 10px; background: #F4F3FA; border-radius: 7px; }
+  .sources { font-size: 10px; color: #68666F; line-height: 1.7; }
+  .page, h1 { scroll-margin-top: 16px; }
+  @media screen {
+    body { background: #EEEFF4; }
+    .page { max-width: 980px; margin: 20px auto; padding: 28px 34px; background: white;
+      border: 1px solid #E0DFE8; border-radius: 12px; }
+    h1 { font-size: 27px; }
+    .subtitle, .role, .note, .sources, .foot { font-size: 12px !important; }
+    .lead, .goal { font-size: 16px; }
+    .section-title { font-size: 18px; }
+    .card h2, .card h3 { font-size: 18px; }
+    .card p, ul, .questions div, .compare, .decision, .scenario, .map-child, .tree { font-size: 13.5px; }
+    .step, .loop .node { font-size: 12.5px; }
+    .step b, .loop .node b { font-size: 13px; }
+    .keyline, .map-top { font-size: 15px; }
+    .tag { font-size: 11px; }
+  }
+  @media print {
+    .page { max-width: none; padding: 0; }
+    .nav { display: none; }
+    .card, .scenario, .decision, .map, tr { break-inside: avoid; }
+    a { text-decoration: none; }
+  }
+  @media screen and (max-width: 760px) {
+    .two, .questions { grid-template-columns: 1fr; }
+    .loop { grid-template-columns: 1fr; }
+    .loop .arrow { transform: rotate(90deg); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .map-children { grid-template-columns: 1fr; }
+    .page { margin: 10px; padding: 20px 16px; }
+    .compare { font-size: 11.5px; overflow-wrap: anywhere; }
+    .compare th, .compare td { padding: 6px 5px; }
+    h1 { font-size: 23px; }
+    .page-break { margin-top: 25px; border-top: 2px solid #534AB7; padding-top: 18px; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="26号设计视角">
+  <a href="#purpose">① 共同目标</a><a href="#continuity">② 认知接续</a>
+  <a href="#coach">③ 能力培养</a><a href="#map">④ 作战地图</a>
+  <a href="#collaboration">⑤ 协作关系</a><a href="#workspace">⑥ AI 过程管理</a>
+  <a href="#evolution">⑦ 实践与演进</a><a href="#handoff">⑧ 身份与自然接续</a>
+  <a href="#skills">⑨ 规范与 Skill</a><a href="#rollout">⑩ Git 过渡与建设</a>
+</nav>
+<div class="page" id="purpose">
+  <h1>IT 团队与 AI 协作工作流改造<br>从接续与培养 Agent 开始</h1>
+  <div class="subtitle">26 · 持续共创稿｜十个视角解释同一套设计，随实践逐步修订</div>
+
+  <div class="lead">
+    <b>我们不是先设计一套通用协同平台，再把工作塞进去。</b>先从 IT 团队自己的真实问题出发，看清判断怎样形成、工作怎样交接、经验怎样反复使用，再让系统从实践中逐步长出来。外部研究和工具只在解决当前问题需要时调用。
+  </div>
+
+  <div class="scenario"><b>当前共同构想：</b>一个父项目沉淀规范与共同经验；Thoth 作为目标协同平台，呈现所有子项目的作战地图，管理正式任务、决定和验收；每个人借助自己的多 AI 在本机执行。Wiki 承载讨论与知识，企微连接日常入口。<b>Thoth 上线前用 Git 正式过渡；初期先配齐规范与 Skill，再通知团队启用。</b></div>
+
+  <div class="two">
+    <div class="card continuity">
+      <h2>① 接续 · 让认知流动</h2>
+      <div class="role">团队目标：凝结每个人的闪光点与智慧</div>
+      <p>不只交接任务进度，还要交接判断形成的过程，让后来者理解为什么这样做，并能补充、挑战和修正。</p>
+      <ul>
+        <li><b>先记录：</b>没有真实记录，就没有后续的认知流动。</li>
+        <li><b>再流动：</b>在交接、评审和复盘中被理解与重新使用。</li>
+        <li><b>看结果：</b>用实际结果修正判断，不把记录当成标准答案。</li>
+      </ul>
+    </div>
+    <div class="card coach">
+      <h2>② 培养 Agent · 形成生产力</h2>
+      <div class="role">团队目标：让验证后的认知成为可复用能力</div>
+      <p>把团队已确认的规则、判断案例、正反例和验收方式，转化为 Agent 能执行、能检验的工作能力。</p>
+      <ul>
+        <li><b>先教练：</b>由现有 AI 调用教练 Skill，从真实反馈中培养方法。</li>
+        <li><b>再培养：</b>由它帮助其他 Agent 获得规则、技能、经验和验证方式。</li>
+        <li><b>看迁移：</b>在相近但不相同的任务中检验是否真正学会。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">两个目标形成同一个循环</h2>
+  <div class="loop">
+    <div class="node"><b>真实工作</b>问题、协作与交付</div><div class="arrow">→</div>
+    <div class="node"><b>判断留痕</b>情境、理由与分歧</div><div class="arrow">→</div>
+    <div class="node"><b>认知流动</b>接续、挑战与修正</div><div class="arrow">→</div>
+    <div class="node"><b>Agent 生产力</b>复用、执行与反馈</div>
+  </div>
+  <div class="keyline">接续让团队的智慧能够被发现、理解和延续；培养 Agent 让这些智慧经过验证后成为生产力。</div>
+
+  <h2 class="section-title">IT 团队自省：先从自己的问题提问</h2>
+  <div class="questions">
+    <div><b>反复重讲：</b>哪些背景每次换人、换会话都要重新解释？</div>
+    <div><b>只有本人懂：</b>哪些关键方案只有决定者知道理由？</div>
+    <div><b>反复教 AI：</b>哪些经验已经在多个会话里教了很多次？</div>
+    <div><b>规范不顺手：</b>哪些记录动作增加了负担，却仍没帮助接续？</div>
+  </div>
+
+  <div class="decision"><b>当前边界：</b>IT 与投研分别围绕自身工作流实验，将来可以再考虑融合；当前不预先建设统一大平台。第一阶段只选择真实 IT 事项，验证接续与 Agent 能力迁移。</div>
+  <div class="goal">不是把别人的架构搬过来，而是把我们自己的工作理解透，再从实践中摸索解法。</div>
+  <div class="note">本稿区分用户已明确的设计方向、助手提出的具体建议与实际实现情况。后续补充默认丰富已有认识；只有明确纠正或作出新决定，才替代原有结论。</div>
+  <div class="foot">TASE-006 · 26 · 1 / 10 · 共同目标</div>
+</div>
+
+<div class="page page-break" id="continuity">
+  <h1>接续 · 从任务不断线到团队认知流动</h1>
+  <div class="subtitle">先记录关键判断，再在真实交接与复用中检验</div>
+
+  <div class="lead"><b>接续的对象不只是“做什么”，还包括“为什么这样做”。</b>当一个人或一个 AI 接手时，既能看到当前有效要求和产物，也能理解关键决定的理由、未解决分歧与适用边界。</div>
+
+  <h2 class="section-title">1. 最小记录单位：一份可回查的判断案例</h2>
+  <table class="compare">
+    <thead><tr><th>记录什么</th><th>要回答的问题</th><th>为什么有助于认知流动</th></tr></thead>
+    <tbody>
+      <tr><td>情境与目标</td><td>当时面对什么问题？有哪些约束和已知事实？</td><td>防止脱离情境照搬结论。</td></tr>
+      <tr><td>选项与决定</td><td>考虑过哪些办法？为什么选这一条？</td><td>让别人的经验和取舍依据可见。</td></tr>
+      <tr><td>分歧与边界</td><td>还有什么没确定？哪些条件下需要重新讨论？</td><td>允许后来人挑战，而不是只能服从。</td></tr>
+      <tr><td>结果与修正</td><td>实际结果怎样？原判断哪里有效、哪里需要改？</td><td>让记录成为可演化的团队认知，而非历史档案。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">2. 过程记录由 AI 承担，关键判断由人负责</h2>
+  <div class="steps">
+    <div class="step"><b>真实材料</b>需求讨论、评审、代码与测试</div>
+    <div class="step"><b>AI 起草</b>提取关键决定和理由</div>
+    <div class="step"><b>必要判断</b>人决定取舍、授权与验收</div>
+    <div class="step"><b>交接使用</b>后来者与 AI 据此继续</div>
+    <div class="step"><b>结果回填</b>保留修正和新的分歧</div>
+  </div>
+  <div class="keyline">人已经明确表达的决定，AI 引用原始依据记录；推测的理由标为待核实。日常整理无需逐条请人确认。</div>
+  <div class="decision"><b>不采用的做法：</b>全天留痕、长篇填表、把所有聊天都当成知识。记录动作不能压过实际工作；个人原始记录也不自动成为团队规范。</div>
+
+  <h2 class="section-title">3. 用一次真实交接验证是否真正接上</h2>
+  <div class="scenario">
+    <b>试验载体：</b>选择一项正在发生的 IT 需求，跑通“需求讨论 → 方案决定 → 前端开发 → 后端接手 → 测试验收”。<br>
+    <b>认知接续：</b>换一位接手者和一个全新 AI 会话，不依靠当事人口头重讲，也能说出当前目标、关键方案为什么这样定、做到哪里、下一步是什么。<br>
+    <b>版本接续：</b>要求从 R1 变为 R2 后，接手者使用当前有效版本；R1 的旧结果可以保留为历史证据，但不能自动算成 R2 已完成。<br>
+    <b>团队复盘：</b>检查哪些记录真正有用、哪些只是负担、哪些判断被误解，以及哪些经验值得进一步流动。
+  </div>
+
+  <div class="keyline">判断“接续”是否有效，不看保存了多少文档，而看后来的人能否少重复、少误解，并能在前人的判断上继续推进。</div>
+  <div class="goal">让每个人的判断能够被看见、被理解、被挑战，也被后来的工作继续接住。</div>
+  <div class="foot">TASE-006 · 26 · 2 / 10 · 认知接续</div>
+</div>
+
+<div class="page page-break" id="coach">
+  <h1>培养 Agent · 把验证后的认知变成生产力</h1>
+  <div class="subtitle">先把教练做成现有 AI 可调用的 Skill，用新任务检验能力迁移</div>
+
+  <div class="lead"><b>“培养”不是先追求模型微调，也不是堆提示词。</b>现阶段是让 Agent 逐步获得我们定义任务、作出取舍、使用工具、遵守边界和提交验收证据的方式；底层模型可以更换，团队已验证的能力应当尽量可迁移。</div>
+
+  <h2 class="section-title">1. 教练从已有工作中生长出来</h2>
+  <div class="loop">
+    <div class="node"><b>正常工作</b>纠正、卡点与好方法</div><div class="arrow">→</div>
+    <div class="node"><b>调用教练</b>复看原因与适用条件</div><div class="arrow">→</div>
+    <div class="node"><b>写回原位置</b>修正、候选与验证</div><div class="arrow">→</div>
+    <div class="node"><b>下一次采用</b>结果回到同一方法</div>
+  </div>
+  <div class="two">
+    <div class="card coach">
+      <h3>由人或当前 AI 主动调用</h3>
+      <ul>
+        <li>人说“复盘一下”；或 AI 在重复问题、交接退回、有价值的成功时调用。</li>
+        <li>先诊断是资料、环境、工具还是方法的问题，再选择修正位置。</li>
+        <li>同一次调用完成必要写回；没有新认识时不制造复盘文档。</li>
+      </ul>
+    </div>
+    <div class="card continuity">
+      <h3>人继续负责判断与授权</h3>
+      <ul>
+        <li>决定哪些案例有效，哪些只是历史过程。</li>
+        <li>决定哪些候选能力可进入共同使用，并明确日常委托范围。</li>
+        <li>定义必须上报的情形和最终验收标准。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision"><b>怎样写回并用上：</b>当前项目整合者在授权内修正原有记录；可迁移经验形成候选，交父级维护者吸收、验证与发布。发布后还要让下一任务取得适用版本并反馈结果。父库未建或同步失败时，候选留在现有接续入口，写清谁继续处理。早期不需要独立常驻教练，Skill 也不等于后台触发器。</div>
+
+  <h2 class="section-title">2. 第一轮只验证“学会没有”，不追求培养很多 Agent</h2>
+  <div class="scenario">
+    <b>能力迁移试验：</b>把真实接续中经过确认的一份判断案例交给教练 Agent，由它帮助另一个 Agent 处理下一项相近但不相同的 IT 任务。<br>
+    <b>支持“学会”的证据：</b>Agent 能复用原判断中的有效方法，提交符合当前要求的产物，并通过独立检查。<br>
+    <b>识别“没学会”的证据：</b>只复述旧答案、忽略新任务条件、越过授权边界，或与生成者共享同一错误假设而没有被发现。<br>
+    <b>反馈方式：</b>把错误及修正保留为新的反例，回到教练 Agent 的培养材料中，而不是只修好这一次结果。
+  </div>
+
+  <h2 class="section-title">3. 两项实验的共同产物与边界</h2>
+  <table class="compare">
+    <thead><tr><th>项目</th><th>第一轮要留下什么</th><th>尚不能声称什么</th></tr></thead>
+    <tbody>
+      <tr><td>接续</td><td>一次真实交接记录、接手者与全新 AI 的接续结果、团队对记录负担和误解的复盘。</td><td>不能仅凭文档齐全就声称实现了认知流动。</td></tr>
+      <tr><td>培养 Agent</td><td>一份确认案例、教练整理材料、新任务执行证据和错误修正记录。</td><td>不能仅凭一次成功就声称形成通用能力。</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>培养的判据：</b>若 AI 把接口通过误当成需求完成，新题既要包含“页面尚未验收”，也要包含“本次只交付接口”的反例。检验它能按当前范围给证据，避免遗漏与过度工作。案例、方法发布、项目采用分别有依据；AI 提议不自动变成共同规则。</div>
+  <div class="goal">先完成一次真实接续，再完成一次能力迁移；用团队自己的实践决定下一步。</div>
+  <div class="foot">TASE-006 · 26 · 3 / 10 · 能力培养</div>
+</div>
+
+<div class="page page-break" id="map">
+  <h1>管理视角 · 父项目与 Thoth 作战地图</h1>
+  <div class="subtitle"><span class="tag">用户明确</span>一个父项目、多个平级子项目；正式任务、决定和验收都要有</div>
+  <div class="lead"><b>父项目像团队的项目管理办公室，Thoth 像共同使用的作战地图。</b>父项目持续维护“我们怎样协作、从实践中学到了什么”；Thoth 让大家看清“各项目现在怎样、哪里卡住、由谁怎样推进、结果能否接受”。这里把“PMP”理解为项目管理职能的比喻；更接近 PMO／父级管家，而不是认证名称。</div>
+
+  <div class="map" role="group" aria-label="所有子项目作战地图的合成示意">
+    <div class="map-top"><b>一个父项目 · 共同目标、规范、项目登记与经验</b><br>↓ Thoth 汇聚平级子项目的正式工作 ↓</div>
+    <div class="map-children">
+      <div class="map-child"><b>子项目 A · 接口开发</b><span class="tag">执行中</span><p>进展：接口产物已提交<br>问题：等待 B 确认字段<br>推进：A 负责人提交候选，B 负责人决定</p></div>
+      <div class="map-child"><b>子项目 B · 需求澄清</b><span class="tag proposed">待决定</span><p>进展：两个口径待取舍<br>问题：影响 A 的接口验收<br>推进：明确依据与影响范围，再形成有效决定</p></div>
+      <div class="map-child"><b>子项目 C · 结果验证</b><span class="tag">待验收</span><p>进展：已提交结果与证据<br>问题：尚需按当前要求核验<br>推进：验收负责人接受或退回，并记录理由</p></div>
+    </div>
+    <div class="note">合成示意，以上不是实际项目状态。跨项目依赖不增加父子层级；任务可以互相依赖，子项目仍保持平级。</div>
+  </div>
+
+  <h2 class="section-title">作战地图从“看见问题”连到“推进解决”</h2>
+  <table class="compare">
+    <thead><tr><th>关心什么</th><th>地图应呈现并支持什么</th></tr></thead>
+    <tbody>
+      <tr><td>进展与依据</td><td>当前目标与有效要求、负责人、已交付产物、最近回报及下一步；进展来自事件与证据，不只是一条完成百分比。</td></tr>
+      <tr><td>问题与协同</td><td>阻塞、受影响任务、待决定事项、候选解法、解决责任人与回看结果。AI 可以提示与建议，具体行动由某个人和他的 AI 执行。</td></tr>
+      <tr><td>正式承诺</td><td>哪些事项已接受承担、决定是否已正式生效、当前依据是什么版本；讨论意见与有效决定分开。</td></tr>
+      <tr><td>成果验收</td><td>产物针对哪一版要求、检验依据是什么、谁接受或退回、理由是什么。已提交、已测试与已验收是不同状态。</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <div class="card continuity"><h3>父项目保存共同方法</h3><p>登记子项目，维护规范、复用经验及适用条件；把一次项目反馈提炼成其他项目可用的方法，并保留原案例链接。</p><p>父级管家承担整理与检查职能；它可以调用 Thoth 查看全局，提出协调建议。</p></div>
+    <div class="card coach"><h3>Thoth 保存正式协作状态</h3><p><b>接入后的目标职责：</b>正式任务、有效决定和验收以 Thoth 为共同权威；界面组织呈现真实状态与证据。</p><p>上线前由约定 Git 记录正式承接这项职责；接入后本地过程文档引用 Thoth，具体过渡与切换见第十视角。</p></div>
+  </div>
+  <div class="decision"><b>本轮明确修正：</b>“Thoth 把父项目的信息可视化”不足以表达职责，应改为“Thoth 是所有子项目的作战地图，并承接正式协作”。父项目持续管理共同经验的定位仍然保留。</div>
+  <div class="foot">TASE-006 · 26 · 4 / 10 · 管理与作战地图</div>
+</div>
+
+<div class="page page-break" id="collaboration">
+  <h1>协作视角 · 从公共讨论到个人与 AI 执行</h1>
+  <div class="subtitle"><span class="tag">用户明确</span>成熟 Agent 产品承担执行；团队共享 Thoth；Wiki 与企微作为协作入口</div>
+  <div class="lead"><b>公共协作与个人执行通过同一项工作连接。</b>团队在 Wiki 沉淀需求、背景和知识，以当前约定的正式记录承担工作：上线前用 Git，接入后用 Thoth。每个人用 Codex 桌面端、WorkBuddy，或候选的 Claude CLI，在自己的电脑上完成工作并回传结果。</div>
+
+  <div class="loop">
+    <div class="node"><b>Wiki · 理解</b>想法、需求、背景与知识</div><div class="arrow">→</div>
+    <div class="node"><b>Thoth · 承担</b>任务、决定、进展与验收</div><div class="arrow">↔</div>
+    <div class="node"><b>个人＋多 AI · 执行</b>本机代码、工具与验证</div><div class="arrow">→</div>
+    <div class="node"><b>反馈 · 沉淀</b>项目证据与共同经验</div>
+  </div>
+  <table class="compare">
+    <thead><tr><th>对象</th><th>怎样理解它的边界</th></tr></thead>
+    <tbody>
+      <tr><td>Wiki</td><td>可以从需求池开始，但还包括背景、讨论、方案和知识。任务完成后页面仍可演进；改页面不自动等于改变已承诺任务的有效要求。</td></tr>
+      <tr><td>Thoth</td><td>承接团队正式接受的工作，包括澄清、调查、开发与验证，不限于已经排期的开发。把某段讨论转成正式任务，是明确承担与确定依据的动作。</td></tr>
+      <tr><td>Gitee</td><td>计划承载一个父项目、多个子项目及 Wiki。父子关系是项目登记关系，不要求把全部子项目代码嵌套在父仓库；多仓登记属于后续适配。</td></tr>
+      <tr><td>企微与微信生态</td><td>企微连接人、消息和个人 WorkBuddy；文档、知识库等工具按实际产品和个人权限接入。入口消息回到明确项目与任务，不自动成为有效决定。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">桌面 Agent 调用 Thoth，工作仍由人和自己的 AI 完成</h2>
+  <div class="two">
+    <div class="card continuity"><h3>团队共享的协同层</h3><p>目标是部署到团队可访问的云端；通过适配接口，让桌面 Agent 读取正式任务、提交进展、提出决定建议并送交验收。</p><p>人的身份、Agent 代办身份与操作权限要能区分，不能把 AI 提议直接记成人的批准。</p></div>
+    <div class="card coach"><h3>每个人的执行环境</h3><p>保留成熟产品的会话、工具和本机工作能力。当前不建设由 Thoth 主动唤醒或控制已有桌面会话的机制。</p><p>云端需要的是任务、证据和可访问的产物引用；本机路径本身不能当作所有人可访问的交付。</p></div>
+  </div>
+
+  <h2 class="section-title">怎样把页面、仓库与工作对上</h2>
+  <div class="scenario"><span class="tag proposed">助手建议，字段待定</span><b>先用稳定的项目 ID 与任务 ID 串起来。</b>父项目登记子项目 ID、仓库地址和负责人；Wiki 记录相关项目／任务链接；Thoth 任务保留来源页面及版本、当前有效要求版本、产物与证据引用。一个页面可能产生多项任务，一项任务也可能参考多个页面；这些业务关联不增加项目层级。</div>
+  <div class="decision"><b>当前能力与目标有距离：</b>源码已有任务、决定、要求修订与 Wiki 来源描述，但面向外部桌面 Agent 的完整任务接口、共享云端身份、多仓登记和 Gitee Wiki 连接仍需验证或补齐。把现有本地 daemon 搬上云，不等于已经完成这套协作方式。</div>
+  <div class="note">依据：Thoth 固定源码观察与产品官方资料，详见<a href="references/docs/01_logs/26号设计理念共创记录.md">本轮记录</a>。这些接入尚未在本轮实际运行。</div>
+  <div class="foot">TASE-006 · 26 · 5 / 10 · 公共和个人协作</div>
+</div>
+
+<div class="page page-break" id="workspace">
+  <h1>工程视角 · 代码优先，过程管理交给 AI</h1>
+  <div class="subtitle"><span class="tag">用户提出的规范要求</span>子项目单设 <code>ai-workplace/</code>，让过程材料有落点</div>
+  <div class="lead"><b>人继续用熟悉的方式提出问题、讨论和判断；AI 把过程中需要接续的信息整理好。</b>项目目录以代码为主，源码、测试和配置遵循工程需要；AI 的计划、过程记录、交接和证据集中到 <code>ai-workplace/</code>。目标是减少人的机械维护，让后来的人和 AI 找得到、用得上。</div>
+
+  <div class="two">
+    <div class="card continuity"><h3>建议目录形态</h3><pre class="tree">child-project/
+├─ README.md         项目与运行入口
+├─ AGENTS.md         AI 协作入口与指路
+├─ src/              源码（按技术栈调整）
+├─ tests/            工程测试
+└─ ai-workplace/
+   ├─ CURRENT.md     本项目 AI 接续入口
+   ├─ DECISIONS.md   决定依据与引用
+   ├─ plans/         阶段方案（按需）
+   ├─ logs/          过程与交接（按需）
+   └─ evidence/      可复核证据（按需）</pre><p>初期新项目已采用这一入口，并增加 <code>work.json</code> 保存正式工作动作；DECISIONS 导航决定与分析。按需子目录不预造空文档，产品说明和工程依赖按用途放置。</p></div>
+    <div class="card coach"><h3>AI 承担的日常工作</h3><ul>
+      <li>开工时读项目入口、有效任务与已有证据，避免重复询问。</li>
+      <li>工作中提取进展、问题、决定依据和失败结果，不要求人再填一遍表。</li>
+      <li>收尾时更新接续入口，关联代码、测试与正式工作 ID（Git 记录或 Thoth 任务）。</li>
+      <li>提出可复用经验候选，送父项目整理与教练检验，保留适用条件。</li>
+    </ul><p><b>人保留：</b>目标取舍、必要授权、争议处理、成果接受，以及对自动记录的随时纠正。</p></div>
+  </div>
+
+  <h2 class="section-title">过程文档、正式状态和共同经验分别放在哪里</h2>
+  <table class="compare">
+    <thead><tr><th>落点</th><th>保存什么</th><th>如何关联，避免重复维护</th></tr></thead>
+    <tbody>
+      <tr><td>子项目过程入口</td><td>本项目情境、过程与证据；Git 过渡期也承担约定的正式工作记录。</td><td>新项目默认 ai-workplace；旧项目可登记现有等价入口。接入 Thoth 后引用任务与版本，保留过程及有来源的缓存。</td></tr>
+      <tr><td>Thoth（接入后）</td><td>正式任务、决定生效、当前状态、验收结论。</td><td>引用代码与过程证据；未同步的本地动作不冒充已生效。上线前 Git 正式记录的合法性不受此句否定。</td></tr>
+      <tr><td>父项目</td><td>共用规范、可迁移经验、正反例与检验方法。</td><td>链接原始项目证据，提炼适用条件；不复制所有项目流水，也不另维护同一份正式任务状态。</td></tr>
+    </tbody>
+  </table>
+  <div class="scenario"><b>具体例子（已接 Thoth 的设计情境）：</b>验收发现旧要求的结果被当成新要求完成。AI 在子项目保存失败与修正，在 Thoth 关联当前版本并重新送验；父项目提炼“结果必须对应有效要求”的经验，教练用新任务检验能否正确处理版本变化。</div>
+  <div class="decision"><b>治理要落到动作：</b>生成前先找可复用材料；正式代码、工具、证据按用途保留；草稿和一次性调试脚本进入临时区；阶段收尾整理引用与交付范围。Git 保存历史，优先修订同一正文。旧项目不为统一外观批量搬目录；必要成果不能只留在忽略区。</div>
+  <div class="foot">TASE-006 · 26 · 6 / 10 · AI 过程管理</div>
+</div>
+
+<div class="page page-break" id="evolution">
+  <h1>演进视角 · 理论提供参照，实践修正设计</h1>
+  <div class="subtitle">保留各个视角的解释力，不把一次讨论写成永久答案</div>
+  <div class="lead"><b>传统项目管理仍可提供价值、责任、验收和变更的基本问题；AI 改变了回答这些问题的方式。</b>人与多 AI 协作中，会话会重置、执行会并行、结果可能看似正确却无法复核。我们需要让要求版本、依据、回报与恢复机制更明确，同时把机械管理交给 AI。下面是设计借鉴，不是一套已经验证的新管理理论。</div>
+  <table class="compare">
+    <thead><tr><th>视角</th><th>它帮助我们回答什么</th><th>在本设计中的落点</th></tr></thead>
+    <tbody>
+      <tr><td>项目管理</td><td>为什么做、谁负责、怎样接受结果、变化怎样决定？</td><td>父级规范与 Thoth 的正式任务、决定、验收。PMP／PMO 比喻不等于照搬繁重表单。</td></tr>
+      <tr><td>认知与学习</td><td>判断怎样被理解、挑战和迁移？</td><td>案例、分歧、适用条件、教练与新任务检验；不能只保存进度。</td></tr>
+      <tr><td>反馈与控制</td><td>怎样发现偏离、纠正并验证纠正是否有效？</td><td>作战地图呈现问题与解决进展；把结果送回经验和设计，不只更新状态灯。</td></tr>
+      <tr><td>分布式协作</td><td>多人、多机、多 AI 怎样避免依据错位和重复生效？</td><td>明确正式状态归属，保留版本、身份与证据；断线后能检查和恢复，具体机制待实现。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">讨论里的变化也要保留来由</h2>
+  <div class="two">
+    <div class="card continuity"><h3>继续保留的认识</h3><ul><li>真实 IT 工作先行；接续与能力迁移仍是共同目标。</li><li>父项目动态沉淀经验，个人借助成熟多 AI 产品执行。</li><li>Thoth 管理正式工作，Wiki 承载需求与知识。</li></ul></div>
+    <div class="card coach"><h3>本轮新增与修正</h3><ul><li>补充：子项目代码优先，新增 <code>ai-workplace/</code> 设计要求。</li><li>澄清：Thoth 覆盖所有子项目的作战态势与协同。</li><li>纠正：“父项目文件可视化”不足以表达 Thoth；逐条人工确认记录也不符合无感目标。</li></ul></div>
+  </div>
+
+  <h2 class="section-title">用什么真实反馈改下一版</h2>
+  <div class="questions">
+    <div><b>接续是否有用：</b>换人、换 AI 后，能否少重讲背景，并正确理解当前要求和理由？</div>
+    <div><b>地图是否可信：</b>能否看出谁卡在哪里、怎样解决；离线或滞后是否可见，关键结论能否回查？</div>
+    <div><b>过程是否低负担：</b>人是否还在重复填表、搬运信息；AI 的自动记录是否遗漏、误解或过度打扰？</div>
+    <div><b>经验是否迁移：</b>教练整理的方法，在相近但不同的新任务里，能否通过独立检验？</div>
+  </div>
+  <div class="decision"><b>新增明确方向：</b>首次启用就配齐必要规范与 Skill，之后依据实践删减冗余；采用 Git 过渡，后续按项目切换 Thoth。具体字段、客户端适配和迁移实施仍按建设方案审查，不能把初期完整覆盖理解为每个任务都运行全部流程。</div>
+  <div class="goal">真实工作 → AI 整理过程 → 共同判断与交接 → 验证结果 → 更新经验与设计</div>
+  <div class="note sources">阅读与核查：<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">初期规范与实施验证</a> · <a href="references/docs/00_state/DECISIONS.md#dec-022">理念边界</a> · <a href="references/docs/01_logs/26号设计理念共创记录.md">来源与修订记录</a>。管理理论参照 <a href="https://www.pmi.org/standards/pmbok">PMI 官方说明</a>；反馈与分布式机制是本项目的分析推导。本地启动包验证与未来平台部署、真实团队效果分别记录。</div>
+  <div class="foot">TASE-006 · 26 · 7 / 10 · 实践与演进</div>
+</div>
+
+<div class="page page-break" id="handoff">
+  <h1>接续视角 · 人指定下一位，AI 接住过程</h1>
+  <div class="subtitle"><span class="tag">用户明确</span>顺着正常协作建立习惯，避免重复填表和签收仪式</div>
+  <div class="lead"><b>当前正在处理这件事的人指定下一位。</b>“接口好了，交给小王联调”由 AI 整理为交接；小王说“我来接着做”，他的 AI 记录承接依据。只有真正含糊时才澄清。“发过去了”与“对方接手了”分别表达，接不住就说明缺件或安排。</div>
+  <table class="compare">
+    <thead><tr><th>需要分清</th><th>回答什么</th><th>怎样自然记录</th></tr></thead>
+    <tbody>
+      <tr><td>负责人／处理者</td><td>谁对结果负责、现在谁在做？</td><td>从实际安排登记；交接待承接期间明确原处理者与协调责任。</td></tr>
+      <tr><td>人、AI 与运行</td><td>本人操作、AI 代办还是系统回报？</td><td>关联成员、工具和本次运行；换模型、换人不改写历史归属。</td></tr>
+      <tr><td>工位／环境</td><td>从哪个上下文和环境参与？</td><td>工位是逻辑关联，不等于机器或人的身份；当前 station 配置不证明个人认证。</td></tr>
+      <tr><td>下一动作／接手者</td><td>交给谁，具体让他继续什么？</td><td>记录审查、合并、联调或验收等实际动作；待承接、已承接和运行进度分别可见。</td></tr>
+    </tbody>
+  </table>
+  <div class="scenario"><b>看板示例（合成）：</b>报表导出 R2｜结果负责人：小李｜当前：小张与 WorkBuddy 联调｜等待：小王接手测试、需求方决定日期口径｜依据：构建 B12 与测试结果。一个任务可以同时等待多方，接续可以返回需求方，不固定成单向流水线。</div>
+  <h2 class="section-title">吸收项目管理中真正帮助工作的部分</h2>
+  <div class="questions">
+    <div><b>需求变更：</b>比较新旧范围、验收、资源、进度与依赖；明确谁作取舍。Wiki 修改是输入，正式生效另有依据。</div>
+    <div><b>过程管理：</b>看工作是否有人承担、依据是否有效、哪里卡住、结果是否可复核；不从运行结束推断验收完成。</div>
+    <div><b>干系人管理：</b>除执行者外，说明谁决定口径、谁提供意见、谁接受结果、谁应获知变化。</div>
+    <div><b>变更接续：</b>已生效、已收到、实际采用新要求是不同事实；取消请求也不等于外部程序已经停止。</div>
+  </div>
+  <h2 class="section-title">从全局检查“下一步有没有人接住”</h2>
+  <div class="steps">
+    <div class="step"><b>讨论 → 工作</b>目标、负责人、完成标准</div>
+    <div class="step"><b>进入 → 开工</b>身份、环境、有效依据</div>
+    <div class="step"><b>执行 → 交接</b>产物、下一位、承接反馈</div>
+    <div class="step"><b>整合 → 使用</b>合并、联调、验收、反馈</div>
+    <div class="step"><b>经验 → 再用</b>维护源、发布、采用结果</div>
+  </div>
+  <div class="decision"><b>管理模型的角色：</b>未来父级管理 Agent 关注跨项目依赖与共同方法，Thoth 中的管理能力关注任务澄清、变更影响和证据，教练关注下一次行为怎样改善。可以使用同类模型或初期兼任；正式状态始终经过当前约定的记录入口，不能由一段总结自行改写。</div>
+  <div class="note">当前 Thoth 有任务和要求修订基础，尚未完成上述成员登记与业务交接链。观察、建议与实际实施分开，详见<a href="references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md">实施方案</a>。</div>
+  <div class="foot">TASE-006 · 26 · 8 / 10 · 身份与自然接续</div>
+</div>
+
+<div class="page page-break" id="skills">
+  <h1>方法视角 · 初期配齐规范与 Skill</h1>
+  <div class="subtitle"><span class="tag">用户明确</span>首次使用建立完整习惯；实践后删冗余；按情境调用，AI 承担机械维护</div>
+  <div class="lead"><b>规范说明应保持什么，Skill 帮助人和 AI 把工作做完。</b>初期建立两份主规范、六项共用约定和十个 Skill 入口，完成安装与场景演练后再通知团队。共用正文只维护一次，各 Skill 使用同一套工作、决定和交接记录。</div>
+  <h2 class="section-title">两份主规范＋六项共用约定</h2>
+  <div class="two">
+    <div class="card continuity"><h3>父项目规范</h3><p>登记项目与管理责任，维护共同方法和版本，检查跨项目依赖、未接续事项与采用情况。</p></div>
+    <div class="card coach"><h3>子项目规范</h3><p>代码优先，明确过程入口、开工、变更、交接、交付与恢复；旧项目按实际依赖兼容接入。</p></div>
+  </div>
+  <div class="scenario"><b>共用约定：</b>① 身份责任与交接　② 需求决定与变更　③ 产物文件治理　④ 工程整合与成果验收　⑤ 教练经验演进　⑥ 方法发布与运行接续。正式维护源在父项目；发布副本携带来源版本与必需依赖。</div>
+  <h2 class="section-title">十个 Skill 的完整初期覆盖</h2>
+  <table class="compare">
+    <thead><tr><th>Skill</th><th>触发与必须完成的结果</th></tr></thead>
+    <tbody>
+      <tr><td>1 初始化与登记</td><td>新建或补齐项目；识别仓库边界、生成入口、登记父子关系并验证接续。</td></tr>
+      <tr><td>2 成员与工具入场</td><td>新人、换机、新产品；关联成员与 AI，验证 Skill 发现、调用、读取和写回。</td></tr>
+      <tr><td>3 开工与接续</td><td>开工、接手、换会话或恢复；取得当前要求、成果、适用方法、环境与下一步。</td></tr>
+      <tr><td>4 需求与变更</td><td>需求进入或调整；明确目标和验收，记录决定、影响、暂停与取消的实际结果。</td></tr>
+      <tr><td>5 交接与承接</td><td>当前处理者指定下一位；准备材料，承接或退回有回报，责任与缺件有去向。</td></tr>
+      <tr><td>6 整合与验收</td><td>送审、合并、联调、送验或发布；绑定成果版本，保留缺口、返工及使用反馈。</td></tr>
+      <tr><td>7 保存与产物整理</td><td>阶段结束、中断或收尾；保存可恢复成果，更新入口，整理临时文件和交付范围。</td></tr>
+      <tr><td>8 教练复盘</td><td>人或 AI 主动调用；诊断并写回项目修正或经验候选，安排验证与采用反馈。</td></tr>
+      <tr><td>9 父级巡检与协调</td><td>复看项目组合；发现依赖、无人接手、长期阻塞或未同步事项，交回负责人处理。</td></tr>
+      <tr><td>10 发布升级回退</td><td>共同方法修订；更新维护源，分发并验证采用，保留项目例外，失败可恢复。</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>每个入口都要有出口：</b>触发条件、必要输入、完成行为、写回位置、完成判据、失败后谁接着处理。已有明确授权内自动整理；没有新决定或新认识时不强制新增文档。方法发布、安装与实际采用分别核实。</div>
+  <div class="note">两主六共用、十项 Skill 与本地工具已建；Codex 实际发现十项入口，工具和独立情境验证见<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">16号实施记录</a>。WorkBuddy／Claude 原生接入、真实团队使用仍待验证；本地完成不等于已共享上线。</div>
+  <div class="foot">TASE-006 · 26 · 9 / 10 · 规范与 Skill</div>
+</div>
+
+<div class="page page-break" id="rollout">
+  <h1>落地视角 · Git 过渡，独立子仓纳管</h1>
+  <div class="subtitle"><span class="tag">用户确认</span>Thoth 上线前用 Git；先建本地父仓，远端由用户手工推送</div>
+  <div class="lead"><b>尚未上线 Thoth 的项目，以约定 Git 记录作为正式任务、决定与验收依据。</b>这是一种明确的过渡工作方式。每类事实只有一个可定位的入口，CURRENT 与父级总览引用它；不要求填写不存在的 Thoth Task ID。</div>
+  <table class="compare">
+    <thead><tr><th>所处阶段</th><th>正式依据与写回</th><th>不能混淆的事实</th></tr></thead>
+    <tbody>
+      <tr><td>Git 过渡</td><td>登记的子仓、正式协作分支和记录入口；由约定整合者核对最新状态后合入。</td><td>本地草稿、未合入提交与已共享的正式记录不同；Git 文本合并不能自动判断谁有权接手。</td></tr>
+      <tr><td>已接入 Thoth</td><td>Thoth 保存正式状态；Git 保存代码、证据与有版本的说明。</td><td>方法文件和过程记录不能另改一份同义任务状态。</td></tr>
+      <tr><td>接入后暂时断线</td><td>仍以 Thoth 为准；保存产物和待提交动作，恢复后查询回执并处理冲突。</td><td>断线不自动切回 Git 正式状态；可继续已有授权内不受影响的工作。</td></tr>
+    </tbody>
+  </table>
+  <div class="scenario"><b>Git 方式保持自然：</b>人说“我来接着做”，AI 整理承接依据并送交共同分支；整合者依据最新记录核对并保存。重复回报查原结果，两人争接同一事项时回到实际安排，不用自动文本合并制造双重承接。常规整合由 AI 代办，不增加逐条人工审批。</div>
+  <div class="decision"><b>切换时一次对清：</b>对账在途工作、交接、决定和证据，保留业务 ID，核验权威配置并停用旧正式写入口。旧客户端晚到动作转新入口重新核对；Git 旧记录转历史或投影，回退也需对账。此为目标契约，迁移工具尚未实现。</div>
+  <h2 class="section-title">统一从父项目开始，新项目自然完成登记</h2>
+  <div class="two">
+    <div class="card continuity"><h3>父项目：team-governance</h3><p>同事先拉取父仓，AI 在 <code>projects/项目ID/</code> 新建独立子仓，并同次完成父级登记与方法安装。人不用另记“去父仓登记”。</p><p>子仓完整包含代码与文档；父仓忽略子代码。更新父仓取得共同方法，AI 按参与范围取得子仓，各仓历史和版本独立。</p></div>
+    <div class="card coach"><h3>首个子项目：mid-data-etl</h3><p>作为已有项目保留原址和独立 Git，父级兼容登记；不搬现有代码、状态、台账及 worktree。</p><p>原整合端继续负责业务及入口适配。26号以研究仓为维护源，父仓保存阅读副本；更新源后同步、核验并分别保存版本。</p></div>
+  </div>
+  <h2 class="section-title">建设顺序与主会话责任</h2>
+  <div class="steps">
+    <div class="step"><b>现状核查</b>仓库、入口、写入归属</div>
+    <div class="step"><b>方案与审计</b>契约、依赖、回退边界</div>
+    <div class="step"><b>隔离分工</b>规范、工具与十项 Skill</div>
+    <div class="step"><b>整体验收</b>新人接续及故障演练</div>
+    <div class="step"><b>发布启用</b>版本、采用、反馈再修订</div>
+  </div>
+  <div class="note sources">主会话负责决策、调度、整合和验收，子 Agent 隔离实施并交叉审计。见<a href="references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md">原方案</a>、<a href="references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md">方案审计</a>、<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">实际交付与边界</a>。共享分支核验、ETL采用、Thoth与企微接入分别推进，不据文件齐全宣布团队已启用。</div>
+  <div class="foot">TASE-006 · 26 · 10 / 10 · Git 过渡与建设</div>
+</div>
+</body>
+</html>
+
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ b0bc655f969009785eba0c1d4a46f693825a3c8c; edit the source, then run sync_design.py. -->

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+/.team-governance/versions/** -text
+/docs/design/** -text

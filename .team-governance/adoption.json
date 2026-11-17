@@ -1,0 +1,35 @@
+{
+  "schema": "team-method-adoption/v1",
+  "version": "0.1.0",
+  "source_package_sha256": "25b091c87c36abeea08e99a3e07b2c1b7664facb21222e2d82dce65714e5c333",
+  "entry_hashes": {
+    ".agents/skills/coach-review/SKILL.md": "ef6b7bd4d94cc8d7cce33fecb3008e6b018cd43d7380f3c57c37505fe638684b",
+    ".agents/skills/method-release/SKILL.md": "0896db86c05daced508878a184885a4ad2060da8e2e7dc553fd320881642a920",
+    ".agents/skills/portfolio-review/SKILL.md": "19cb2ac82619cdc7ff2f712352f8166a29df445c6283a198fb1678c9223f6d17",
+    ".agents/skills/project-init/SKILL.md": "9d7aab433b3dfbdab4d1ddbb9d7fbd2ee5073fc41f299f0aaecdb020d561aa0a",
+    ".agents/skills/team-onboard/SKILL.md": "e1f43a64bd100bb43d5ba7df3e744de34ca4eb05172a8d79fd7d77271b3e7640",
+    ".agents/skills/work-change/SKILL.md": "5db65b6650474a3b54a189d2c08ead1a7b812e229c5511b7064c8e049355f12c",
+    ".agents/skills/work-deliver/SKILL.md": "1f8479598e4d4a3d72546ac339c0397b0bbb83c05b6eacc3da7cdc80272343e1",
+    ".agents/skills/work-handoff/SKILL.md": "1828d711708ffa3ad99a2cd9f9cad9a6f6128a7db4acac1fcf3b84e240a3edd6",
+    ".agents/skills/work-resume/SKILL.md": "c542a96c404bf13f3e6ffc5d6e286059854f48a14e7ba8092faa5ef8f84d12db",
+    ".agents/skills/work-save/SKILL.md": "34dc5a264c372c99ba0814ace50221fc214d72b6b900f3cae4501067b71083ed"
+  },
+  "client_discovery": "codex_native_discovery_passed",
+  "exceptions": [],
+  "history": [
+    {
+      "action": "install",
+      "from_version": null,
+      "version": "0.1.0"
+    }
+  ],
+  "client_validation": {
+    "Codex": {
+      "discovery": "ai-workplace/evidence/Codex发现.json",
+      "method_execution": "ai-workplace/evidence/启动包验证.json",
+      "scope": "本机实际发现；独立Agent显式读取安装Skill合成试用"
+    },
+    "WorkBuddy": "unverified",
+    "Claude": "unverified"
+  }
+}

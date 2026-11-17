@@ -1,0 +1,489 @@
+{
+  "schema": "team-work/v1",
+  "project_id": "team-governance",
+  "owner": "project-initiator",
+  "revision": 10,
+  "authority": {
+    "mode": "git",
+    "status": "local_candidate",
+    "remote": "https://gitee.com/jewel-lu/team-governance.git",
+    "ref": "refs/heads/main"
+  },
+  "works": {
+    "GOV-START-01": {
+      "id": "GOV-START-01",
+      "title": "团队本地父项目与协作启动包",
+      "owner": "project-initiator",
+      "status": "submitted",
+      "next_action": "完成本地交付并由用户审阅；用户推送后再核验共享。",
+      "requirement_revision": 1,
+      "requirements": [
+        {
+          "revision": 1,
+          "text": "建立本地父仓、两主六共用十Skill、首个ETL只读登记、26号阅读副本与同步；独立审计与实际验证后交付本地版本。远端由用户手工push，ETL当前写端保持。",
+          "operation_id": "create-GOV-START-01"
+        }
+      ],
+      "executions": [
+        {
+          "id": "start-GOV-START-01",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+          "requirement_revision": 1,
+          "context_ref": "README.md; ai-workplace/CURRENT.md; 用户明确实施授权"
+        }
+      ],
+      "decisions": [
+        {
+          "id": "decision-layout",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+          "kind": "decision",
+          "text": "用户要求先进入父项目再建子项目；新项目默认projects/id独立Git并自动登记，已有ETL保留原址。",
+          "requirement_revision": 1
+        },
+        {
+          "id": "decision-methods",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+          "kind": "decision",
+          "text": "两主六共用十Skill正式源在父仓；26号源在研究仓并单向同步阅读副本；教练由现有AI调用并写回。",
+          "requirement_revision": 1
+        },
+        {
+          "id": "decision-local-delivery",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+          "kind": "decision",
+          "text": "用户指定私有Gitee origin，明确远端访问不通先交本地，由用户手工push；本地不冒充共享。",
+          "requirement_revision": 1
+        },
+        {
+          "id": "decision-etl-boundary",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+          "kind": "decision",
+          "text": "整合者现场处理：ETL另有活跃写入端，本轮仅登记固定入口及明确排除嵌套独立工作副本，适配差异留给原整合端。依据docs/adoption/mid-data-etl.md。",
+          "requirement_revision": 1
+        }
+      ],
+      "handoffs": [],
+      "results": [
+        {
+          "id": "result-GOV-START-01",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+          "requirement_revision": 1,
+          "summary": "本地父仓启动包0.1.0完成，首个ETL只读登记，26副本来源b0bc655f969009785eba0c1d4a46f693825a3c8c并sync/check通过；待用户审阅和手工推送。",
+          "evidence": [
+            ".team-governance/versions/0.1.0/release.json",
+            "ai-workplace/evidence/启动包验证.json",
+            "ai-workplace/evidence/Codex发现.json",
+            "ai-workplace/evidence/ETL入口快照.json",
+            "docs/design/SOURCE.json",
+            "docs/adoption/mid-data-etl.md"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "check-review-GOV-START-01",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+          "result_id": "result-GOV-START-01",
+          "stage": "review",
+          "outcome": "passed",
+          "evidence": [
+            "ai-workplace/evidence/启动包验证.json",
+            "docs/design/SOURCE.json"
+          ],
+          "reason": "三条实现线与交叉审计，发现事项定向修复并复核关闭；ETL严格检查例外如实保留。"
+        },
+        {
+          "id": "check-merge-GOV-START-01",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+          "result_id": "result-GOV-START-01",
+          "stage": "merge",
+          "outcome": "passed",
+          "evidence": [
+            "ai-workplace/evidence/启动包验证.json",
+            "docs/design/SOURCE.json"
+          ],
+          "reason": "已将独立checkout实际产物按文件所有权整合到父仓，安装包摘要与审计候选一致。"
+        },
+        {
+          "id": "check-integration-GOV-START-01",
+          "actor": {
+            "member_id": "project-initiator",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "governance-bootstrap-main"
+          },
+          "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+          "result_id": "result-GOV-START-01",
+          "stage": "integration",
+          "outcome": "passed",
+          "evidence": [
+            "ai-workplace/evidence/启动包验证.json",
+            "docs/design/SOURCE.json"
+          ],
+          "reason": "74项检查及独立Skill工作流通过，实际父仓10项Codex发现，26同步检查与ETL固定入口快照通过。"
+        }
+      ],
+      "acceptances": [],
+      "feedback": [],
+      "cancellation": null
+    }
+  },
+  "operations": {
+    "create-GOV-START-01": {
+      "request": {
+        "operation_id": "create-GOV-START-01",
+        "expected_revision": 0,
+        "action": "create",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+        "payload": {
+          "title": "团队本地父项目与协作启动包",
+          "owner": "project-initiator",
+          "requirement": "建立本地父仓、两主六共用十Skill、首个ETL只读登记、26号阅读副本与同步；独立审计与实际验证后交付本地版本。远端由用户手工push，ETL当前写端保持。",
+          "next_action": "完成本地交付并由用户审阅；用户推送后再核验共享。"
+        }
+      },
+      "request_sha256": "5fa49f7c7f99fea196db373fbb56a5130c5df56d463632710a292ab409b0ac58",
+      "receipt": {
+        "operation_id": "create-GOV-START-01",
+        "request_sha256": "5fa49f7c7f99fea196db373fbb56a5130c5df56d463632710a292ab409b0ac58",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 1,
+        "status": "local_candidate"
+      }
+    },
+    "start-GOV-START-01": {
+      "request": {
+        "operation_id": "start-GOV-START-01",
+        "expected_revision": 1,
+        "action": "start",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+        "payload": {
+          "requirement_revision": 1,
+          "context_ref": "README.md; ai-workplace/CURRENT.md; 用户明确实施授权"
+        }
+      },
+      "request_sha256": "d20b7480903ba5277409e518dc9316bbe180975bb56ab2acee295b25f7488bee",
+      "receipt": {
+        "operation_id": "start-GOV-START-01",
+        "request_sha256": "d20b7480903ba5277409e518dc9316bbe180975bb56ab2acee295b25f7488bee",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 2,
+        "status": "local_candidate"
+      }
+    },
+    "decision-layout": {
+      "request": {
+        "operation_id": "decision-layout",
+        "expected_revision": 2,
+        "action": "decision",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+        "payload": {
+          "kind": "decision",
+          "text": "用户要求先进入父项目再建子项目；新项目默认projects/id独立Git并自动登记，已有ETL保留原址。"
+        }
+      },
+      "request_sha256": "b6d86da8508f267b90cd9454984747819a91c9603d03c46aedf93b81700940a5",
+      "receipt": {
+        "operation_id": "decision-layout",
+        "request_sha256": "b6d86da8508f267b90cd9454984747819a91c9603d03c46aedf93b81700940a5",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 3,
+        "status": "local_candidate"
+      }
+    },
+    "decision-methods": {
+      "request": {
+        "operation_id": "decision-methods",
+        "expected_revision": 3,
+        "action": "decision",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+        "payload": {
+          "kind": "decision",
+          "text": "两主六共用十Skill正式源在父仓；26号源在研究仓并单向同步阅读副本；教练由现有AI调用并写回。"
+        }
+      },
+      "request_sha256": "93fca1df80452b23ee8dbdfb29d0e5d35cc121d1e4ad7affe00a5d313fec61e5",
+      "receipt": {
+        "operation_id": "decision-methods",
+        "request_sha256": "93fca1df80452b23ee8dbdfb29d0e5d35cc121d1e4ad7affe00a5d313fec61e5",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 4,
+        "status": "local_candidate"
+      }
+    },
+    "decision-local-delivery": {
+      "request": {
+        "operation_id": "decision-local-delivery",
+        "expected_revision": 4,
+        "action": "decision",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+        "payload": {
+          "kind": "decision",
+          "text": "用户指定私有Gitee origin，明确远端访问不通先交本地，由用户手工push；本地不冒充共享。"
+        }
+      },
+      "request_sha256": "543294e56cda305ebaf3511d5e405f99beb2e794904dbcb42934ee961b1904da",
+      "receipt": {
+        "operation_id": "decision-local-delivery",
+        "request_sha256": "543294e56cda305ebaf3511d5e405f99beb2e794904dbcb42934ee961b1904da",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 5,
+        "status": "local_candidate"
+      }
+    },
+    "decision-etl-boundary": {
+      "request": {
+        "operation_id": "decision-etl-boundary",
+        "expected_revision": 5,
+        "action": "decision",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准实施并要求本地先建、远端手工push；工作域遵循原整合责任",
+        "payload": {
+          "kind": "decision",
+          "text": "整合者现场处理：ETL另有活跃写入端，本轮仅登记固定入口及明确排除嵌套独立工作副本，适配差异留给原整合端。依据docs/adoption/mid-data-etl.md。"
+        }
+      },
+      "request_sha256": "2ca9ed03c0b8e95ec5654e4bed2a2891fa31a0d82ee5c98bebfdc87e969cf529",
+      "receipt": {
+        "operation_id": "decision-etl-boundary",
+        "request_sha256": "2ca9ed03c0b8e95ec5654e4bed2a2891fa31a0d82ee5c98bebfdc87e969cf529",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 6,
+        "status": "local_candidate"
+      }
+    },
+    "result-GOV-START-01": {
+      "request": {
+        "operation_id": "result-GOV-START-01",
+        "expected_revision": 6,
+        "action": "result",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+        "payload": {
+          "requirement_revision": 1,
+          "summary": "本地父仓启动包0.1.0完成，首个ETL只读登记，26副本来源b0bc655f969009785eba0c1d4a46f693825a3c8c并sync/check通过；待用户审阅和手工推送。",
+          "evidence": [
+            ".team-governance/versions/0.1.0/release.json",
+            "ai-workplace/evidence/启动包验证.json",
+            "ai-workplace/evidence/Codex发现.json",
+            "ai-workplace/evidence/ETL入口快照.json",
+            "docs/design/SOURCE.json",
+            "docs/adoption/mid-data-etl.md"
+          ]
+        }
+      },
+      "request_sha256": "62e76e7b049f69c75a3d81311463cf28bf534b1c52c147bcbd55ee09157f6993",
+      "receipt": {
+        "operation_id": "result-GOV-START-01",
+        "request_sha256": "62e76e7b049f69c75a3d81311463cf28bf534b1c52c147bcbd55ee09157f6993",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 7,
+        "status": "local_candidate"
+      }
+    },
+    "check-review-GOV-START-01": {
+      "request": {
+        "operation_id": "check-review-GOV-START-01",
+        "expected_revision": 7,
+        "action": "check",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+        "payload": {
+          "result_id": "result-GOV-START-01",
+          "stage": "review",
+          "outcome": "passed",
+          "reason": "三条实现线与交叉审计，发现事项定向修复并复核关闭；ETL严格检查例外如实保留。",
+          "evidence": [
+            "ai-workplace/evidence/启动包验证.json",
+            "docs/design/SOURCE.json"
+          ]
+        }
+      },
+      "request_sha256": "2a1ea7f81859d00beee7973d24f09b02d3f88ad06e4bbac7431209ddf03dd89d",
+      "receipt": {
+        "operation_id": "check-review-GOV-START-01",
+        "request_sha256": "2a1ea7f81859d00beee7973d24f09b02d3f88ad06e4bbac7431209ddf03dd89d",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 8,
+        "status": "local_candidate"
+      }
+    },
+    "check-merge-GOV-START-01": {
+      "request": {
+        "operation_id": "check-merge-GOV-START-01",
+        "expected_revision": 8,
+        "action": "check",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+        "payload": {
+          "result_id": "result-GOV-START-01",
+          "stage": "merge",
+          "outcome": "passed",
+          "reason": "已将独立checkout实际产物按文件所有权整合到父仓，安装包摘要与审计候选一致。",
+          "evidence": [
+            "ai-workplace/evidence/启动包验证.json",
+            "docs/design/SOURCE.json"
+          ]
+        }
+      },
+      "request_sha256": "d627c7ada4eb3976f6ffbb38a1fed31d3544765dfe46688e47cbba487955e7a5",
+      "receipt": {
+        "operation_id": "check-merge-GOV-START-01",
+        "request_sha256": "d627c7ada4eb3976f6ffbb38a1fed31d3544765dfe46688e47cbba487955e7a5",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 9,
+        "status": "local_candidate"
+      }
+    },
+    "check-integration-GOV-START-01": {
+      "request": {
+        "operation_id": "check-integration-GOV-START-01",
+        "expected_revision": 9,
+        "action": "check",
+        "work_id": "GOV-START-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "governance-bootstrap-main"
+        },
+        "authorization_ref": "conversation:用户批准本地实施及主会话调度审计；技术检查不代作成果接受",
+        "payload": {
+          "result_id": "result-GOV-START-01",
+          "stage": "integration",
+          "outcome": "passed",
+          "reason": "74项检查及独立Skill工作流通过，实际父仓10项Codex发现，26同步检查与ETL固定入口快照通过。",
+          "evidence": [
+            "ai-workplace/evidence/启动包验证.json",
+            "docs/design/SOURCE.json"
+          ]
+        }
+      },
+      "request_sha256": "f2ddb424bdc9029ffe10d518650576342507eb30c37f91db59c537f89b383537",
+      "receipt": {
+        "operation_id": "check-integration-GOV-START-01",
+        "request_sha256": "f2ddb424bdc9029ffe10d518650576342507eb30c37f91db59c537f89b383537",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 10,
+        "status": "local_candidate"
+      }
+    }
+  }
+}

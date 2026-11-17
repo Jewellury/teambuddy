@@ -1,0 +1,15 @@
+{
+  "schema": "team-members/v1",
+  "members": [
+    {
+      "member_id": "project-initiator",
+      "display_name": "项目发起人",
+      "identity_status": "declared_in_current_conversation_not_account_authentication",
+      "tools_observed": ["Codex"],
+      "account_links": []
+    }
+  ],
+  "roles_pending_mapping": [
+    {"role_id": "etl-integrator", "description": "ETL既有整合负责人，正式成员映射在团队入场时核对"}
+  ]
+}

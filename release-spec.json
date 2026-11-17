@@ -1,0 +1,4 @@
+{
+  "schema": "team-method-release-spec/v1",
+  "include": ["VERSION", "norms", "skills", "contracts", "tools"]
+}
