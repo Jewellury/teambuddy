@@ -1,8 +1,96 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a71515826395a3adf022be39d4105a176927167a/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/2fa65f6f9ae07a09f85728ca3b7a436dd8be5236/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-029"></a>
+
+## DEC-029
+
+```json
+{
+  "id": "DEC-029",
+  "subject": "teambuddy/project-evidence",
+  "question": "项目地图与AI回答的事实依据来自哪里？",
+  "context": "用户在前端共创中要求高密度关系图与点信息提问，随后明确项目的信息应来自项目仓库自己的记录，AI回答要有依据。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "以所属项目仓库自己的记录为项目事实依据入口，Thoth关联来源，AI回答能够回到原记录复核。",
+      "assessment": "用户明确提出的方向。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "项目信息以所属项目仓库自己的记录为依据，AI回答项目问题要有依据。地图和正式登记应保留来源关系，让人能够追溯原记录。",
+  "decided_by": "用户（明确补充项目记录与回答依据要求）",
+  "decided_at": "2026-11-17",
+  "rationale": "避免地图摘要、AI记忆或推演脱离真实项目记录，让回答可以复核。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "原始记录引用与正式工作状态各有职责，沿用Git过渡及未来Thoth正式管理约定；未决定创建第二任务权威。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "草图与架构说明体现子仓依据入口及未接入状态。",
+      "check_when": "本轮文档交付"
+    },
+    {
+      "id": "E2",
+      "expected": "接真实项目后，可从一个信息点追溯子仓记录并得到带依据、能说明缺失或差异的回答。",
+      "check_when": "后续真实查询与模型接入验证"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-025",
+    "DEC-028"
+  ],
+  "record_note": "文件／版本／片段格式、工作区内容指纹、差异呈现及接口是助手展开的建议。当前只有合成草图，未读取thoth-dev真实业务记录、未接入模型或修改Thoth。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#frontend-draft-01",
+    "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#repository-evidence"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "更新一页作战图、来源链说明与17号台账，明确合成数据和仓库未接入状态。",
+      "status": "completed",
+      "updated_at": "2026-11-17T22:02:26Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.html"
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "后续选一个真实信息点验证子仓依据、版本、权限、回答引用与差异提示。",
+      "status": "planned",
+      "updated_at": "2026-11-17T22:02:26Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#repository-evidence"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E2",
+      "action_ids": [
+        "A2"
+      ],
+      "observed_at": "2026-11-17T22:02:26Z",
+      "observation": "当前只展示上下文结构与固定交互示例；没有真实仓库检索、模型回答或正式状态写入。",
+      "assessment": "unknown",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#frontend-draft-01"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-028"></a>
 

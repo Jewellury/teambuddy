@@ -2,11 +2,17 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: 9671e85ed5911cc843f2f186e52a1ca5d467d6ea
-active_task: 沿正在进行的Thoth二开检验teambuddy方法，逐步使用已验证的Thoth能力管理自身开发。
-last_completed: 研究源17和04明确当前二开即试点，补充子仓内外位置与权限边界；未改init默认或发布方法包。26阅读依赖已同步至a71515826395a3adf022be39d4105a176927167a，sync/check通过，采用说明已更新。
+baseline_commit: 8104284ad6c449fcaae93a8bfb25ddb152bea42b
+active_task: 继续围绕当前Thoth二开讨论一页作战图、点信息提问与子仓依据链，实践中检验teambuddy方法。
+last_completed: 研究源18号改为同屏关系图并接入17号，用户明确项目仓库记录是AI回答的依据入口（DEC-029）。26阅读依赖已同步至2fa65f6f9ae07a09f85728ca3b7a436dd8be5236；未接入真实仓库查询或模型。
 next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 当前接续：一页作战图与有依据的提问
+
+[本轮共创摘存](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#frontend-draft-01)记录从分页草图到同屏关系图的反馈。18号显示目标、事项、人与AI、下一步及卡点，点字段或连线预览带上下文提问；人物、安排与状态为合成演示，未连接Thoth业务或模型。用户明确项目事实回答回到所属子仓的记录查证，具体文件、版本、片段引用与缺失／差异提示是当前适配建议。
+
+本轮只同步26号已有六份阅读文件及来源清单，17、18完整页面仍保存在研究源；深层链接固定源提交，当前远端尚未同步，不承诺他人能够从远端打开。来源版本见[清单](../docs/design/SOURCE.json)。原规范Skill、工具和0.1.0方法包、两个子仓及其正式工作记录不变，没有重试既有403远端。
 
 ## 当前澄清：用正在做的工作验证方法
 
