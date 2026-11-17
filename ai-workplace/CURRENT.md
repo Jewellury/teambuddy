@@ -2,11 +2,11 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: 814d1dfcf421231adf2d481be1304250dc32d691
-active_task: 父仓更名teambuddy并同步26号；GOV-START-01仍待用户接受与共享核验
+baseline_commit: 911db91a08ee7d2fac9af5a4bfe2057c9521e4ce
+active_task: 按用户要求尝试推送teambuddy；远端访问被拒，保留本地交付与恢复入口
 last_completed: 本地目录及origin更名teambuddy；此前两主六共用、十Skill及四工具完成；74项检查与独立教练/初始化交接演练通过，实际父仓十入口被Codex识别；ETL只读登记与固定入口快照、26阅读副本同步检查完成。
-next_action: 用户完成Gitee库名更改、审阅并手工push；随后核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
-blocked_by: 当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
+blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
 
 ## 唯一入口与边界
 
@@ -16,7 +16,7 @@ blocked_by: 当前未推送，不能称团队已启用；ETL有活跃写端和�
 - `mid-data-etl`是既有独立子仓；原址/历史/业务入口/当前修改均保留。父级当前只读纳管，原整合端负责业务和入口改动。
 - [26号副本](../docs/design/26_协同平台一页纸_架构与待讨论问题.html)来自研究源，来源与校验在同目录SOURCE.json；理念更新从源端开始。
 
-用户明确本轮远端不通则先完成本地，后续手工push。本入口的完成情况不等于已经通知团队使用或所有客户端已通过。
+此前用户要求远端不通则先完成本地、后续手工push；本轮已进一步授权AI尝试推送，结果及恢复条件见下方。本入口的完成情况不等于已经通知团队使用或所有客户端已通过。
 
 ## 交付与验证入口
 
@@ -38,3 +38,9 @@ GOV-START-01成果提交供用户审阅；技术检查与用户接受分开，�
 用户要求父项目改名teambuddy，并自行处理Gitee远端库名。本地目录现为 `C:/Users/metareco/EX-LUJINGPING083/teambuddy`，origin及work.json的authority.remote改为 `https://gitee.com/jewel-lu/teambuddy.git`。稳定project_id继续使用team-governance；原工作操作、PROJECTS关系、.team-governance方法安装机制与0.1.0不可变包保持身份，ETL原址映射继续有效。历史验证记录中的旧路径表示当时位置。
 
 26号名称与引用从研究源同步；本轮仅核验本地文件链、工作账历史重放及方法包摘要，未推送、未访问新远端、未代作用户验收。后续Thoth改造目前处于源码/实页讨论，尚未落入本仓正式任务。
+
+## 推送尝试与恢复条件
+
+用户明确要求尝试推送。主会话核对本地main、干净工作区、origin为 `https://gitee.com/jewel-lu/teambuddy.git` 后，先执行 `git ls-remote --symref origin HEAD refs/heads/*`，再实际执行 `git push -u origin main`；两者均返回HTTP 403 Access denied，push退出码128，未取得远端分支或成功写入回执。推送目标提交为 `911db91a08ee7d2fac9af5a4bfe2057c9521e4ce`。
+
+现有Git Credential Manager已配置，但本轮未读取凭据、修改账号或权限，也未使用强推。恢复条件为本机Git可以访问这个私有仓；届时先读取远端状态，必要时整合已有历史，再推送并核验实际SHA。远端更名是否完成仍不能由此次403确定；新架构讨论也不等于已授权实施相关业务改造。
