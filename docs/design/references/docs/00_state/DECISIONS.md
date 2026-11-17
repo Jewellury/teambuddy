@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ea96d79e00755fbda2338a9aaf85fbc3d3fa4ed0/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/0a1e43f8bfa892621b10dc96a4a92e3fef1562b5/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -2546,6 +2546,102 @@ record_schema: decision/v2
       "assessment": "unknown",
       "evidence": [
         "docs/01_logs/26号设计理念共创记录.md#principle-and-human-arrangements"
+      ]
+    }
+  ]
+}
+```
+
+<a id="dec-026"></a>
+
+## DEC-026
+
+```json
+{
+  "id": "DEC-026",
+  "subject": "collaboration/cognitive-flow-and-dual-execution",
+  "question": "协作围绕什么组织，两种执行方式怎样理解？",
+  "context": "用户强调个人可跨需求、开发、测试活动，团队要凝结组织智慧；进一步明确Thoth内执行与个人桌面客户端并不冲突，要求保存新增讨论过程。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "围绕真实问题形成共同认识，兼容个人桌面AI与Thoth内CLI／Provider执行。",
+      "assessment": "用户明确认可的方向。"
+    },
+    {
+      "id": "O2",
+      "description": "把桌面执行固化为唯一方式，按固定岗位顺序组织所有事项。",
+      "assessment": "用户纠正的过窄解释，不采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "围绕真实问题，让不同人的判断、AI的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。衔接服务认知流动与行动接续，个人可以跨多种专业活动；不预设所有事项按产品经理、开发、测试的岗位顺序流转。Thoth内通过CLI／Provider执行与个人桌面AI执行可以共存，未来按模型、工具和任务能力选择；同一事项、有效依据与人的责任保持连续。",
+  "decided_by": "用户（明确赞同核心表达、纠正执行边界并要求保存讨论）",
+  "decided_at": "2026-11-17",
+  "rationale": "保留人的判断与团队智慧价值，同时允许执行能力演进，避免把近期方式误写成长期限制。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "两种执行与共享事项的技术适配仍待验证；模型增强不自动证明CLI路径已满足协作、权限及验收要求。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26号保存诉求澄清过程，区分确认方向、机制建议和实际能力，并同步父仓阅读副本。",
+      "check_when": "本次文档交付时"
+    },
+    {
+      "id": "E2",
+      "expected": "同一事项可在任一路径推进或有依据地接续，关键变化可见，责任和背景连续。",
+      "check_when": "后续真实事项与双路适配验证时"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-021",
+    "DEC-022",
+    "DEC-025"
+  ],
+  "record_note": "只确认组织目标与两种执行方向；工作区映射、权限实现方案、字段、前端和验证场景仍是建议。未决定更换底座、实施新架构或升级方法包。当前不主动唤醒或控制已有桌面会话的边界仍有效。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#cognition",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#execution",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#clarification",
+    "docs/01_logs/26号设计理念共创记录.md#cognitive-flow-and-dual-execution"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "更新并核验26号、共创记录与导航，保存源版本；父仓同步闭环由其CURRENT与SOURCE.json记录。",
+      "status": "completed",
+      "updated_at": "2026-11-17T19:22:16Z",
+      "evidence": [
+        "output/26_协同平台一页纸_架构与待讨论问题.html"
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "后续验证共享身份、有效要求及两种执行接续，再确定具体改造与规范更新。",
+      "status": "planned",
+      "updated_at": "2026-11-17T19:22:16Z",
+      "evidence": [
+        "output/26_协同平台一页纸_架构与待讨论问题.html#clarification"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E2",
+      "action_ids": [
+        "A2"
+      ],
+      "observed_at": "2026-11-17T19:22:16Z",
+      "observation": "本轮仅更新文档；当前源码有内部执行路径，外部桌面回报、两路接续及多人权限未完成联通验收。",
+      "assessment": "unknown",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#cognitive-flow-and-dual-execution"
       ]
     }
   ]

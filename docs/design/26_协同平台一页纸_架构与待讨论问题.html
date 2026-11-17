@@ -121,16 +121,18 @@
   <a href="#evolution">⑦ 实践与演进</a><a href="#handoff">⑧ 身份与自然接续</a>
   <a href="#skills">⑨ 规范与 Skill</a><a href="#rollout">⑩ Git 过渡与建设</a>
   <a href="#principle">⑪ 我们的道与人的体验</a>
+  <a href="#cognition">⑫ 认知流动与自然登记</a><a href="#execution">⑬ 两种执行与工作区</a>
+  <a href="#clarification">⑭ 诉求澄清与底座检验</a>
 </nav>
 <div class="page" id="purpose">
   <h1>IT 团队与 AI 协作工作流改造<br>从接续与培养 Agent 开始</h1>
-  <div class="subtitle">26 · 持续共创稿｜十一个视角解释同一套设计，随实践逐步修订</div>
+  <div class="subtitle">26 · 持续共创稿｜十四个视角解释同一套设计，保留诉求逐步澄清的过程</div>
 
   <div class="lead">
-    <b>我们的道：顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</b>从 IT 团队的真实问题出发，让记录随工作产生、方法帮助下一次行动，再让系统从实践中长出来。后续设计与实现持续按<a href="#principle">人的体验与简化原则</a>检查。
+    <b>我们的道：顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</b>围绕真实问题，让不同人的判断、AI 的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。后续设计与实现持续按<a href="#principle">人的体验与简化原则</a>检查。
   </div>
 
-  <div class="scenario"><b>当前共同构想：</b>一个父项目沉淀规范与共同经验；Thoth 作为目标协同平台，呈现所有子项目的作战地图，管理正式任务、决定和验收；每个人借助自己的多 AI 在本机执行。Wiki 承载讨论与知识，企微连接日常入口。<b>Thoth 上线前用 Git 正式过渡；初期先配齐规范与 Skill，再通知团队启用。</b></div>
+  <div class="scenario"><b>当前共同构想：</b>一个父项目沉淀规范与共同经验；Thoth 呈现所有子项目的作战地图，管理正式任务、决定和验收。执行既可由个人与桌面 AI 完成，也可由 Thoth 接入 CLI／Provider 完成，两种方式共存。Wiki 承载讨论与知识，企微连接日常入口。<b>Thoth 上线前用 Git 正式过渡；初期先配齐规范与 Skill，再通知团队启用。</b></div>
 
   <div class="two">
     <div class="card continuity">
@@ -138,7 +140,7 @@
       <div class="role">团队目标：凝结每个人的闪光点与智慧</div>
       <p>不只交接任务进度，还要交接判断形成的过程，让后来者理解为什么这样做，并能补充、挑战和修正。</p>
       <ul>
-        <li><b>先记录：</b>没有真实记录，就没有后续的认知流动。</li>
+        <li><b>留依据：</b>记录关键判断，让后来者能回查和复用。</li>
         <li><b>再流动：</b>在交接、评审和复盘中被理解与重新使用。</li>
         <li><b>看结果：</b>用实际结果修正判断，不把记录当成标准答案。</li>
       </ul>
@@ -173,9 +175,9 @@
   </div>
 
   <div class="decision"><b>当前边界：</b>IT 与投研分别围绕自身工作流实验，将来可以再考虑融合；当前不预先建设统一大平台。第一阶段只选择真实 IT 事项，验证接续与 Agent 能力迁移。</div>
-  <div class="goal">现在要完成什么？下一步由谁接着做？什么说明这件事做成了？</div>
+  <div class="goal">现在要完成什么？下一步做什么、由谁推进？什么说明这件事做成了？</div>
   <div class="note">本稿区分用户已明确的设计方向、助手提出的具体建议与实际实现情况。后续补充默认丰富已有认识；只有明确纠正或作出新决定，才替代原有结论。</div>
-  <div class="foot">TASE-006 · 26 · 1 / 11 · 共同目标</div>
+  <div class="foot">TASE-006 · 26 · 1 / 14 · 共同目标</div>
 </div>
 
 <div class="page page-break" id="continuity">
@@ -208,7 +210,7 @@
 
   <h2 class="section-title">3. 用一次真实交接验证是否真正接上</h2>
   <div class="scenario">
-    <b>试验载体：</b>选择一项正在发生的 IT 需求，跑通“需求讨论 → 方案决定 → 前端开发 → 后端接手 → 测试验收”。<br>
+    <b>试验载体：</b>选择一项真实 IT 需求，例如跨前后端接续并验收；这是选定的实验情境，不要求每件事按此顺序或岗位流转。<br>
     <b>认知接续：</b>换一位接手者和一个全新 AI 会话，不依靠当事人口头重讲，也能说出当前目标、关键方案为什么这样定、做到哪里、下一步是什么。<br>
     <b>版本接续：</b>要求从 R1 变为 R2 后，接手者使用当前有效版本；R1 的旧结果可以保留为历史证据，但不能自动算成 R2 已完成。<br>
     <b>团队复盘：</b>检查哪些记录真正有用、哪些只是负担、哪些判断被误解，以及哪些经验值得进一步流动。
@@ -216,7 +218,7 @@
 
   <div class="keyline">判断“接续”是否有效，不看保存了多少文档，而看后来的人能否少重复、少误解，并能在前人的判断上继续推进。</div>
   <div class="goal">让每个人的判断能够被看见、被理解、被挑战，也被后来的工作继续接住。</div>
-  <div class="foot">TASE-006 · 26 · 2 / 11 · 认知接续</div>
+  <div class="foot">TASE-006 · 26 · 2 / 14 · 认知接续</div>
 </div>
 
 <div class="page page-break" id="coach">
@@ -271,7 +273,7 @@
   </table>
   <div class="decision"><b>培养的判据：</b>若 AI 把接口通过误当成需求完成，新题既要包含“页面尚未验收”，也要包含“本次只交付接口”的反例。检验它能按当前范围给证据，避免遗漏与过度工作。案例、方法发布、项目采用分别有依据；AI 提议不自动变成共同规则。</div>
   <div class="goal">先完成一次真实接续，再完成一次能力迁移；用团队自己的实践决定下一步。</div>
-  <div class="foot">TASE-006 · 26 · 3 / 11 · 能力培养</div>
+  <div class="foot">TASE-006 · 26 · 3 / 14 · 能力培养</div>
 </div>
 
 <div class="page page-break" id="map">
@@ -294,7 +296,7 @@
     <thead><tr><th>关心什么</th><th>地图应呈现并支持什么</th></tr></thead>
     <tbody>
       <tr><td>进展与依据</td><td>当前目标与有效要求、负责人、已交付产物、最近回报及下一步；进展来自事件与证据，不只是一条完成百分比。</td></tr>
-      <tr><td>问题与协同</td><td>阻塞、受影响任务、待决定事项、候选解法、解决责任人与回看结果。AI 可以提示与建议，具体行动由某个人和他的 AI 执行。</td></tr>
+      <tr><td>问题与协同</td><td>阻塞、受影响事项、待决定问题、候选解法、所需帮助与回看结果。人保留责任与判断，授权执行可发生在个人桌面或 Thoth 管理的执行环境。</td></tr>
       <tr><td>正式承诺</td><td>哪些事项已接受承担、决定是否已正式生效、当前依据是什么版本；讨论意见与有效决定分开。</td></tr>
       <tr><td>成果验收</td><td>产物针对哪一版要求、检验依据是什么、谁接受或退回、理由是什么。已提交、已测试与已验收是不同状态。</td></tr>
     </tbody>
@@ -304,41 +306,41 @@
     <div class="card coach"><h3>Thoth 保存正式协作状态</h3><p><b>接入后的目标职责：</b>正式任务、有效决定和验收以 Thoth 为共同权威；界面组织呈现真实状态与证据。</p><p>上线前由约定 Git 记录正式承接这项职责；接入后本地过程文档引用 Thoth，具体过渡与切换见第十视角。</p></div>
   </div>
   <div class="decision"><b>本轮明确修正：</b>“Thoth 把父项目的信息可视化”不足以表达职责，应改为“Thoth 是所有子项目的作战地图，并承接正式协作”。父项目持续管理共同经验的定位仍然保留。</div>
-  <div class="foot">TASE-006 · 26 · 4 / 11 · 管理与作战地图</div>
+  <div class="foot">TASE-006 · 26 · 4 / 14 · 管理与作战地图</div>
 </div>
 
 <div class="page page-break" id="collaboration">
-  <h1>协作视角 · 从公共讨论到个人与 AI 执行</h1>
-  <div class="subtitle"><span class="tag">用户明确</span>成熟 Agent 产品承担执行；团队共享 Thoth；Wiki 与企微作为协作入口</div>
-  <div class="lead"><b>公共协作与个人执行通过同一项工作连接。</b>团队在 Wiki 沉淀需求、背景和知识，以当前约定的正式记录承担工作：上线前用 Git，接入后用 Thoth。每个人用 Codex 桌面端、WorkBuddy，或候选的 Claude CLI，在自己的电脑上完成工作并回传结果。</div>
+  <h1>协作视角 · 公共认识与多种执行入口</h1>
+  <div class="subtitle"><span class="tag">用户明确</span>个人桌面 AI 与 Thoth 内执行可以共存；Wiki 与企微连接真实工作</div>
+  <div class="lead"><b>公共协作与不同执行方式通过同一项工作连接。</b>团队在 Wiki 沉淀需求、背景和知识，以当前约定的正式记录承担工作：上线前用 Git，接入后用 Thoth。个人可用 Codex 桌面端、WorkBuddy 等完成工作；也保留通过 Thoth 接入 CLI／Provider 执行的方向，按任务和工具能力选择。</div>
 
   <div class="loop">
     <div class="node"><b>Wiki · 理解</b>想法、需求、背景与知识</div><div class="arrow">→</div>
     <div class="node"><b>Thoth · 承担</b>任务、决定、进展与验收</div><div class="arrow">↔</div>
-    <div class="node"><b>个人＋多 AI · 执行</b>本机代码、工具与验证</div><div class="arrow">→</div>
+    <div class="node"><b>授权执行 · 两种入口</b>个人桌面／Thoth 内执行</div><div class="arrow">→</div>
     <div class="node"><b>反馈 · 沉淀</b>项目证据与共同经验</div>
   </div>
   <table class="compare">
     <thead><tr><th>对象</th><th>怎样理解它的边界</th></tr></thead>
     <tbody>
-      <tr><td>Wiki</td><td>可以从需求池开始，但还包括背景、讨论、方案和知识。任务完成后页面仍可演进；改页面不自动等于改变已承诺任务的有效要求。</td></tr>
+      <tr><td>Wiki</td><td>需求、背景、讨论、方案与知识；文档和多维表格可共同呈现，人和 AI 都可参与维护。具体产品及接口待核验；页面变化不自动改变正式要求。</td></tr>
       <tr><td>Thoth</td><td>承接团队正式接受的工作，包括澄清、调查、开发与验证，不限于已经排期的开发。把某段讨论转成正式任务，是明确承担与确定依据的动作。</td></tr>
-      <tr><td>Gitee</td><td>计划承载一个父项目、多个子项目及 Wiki。父子关系是项目登记关系，不要求把全部子项目代码嵌套在父仓库；多仓登记属于后续适配。</td></tr>
+      <tr><td>Gitee</td><td>计划承载父仓、独立子仓及 Wiki。本地初始化已能登记父子关系；新项目默认位于父目录 projects 下，但保留独立 Git。自动登记 Thoth 尚未接通。</td></tr>
       <tr><td>企微与微信生态</td><td>企微连接人、消息和个人 WorkBuddy；文档、知识库等工具按实际产品和个人权限接入。入口消息回到明确项目与任务，不自动成为有效决定。</td></tr>
     </tbody>
   </table>
 
-  <h2 class="section-title">桌面 Agent 调用 Thoth，工作仍由人和自己的 AI 完成</h2>
+  <h2 class="section-title">共享协作，兼容个人桌面与 Thoth 内执行</h2>
   <div class="two">
-    <div class="card continuity"><h3>团队共享的协同层</h3><p>目标是部署到团队可访问的云端；通过适配接口，让桌面 Agent 读取正式任务、提交进展、提出决定建议并送交验收。</p><p>人的身份、Agent 代办身份与操作权限要能区分，不能把 AI 提议直接记成人的批准。</p></div>
-    <div class="card coach"><h3>每个人的执行环境</h3><p>保留成熟产品的会话、工具和本机工作能力。当前不建设由 Thoth 主动唤醒或控制已有桌面会话的机制。</p><p>云端需要的是任务、证据和可访问的产物引用；本机路径本身不能当作所有人可访问的交付。</p></div>
+    <div class="card continuity"><h3>团队共享的协同层</h3><p>目标是部署到团队可访问的云端；桌面 AI 经接口读写正式工作，Thoth 内执行也围绕同一事项回报。</p><p>人的身份、AI 代办与操作权限要能区分；内部执行不自动取得更高决定权。两种方式见<a href="#execution">第十三视角</a>。</p></div>
+    <div class="card coach"><h3>执行环境按实际需要选择</h3><p>保留成熟桌面产品的会话、工具和本机能力；也保留 Thoth 接 CLI 的执行能力。模型与工具更强时可更多采用后者。</p><p>当前不建设主动唤醒或控制已有桌面会话。共享的是事项与可访问证据，本机路径不能充当共同交付。</p></div>
   </div>
 
   <h2 class="section-title">怎样把页面、仓库与工作对上</h2>
   <div class="scenario"><span class="tag proposed">助手建议，字段待定</span><b>先用稳定的项目 ID 与任务 ID 串起来。</b>父项目登记子项目 ID、仓库地址和负责人；Wiki 记录相关项目／任务链接；Thoth 任务保留来源页面及版本、当前有效要求版本、产物与证据引用。一个页面可能产生多项任务，一项任务也可能参考多个页面；这些业务关联不增加项目层级。</div>
-  <div class="decision"><b>当前能力与目标有距离：</b>源码已有任务、决定、要求修订与 Wiki 来源描述，但面向外部桌面 Agent 的完整任务接口、共享云端身份、多仓登记和 Gitee Wiki 连接仍需验证或补齐。把现有本地 daemon 搬上云，不等于已经完成这套协作方式。</div>
+  <div class="decision"><b>当前能力与目标有距离：</b>源码已有内部执行、任务、决定、要求修订与 Wiki 来源描述；父仓已能登记独立子仓。外部桌面执行完整接口、共享成员身份、父级登记同步到 Thoth 及 Gitee Wiki 连接仍待补齐或验证。把本地 daemon 搬上云，不等于已完成团队协作。</div>
   <div class="note">依据：Thoth 固定源码观察与产品官方资料，详见<a href="references/docs/01_logs/26号设计理念共创记录.md">本轮记录</a>。这些接入尚未在本轮实际运行。</div>
-  <div class="foot">TASE-006 · 26 · 5 / 11 · 公共和个人协作</div>
+  <div class="foot">TASE-006 · 26 · 5 / 14 · 公共和个人协作</div>
 </div>
 
 <div class="page page-break" id="workspace">
@@ -377,7 +379,7 @@
   </table>
   <div class="scenario"><b>具体例子（已接 Thoth 的设计情境）：</b>验收发现旧要求的结果被当成新要求完成。AI 在子项目保存失败与修正，在 Thoth 关联当前版本并重新送验；父项目提炼“结果必须对应有效要求”的经验，教练用新任务检验能否正确处理版本变化。</div>
   <div class="decision"><b>治理要落到动作：</b>生成前先找可复用材料；正式代码、工具、证据按用途保留；草稿和一次性调试脚本进入临时区；阶段收尾整理引用与交付范围。Git 保存历史，优先修订同一正文。旧项目不为统一外观批量搬目录；必要成果不能只留在忽略区。</div>
-  <div class="foot">TASE-006 · 26 · 6 / 11 · AI 过程管理</div>
+  <div class="foot">TASE-006 · 26 · 6 / 14 · AI 过程管理</div>
 </div>
 
 <div class="page page-break" id="evolution">
@@ -396,7 +398,7 @@
 
   <h2 class="section-title">讨论里的变化也要保留来由</h2>
   <div class="two">
-    <div class="card continuity"><h3>继续保留的认识</h3><ul><li>真实 IT 工作先行；接续与能力迁移仍是共同目标。</li><li>父项目动态沉淀经验，个人借助成熟多 AI 产品执行。</li><li>Thoth 管理正式工作，Wiki 承载需求与知识。</li></ul></div>
+    <div class="card continuity"><h3>继续保留的认识</h3><ul><li>真实 IT 工作先行；接续与能力迁移仍是共同目标。</li><li>父项目沉淀经验；个人桌面与 Thoth 内执行可以共存。</li><li>Thoth 管理正式工作，Wiki 承载需求与知识。</li></ul></div>
     <div class="card coach"><h3>本轮新增与修正</h3><ul><li>补充：子项目代码优先，新增 <code>ai-workplace/</code> 设计要求。</li><li>澄清：Thoth 覆盖所有子项目的作战态势与协同。</li><li>纠正：“父项目文件可视化”不足以表达 Thoth；逐条人工确认记录也不符合无感目标。</li></ul></div>
   </div>
 
@@ -410,7 +412,7 @@
   <div class="decision"><b>完整能力，适量流程：</b>首次启用配齐必要规范与 Skill，每次只走与任务相称的步骤。AI 代办也有耗时、漏步与维护成本；无新认识不制造复盘，小纠正就地处理，有复用价值才进入方法验证与发布。用真实协作中的省心程度决定删减。</div>
   <div class="goal">真实工作 → AI 整理过程 → 共同判断与交接 → 验证结果 → 更新经验与设计</div>
   <div class="note sources">阅读与核查：<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">初期规范与实施验证</a> · <a href="references/docs/00_state/DECISIONS.md#dec-022">理念边界</a> · <a href="references/docs/01_logs/26号设计理念共创记录.md">来源与修订记录</a>。管理理论参照 <a href="https://www.pmi.org/standards/pmbok">PMI 官方说明</a>；反馈与分布式机制是本项目的分析推导。本地启动包验证与未来平台部署、真实团队效果分别记录。</div>
-  <div class="foot">TASE-006 · 26 · 7 / 11 · 实践与演进</div>
+  <div class="foot">TASE-006 · 26 · 7 / 14 · 实践与演进</div>
 </div>
 
 <div class="page page-break" id="handoff">
@@ -423,7 +425,7 @@
       <tr><td>负责人／处理者</td><td>谁对结果负责、现在谁在做？</td><td>从实际安排登记；交接待承接期间明确原处理者与协调责任。</td></tr>
       <tr><td>人、AI 与运行</td><td>谁作了安排、AI替谁记录？</td><td>关联成员、工具、本次运行及实际沟通来源；AI 的登记不产生人的分派或接受。</td></tr>
       <tr><td>工位／环境</td><td>从哪个上下文和环境参与？</td><td>工位是逻辑关联，不等于机器或人的身份；当前 station 配置不证明个人认证。</td></tr>
-      <tr><td>下一动作／接手者</td><td>交给谁，具体让他继续什么？</td><td>记录审查、合并、联调或验收等实际动作；待承接、已承接和运行进度分别可见。</td></tr>
+      <tr><td>下一动作／接手者</td><td>下一步做什么，需要谁推进或帮助？</td><td>同一人可继续多种活动；有实际交接才记录接手者。征求意见不等于责任转移，承接与运行进度分开。</td></tr>
     </tbody>
   </table>
   <div class="scenario"><b>会议约定示例（合成）：</b>会上已约定“接口完成后由小王联调”，小王已同意。接口完成后，小张让 AI 登记，AI 关联原约定和成果，说明条件已满足、下一步由小王联调。尚未实际开工仍如实显示；不另要求小王重复同意。若只有小张单方安排、承接未知，才保留待承接。</div>
@@ -434,17 +436,17 @@
     <div><b>干系人管理：</b>除执行者外，说明谁决定口径、谁提供意见、谁接受结果、谁应获知变化。</div>
     <div><b>变更接续：</b>已生效、已收到、实际采用新要求是不同事实；取消请求也不等于外部程序已经停止。</div>
   </div>
-  <h2 class="section-title">从全局检查“下一步有没有人接住”</h2>
+  <h2 class="section-title">按实际工作检查衔接，不规定每件事走同一流程</h2>
   <div class="steps">
     <div class="step"><b>讨论 → 工作</b>目标、负责人、完成标准</div>
     <div class="step"><b>进入 → 开工</b>身份、环境、有效依据</div>
-    <div class="step"><b>执行 → 交接</b>产物、下一位、承接反馈</div>
-    <div class="step"><b>整合 → 使用</b>合并、联调、验收、反馈</div>
+    <div class="step"><b>推进 → 接续</b>新认识、下一步、所需帮助</div>
+    <div class="step"><b>成果 → 使用</b>适用验证、接受与反馈</div>
     <div class="step"><b>经验 → 再用</b>维护源、发布、采用结果</div>
   </div>
   <div class="decision"><b>管理模型的角色：</b>未来父级管理 Agent 关注跨项目依赖与共同方法，Thoth 中的管理能力关注任务澄清、变更影响和证据，教练关注下一次行为怎样改善。可以使用同类模型或初期兼任；正式状态始终经过当前约定的记录入口，不能由一段总结自行改写。</div>
   <div class="note">会议是线下沟通的主要信息来源。通过纪要、可用记录或人的简短补充取得背景；无通知回执不证明没有沟通，也不要求每次提供录音或截图。Thoth 完整接入仍待实现，见<a href="references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md">实施方案</a>。</div>
-  <div class="foot">TASE-006 · 26 · 8 / 11 · 身份与自然接续</div>
+  <div class="foot">TASE-006 · 26 · 8 / 14 · 身份与自然接续</div>
 </div>
 
 <div class="page page-break" id="skills">
@@ -465,7 +467,7 @@
       <tr><td>2 成员与工具入场</td><td>新人、换机、新产品；关联成员与 AI，验证 Skill 发现、调用、读取和写回。</td></tr>
       <tr><td>3 开工与接续</td><td>开工、接手、换会话或恢复；取得当前要求、成果、适用方法、环境与下一步。</td></tr>
       <tr><td>4 需求与变更</td><td>需求进入或调整；明确目标和验收，记录决定、影响、暂停与取消的实际结果。</td></tr>
-      <tr><td>5 交接与承接</td><td>当前处理者指定下一位；准备材料，承接或退回有回报，责任与缺件有去向。</td></tr>
+      <tr><td>5 交接与承接</td><td>发生交接时按当前处理者的实际安排登记；准备背景与材料，承接或退回有回报；同人继续不制造交接。</td></tr>
       <tr><td>6 整合与验收</td><td>送审、合并、联调、送验或发布；绑定成果版本，保留缺口、返工及使用反馈。</td></tr>
       <tr><td>7 保存与产物整理</td><td>阶段结束、中断或收尾；保存可恢复成果，更新入口，整理临时文件和交付范围。</td></tr>
       <tr><td>8 教练复盘</td><td>人或 AI 主动调用；诊断并写回项目修正或经验候选，安排验证与采用反馈。</td></tr>
@@ -475,12 +477,12 @@
   </table>
   <div class="decision"><b>每个入口都要有出口：</b>触发条件、必要输入、完成行为、写回位置、完成判据、失败后谁接着处理。已有明确授权内自动整理；没有新决定或新认识时不强制新增文档。方法发布、安装与实际采用分别核实。</div>
   <div class="note">两主六共用、十项 Skill 与本地工具已建；Codex 实际发现十项入口，工具和独立情境验证见<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">16号实施记录</a>。WorkBuddy／Claude 原生接入、真实团队使用仍待验证；本地完成不等于已共享上线。</div>
-  <div class="foot">TASE-006 · 26 · 9 / 11 · 规范与 Skill</div>
+  <div class="foot">TASE-006 · 26 · 9 / 14 · 规范与 Skill</div>
 </div>
 
 <div class="page page-break" id="rollout">
   <h1>落地视角 · Git 过渡，独立子仓纳管</h1>
-  <div class="subtitle"><span class="tag">用户确认</span>Thoth 上线前用 Git；先建本地父仓，远端由用户手工推送</div>
+  <div class="subtitle"><span class="tag">用户确认</span>Thoth 上线前用 Git；本地父仓已建，远端推送曾返回 403，尚未共享</div>
   <div class="lead"><b>尚未上线 Thoth 的项目，以约定 Git 记录作为正式任务、决定与验收依据。</b>这是一种明确的过渡工作方式。每类事实只有一个可定位的入口，CURRENT 与父级总览引用它；不要求填写不存在的 Thoth Task ID。</div>
   <table class="compare">
     <thead><tr><th>所处阶段</th><th>正式依据与写回</th><th>不能混淆的事实</th></tr></thead>
@@ -506,7 +508,7 @@
     <div class="step"><b>发布启用</b>版本、采用、反馈再修订</div>
   </div>
   <div class="note sources">主会话负责决策、调度、整合和验收，子 Agent 隔离实施并交叉审计。见<a href="references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md">原方案</a>、<a href="references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md">方案审计</a>、<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">实际交付与边界</a>。共享分支核验、ETL采用、Thoth与企微接入分别推进，不据文件齐全宣布团队已启用。</div>
-  <div class="foot">TASE-006 · 26 · 10 / 11 · Git 过渡与建设</div>
+  <div class="foot">TASE-006 · 26 · 10 / 14 · Git 过渡与建设</div>
 </div>
 <div class="page page-break" id="principle">
   <h1>原点视角 · 我们的道与人的体验</h1>
@@ -531,14 +533,102 @@
 
   <h2 class="section-title">完整的能力，尽可能短的实际流程</h2>
   <div class="two">
-    <div class="card continuity"><h3>重心始终是三件事</h3><ul><li>现在到底要完成什么：依据同一个有效目标。</li><li>下一步由谁接着做：交接与阻塞都有去向。</li><li>什么说明做成了：结果有依据，经验可再用。</li></ul></div>
+    <div class="card continuity"><h3>重心始终是三件事</h3><ul><li>现在到底要完成什么：依据同一个有效目标。</li><li>下一步做什么、由谁推进：可以由同一人继续。</li><li>什么说明做成了：结果有依据，经验可再用。</li></ul></div>
     <div class="card coach"><h3>用省心程度检查复杂度</h3><p>步骤与风险、任务大小相称。AI 代填仍有时间和维护成本；日常小纠正就地解决，有复用价值才形成方法候选。</p><p>现有工具对成果接受统一要求审查、合并、联调记录；小任务也逐项解释“不适用”，是待简化的具体点，本页不冒称已改实现。</p></div>
   </div>
   <div class="goal">用一件真实、经历需求变化和人员交接的工作检验：人能否自然沟通，AI 能否接住过程，后来者能否直接继续？</div>
   <div class="note">当前验证支持工具与合成情境可用，尚不能证明真实团队无感。Skill 被发现也不保证总会恰当触发；会议信息能否进入上下文、正常工作能否自然完成写回，都需实践验证。若同事频繁提醒“记一下、更新一下、去找那份文档”，说明负担尚未转移。依据见<a href="references/docs/00_state/DECISIONS.md#dec-025">设计原则决定</a>与<a href="references/docs/01_logs/26号设计理念共创记录.md#principle-and-human-arrangements">共创修订记录</a>。</div>
-  <div class="foot">TASE-006 · 26 · 11 / 11 · 我们的道与人的体验</div>
+  <div class="foot">TASE-006 · 26 · 11 / 14 · 我们的道与人的体验</div>
+</div>
+<div class="page page-break" id="cognition">
+  <h1>组织视角 · 认知流动与自然登记</h1>
+  <div class="subtitle"><span class="tag">用户认可的核心表达</span>人的判断、AI 的执行与实践反馈，围绕真实问题汇合</div>
+  <div class="lead"><b>围绕真实问题，让不同人的判断、AI 的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。</b>AI 增强了个人跨越需求、开发、测试等活动的能力；团队仍需要人的业务经验、独立判断和相互启发。衔接服务于共同理解与行动接续。</div>
+
+  <h2 class="section-title">专业活动仍有价值，参与方式随问题形成</h2>
+  <div class="two">
+    <div class="card continuity"><h3>一个人可以承担多种活动</h3><p>澄清、实现与验证可以由同一人和 AI 完成，也可以交错、返回、修正。需要专业经验或独立核验时，再引入合适的人。</p><p>有实际交接才指定下一接手者；请别人补充意见，不自动转移负责人。</p></div>
+    <div class="card coach"><h3>接住理解怎样发生变化</h3><p>保留新增事实、关键分歧、取舍理由和适用条件，让后续的人与 AI 能补充、挑战、修正。</p><p>作战地图既看进度，也看卡点、所需帮助与新认识；质量检查按任务和风险选用。</p></div>
+  </div>
+  <div class="scenario"><b>认知流动示例（合成）：</b>小李与 AI 实现 ETL 时遇到历史口径疑问；会上小王补充了踩坑经验，大家调整约定。小李让 AI 关联原要求和会议结论，继续修改与验证；可复用经验再进入父项目。这次贡献来自小王的判断，未必发生任务转交。</div>
+
+  <h2 class="section-title">Wiki 文档与多维表格，是人和 AI 的共同入口</h2>
+  <table class="compare">
+    <thead><tr><th>形式</th><th>适合承载什么</th><th>怎样连到正式工作</th></tr></thead>
+    <tbody>
+      <tr><td>文档</td><td>需求背景、会议、方案、讨论与知识。</td><td>保留来源及版本；一页可关联多个事项。</td></tr>
+      <tr><td>多维表格</td><td>按项目、主题、负责人等分类与筛选。</td><td>人可编辑，AI 可整理；正式状态由同一来源提供，修改经同一入口生效。</td></tr>
+      <tr><td>自然表达</td><td>人在会议、群聊、口头或桌面会话中作安排。</td><td>AI 按已取得的依据和已有授权登记；未取得的信息保留未知。</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>少量结构，连接完整背景：</b>目标、当前约定、推进者、下一步、成果依据与相关链接足以起步；必要时展开“为什么这样定、还有什么不确定”。项目纪要可落子项目，已有原件留在约定来源并关联位置和版本；不把全部讨论拆成字段或重复搬运。关键变化可见、可纠正；并发编辑不能无声覆盖人的修改。</div>
+  <div class="note">文档＋表格共同管理是设计方向，实际 AI 读写仍需产品接口、授权和冲突处理。Gitee Team 官方列有 Wiki 与多维表格，不能据此推定普通仓库 Wiki 同样支持，见<a href="https://team.gitee.cn/pricing">官方功能清单</a>。当前 Gitee Wiki 与 Thoth 的自动闭环尚未接通。</div>
+  <div class="foot">TASE-006 · 26 · 12 / 14 · 认知流动与自然登记</div>
+</div>
+
+<div class="page page-break" id="execution">
+  <h1>执行视角 · 两种入口，同一件工作</h1>
+  <div class="subtitle"><span class="tag">用户明确</span>Thoth 内执行与个人桌面 AI 并不冲突；具体适配机制仍待验证</div>
+  <div class="lead"><b>执行既可以在 Thoth 上，也可以由每个人和自己的桌面客户端完成。</b>未来模型与工具能力增强时，可以更多通过 Thoth 接入 CLI 执行。选择哪种方式取决于实际任务；共同事项、人的责任和有效要求保持连续。</div>
+
+  <div class="map" role="group" aria-label="同一正式事项与两种授权执行方式的目标关系">
+    <div class="map-top"><b>共享项目中的正式事项</b><br>同一 ID · 有效要求 · 决定 · 进展 · 证据 · 验收</div>
+    <div class="two">
+      <div class="map-child"><b>↕ 个人桌面执行</b><p>人使用 Codex 桌面端、WorkBuddy 等；AI 调用协同接口取得背景、登记进展、回报成果。</p></div>
+      <div class="map-child"><b>↕ Thoth 内执行</b><p>人授权后，Thoth 通过 CLI／Provider 在其管理的执行环境中运行，回报同一事项。</p></div>
+    </div>
+    <div class="note">目标关系示意，双入口尚未完成联通验收。共享协同层可以在云端，执行所在机器另行确定；Thoth 内执行不等于远程控制已有桌面会话。</div>
+  </div>
+
+  <h2 class="section-title">把共享项目、工作事项与本机工作区分清</h2>
+  <table class="compare">
+    <thead><tr><th>对象</th><th>承担什么</th><th>需要保持的关系</th></tr></thead>
+    <tbody>
+      <tr><td>共享项目</td><td>共同目标、参与范围与未来权限边界。</td><td>多人及其 AI 参与；一个人可参与多个项目。</td></tr>
+      <tr><td>工作事项</td><td>当前理解、正式约定、责任、证据与历史。</td><td>换人、换机器、换 AI 或执行方式，事项身份仍连续。</td></tr>
+      <tr><td>执行工作区</td><td>代码目录、分支、工具、资源与恢复环境。</td><td>同一项目可关联多个执行工作区；无需按人建封闭项目空间。</td></tr>
+    </tbody>
+  </table>
+  <div class="scenario"><b>当前 Thoth Workspace 的原意：</b>对应本机目录、checkout 或 worktree，承担隔离、资源、调度与恢复；Task 归属 Workspace。协同层要支持事项跨执行环境接续，具体如何保留原内核并建立映射，需要验证，不能只把工作区改名成项目区。</div>
+
+  <h2 class="section-title">权限先留位置，不先建设复杂矩阵</h2>
+  <div class="questions">
+    <div><span class="tag proposed">建议</span><b>稳定归属：</b>记录关联项目 ID；本机路径不是权限依据。</div>
+    <div><span class="tag proposed">建议</span><b>身份分开：</b>成员负责、AI 受委托、机器承载执行；工位不是账号。</div>
+    <div><span class="tag proposed">建议</span><b>统一检查：</b>服务端检查项目访问，未来同时约束接口、搜索和跨项目视图。</div>
+    <div><span class="tag proposed">建议</span><b>均按授权：</b>内外执行都按授权写回，绑定要求版本；执行完成不自动等于人已验收。</div>
+  </div>
+  <div class="note">代码观察固定为 thoth-dev <code>100593a7563c78c05d1d96c2f15eeba589effa84</code>。当前服务入口认证、客户端标识与 station 路由不等于共享成员权限；共享身份、外部回报、执行切换及冲突处理未验收。观察路径与边界见<a href="references/docs/01_logs/26号设计理念共创记录.md#cognitive-flow-and-dual-execution">共创记录</a>。</div>
+  <div class="foot">TASE-006 · 26 · 13 / 14 · 两种执行与工作区</div>
+</div>
+
+<div class="page page-break" id="clarification">
+  <h1>共创视角 · 我们怎样一步步澄清诉求</h1>
+  <div class="subtitle">保留讨论的来由；后续补充丰富已有认识，明确纠正才替代原来的限制</div>
+  <div class="lead"><b>设计来自持续追问与修正。</b>共同目标逐渐清楚，并不意味着所有字段、接口或选型已经定案。下表保留本次认识怎样形成，后续实践可以继续挑战它。</div>
+  <table class="compare">
+    <thead><tr><th>讨论推进</th><th>逐步澄清的诉求</th><th>对设计的影响</th></tr></thead>
+    <tbody>
+      <tr><td>父项目与地图</td><td>父项目沉淀方法；Thoth 看进展、问题和解决，也管正式决定与验收。</td><td>共同方法、正式状态与具体执行各有落点。</td></tr>
+      <tr><td>从齐全到省心</td><td>初期配齐规范与 Skill，让 AI 承担机械维护，真实负担决定简化。</td><td>完整能力按情境调用；已发生的沟通与承接无需重做。</td></tr>
+      <tr><td>重新审视底座</td><td>用户追问为何选 Thoth、能否契合并持续吸收上游迭代。</td><td>检验适配收益与长期维护代价，不能因已经二开就略过。</td></tr>
+      <tr><td>认知流动</td><td>用户强调个人跨活动、团队融合、凝结组织智慧；认可本稿核心表达。</td><td>围绕问题接续理解与行动，不预设固定岗位流转。</td></tr>
+      <tr><td>人机共同入口</td><td>用户提出 Wiki＋多维表格、自然登记及未来项目权限。</td><td>入口可多，正式事实保持一份；具体接口与权限方案仍是建议。</td></tr>
+      <tr><td>两种执行共存</td><td>用户澄清 Thoth 内也可执行，未来可更多接 CLI；桌面方式继续兼容。</td><td>修正此前把“当前桌面优先”说成长期唯一方式的过窄解释。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">Thoth 的价值与契合度，需要怎样继续判断</h2>
+  <div class="two">
+    <div class="card continuity"><h3>已有价值值得核验复用</h3><p>源码包含持久任务、要求修订、决定、证据和恢复机制，也已有 CLI／Provider 内部执行路径。</p><p>我们希望不同会话和执行方式围绕同一事项继续，保留这些能力可能减少重建成本。</p></div>
+    <div class="card coach"><h3>尚未证明的适配部分</h3><p>现有主路径围绕本机 Workspace 与内部运行。多人共享身份、外部桌面执行、业务接续仍需适配。</p><p>保留内部执行是用户需求；能否以合理代价兼容两路、吸收上游更新，仍须实际检验。</p></div>
+  </div>
+  <div class="decision"><span class="tag proposed">助手建议，尚未实施</span><b>用一个事项检验底座：</b>会议约定 → 个人桌面推进 → 需求变化 → 在授权和环境就绪后改由 Thoth 内继续 → 回传证据与验收，检查 ID、依据、责任与历史连续；重复或晚到回报不应重复生效。同一能力也应允许全程采用任一方式。再选择一次实际上游更新，核验关键场景和维护成本。</div>
+  <div class="goal">人的判断接得上，共同认识留得下，执行方式能演进；让下一次协作更省力。</div>
+  <div class="note">本轮保存已明确的目标与两种执行方向，不宣布新架构已经实现、不作更换底座决定。详细归属见<a href="references/docs/00_state/DECISIONS.md#dec-026">DEC-026</a>和<a href="references/docs/01_logs/26号设计理念共创记录.md#cognitive-flow-and-dual-execution">本轮讨论与核对</a>。父子规范、Skill 与工具的相应修订留待具体改造，不在本次文档更新中暗改。</div>
+  <div class="foot">TASE-006 · 26 · 14 / 14 · 诉求澄清与底座检验</div>
 </div>
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ ea96d79e00755fbda2338a9aaf85fbc3d3fa4ed0; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 0a1e43f8bfa892621b10dc96a4a92e3fef1562b5; edit the source, then run sync_design.py. -->
