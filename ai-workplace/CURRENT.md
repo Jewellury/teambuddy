@@ -2,11 +2,17 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: e4d1de8a219e6251e6b4675f4e957b7d12509e4e
-active_task: 接续已确认五项聚焦，以thoth-dev真实开发试点检验协作设计；项目已补登记，采用待安排。
-last_completed: 已补登记第二子项目thoth-dev及本机映射，保留原址和.agent-os入口；研究源17号更新三张关系图与CASE-02试点建议，五项重点已确认。本仓26号六份阅读资料同步至来源f313620a60ffcb5968a06c8f0e2bf3dc229e2cc9，sync/check通过。
+baseline_commit: 9671e85ed5911cc843f2f186e52a1ca5d467d6ea
+active_task: 沿正在进行的Thoth二开检验teambuddy方法，逐步使用已验证的Thoth能力管理自身开发。
+last_completed: 研究源17和04明确当前二开即试点，补充子仓内外位置与权限边界；未改init默认或发布方法包。26阅读依赖已同步至a71515826395a3adf022be39d4105a176927167a，sync/check通过，采用说明已更新。
 next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 当前澄清：用正在做的工作验证方法
+
+当前Thoth二开就是实践现场，不另选人为试点任务；沿真实讨论、开发和使用反馈检验，实际启用哪些路径就先验收哪些路径，增加第二执行方式时再验证跨路径接续。[最新共创摘存](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#current-work-and-repository-location)保存依据。
+
+子仓内外均保留，外置是新增倾向；当前init仍固定父目录，已有外仓可register，外部新建统一入口待补。独立远端仓库权限不由目录位置决定，Thoth/Wiki数据另行授权。本轮仅文档更新，未更改规范Skill、工具默认、子仓或远端权限。
 
 ## 当前接续：两个子项目与试点安排
 
