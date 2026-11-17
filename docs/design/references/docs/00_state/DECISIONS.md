@@ -1,8 +1,96 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/86d92d14ed06ad322b45b6c22ed89207902cfbd3/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f313620a60ffcb5968a06c8f0e2bf3dc229e2cc9/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-028"></a>
+
+## DEC-028
+
+```json
+{
+  "id": "DEC-028",
+  "subject": "teambuddy/discussion-focus",
+  "question": "当前先围绕哪几项推进架构与页面讨论？",
+  "context": "用户明确同意五个聚焦项，要求关系图，并提出thoth-dev作为实践试点。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "聚焦共享事项与工作区、人和AI身份、桌面接入、内部执行、事项详情。",
+      "assessment": "用户明确同意。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "当前确认聚焦TB-02、TB-03、TB-08、TB-09、TB-15，将相关变更、授权、恢复和验收问题带入同一情境讨论。",
+  "decided_by": "用户（明确同意五项）",
+  "decided_at": "2026-11-17",
+  "rationale": "围绕共同对象、身份和两路执行澄清衔接，用页面与真实开发检验是否自然。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "确认讨论重点不表示具体技术方案、工作区映射或开发排期已获批准。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "17号标示五项确认范围，以关系图解释依赖。",
+      "check_when": "本轮交付"
+    },
+    {
+      "id": "E2",
+      "expected": "后续以真实开发反馈修正协作与产品设计。",
+      "check_when": "真实试点之后"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-026",
+    "DEC-027"
+  ],
+  "record_note": "thoth-dev试点方向由用户提出，具体安排和切换条件为助手建议，未执行真实试点验收。两个子项目的补登记属于入口维护，不等于方法采用或平台接入。",
+  "evidence": [
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md",
+    "docs/01_logs/26号设计理念共创记录.md#diagrams-and-thoth-pilot"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "更新五项确认、关系图及试点建议，核对第二子项目登记。",
+      "status": "completed",
+      "updated_at": "2026-11-17T21:02:58Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "后续选定真实开发切片，核对入口并检验协作体验。",
+      "status": "planned",
+      "updated_at": "2026-11-17T21:02:58Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E2",
+      "action_ids": [
+        "A2"
+      ],
+      "observed_at": "2026-11-17T21:02:58Z",
+      "observation": "本轮仅形成安排与补登记，真实协作收益及Thoth切换尚未验证。",
+      "assessment": "unknown",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#diagrams-and-thoth-pilot"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-027"></a>
 

@@ -2,11 +2,19 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: d6aec0c1ac6a1655f55081ed9437b680d606e673
-active_task: 接续17号整体架构、Thoth技术调整、页面推演与五个当前聚焦议题
-last_completed: 研究源04号主架构与12号技术切片已更新，17号新增架构／调整／页面／议题四页签和讨论优先级；本仓按原工具同步26号六份阅读依赖，来源提交86d92d14ed06ad322b45b6c22ed89207902cfbd3，sync/check通过。17号完整视图仍在研究源，本轮未改平台、方法包或工作账。
+baseline_commit: e4d1de8a219e6251e6b4675f4e957b7d12509e4e
+active_task: 接续已确认五项聚焦，以thoth-dev真实开发试点检验协作设计；项目已补登记，采用待安排。
+last_completed: 已补登记第二子项目thoth-dev及本机映射，保留原址和.agent-os入口；研究源17号更新三张关系图与CASE-02试点建议，五项重点已确认。本仓26号六份阅读资料同步至来源f313620a60ffcb5968a06c8f0e2bf3dc229e2cc9，sync/check通过。
 next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 当前接续：两个子项目与试点安排
+
+[PROJECTS.json](../PROJECTS.json)现含mid-data-etl（增量导出）与thoth-dev（Thoth二次开发）。thoth-dev固定观察100593a，原址映射仅存忽略的.local；五个入口、origin、schema及唯一ID已核对。沿用旧仓人工只读登记例外，排除嵌套pilot/test-wiki，不读取或修改其业务内容；不宣称严格register通过。详见[登记与试点边界](../docs/adoption/thoth-dev.md)。
+
+thoth-dev的原状态存在漂移，真人责任映射与方法采用尚未落实；建议先由开发整合端核对，再选择一个真实小交付试用。现有Git记录保障正常开发，隔离Thoth环境验证接口与页面；满足身份、版本、恢复与对账条件后才明确切换权威，不能同时维护两份可写正式状态。本轮未改子项目代码、工作账、模型配置或数据库，未发布方法包新版本。
+
+[最新共创摘存](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#diagrams-and-thoth-pilot)提供三张关系图与CASE-02入口。用户已确认TB-02、03、08、09、15为重点，具体技术方案与试点排期仍待讨论。父仓阅读依赖已同步并核验，17号完整源与视图仍在研究仓；没有新远端权限证据，未重试push。下方为历史接续记录。
 
 ## 当前接续：架构与讨论聚焦
 

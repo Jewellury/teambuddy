@@ -15,7 +15,12 @@
         "decisions": "docs/00_state/DECISIONS.md",
         "work": "docs/01_logs/联调测试/问题台账.json"
       },
-      "authority": {"mode": "legacy", "status": "local_candidate", "branch": "refs/heads/feature/integration-testing", "remote": "origin"},
+      "authority": {
+        "mode": "legacy",
+        "status": "local_candidate",
+        "branch": "refs/heads/feature/integration-testing",
+        "remote": "origin"
+      },
       "adoption": {
         "version": null,
         "status": "registered_readonly_manual_exception",
@@ -28,6 +33,37 @@
         ]
       },
       "checkout_rel": "projects/mid-data-etl"
+    },
+    {
+      "project_id": "thoth-dev",
+      "display_name": "Thoth 二次开发",
+      "remote_url": "git@gitee.com:jewel-lu/thoth-dev.git",
+      "read_ref": "100593a7563c78c05d1d96c2f15eeba589effa84",
+      "owner": "thoth-integrator",
+      "entries": {
+        "readme": "source/thoth/README.md",
+        "rules": "source/thoth/AGENTS.md",
+        "current": "source/thoth/.agent-os/project-index.md",
+        "decisions": "source/thoth/.agent-os/change-decisions.md",
+        "work": "source/thoth/.agent-os/todo.md"
+      },
+      "authority": {
+        "mode": "legacy",
+        "status": "local_candidate",
+        "branch": "refs/heads/main",
+        "remote": "origin"
+      },
+      "adoption": {
+        "version": null,
+        "status": "registered_readonly_manual_exception",
+        "exceptions": [
+          "旧仓保持原址；沿用source/thoth/.agent-os入口，未安装团队包或创建平行工作账。",
+          "人工只读登记：pilot/test-wiki为嵌套独立试点仓，本次排除不纳管、不读取业务内容；未宣称严格inspect/register通过。依据见docs/adoption/thoth-dev.md。",
+          "project-index和todo有历史状态漂移，后续由原开发整合端校正；登记不代表这些文字是当前安排。",
+          "owner仅为整合责任角色，真人映射尚待落实；read_ref仅为本轮固定观察基线，不代表远端最新或方法已采用。"
+        ]
+      },
+      "checkout_rel": "projects/thoth-dev"
     }
   ]
 }
