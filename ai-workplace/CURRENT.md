@@ -2,11 +2,17 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: 99a4d400c7dd2bfa8966522d471eafeb65a9fac9
-active_task: 围绕草图03讨论当前用户动作与每条前端信息的出处，继续以Thoth二开检验teambuddy设计。
-last_completed: 18号草图03增加个人动作、逐字段来源、统计组成与上下文教练；17号及DEC-029同步澄清。26阅读依赖已同步至d9bd5aee22f2625a807267a292d3a361c5a9817d，仍未接真实子仓查询或模型。
+baseline_commit: 6ac74cf4cc374817897d5831450766e3747aaeae
+active_task: 讨论Thoth开发方案与分派，前端基本方向已认可；本轮只交方案和审计。
+last_completed: 19号形成14项前后端开发候选，20号独立审计发现已修订；17号增加同源开发视图。26阅读依赖同步至2e3e753960566515b8c349d04bb05c30519e17c3。
 next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 当前接续：Thoth开发方案与审计
+
+[最新共创摘存](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#thoth-development-plan)提供19号开发台账、20号独立审计与17号开发视图入口。建议先以thoth-dev真实记录完成单项目只读链，再接授权登记、变更、验收与两路执行；采用一个主会话、有界实施单元和隔离工作树，具体分派待讨论。现有规范的权威切换为项目级，单事项读取不等于切换。
+
+本轮仅同步已有六份26阅读文件与来源清单，17／19／20完整材料仍在研究源、深链固定源提交。没有修改父子规范Skill或Thoth／ETL代码、工作账及数据库，也没有启动开发或新用户聊天。远端403未重试，本地保存不代表团队共享启用。
 
 ## 当前接续：每条页面信息都要有出处
 
