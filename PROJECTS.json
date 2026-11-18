@@ -64,6 +64,36 @@
         ]
       },
       "checkout_rel": "projects/thoth-dev"
+    },
+    {
+      "project_id": "TASE-006-agent-architecture",
+      "display_name": "Agent架构研究与teambuddy共创",
+      "owner": "research-integrator",
+      "remote_url": "git@gitee.com:jewel-lu/tase-006-agent-architecture.git",
+      "read_ref": "refs/heads/main",
+      "checkout_rel": "projects/TASE-006-agent-architecture",
+      "entries": {
+        "readme": "README.md",
+        "rules": "AGENTS.md",
+        "current": "docs/00_state/CURRENT.md",
+        "decisions": "docs/00_state/DECISIONS.md"
+      },
+      "authority": {
+        "mode": "legacy",
+        "status": "local_candidate",
+        "branch": "refs/heads/main",
+        "remote": "origin"
+      },
+      "adoption": {
+        "version": "0.3.0",
+        "status": "local_installed_verified",
+        "exceptions": [
+          "保留既有TASE-006-agent-architecture身份、外部原址、独立Git历史及docs过程入口；与thoth-dev和mid-data-etl平级。",
+          "研究共创与Thoth实现相互关联，17为设计建设台账而非正式执行账；未登记独立work入口，工作状态保持未知。",
+          "owner为研究整合责任角色，本轮由用户与本共创主会话推进；其他成员的真人映射仍待建立。",
+          "read_ref在本机解析并固定本次commit；不证明远端最新、团队共享或Thoth正式登记；本机已验证采用及hook，其他客户端与真实多人另验。"
+        ]
+      }
     }
   ]
 }

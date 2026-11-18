@@ -1,8 +1,81 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/584894f1185d8f2f4e9f4e0e3130303d4612c769/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-032"></a>
+
+## DEC-032
+
+```json
+{
+  "id": "DEC-032",
+  "subject": "teambuddy/onboarding-and-legacy-registration",
+  "question": "本机hook怎样自然接入，旧研究ID怎样纳入父级登记？",
+  "context": "用户询问钩子安装提醒时机，并明确旧ID兼容按此前建议执行。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "复用初始化、入场及接续Skill接入本地hook；旧ID原样保留，登记工具兼容并拒绝大小写近似重复。",
+      "assessment": "采用；不额外要求人逐轮安装，不重写旧项目身份。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "新建、首次clone或换机时接入hook，接续兜底核验；已安装复用，未知配置不覆盖。兼容旧ID及legacy缺省work入口，保留原位置和docs后将TASE-006与thoth-dev平级登记。",
+  "decided_by": "用户（旧ID兼容按建议执行；要求明确钩子接入时机）",
+  "decided_at": "2026-11-18T03:51:57.588855Z",
+  "rationale": "让AI承接容易遗漏的本机准备工作，同时让登记适配旧项目，避免为了工具改造项目事实。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "首次人工clone不会自动触发Skill；其他客户端实际发现、多人共享及Thoth接通另验。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "旧ID与真实入口可经登记工具纳入父级，保留缺省工作账语义；hook安装时机在既有Skill中明确。",
+      "check_when": "本轮实施与本机采用验证"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-031",
+    "DEC-030"
+  ],
+  "record_note": "本决定接续DEC-031当轮未自动登记的边界，授权本轮兼容及登记；不扩大为业务仓改造或推送。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#hook-onboarding-and-legacy-id"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "修订工具和Skill，验证后采用新包并登记研究仓。",
+      "status": "completed",
+      "updated_at": "2026-11-18T03:59:47.229546Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-18T03:59:47.229546Z",
+      "observation": "34项projects及12项methods测试通过；0.3.0新建入场与两仓采用核验完成，TASE-006实际登记及缺省work快照通过。真实团队、其他客户端和远端共享未验。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-031"></a>
 

@@ -17,7 +17,7 @@ teambuddy也承载我们对AI时代团队组织协作方法的探索：把大问
 - **“接着做项目A。”** AI核对唯一入口、有效要求、已有成果和待办，按需要调用接续、变更、交接或验收方法。
 - **“复看刚才哪里卡住了。”** 当前AI调用教练，修正本项目或提交方法候选，并把结果写回。
 
-各子项目继续完整保存自己的代码与文档，Git历史独立。父仓忽略`projects/`内的子源码，只维护[登记](PROJECTS.json)和共同方法。更新父仓不会自动改变所有业务代码；AI按参与范围取得/检查子仓，不把所有项目都拉到每个人电脑。现有两个子项目：`mid-data-etl`（增量导出）和`thoth-dev`（Thoth二次开发），均在发起人机器保留原址，其他人可按登记取得到本目录下。二者均为旧仓只读登记，方法采用状态分别见[ETL](docs/adoption/mid-data-etl.md)与[Thoth](docs/adoption/thoth-dev.md)。
+各子项目继续完整保存自己的代码与文档，Git历史独立。父仓忽略`projects/`内的子源码，只维护[登记](PROJECTS.json)和共同方法。更新父仓不会自动改变所有业务代码；AI按参与范围取得/检查子仓，不把所有项目都拉到每个人电脑。现有三个平级子项目：`mid-data-etl`（增量导出）、`thoth-dev`（Thoth二次开发）及`TASE-006-agent-architecture`（研究与设计共创）。均保留外部原址和独立历史，其他成员可按登记取得参与项目。ETL与Thoth仍为旧仓只读登记，研究仓已本机采用0.3.0；分别见[ETL](docs/adoption/mid-data-etl.md)、[Thoth](docs/adoption/thoth-dev.md)和[TASE-006](docs/adoption/TASE-006.md)。
 
 ## 当前协作方式
 
@@ -38,10 +38,12 @@ Thoth上线前，以各项目登记的Git记录管理正式工作；本地准备
 
 ## 进入／收口闭环
 
-本仓采用0.2.1方法时，写入工作由work-resume先读取`ai-workplace/project-check.json`运行进入检查，work-save在阶段交付时核对实际版本；检查、有限修复和复验见[工具契约](contracts/project-check.md)。它保留旧项目布局和未知修改，输出覆盖与版本；语义审阅、共享验收和客户端自动触发另行验证。
+本仓采用0.3.0方法时，写入工作由work-resume先读取`ai-workplace/project-check.json`运行进入检查，work-save在阶段交付时核对实际版本；检查、有限修复和复验见[工具契约](contracts/project-check.md)。它保留旧项目布局和未知修改，输出覆盖与版本；语义审阅、共享验收和客户端自动触发另行验证。
 
 ## 维护者入口
 
 [工具、安装与版本交付](docs/使用与发布.md) · [项目工具契约](contracts/projects.md) · [工作动作契约](contracts/work.md) · [发布与26号同步](contracts/methods.md) · [旧项目兼容](contracts/旧项目适配.md)。
 
 规范和Skill正文在本父仓维护；安装副本带版本，不独立修改。26号继续以研究项目为维护源，父仓保留有来源版本的阅读副本，更新时由AI在同一交付中同步并检查。不会因本仓存在副本就开启后台自动同步。
+
+首次新建、拉仓或换机，由AI的team-onboard接入本机hook；work-resume在可写项目接续时兜底核验，已安装直接复用。普通git clone不携带hook，也不会自动提醒；详见[入场方法](skills/team-onboard/SKILL.md)。
