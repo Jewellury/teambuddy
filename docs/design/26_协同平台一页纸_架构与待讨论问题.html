@@ -668,16 +668,16 @@
   <div class="two"><div class="card continuity"><h3>已确认与建议分开</h3><p>DECISIONS保存关键决定；26号包含已确认理念与明确标出的讨论建议，17号讨论状态也不等于开发完成。</p><p>工作包引用有效版本和原议题，不把整个持续共创稿都视为已批准需求。</p></div><div class="card coach"><h3>事实入口保持各自职责</h3><p>TASE-006维护研究与设计依据；teambuddy父仓维护共同规范、Skill和登记；thoth-dev负责实现与运行验收。</p><p>CURRENT只说明此刻从哪里继续；历史记录、原始材料与正式执行状态各保留权威入口。</p></div></div>
   <h2 class="section-title">规范还需要主动发现偏离，并把环境修回来</h2>
   <p><b>用户提出的新问题：</b>定义了规范，项目仍可能逐渐失序；尤其较弱模型可能被过时或冲突的信息误导。规则文件存在，不能证明工作环境持续可信。</p>
-  <table class="compare"><tr><th>建议分工</th><th>怎样主动完成</th><th>边界</th></tr>
-  <tr><td>确定性检查</td><td>进入／恢复与阶段交付时，由实际工具入口检查来源可读、版本、链接、生成一致性及写入边界。</td><td>复用已有检查，不只依靠模型记得调用Skill；检查当前工作相关范围。</td></tr>
-  <tr><td>有依据的修复</td><td>在已授权写域内，从明确维护源重建生成物；修后重查，结果回原入口。</td><td>未知修改、有效决定、身份和责任冲突不能猜测修复，不删除材料来制造干净。</td></tr>
+  <table class="compare"><tr><th>闭环分工</th><th>怎样主动完成</th><th>边界</th></tr>
+  <tr><td>确定性检查</td><td>进入／恢复与阶段交付时，由实际工具入口检查声明范围的入口、版本、直接链接和实际Git交付依赖；生成视图另用原生成器复核。</td><td>复用已有检查，不只依靠模型记得调用Skill；检查当前工作相关范围。</td></tr>
+  <tr><td>有依据的修复</td><td>先预演，仅重建工具自己生成且未被改动的接续缓存；计划绑定前置指纹，修后重查。</td><td>未知修改、有效决定、身份和责任冲突不能猜测修复，不删除材料来制造干净。</td></tr>
   <tr><td>语义与反复问题</td><td>矛盾或过时状态交具备能力的审阅者核对；反复问题交教练提炼方法候选。</td><td>重大取舍由有权人员决定；已有授权内照常修正，不每次让人审批。</td></tr></table>
-  <div class="note">助手建议，统一触发尚未实现：先把已有进入、保存与巡检能力接起来，向执行AI交付简短的有效入口、版本、关键缺口和下一动作。中央检查看不到未提交的本地现场；未检查不能显示为通过。只因文件旧或目录不同不能判定失序。详见<a href="references/docs/01_logs/26号设计理念共创记录.md#active-governance">主动纠偏讨论</a>，对应17号TB-16／33，不改变五项重点。</div>
-  <div class="scenario"><b>当前建设现场：</b>18号草图突出当前用户动作，每条业务信息都有可查看的出处；情境仍为合成数据。19号已有14项前后端开发候选，建议先接通真实记录→页面→来源→提问预览；20号审计问题已修订。具体分派和源码改造尚未启动，项目集推演未自动扩大第一轮范围。</div>
+  <div class="note">父级0.2.1已在父仓与本研究仓本地采用：沿用进入、保存、巡检和教练Skill，向执行AI提供带来源的入口声明、方法版本与关键缺口；已装本机Git提交触发，完成收口后普通commit复核；运行证据与未覆盖边界分别记录。范围外正文、语义、其他写端和共享采用不能自动算通过；桌面会话自动触发与Thoth接入另验。只因文件旧或目录不同不能判定失序。实际状态与证据见<a href="references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md">22号实施记录</a>及<a href="references/docs/00_state/DECISIONS.md#dec-031">DEC-031</a>，对应17号TB-16／33，不改变五项重点。</div>
+  <div class="scenario"><b>当前建设现场：</b>18号草图突出当前用户动作，每条业务信息都有可查看的出处；情境仍为合成数据。19号已有14项前后端开发候选，建议先接通真实记录→页面→来源→提问预览；20号审计问题已修订。本轮补充：页面把“结构检查”“来源可用”和“正式动作获授权”分别表达，异常放在受影响项目／字段／来源侧栏；只读查询不触发修复。具体Thoth分派和业务源码改造尚未启动，项目集推演未自动扩大第一轮范围。</div>
   <div class="note">这借鉴了基准管理、变更控制与需求追溯的思路；我们采用适合当前工作的轻量形式，不增设统一审批流水线。依据见<a href="references/docs/00_state/DECISIONS.md#dec-030">蓝图对齐决定</a>、<a href="references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint">本轮来由</a>与<a href="https://www.pmi.org/learning/library/configuration-management-help-controlling-changes-7842">PMI配置管理讨论</a>。</div>
   <div class="foot">TASE-006 · 26 · 16 / 16 · 共同蓝图与持续对齐</div>
 </div>
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 71ed0554762cf6a5040be16ada68b57d609f378b; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 584894f1185d8f2f4e9f4e0e3130303d4612c769; edit the source, then run sync_design.py. -->

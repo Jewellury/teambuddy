@@ -1,0 +1,31 @@
+{
+  "schema": "team-project-check-profile/v1",
+  "project_id": "team-governance",
+  "entries": {
+    "rules": "AGENTS.md",
+    "readme": "README.md",
+    "current": "ai-workplace/CURRENT.md",
+    "work": "ai-workplace/work.json"
+  },
+  "related_paths": [
+    "norms/08_方法发布与运行接续.md",
+    "norms/05_产物文件治理.md",
+    "contracts/project-check.md",
+    "VERSION"
+  ],
+  "methods": {
+    "adoption": ".team-governance/adoption.json",
+    "expected_version": "0.2.1"
+  },
+  "current_history_marker": "以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。",
+  "writer_checks": {
+    "locks": [
+      ".local/method-install.lock",
+      "ai-workplace/work.json.lock"
+    ],
+    "journals": [
+      ".team-governance/install-journal.json",
+      "docs/design/SYNC_PENDING.json"
+    ]
+  }
+}

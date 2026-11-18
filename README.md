@@ -36,6 +36,10 @@ Thoth上线前，以各项目登记的Git记录管理正式工作；本地准备
 
 两份主规范：[父项目](norms/01_父项目规范.md)、[子项目](norms/02_子项目规范.md)。六项共用约定由它们导航，不要求人背诵全部规则，也不要求每项任务运行全部Skill。
 
+## 进入／收口闭环
+
+本仓采用0.2.1方法时，写入工作由work-resume先读取`ai-workplace/project-check.json`运行进入检查，work-save在阶段交付时核对实际版本；检查、有限修复和复验见[工具契约](contracts/project-check.md)。它保留旧项目布局和未知修改，输出覆盖与版本；语义审阅、共享验收和客户端自动触发另行验证。
+
 ## 维护者入口
 
 [工具、安装与版本交付](docs/使用与发布.md) · [项目工具契约](contracts/projects.md) · [工作动作契约](contracts/work.md) · [发布与26号同步](contracts/methods.md) · [旧项目兼容](contracts/旧项目适配.md)。

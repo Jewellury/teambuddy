@@ -19,7 +19,7 @@ profile 是入口及校验约定，不是另一份工作账。所有路径为相
   "related_paths": [],
   "methods": {
     "adoption": ".team-governance/adoption.json",
-    "expected_version": "0.2.0"
+    "expected_version": "0.2.1"
   },
   "current_history_marker": "以下各节保留此前轮次原文，属于历史回查",
   "writer_checks": {
@@ -74,7 +74,7 @@ python TOOL_ROOT/tools/project_check.py enter --repo REPO --profile project-chec
 
 ## 明确覆盖与未知
 
-结果把 `structure`、`semantics`、`writers`、`delivery`、`methods`、`shared_acceptance` 分开。链接仅检查本次配置入口、相关路径及本轮路径中的直接 Markdown inline/reference 与 HTML `href/src` 本地目标；不递归遍历所有链接，不验证片段锚点、外网、全部 Markdown 方言或业务 JSON 语义。源码、目录链接与 Git 对象中的符号链接不会被当作可读取正文。
+结果把 `structure`、`semantics`、`writers`、`delivery`、`methods`、`shared_acceptance` 分开。链接仅检查本次配置入口、相关路径及本轮路径中的直接 Markdown inline/reference 与 HTML `href/src` 本地目标；HTML只检查实际标签的href/src属性，数据属性、脚本和注释里的Markdown样式文本不作为链接。不递归遍历所有链接，不验证片段锚点、外网、全部 Markdown 方言或业务 JSON 语义。源码、目录链接与 Git 对象中的符号链接不会被当作可读取正文。
 
 文件路径拒绝越界、Git 元数据、符号链接和 Windows junction/reparse point；不跟随目录链接读取仓外正文。Git 在 Windows 上枚举未跟踪名称时可能列出 junction 后的名称，工具随后将该路径标为 `unread`，不打开正文，不能据此声称 Git 本身从未遍历链接。Git 可见文件及明确读取域的快照最多 100000 项，单份正文或 receipt 最大 8 MiB；未声明正文域、忽略区业务文件、submodule 内容及外部依赖均没有正文一致性保证。Git 读取自身配置与属性是 Git 元数据解析，不是任意业务正文扫描。工具缓存必须在忽略区且未被 Git 跟踪。缺少检查、超限或错误会报告 `unknown`／阻断，不当作已通过。
 

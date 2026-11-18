@@ -65,6 +65,20 @@ class ProjectCheckTests(unittest.TestCase):
     def save(self, paths, **kwargs):
         return c.save(self.root, self.profile_name, paths, **kwargs)
 
+    def test_html_search_text_is_not_a_link_but_real_missing_href_is_blocked(self):
+        self.enter(paths=("map.html",))
+        self.write("map.html", '<div data-search="[background](absent.md)">Text</div>'
+                   '<!-- <a href="comment-missing.md"> -->'
+                   '<script>const x = "[note](script-missing.md)";</script>'
+                   '<a href="docs/notes.md">real source</a>')
+        self.run_git("add", "map.html")
+        result = self.save(["map.html"])
+        self.assertNotEqual("blocked", result["status"], result)
+        self.write("map.html", '<a href="actual-missing.md">missing source</a>')
+        self.run_git("add", "map.html")
+        result = self.save(["map.html"])
+        self.assertIn("delivery_missing", self.codes(result))
+
     def test_legacy_identity_history_and_repeated_entry_preserve_baseline(self):
         first = self.enter()
         self.assertEqual("TASE-006", first["project_id"])

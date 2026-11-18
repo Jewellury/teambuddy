@@ -66,7 +66,8 @@ class HookTests(unittest.TestCase):
         self.git('add', 'work.txt')
 
     def git(self, *args, check=True):
-        result = subprocess.run(['git', '-C', str(self.repo), *args], capture_output=True, text=True)
+        result = subprocess.run(['git', '-C', str(self.repo), *args], capture_output=True, text=True,
+                                encoding='utf-8', errors='backslashreplace')
         if check and result.returncode:
             self.fail(result.stdout + result.stderr)
         return result

@@ -1,8 +1,115 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/584894f1185d8f2f4e9f4e0e3130303d4612c769/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-031"></a>
+
+## DEC-031
+
+```json
+{
+  "id": "DEC-031",
+  "subject": "teambuddy/active-governance-closure",
+  "question": "怎样把规范持续生效的短闭环落地，并带回Thoth改造方案？",
+  "context": "用户认可进入检查、有限修复、收口复验的建议，明确本轮先实施闭环，再复核Thoth前后端方案。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "复用父级方法实现本地进入与收口工具、有限缓存修复、Skill接入及可核验提交触发，再校准既有Thoth候选。",
+      "assessment": "用户已授权实施方向；具体工具接口由本轮设计和验证。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "本轮实施项目进入／收口检查、有限确定性修复与复验，接回现有Skill和项目入口。按真实反例及TASE-006试用验证，再据此调整Thoth前后端方案；保持平级项目、唯一权威、真实安排和来源依据。",
+  "decided_by": "用户（明确要求按建议先落地闭环，再审阅前后端方案）",
+  "decided_at": "2026-11-17",
+  "rationale": "减少执行AI自行从混乱历史辨别有效上下文的负担，使可机械核验约束在实际入口成立，同时保留语义与权限判断边界。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "工具报告不证明语义正确、无其他写端、团队共享或低能力模型可靠性。"
+    },
+    {
+      "id": "H2",
+      "statement": "本轮不自动登记研究仓、不修改旧ID、不启动Thoth业务改造或真实Provider、不接管ETL。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "本地进入、修复、收口与提交检查在有界反例和真实研究仓可复验，未知改动不被覆盖。",
+      "check_when": "本轮工具和接入验收"
+    },
+    {
+      "id": "E2",
+      "expected": "Thoth方案区分来源检查、快照及正式动作，原五项重点及首轮读链清楚可继续讨论。",
+      "check_when": "本轮方案复核"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-030",
+    "DEC-029",
+    "DEC-028"
+  ],
+  "record_note": "新工具与方法包需实际验证后才声明完成；Git提交触发不等于所有桌面客户端启动钩子已经接通。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#governance-closure-implementation"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "实现并独立审查工具、反例、版本包与真实项目接入。",
+      "status": "completed",
+      "updated_at": "2026-11-18T03:13:48.692489Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "action": "更新Thoth候选方案、作战图和独立审计，保持源码未实施边界。",
+      "status": "completed",
+      "updated_at": "2026-11-18T02:38:44Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md",
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "observed_at": "2026-11-18T03:13:48.692489Z",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observation": "0.2.1在父仓及研究仓本地采用；独立反例、119项整合回归及随后29项受影响checker验证完成，权限跳过项与本机读取修复单独记实。实际版本以交付提交及检查回执核对。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md"
+      ]
+    },
+    {
+      "id": "F2",
+      "observed_at": "2026-11-18T03:13:48.692489Z",
+      "target_id": "E2",
+      "action_ids": [
+        "A2"
+      ],
+      "observation": "19号修订D-01／03／04／05／13／14，17仍保留五项重点和14项候选；独立审阅确认仍先接单项目只读链。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md",
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-030"></a>
 

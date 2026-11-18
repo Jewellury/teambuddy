@@ -174,7 +174,10 @@ class ProjectBehavior(unittest.TestCase):
         self.assertEqual(state["schema"], "team-work/v1")
 
     def test_atomic_file_io_exceeds_windows_legacy_path_limit(self):
-        target = self.base / ("long-component-" * 8) / "long-record.json"
+        folder = self.base
+        while len(str(folder / "long-record.json")) <= 260:
+            folder = folder / ("long-component-" * 4)
+        target = folder / "long-record.json"
         self.assertGreater(len(str(target)), 260)
         self.projects.atomic_json(target, {"value": "long path"})
         self.assertEqual(self.projects.read_json(target), {"value": "long path"})

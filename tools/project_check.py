@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 import hashlib
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -237,7 +238,18 @@ def same_content(a, b, root=None, name=None, source="index"):
             and root is not None and text_normalization_allowed(root, name, source))
 
 
-def local_links(text):
+def local_links(text, html_only=False):
+    if html_only:
+        class References(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.targets = []
+            def handle_starttag(self, tag, attrs):
+                self.targets.extend(value for key, value in attrs if key in ("href", "src") and value)
+        parser = References()
+        parser.feed(text)
+        yield from parser.targets
+        return
     # Bounded syntax: inline Markdown, reference definitions and HTML href/src.
     text = re.sub(r"```.*?```|~~~.*?~~~", "", text, flags=re.S)
     patterns = [r"\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)",
@@ -377,7 +389,7 @@ def inspect(root, profile_name, profile, report, extra=(), tree=None):
             if Path(name).suffix.lower() not in (".md", ".html", ".htm"):
                 continue
             text = data.decode("utf-8-sig")
-            for link in local_links(text):
+            for link in local_links(text, html_only=Path(name).suffix.lower() in (".html", ".htm")):
                 try:
                     target = link_target(name, link)
                     if target is None:
