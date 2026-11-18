@@ -2,9 +2,9 @@
 
 project_id: team-governance
 status: blueprint_review_complete
-baseline_commit: f8bdb03e1f8c1614af6209a5240fb464c22faa0b
+baseline_commit: 467ab23641e2a6173ff8f4a9d222b5d0b82d4951
 active_task: 同步身份状态核对、26／17蓝图复盘与多人分支进展推演。
-last_completed: Thoth文档a276f0bc9ad1c1a3f8b300326501bbd5023fbc59及研究6173f48db7cec1f3ea480e43bea67a8941446406已推送核验；SOURCE及11份阅读依赖已同步校验。
+last_completed: Thoth文档a276f0bc9ad1c1a3f8b300326501bbd5023fbc59及研究71afe19f9cb6bdf0d846527dcae3a3ac47effa95已推送核验；SOURCE及11份阅读依赖已同步校验。
 next_action: 讨论普通协作事项与可执行Task关系，沿一件真实工作核对各分支记录怎样汇成共享进展，再选择工程切片。
 blocked_by: 真实Gitee与桌面客户端仍待配置联调；普通事项登记、多执行回报与原生地图的完整使用链尚未验证。
 

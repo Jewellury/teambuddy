@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.md)；不在此副本独立修订。
 
 # teambuddy 共创与建设台账
 
@@ -10,7 +10,7 @@
 
 ## 怎么看与维护
 
-- [打开可筛选总览](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html)。本 Markdown 是全局议题与架构的唯一维护源，开发候选维护于19号；HTML 由 `python scripts/build_teambuddy_ledger.py` 从项目根目录生成；不分别编辑两份清单。
+- [打开可筛选总览](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html)。本 Markdown 是全局议题与架构的唯一维护源，开发候选维护于19号；HTML 由 `python scripts/build_teambuddy_ledger.py` 从项目根目录生成；不分别编辑两份清单。
 - 26号保存理念，04号维护主架构，12号细化技术切片；本台账把整体架构、技术调整、页面推演与原始议题连起来。页面新增三个架构页签，原全局／组织探索／Thoth相关筛选保留在“议题台账”。正式工作入口保存范围、责任、排期与验收，本项目实时接续仍看CURRENT。
 - “方向明确”表示诉求明确，方案和实现可能仍有缺口；“已有建议”尚需讨论或核验；“待展开”是助手本轮补充、尚未充分讨论的问题，不代表用户已确认建设方向，所链26视角是推导依据；“当前不做”保存明确边界。空白清单不是穷尽证明。
 - 一次讨论优先修订原条目。TB编号保持稳定，不因排序改变；拆分、合并或否定时保留旧编号与去向。重要取舍进入 DECISIONS，详细来由引用原记录，不复制全部对话。
@@ -19,29 +19,29 @@
 
 ## 共同蓝图与项目集推演
 
-[26号总纲](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#blueprint)保存为什么做与已确认边界，本17号显示关系、缺口、重点与落地去向；19号保存开发候选，子仓记录实际执行。后续启动、遇到冲突和交付时，沿原TB／D编号对照相关版本并带回反馈，见[DEC-030](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/00_state/DECISIONS.md#dec-030)。不要求每步新写报告，不把共创建议整份冻结为批准基准。
+[26号总纲](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#blueprint)保存为什么做与已确认边界，本17号显示关系、缺口、重点与落地去向；19号保存开发候选，子仓记录实际执行。后续启动、遇到冲突和交付时，沿原TB／D编号对照相关版本并带回反馈，见[DEC-030](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/00_state/DECISIONS.md#dec-030)。不要求每步新写报告，不把共创建议整份冻结为批准基准。
 
-[项目集规模推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#scale)暴露了平级登记之外的关系：**项目身份、共同目标分组、跨项目承诺**应分开表达。同一项目可服务多个目标，不因此复制项目和事项。各仓全绿不代表共同成果已经成立；变化影响、人的注意力冲突与协调决定需要可见。详见TB-34及[讨论来由](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#portfolio-stress-and-blueprint)。
+[项目集规模推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#scale)暴露了平级登记之外的关系：**项目身份、共同目标分组、跨项目承诺**应分开表达。同一项目可服务多个目标，不因此复制项目和事项。各仓全绿不代表共同成果已经成立；变化影响、人的注意力冲突与协调决定需要可见。详见TB-34及[讨论来由](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#portfolio-stress-and-blueprint)。
 
 这是合成反例的概念压力测试，未做巨型系统负载测试，以下均为助手建议：汇总保留覆盖范围、版本、未知与分歧；权限不足不能泄露受限项目存在性或数量，由有权人员发布允许共享的影响说明；跨项目承诺保留交付方、依赖方、条件、版本、证据与协调责任。可先用少量真实记录验证，不预建多层父仓、自动资源排程或全图平台。五项焦点不变，19号首轮不自动扩围。
 
-规范持续有效还需要主动发现偏离。用户指出不规范环境可能误导较弱模型；建议将已有进入／保存／巡检检查接到实际工具入口，机械检查、明确可重建修复、语义判断分开，向执行AI给出有效版本和关键缺口。本轮父级0.3.0方法包已在父仓与本研究仓本地采用，进入／收口工具及Git提交触发见22号；桌面会话自动触发和Thoth接入仍须分别验证，见TB-16／33及[主动纠偏讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)。
+规范持续有效还需要主动发现偏离。用户指出不规范环境可能误导较弱模型；建议将已有进入／保存／巡检检查接到实际工具入口，机械检查、明确可重建修复、语义判断分开，向执行AI给出有效版本和关键缺口。本轮父级0.3.0方法包已在父仓与本研究仓本地采用，进入／收口工具及Git提交触发见22号；桌面会话自动触发和Thoth接入仍须分别验证，见TB-16／33及[主动纠偏讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)。
 
 ## 本轮：主动纠偏与前后端方案校准
 
-[22号实施记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)记录父级工具、Skill接入、反例测试及真实项目试用；Thoth继续沿原三条链推进。[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)重点修订D-01／03／04／05／13／14：信息可用性与进度分开，检查结果绑定范围和版本，来源查询不触发修复，教练处理反复偏差。五项重点及14项候选编号保持不变，不把父工具完成计作Thoth集成完成。
+[22号实施记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)记录父级工具、Skill接入、反例测试及真实项目试用；Thoth继续沿原三条链推进。[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)重点修订D-01／03／04／05／13／14：信息可用性与进度分开，检查结果绑定范围和版本，来源查询不触发修复，教练处理反复偏差。五项重点及14项候选编号保持不变，不把父工具完成计作Thoth集成完成。
 
 ## 开发方案与审计
 
-用户已认可前端基本方向，并在方案审计后授权实施，先把草图换成本次真实改造进展。[19号开发方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)把前后端改造整理为14项候选，建议首轮聚焦D-01—05的真实只读链；[20号独立审计](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)记录发现、修订和放行边界。HTML的“开发方案”视图直接读取19号表格，不新增一份开发进度；正式状态仍在thoth-dev既有入口。首轮D-01—05已映射源码仓NTH-TD-056—059：来源与草图→正式接口→正式页面→整链验收。任务状态只读子仓原记录，实施与验证边界见19／20号。
+用户已认可前端基本方向，并在方案审计后授权实施，先把草图换成本次真实改造进展。[19号开发方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)把前后端改造整理为14项候选，建议首轮聚焦D-01—05的真实只读链；[20号独立审计](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)记录发现、修订和放行边界。HTML的“开发方案”视图直接读取19号表格，不新增一份开发进度；正式状态仍在thoth-dev既有入口。首轮D-01—05已映射源码仓NTH-TD-056—059：来源与草图→正式接口→正式页面→整链验收。任务状态只读子仓原记录，实施与验证边界见19／20号。
 
-用户从真实草图实践确认“AI维护少量关键记录，程序稳定传递信息”的分工。经验已按已修复／待实现映射回[19号原D与NTH事项](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#record-maintenance-lessons)，未扩大五项焦点或另建状态账。
+用户从真实草图实践确认“AI维护少量关键记录，程序稳定传递信息”的分工。经验已按已修复／待实现映射回[19号原D与NTH事项](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#record-maintenance-lessons)，未扩大五项焦点或另建状态账。
 
-首轮正式只读链已有实际App和Client/RPC验收，证据归原仓NTH-EV-081，边界见[20号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#formal-read-chain)。本作战图继续管理全局设计议题；原事项状态经18号显示，不把这一次完成扩成全部teambuddy建设完成。 身份工程与外部实测分开；D-07首条安排登记／回执及页面授权已完成工程验证，独立实现审计及修复复验已由NTH-EV-085完成；对应原NTH-MS-022及TD-064—066，范围见[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#arrangement-write-slice)。现有Git项目不自动迁移，记录不等于接手或合同生效。
+首轮正式只读链已有实际App和Client/RPC验收，证据归原仓NTH-EV-081，边界见[20号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#formal-read-chain)。本作战图继续管理全局设计议题；原事项状态经18号显示，不把这一次完成扩成全部teambuddy建设完成。 身份工程与外部实测分开；D-07首条安排登记／回执及页面授权已完成工程验证，独立实现审计及修复复验已由NTH-EV-085完成；对应原NTH-MS-022及TD-064—066，范围见[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#arrangement-write-slice)。现有Git项目不自动迁移，记录不等于接手或合同生效。
 
 ## 当前前端草图
 
-[18号可点击草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html)将目标、事项、人与AI、下一步、结果和卡点连在同一张图上，顶部突出当前成员需要做什么；点字段或连线先查看具体出处，再预览带上下文的提问；[草图说明](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)保存信息密度反馈、人和AI共用事实的设计及当前源码映射。以下UI-01—06仍是信息视角，不代表需要六套独立页面。18号已切换为固定提交的真实只读快照；范围为本次改造的三个阶段目标和十一项工作，已完成项保留，离线文件自身不代表服务端接通；正式App、身份与首条登记工程证据见19／20号，首条登记增量已通过独立审计，真实多人接入仍待验证。用户明确页面每个业务信息都要有出处，子仓记录是依据入口；字段、个人动作、关系、统计及筛选均能追溯文件、版本、片段或计算过程，见[18号来源链](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#repository-evidence)。
+[18号可点击草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html)将目标、事项、人与AI、下一步、结果和卡点连在同一张图上，顶部突出当前成员需要做什么；点字段或连线先查看具体出处，再预览带上下文的提问；[草图说明](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)保存信息密度反馈、人和AI共用事实的设计及当前源码映射。以下UI-01—06仍是信息视角，不代表需要六套独立页面。18号已切换为固定提交的真实只读快照；范围为本次改造的三个阶段目标和十一项工作，已完成项保留，离线文件自身不代表服务端接通；正式App、身份与首条登记工程证据见19／20号，首条登记增量已通过独立审计，真实多人接入仍待验证。用户明确页面每个业务信息都要有出处，子仓记录是依据入口；字段、个人动作、关系、统计及筛选均能追溯文件、版本、片段或计算过程，见[18号来源链](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#repository-evidence)。
 
 <a id="blueprint-reflection"></a>
 
@@ -58,7 +58,7 @@
 
 **下一步建议，待讨论：**沿CASE-02选一件正在发生的真实Thoth工作，让人的意图→AI更新原Git事项→地图展示有效目标、关键判断及出处、下一动作→全新AI只凭项目记录继续→成果与修正回原事项。观察人是否重复解释、是否提醒登记、后来者是否理解正确；有真实跨人协作再检验跨人接续，不制造签收。这个试验可以先验证现有Git过渡方式，不等待云端，也不能代替native写链或真实多人采用的验收。根据暴露的断点选择下一工程切片，暂不把“做完整native地图”当作已确定答案。
 
-这次没有发现已验增量违反已确认边界；发现的是维护漂移与尚未接通的产品关系。五项焦点不变，不新增任务状态账或方法包；原技术案例见19／20，完整讨论来由见[共创记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#identity-status-and-blueprint-reflection)。
+这次没有发现已验增量违反已确认边界；发现的是维护漂移与尚未接通的产品关系。五项焦点不变，不新增任务状态账或方法包；原技术案例见19／20，完整讨论来由见[共创记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#identity-status-and-blueprint-reflection)。
 
 **多人分支场景补核：**用户追问同一项目多人各拉分支时怎样记录和呈现。已有原则是项目／事项身份稳定，各自checkout或worktree隔离执行；当前18只读配置选定提交的原账，未自动汇总未合并分支。Git过渡期由各执行AI提供对应事项的进展与证据，整合AI先将记录纳入约定共享分支、再刷新视图；进展整合与代码合并分开。后续页面建议：不同事项分别显示，同一事项下并列各人的贡献／执行回报，关联分支与commit、结果和待协调点，整体验收单独判断。分支名不是工作身份，提交次数不等于进度，不能用最后一条回报覆盖所有参与者。Thoth直接接收多人进展、跨执行工作区映射仍需开发，当前recorded-only安排接口不冒充该能力；这个场景进入TB-02／15的下一步推演。
 
@@ -87,27 +87,6 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 
 当前可执行的是主会话／整合AI有据汇总的Git过渡方式；尚缺的是自动触发、采集、并发进展接口、跨Workspace关联及其正式页面。未来Thoth可让各AI直接登记同一事项的各次进展，代码仍在分支，服务端维护唯一正式状态；项目权威切换须另行对账，不能同时把Git和Thoth当两份正式进度。现有安排接口只验证“登记安排及回执”，不能代替上述进展机制。
 
-<a id="branch-progress-flow"></a>
-
-## 多人分支：工作记录怎样汇成共同进展（推演，待讨论）
-
-用户继续追问“每个人的工作记录不是在分支里？”答案是：**现场记录首先在各人的分支；团队共享原账是对这些事实的当前共同结论，地图读取该结论及其出处。**不能笼统说“都写同一条记录”，也不能让每个人另填一遍进度表。以下细化已有身份／环境分离原则，不声称自动分支汇总已实现。
-
-| 位置与时机 | 保存什么 | 谁能看到、怎样进入地图 |
-|---|---|---|
-| 各人的本机工作区 | 正在修改的代码、过程记录、执行证据 | 未共享前不保证其他成员或Thoth可读；不凭沉默推断没有进展 |
-| 各自功能分支的固定提交 | 该事项的阶段回报、所依据要求版本、成果和问题；详尽过程仍留原位置 | AI在需要协作的变化发生时共享获准范围内的分支提交；推送不等于自动登记进展 |
-| 约定共享分支的原事项 | 整合后的有效目标、各贡献的回报与出处、待协调点、下一动作及整体验收状态 | 当前由整合AI读取固定来源、核对后更新；不必等待功能代码合并，不全量合并旧台账 |
-| Thoth／18作战图 | 共享原账的投影、贡献出处和已知缺口 | 当前18需重新导出固定提交；自动采集分支和完整多执行回报展示尚待开发 |
-
-一次最小交付可以是：执行AI在自己的分支保存“哪一事项／我依据哪个要求版本／做了什么／验证了什么／还差什么”，附记录路径和固定commit；整合AI读取这些证据，将协作相关事实更新到原事项，然后生成视图。若原仓已有对应记录字段就复用，不为这个推演另建文件体系。记录与代码在同一次提交也不必整体合并：整合AI只转入已核对的记录变更，并引用源commit。没有共享权限、没有可读提交或来源不足，就保留待同步及具体缺口，不把登记说成已完成。
-
-**推演示例：**同一“登录改造”中，小王在接口分支报告接口验证通过，小李在页面分支报告等待错误码约定。共享事项可同时展示这两份回报及各自出处，下一动作是对齐错误码；整体仍待联调，不能因小王完成就标为整项完成。这是页面与协作方式的例子，不是已发生的团队验收。
-
-同一事项多人并行时，回报属于各人的贡献／执行，不争抢一个“最后更新者”字段。新回报基于旧要求时保留事实并标出差异，不自动推进当前验收；回报互相冲突时并列冲突与待判断点。修正应明确替代哪次原回报，不覆盖另一人的结果。共享分支后来合入功能分支，只是取得新的共同上下文；功能分支里旧版本的共享原账不能反过来覆盖更新的共同结论。责任转移与验收仍需要各自已有依据。
-
-当前可执行的是主会话／整合AI有据汇总的Git过渡方式；尚缺的是自动触发、采集、并发进展接口、跨Workspace关联及其正式页面。未来Thoth可让各AI直接登记同一事项的各次进展，代码仍在分支，服务端维护唯一正式状态；项目权威切换须另行对账，不能同时把Git和Thoth当两份正式进度。现有安排接口只验证“登记安排及回执”，不能代替上述进展机制。
-
 ## 当前聚焦与推进次序
 
 用户已明确同意当前聚焦TB-02、03、08、09、15。这五项是当前确认的讨论重点；首轮只读切片另获实施授权，其他技术方案和后续推进次序仍为建议。根据新发现调整时，保留原编号与确认来由。
@@ -123,11 +102,11 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 
 已有受限 A1 历史证据：该提交报告六项测试通过；`packages/daemon/src/server/workspace-authority/a1-evidence.test.ts` 直接使用 WorkspaceAuthorityStore，以 client-A/B 字段验证决定存储、归因字段保存及重开 SQLite 后读取。它不等于正式双 RPC 客户端、daemon 进程重启或真实成员认证验收。本轮只读复核测试范围，没有重跑 Thoth 测试。
 
-旧交接文档另有 DeepSeek loop、outbox 和 pilot 工作台的历史报告；保留其历史意义，版本和具体覆盖范围尚需对齐当前代码，不整体继承为当前验收结论。出处见[历史交接](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/00_specs/thoth%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91_%E4%BA%A4%E6%8E%A5%E6%96%87%E6%A1%A3_%E4%BE%9B%E5%85%B1%E5%88%9B%E8%AE%A8%E8%AE%BA.md)。
+旧交接文档另有 DeepSeek loop、outbox 和 pilot 工作台的历史报告；保留其历史意义，版本和具体覆盖范围尚需对齐当前代码，不整体继承为当前验收结论。出处见[历史交接](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/00_specs/thoth%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91_%E4%BA%A4%E6%8E%A5%E6%96%87%E6%A1%A3_%E4%BE%9B%E5%85%B1%E5%88%9B%E8%AE%A8%E8%AE%BA.md)。
 
 本轮新建台账、两名子 Agent 只读复核覆盖与技术边界；用户随后将定位明确为teambuddy全局探索，原改造点保留，并新增五个开放命题及多视角查看。没有修改Thoth、团队规范或已发布Skill。旧阶段A草案作为技术起点保留，不自动成为当前开发承诺。
 
-后续架构补充：沿用同一源码提交，三名子Agent只读核对文档、后端与前端。新增图中组件和八组调整是当前讨论稿；六个页面区域是信息布局推演，后四个可属于同一事项详情。主架构详见[04号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)，当前源码与边界见[12号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)。此段记录当时的架构观察；后续实际实现与证据回到19／20号。
+后续架构补充：沿用同一源码提交，三名子Agent只读核对文档、后端与前端。新增图中组件和八组调整是当前讨论稿；六个页面区域是信息布局推演，后四个可属于同一事项详情。主架构详见[04号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)，当前源码与边界见[12号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)。此段记录当时的架构观察；后续实际实现与证据回到19／20号。
 
 关系图补充：用户指出卡片不能清晰表达关系和依赖。本轮将整体关系、Thoth内部调用及关键改造依赖画成带方向与含义的连线图；图中目标关系仍为适配讨论稿，点击节点可回原组件／议题详情。图形数据与说明一同维护于本文件。
 
@@ -234,7 +213,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：AI取得信息后引用原件与版本，按已有授权登记到正式事项；Thoth状态可作为知识视图的引用。
 - 边界：原文不是自动生效的指令。已有人的安排不重复批准，缺少信息保留未知；Wiki产品与API尚未选定。
 - 关联：TB-05、TB-06、TB-18、TB-23、TB-31
-- 来源：[04·当前架构](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+- 来源：[04·当前架构](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
 
 ## SYS-02 · 父项目 teambuddy
 - 定位：共同方法与项目登记
@@ -243,7 +222,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：初始化同次完成父级登记，未来请求Thoth关联项目；方法进入个人AI与内部执行，实践反馈再回父级。进入／收口工具维护有范围的检查证据；语义、未知区域和共享采用另验。
 - 边界：父级不复制事项进度。建议父仓主写仓库登记、Thoth维护工作状态；双向改同一字段前先明确归属。新子仓独立Git，已有ETL不搬迁。
 - 关联：TB-01、TB-16、TB-17、TB-19、TB-33
-- 来源：[04·当前架构](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[16·本地建设](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)
+- 来源：[04·当前架构](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[16·本地建设](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)
 
 ## SYS-03 · Thoth 共享协作服务
 - 定位：正式工作与共同状态
@@ -252,7 +231,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：Web、个人AI、初始化和来源适配器通过同一正式接口读写；两路执行围绕同一Task回报；地图由这些事实生成。
 - 边界：接入后只有一个正式任务权威。保留现有Task内核，Task与共享项目、权威Workspace的具体映射待验证；不直接增建另一套任务数据库。
 - 关联：TB-02、TB-03、TB-07、TB-12、TB-13、TB-20
-- 来源：[04·关键边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[12·当前适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[04·关键边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[12·当前适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## SYS-04 · 人的工作台与作战地图
 - 定位：共同状态的可视入口
@@ -261,7 +240,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：页面读取正式服务及其派生汇总，操作返回同一命令接口；事实、AI解释和过期状态清楚区分。
 - 边界：地图不独立保存一套完成状态。显示已执行不等于业务已接受；页面不要求固定岗位流转，也不暴露不必要的运行细节。
 - 关联：TB-10、TB-14、TB-15、TB-21、TB-32
-- 来源：[04·页面推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[12·前端核对](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[04·页面推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[12·前端核对](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## SYS-05 · 个人与桌面 AI
 - 定位：自主执行路径
@@ -270,7 +249,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：调用正式工具接口读取工作和依据，登记进展与成果；通过已授权的接续保留同一事项身份。
 - 边界：Thoth不控制或唤醒已有桌面会话；登记安排不代表AI已经启动。外部执行不能伪装内部Provider运行。
 - 关联：TB-08、TB-10、TB-12、TB-26、TB-30
-- 来源：[04·两路执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+- 来源：[04·两路执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
 
 ## SYS-06 · Thoth 内 CLI／Provider 执行
 - 定位：平台管理的执行路径
@@ -279,7 +258,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：保留现有Harness和运行恢复，扩展共享事项与结果契约；可独立全程完成，也可与桌面路径有依据地接续。
 - 边界：能力按具体Provider验证；内部停止机制不自动适用于桌面会话。更强模型不自动解决授权、环境与成果验收。
 - 关联：TB-09、TB-11、TB-12、TB-20、TB-28
-- 来源：[12·两路适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·两路适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## SYS-07 · 独立子仓与工程事实
 - 定位：代码、文档与成果依据
@@ -288,7 +267,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 连接：两路执行读写各自受控环境并提供可访问的版本引用；Thoth关联成果与有效要求，教练提炼经验回父级。
 - 边界：共享项目不等于共享checkout；代码事实由Git及工程工具负责。个人绝对路径不能作为别人可复核的成果交付。
 - 关联：TB-01、TB-11、TB-16、TB-17、TB-25
-- 来源：[04·状态归属](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+- 来源：[04·状态归属](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
 
 ## ARC-01 · 共享项目、事项与执行环境分开关联
 - 现状：Project带本机路径，Workspace带cwd，Task归属workspaceId；换目录不是简单换一个标签。
@@ -296,7 +275,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：优先试验稳定权威Workspace加多个执行环境的映射。若原内核不支持，再讨论存储边界；不先决定搬库或增建第二任务表。
 - 验证：两个成员使用不同checkout接续同一Task，要求、历史与责任连续；登记重试不产生重复项目。
 - 关联：TB-01、TB-02、TB-13
-- 来源：[12·ARC-01源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-01源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## ARC-02 · 可验证成员、AI委托与统一权限入口
 - 现状：共享口令、clientId和station不足以证明成员身份；过程决定目前使用user:clientId归因。
@@ -304,7 +283,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：基础成员授权只在Gitee维护，事项决定与验收责任另有依据；一期不做手机号注册和厂商账号绑定，不强制新增大型身份平台。未配置或失权不能降级为本机全权限。
 - 验证：撤销某项目委托后，页面、API和订阅一致受限；AI代记会议决定仍显示真实调用者与原决定者。
 - 关联：TB-03、TB-04、TB-23、TB-27
-- 来源：[12·ARC-02源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-02源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## ARC-03 · 正式工作与已有安排共用领域动作
 - 现状：业务Task创建仍绑定Provider与来源turn/card；决定记录不自动修订合同，Store拒绝ai:记录decision。
@@ -312,7 +291,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：不能简单删掉门禁或把AI改名user。既有安排、授权证据与合法合同转换须一起设计；不要求人再演一遍会议批准。
 - 验证：会议已明确的条件性交接可登记；单方提议不冒充已承接。R2未生效时保留R1正式版本并显示变更待生效；已明确暂停、撤回授权或禁止的动作不能因应用失败而继续。R2生效而执行未采用时显示接续缺口。
 - 关联：TB-06、TB-07、TB-10、TB-27
-- 来源：[12·ARC-03源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-03源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## ARC-04 · 内部与桌面两路执行契约
 - 现状：内部路径已有Harness、代次与运行凭据；生产结果转换仍要求对应内部执行。
@@ -320,7 +299,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：接口包装不足以替代领域适配。外部AI不伪造RuntimeBundle，平台不能把取消请求写成桌面已停止；副作用需单独协调。
 - 验证：两路各自完成一次事项，再做一次接续；旧运行晚到与结果未知不会覆盖新要求或导致盲目重复动作。
 - 关联：TB-08、TB-09、TB-12、TB-28
-- 来源：[12·ARC-04源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-04源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## ARC-05 · 输入依据、成果与接受保持连续
 - 现状：已有Evidence、Review和完成权威区分；getTaskContext传revision仍返回当前内容，不是历史快照查询。
@@ -328,7 +307,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：执行成功、检查通过、业务接受分别表达。只做适用的检查，真实沟通中已接受可授权登记；不能用最新上下文冒充旧输入。
 - 验证：R1测试结果晚到仍可追溯，但不能直接关闭R2；另一成员可打开成果并判断验收范围。
 - 关联：TB-07、TB-11、TB-25
-- 来源：[12·ARC-05源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-05源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## ARC-06 · 外部入口与共同方法接入
 - 现状：已有Wiki来源元组与候选回执、部分正式client接口；初始化尚未接通Thoth，具体企微／Wiki产品待核验。
@@ -336,7 +315,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：先选一条真实接入路径。连接器负责引用、翻译和恢复，不自作业务决定；父项目登记字段的主写方要明确。
 - 验证：同一纪要重复投递只形成一次关联；普通保存不改要求，初始化失败保留待同步；方法版本能进入下一实际任务。
 - 关联：TB-01、TB-05、TB-06、TB-08、TB-16、TB-17、TB-18
-- 来源：[12·ARC-06源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-06源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## ARC-07 · 跨项目读模型与可解释地图
 - 现状：已有单Workspace任务查询、详情和更新广播，缺少跨项目业务责任与接续全貌。
@@ -344,7 +323,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：可以建缓存或索引，不能另养一份会独立生效的看板。项目事实回到所属子仓记录查证，答案附文件、版本、片段；缺失记未知，Thoth登记与仓库不一致时呈现差异。AI摘要与事实区分；汇总、事件流与原文访问同样检查权限。
 - 验证：一端改变有效要求或安排，另一端详情与地图一致更新；提问期间状态变化可辨识，缺少依据不编造因果或接续；对象、邻接关系及原始来源均校验权限。现有getTaskContext(revision)不能作为历史快照验收依据。
 - 关联：TB-04、TB-10、TB-14、TB-15、TB-21
-- 来源：[12·ARC-07源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)、[18·人和AI共用事实](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
+- 来源：[12·ARC-07源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)、[18·人和AI共用事实](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
 
 ## ARC-08 · 可靠操作、共享部署与切换恢复
 - 现状：已有SQLite事务、命令去重和部分恢复；仍是本机预览，A1不能证明全链路可靠性。
@@ -352,7 +331,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 取舍：先保留一个权威服务和现有存储，不先分布式化。断线只留待提交动作；记录幂等不保证实际操作没有重复。
 - 验证：保存后丢回执、服务中断、旧入口晚到及备份恢复均可对账；catalog、blob和成果引用随状态一起恢复。
 - 关联：TB-12、TB-13、TB-19、TB-24、TB-28
-- 来源：[12·ARC-08源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·ARC-08源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## UI-01 · 跨项目地图与待我关注
 - 问题：哪里卡住了，哪些事需要我判断或帮助？
@@ -361,7 +340,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 改造：保留首页和侧栏基础；将当前项目／Provider配置重心转向共同工作。现有Tasks随工作区，无工作区时会转到会话列表。
 - 依赖：ARC-01、ARC-02、ARC-03、ARC-07
 - 关联：TB-02、TB-04、TB-10、TB-14
-- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## UI-02 · 项目入口与自然登记
 - 问题：这件事属于哪个项目，是先记下来还是现在开始做？
@@ -370,7 +349,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 改造：区分项目登记、正式事项创建、执行工作区创建。现有/new有空工作区分支，非空聊天才需要Provider；它仍不是共享事项创建入口。
 - 依赖：ARC-01、ARC-02、ARC-03、ARC-06
 - 关联：TB-01、TB-02、TB-15、TB-16
-- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## UI-03 · 事项详情与自然接续
 - 问题：为什么做，现在理解到哪一步，接下来谁推进？
@@ -379,7 +358,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 改造：保留现有任务列表与详情，把运行术语收进诊断区，补业务责任与下一步。求助不自动转责，同人继续不强造交接。
 - 依赖：ARC-01、ARC-02、ARC-03、ARC-07
 - 关联：TB-03、TB-06、TB-10、TB-15
-- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)、[18·可点击草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html)、[讨论要点](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)、[18·可点击草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html)、[讨论要点](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
 
 ## UI-04 · 理解变化与人的决定
 - 问题：为什么变了，现在按哪版做，还有什么没有决定？
@@ -388,7 +367,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 改造：复用合同、决定历史与冲突提示；把业务决定与立即启动执行分开。已有明确安排无需再次形式批准。
 - 依赖：ARC-02、ARC-03、ARC-05、ARC-08
 - 关联：TB-06、TB-07、TB-12、TB-27
-- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## UI-05 · 两路执行与接续记录
 - 问题：这次在哪里做，用了什么依据，换方式还能接上吗？
@@ -397,7 +376,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 改造：保留内部执行和时间线，增加外部自主执行记录。平台不显示“已启动桌面AI”来代替安排登记，不给已有桌面会话套上远程停止按钮。
 - 依赖：ARC-01、ARC-04、ARC-05、ARC-08
 - 关联：TB-02、TB-08、TB-09、TB-12、TB-26、TB-28
-- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## UI-06 · 成果、检查与接受
 - 问题：交付了什么，符合当前要求吗，别人能复核吗？
@@ -406,7 +385,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 改造：复用Review、Evidence与历史，补可打开的具体成果及与要求的对应；按任务适用检查，不能用运行完成自动代替接受。
 - 依赖：ARC-02、ARC-03、ARC-05、ARC-07
 - 关联：TB-07、TB-10、TB-11、TB-23
-- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 ## CASE-01 · 用同一件真实问题推演各个视角
 - 说明：以下是合成情境，尚未运行；每一步都可直接回到相关页面或议题讨论。并非所有工作必须走完这些步骤。
@@ -416,7 +395,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 接续：在授权和环境明确后，后续可由Thoth内部执行，也可继续桌面完成。先核实旧运行与副作用，再登记接续，保持同一Task。
 - 反馈：成果按当前要求接受，复看发现的方法问题进入父级候选；下一工作实际采用后回填效果。地图汇总变化，教练不另造任务权威。
 - 关联：TB-06、TB-07、TB-08、TB-09、TB-10、TB-11、TB-17、TB-31、TB-33
-- 来源：[04·贯穿情境与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+- 来源：[04·贯穿情境与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
 ## CASE-02 · 用正在进行的Thoth二开检验协作设计
 - 说明：用户进一步明确：正在进行的Thoth二开本身就是试点工作，不必另找一项人为设计的任务。从当前架构讨论、自然形成的改造、开发审阅及使用反馈中持续检验；已有二开正在推进，teambuddy协作方法和Thoth自管理能力尚未完成验收。当前两个子项目是mid-data-etl（增量导出）和thoth-dev。父登记此前遗漏后者，现已补登记；登记、采用规范、Thoth接入分别记录，不相互冒充。thoth-dev保留原址、原.agent-os过程入口和独立pilot/test-wiki仓，不新建平行工作账。
 - 沟通：直接跟随正在进行的Thoth二开，把当前五项讨论、后续实际实现和使用反馈连成同一个实践案例；从自然形成的一项改造开始观察，不另立试点工程，也不要求为了试验制造任务。人在现有讨论或会议明确目标、责任与验收，AI关联原记录、TB编号、当前提交和下一步；实际开发者与接手人按真实安排登记，不预先指定岗位流水线。主会话负责范围和集成判断，开发会话在自己的工作副本实施，独立审阅验证结果；无人接手时如实留空。
@@ -425,7 +404,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 接续：进入正式使用前，先对本次实际启用的入口验证事项与版本读取、归因、授权、重试去重、冲突提示、重启恢复以及结果与验收区分；增加第二条执行路径时，再检验同一事项的跨入口读取与接续。满足后由项目明确切换authority：记录切换点与对账结果，旧入口只读保留；不同时维护两个可写正式任务源。断线时保留待发送动作，不静默退回Git另写正式决定。未达标则继续用既有入口开发，修正测试环境。
 - 反馈：每个真实小交付后，人或AI按需调用教练视角，复看“哪里要人重复解释、哪里误记或漏记、另一位能否接续、哪些记录没人用”。保留具体案例与反例，项目内先纠正，共性经验再提交父项目方法候选；验证有效后才更新规范Skill。17只关联案例与认识，开发进度仍在子项目唯一入口。试点成功是少重复输入、关键变化能追溯、接手人理解正确，而不是文档变多。
 - 关联：TB-02、TB-03、TB-08、TB-09、TB-15、TB-16、TB-17、TB-19、TB-21、TB-32、TB-33
-- 来源：[当前二开即试点的澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)、[原安排与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#diagrams-and-thoth-pilot)、[架构与适配依据](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+- 来源：[当前二开即试点的澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)、[原安排与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#diagrams-and-thoth-pilot)、[架构与适配依据](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
 
 <!-- architecture:end -->
 
@@ -440,7 +419,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：如何让初始化Skill沿人已选定的目录建仓并自动登记，内外都自然可用？是否调整默认位置尚待后续落地；重试、重名、已有项目认领和登记失败怎样呈现？
 - 验证：一句话新建项目后能从父仓和 Thoth 找到同一项目；失败显示待同步，重试不重复创建。
 - 相关：TB-02、TB-03、TB-16、TB-19
-- 来源：[26·建设](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)、[16·本地交付](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)、[内外建仓的新想法](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)
+- 来源：[26·建设](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)、[16·本地交付](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)、[内外建仓的新想法](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)
 - 落地关联：未转需求
 
 ## TB-02 · 共享项目、事项与执行工作区
@@ -454,7 +433,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：怎样映射稳定项目ID、普通协作事项、正式Task与多个执行环境，保留原内核且不新建第二份任务权威？实现发现已有native Task须先确认执行合同，新登记增量尚未覆盖自然产生的一般讨论或调查；需先用真实使用过程确定关系，不能直接绕过合同门禁或强迫每条协作记录启动执行。
 - 验证：同一事项在两个成员的独立 checkout 接续，目标、决定、历史连续；无需共写一个目录。
 - 相关：TB-01、TB-04、TB-08、TB-09、TB-20
-- 来源：[26·工作区](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[源码观察](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 来源：[26·工作区](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[源码观察](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
 - 落地关联：未转需求
 
 ## TB-03 · 人、AI、运行与工位身份
@@ -468,8 +447,8 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：工程证据NTH-EV-082保留，用户已恢复实施且NTH-EV-083补齐窄屏；真实Gitee应用配置、普通成员查询与继承权限、实际桌面连接兼容；企微跨人发起与会话隔离尚待实测。
 - 验证：小李的 AI 登记会议上小王已接受的安排，保留决定来源，实际调用仍归因小李的受托 AI。
 - 相关：TB-04、TB-06、TB-08、TB-10
-- 来源：[身份方案确认](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#identity-and-access-approved)、[26·身份](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[当前身份边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
-- 落地关联：[19·身份工程停点](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)；D-06；NTH-REQ-036／AC-033／MS-021，TD-060—063；当前状态回原NTH账。
+- 来源：[身份方案确认](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#identity-and-access-approved)、[26·身份](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[当前身份边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 落地关联：[19·身份工程停点](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)；D-06；NTH-REQ-036／AC-033／MS-021，TD-060—063；当前状态回原NTH账。
 
 ## TB-04 · 为未来项目权限留位置
 - 类别：建设议题
@@ -482,7 +461,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：初期谁可读写哪些项目？跨项目视图、搜索和证据链接怎样遵守同一权限？
 - 验证：收紧一个项目权限后，页面、AI 接口及跨项目汇总一致限制访问；本机目录名不能授予权限。
 - 相关：TB-02、TB-03、TB-13、TB-23
-- 来源：[26·权限预留](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[仓库与平台权限的澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)
+- 来源：[26·权限预留](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[仓库与平台权限的澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)
 - 落地关联：未转需求
 
 ## TB-05 · Wiki 文档与多维表格共管
@@ -496,7 +475,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：选哪一种 Wiki/表格能力？页面、表格行与事项怎样对应，人工和 AI 同时修改怎样保留双方内容？
 - 验证：同一需求的文档和表格能找到关联事项；正式状态来自同一来源，页面建议不会直接替换有效要求。
 - 相关：TB-06、TB-07、TB-12、TB-18
-- 来源：[26·共同入口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)、[26·协作关系](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
+- 来源：[26·共同入口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)、[26·协作关系](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
 - 落地关联：未转需求
 
 ## TB-06 · 真实沟通进入共同认识
@@ -510,7 +489,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：哪些入口触发整理？怎样标明提议、已决定和待核实？信息不足或涉及多项目时如何补齐？
 - 验证：会议已约定且对方同意的条件性交接，在条件满足后直接登记；未知承接仍保留未知，不凭 AI 摘要制造批准。
 - 相关：TB-03、TB-05、TB-07、TB-10、TB-17
-- 来源：[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)、[真实沟通澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#principle-and-human-arrangements)
+- 来源：[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)、[真实沟通澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#principle-and-human-arrangements)
 - 落地关联：未转需求
 
 ## TB-07 · 正式要求、决定与变更生效
@@ -524,7 +503,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：通用过程决定怎样接现有合同路径？哪些更新只记进展，哪些需要变更要求；失败时谁处理、如何展示？
 - 验证：R1 改 R2，两端读同一有效版本；正式变更未生效时 R1 仍有效，R2 已生效但执行端未采用时显示接续缺口，不回退有效要求；旧结果不自动完成 R2。
 - 相关：TB-06、TB-08、TB-09、TB-11、TB-12
-- 来源：[26·变更](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[12·阶段A草案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#scope)
+- 来源：[26·变更](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[12·阶段A草案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#scope)
 - 落地关联：未转需求
 
 ## TB-08 · 个人桌面 AI 接入正式工作
@@ -538,7 +517,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：先接哪个客户端，使用什么稳定工具接口？外部执行如何合法创建、关联和报告，断线如何接续？
 - 验证：不开内部 Provider 也能完成一次外部执行回报；无须伪造内部运行 ID、绕过正式接口或直接改数据库。
 - 相关：TB-02、TB-03、TB-07、TB-11、TB-12
-- 来源：[26·两种执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[接口缺口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 来源：[26·两种执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[接口缺口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
 - 落地关联：未转需求
 
 ## TB-09 · 保留 Thoth 内执行并支持接续
@@ -552,7 +531,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：执行环境在哪里，谁授权，如何交付代码和上下文？切换时怎样处理未结束的旧执行及资源占用？
 - 验证：分别全程采用任一路径；再验证一次有依据的接续，事项身份和要求连续，旧执行状态未知不冒称已停止。
 - 相关：TB-02、TB-07、TB-08、TB-12、TB-13
-- 来源：[26·执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[DEC-026](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/00_state/DECISIONS.md#dec-026)
+- 来源：[26·执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[DEC-026](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/00_state/DECISIONS.md#dec-026)
 - 落地关联：未转需求
 
 ## TB-10 · 自然接续、阻塞与求助
@@ -566,7 +545,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：共同推进、临时求助、退回、无人接住和跨项目依赖怎样表达，哪些变化需要通知？ 跨项目约定受影响时，谁有权协调并重新取得相关人的承诺？
 - 验证：一人完成澄清与开发，只请同事判断口径；负责人不被自动转移。真实交接保留成果、未决点和原约定。
 - 相关：TB-03、TB-06、TB-14、TB-18、TB-22
-- 来源：[26·自然接续](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[26·认知流动](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 来源：[26·自然接续](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[26·认知流动](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
 - 落地关联：未转需求
 
 ## TB-11 · 成果、可访问证据与验收
@@ -580,7 +559,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：代码、文档、测试证据怎样可访问并绑定版本？何种事项需要独立检查，验收退回如何接续？ 共用成果被多方采用时，各方接受范围及版本怎样分别留据？
 - 验证：接口已测试但页面未验收时不显示全部完成；若当前范围仅接口则不追加无关门槛。本机路径不能充当共同交付。
 - 相关：TB-07、TB-08、TB-09、TB-16、TB-23
-- 来源：[26·作战地图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#map)、[26·过程管理](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#workspace)
+- 来源：[26·作战地图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#map)、[26·过程管理](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#workspace)
 - 落地关联：未转需求
 
 ## TB-12 · 并发、断线与未知结果恢复
@@ -594,7 +573,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：操作号、冲突、待提交动作和查询回执如何贯通两路？取消请求、停止结果与晚到回报怎样处理？
 - 验证：丢回执后查询并重试得到同一结果；两个客户端基于旧版本改动产生可见冲突；重启后恢复真实中间状态。
 - 相关：TB-07、TB-08、TB-09、TB-19、TB-24
-- 来源：[12·A验收草案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#acceptance)、[26·Git过渡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)
+- 来源：[12·A验收草案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#acceptance)、[26·Git过渡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)
 - 落地关联：未转需求
 
 ## TB-13 · 团队可访问的共享服务
@@ -608,8 +587,8 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：选用哪台主机、如何获取云端仓库记录、由谁维护？真实OAuth最小权限、HTTPS入口、备份恢复与费用上限仍待验证；不先上传真实凭据和私有代码。
 - 验证：两台机器经正式入口看到同一事项，个人掉线不影响其他成员；服务恢复后正式决定仍可查。
 - 相关：TB-02、TB-03、TB-04、TB-09、TB-24
-- 来源：[26·共享协同](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)、[11·代码与运行数据边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/11_Thoth%E6%BA%90%E7%A0%81%E6%A0%B8%E5%AF%B9%E4%B8%8E%E5%8D%8F%E4%BD%9C%E5%AE%9E%E9%AA%8C.md#checkout)
-- 落地关联：[19·免费云与凭据风险评估](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#hosting-risk)；部署尚未转成实施任务
+- 来源：[26·共享协同](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)、[11·代码与运行数据边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/11_Thoth%E6%BA%90%E7%A0%81%E6%A0%B8%E5%AF%B9%E4%B8%8E%E5%8D%8F%E4%BD%9C%E5%AE%9E%E9%AA%8C.md#checkout)
+- 落地关联：[19·免费云与凭据风险评估](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#hosting-risk)；部署尚未转成实施任务
 
 ## TB-14 · 跨项目作战地图与待我关注
 - 类别：建设议题
@@ -622,7 +601,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：建议默认展示阶段成果与需要共同判断、接续、影响交付的协作事项，执行细节下钻；小事项有协作影响也应突出。怎样区分事实、AI摘要、过期数据及跨项目依赖，避免只看完成百分比？这是展示建议，不新增父项目层级。
 - 验证：成员能指出一件卡住的事、原因与可帮助者，并打开原始依据；无须先进入某个 Provider 会话。
 - 相关：TB-02、TB-04、TB-10、TB-15、TB-21
-- 来源：[26·地图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#map)、[真实前端观察](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md)
+- 来源：[26·地图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#map)、[真实前端观察](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md)
 - 落地关联：未转需求
 
 ## TB-15 · 事项详情与自然创建入口
@@ -636,7 +615,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：真实原账→固定快照→草图及正式只读页面已有EV-080／081证据；身份与登记工程见19／20。仍需让普通事项的自然登记、实际写入与同一张地图接通；对象登记和启动执行继续分开。页面不仅有出处，还应说明工程完成与外部待配置的区别；18本轮已展示阶段证据及下一步，正式App如何采用须按真实反馈安排。
 - 验证：不切页即可指出目标、承担者、下一步、卡点及当前用户动作；字段、统计与关系无需先问AI即可查原始依据或计算过程，未知承接不被补成安排，过期或不可访问上下文明确显示；已有安排可直接登记，两路执行仍围绕同一事项。
 - 相关：TB-07、TB-08、TB-09、TB-10、TB-14
-- 来源：[12·薄工作卡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#scope)、[26·诉求澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#clarification)、[18·一页作战图与AI适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
+- 来源：[12·薄工作卡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#scope)、[26·诉求澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#clarification)、[18·一页作战图与AI适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
 - 落地关联：未转需求
 
 ## TB-16 · 父子规范、Skill 与文件治理接上平台
@@ -650,8 +629,8 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：哪些 Skill 改为调用 Thoth，哪些继续维护本地？怎样发布和核验实际采用，保留旧项目入口及必要例外？ 如何将按项目类型选择的检查接到实际入口，保留例外、给出覆盖与版本，并在已有授权内修复确定性偏差？
 - 验证：普通小事项无需逐项填不适用；同事拉仓得到必要代码与文档，临时脚本不会变成几百个无关变更。 已用合成反例核验坏链接、缺失依赖、内容／属性漂移、未知锁、受管缓存和合法legacy入口；真实研究仓检查发现跨仓背景链接，已明确外部取得边界。工具不裁定旧状态的语义真假，较弱模型与真实团队效果待验。
 - 相关：TB-01、TB-07、TB-11、TB-17、TB-19
-- 来源：[26·AI过程管理](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#workspace)、[26·Skill](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#skills)、[16·实施](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)、[主动纠偏与能力边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)
-- 落地关联：父级0.3.0闭环及本机采用见[22号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)；Thoth接入仍见19号D-03／13，未实施
+- 来源：[26·AI过程管理](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#workspace)、[26·Skill](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#skills)、[16·实施](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)、[主动纠偏与能力边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)
+- 落地关联：父级0.3.0闭环及本机采用见[22号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)；Thoth接入仍见19号D-03／13，未实施
 
 ## TB-17 · 教练及管理 AI 从实际流程生长
 - 类别：建设议题
@@ -664,7 +643,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：项目修正、经验候选、发布采用怎样接续？父级巡检、Thoth 管理建议与教练各管什么，如何避免擅自改正式状态？
 - 验证：先修当前工作，再检验可迁移候选及不适用反例；下一实际任务取得适用版本、采用并回填效果或额外负担。无新认识不造文档，AI 建议不自动成为共同规则。
 - 相关：TB-06、TB-14、TB-16、TB-21、TB-25
-- 来源：[26·教练](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#coach)、[26·管理模型](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)
+- 来源：[26·教练](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#coach)、[26·管理模型](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)
 - 落地关联：未转需求
 
 ## TB-18 · 企微、WorkBuddy 与日常工具入口
@@ -678,7 +657,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：先接哪种个人/群入口？哪些通知真正有用，如何避免重复催办，以及从消息回到准确项目和版本？
 - 验证：已有群聊约定能被授权整理并关联事项；敏感内容不扩散，已沟通事实不因缺少系统回执被判未通知。
 - 相关：TB-03、TB-05、TB-06、TB-10、TB-23
-- 来源：[26·协作关系](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)、[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 来源：[26·协作关系](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)、[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
 - 落地关联：未转需求
 
 ## TB-19 · Git 过渡与 Thoth 切换
@@ -692,7 +671,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：迁移哪些历史与在途记录？旧客户端晚到写入如何处理，失败回退如何对账而不丢已生效变化？
 - 验证：保留业务标识切换一件在途工作；旧入口不会继续独立生效，断线保存待提交动作并在恢复后核对。
 - 相关：TB-01、TB-07、TB-12、TB-16
-- 来源：[26·过渡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)、[14·原实施方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/14_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%8D%8F%E4%BD%9C%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88.md)
+- 来源：[26·过渡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)、[14·原实施方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/14_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%8D%8F%E4%BD%9C%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88.md)
 - 落地关联：未转需求
 
 ## TB-20 · Thoth 契合度与上游吸收成本
@@ -706,7 +685,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：哪些扩展可放在稳定边界，哪些必须改核心？什么代价或验证失败会让我们重新考虑底座？
 - 验证：用一件真实事项验证两路接续，再吸收一次实际更新并复验关键场景；合并无冲突不等于行为兼容。
 - 相关：TB-02、TB-08、TB-09、TB-12、TB-21
-- 来源：[26·底座检验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#clarification)、[累计源码与选型讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 来源：[26·底座检验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#clarification)、[累计源码与选型讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
 - 落地关联：未转需求
 
 ## TB-21 · 真实试点与人的负担反馈
@@ -720,7 +699,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：先选哪件真实工作、哪些参与者？如何观察重复说明、提醒登记、误解与返工，又不让测量增加负担？
 - 验证：遇到一次需求变化或认知补充后，后来者能继续；必要判断可见，团队不需要反复提醒“记一下、找那份文档”。
 - 相关：TB-06、TB-10、TB-14、TB-16、TB-20
-- 来源：[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)、[26·认知接续](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#continuity)
+- 来源：[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)、[26·认知接续](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#continuity)
 - 落地关联：未转需求
 
 ## TB-22 · 多事项竞争时怎样作取舍
@@ -734,7 +713,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：两件事都急、同一个人被多处需要时，谁作取舍，Thoth 应显示什么；模型费用与资源上限如何约定？ 同一个人同时收到多个项目AI请求时，怎样显现注意力冲突而不自动替人承诺？
 - 验证：推演两个项目争用同一人的判断或执行资源，相关人能理解取舍原因，系统不替人承诺不存在的容量。
 - 相关：TB-09、TB-10、TB-14
-- 来源：[本轮提出，源于26·自然协作](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 来源：[本轮提出，源于26·自然协作](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
 - 落地关联：未转需求
 
 ## TB-23 · 资料共享范围与保留边界
@@ -748,7 +727,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：不同来源如何定共享范围、脱敏、保留与删除规则？成员退出或权限收紧后，证据链接怎样继续合规可查？ 跨项目展示如何避免泄露受限对象的存在性与数量，仅共享获准披露的影响？
 - 验证：一份含受限内容的纪要只让有权成员取得原文，其他人仍能看到允许共享的工作结论与来源说明。
 - 相关：TB-04、TB-05、TB-06、TB-11、TB-18
-- 来源：[本轮提出，源于26·来源与授权](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)
+- 来源：[本轮提出，源于26·来源与授权](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)
 - 落地关联：未转需求
 
 ## TB-24 · 共享服务由谁维护与恢复
@@ -762,7 +741,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：谁接故障，哪些数据必须备份，如何验证恢复和升级回退？内置模型执行的资源故障如何隔离？
 - 验证：恢复一次备份或回退一次升级后，正式决定、在途事项和证据关联能对账；不能以备份文件存在代替恢复成功。
 - 相关：TB-09、TB-12、TB-13、TB-19、TB-20
-- 来源：[本轮提出，源于26·共享部署](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
+- 来源：[本轮提出，源于26·共享部署](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
 - 落地关联：未转需求
 
 ## TB-25 · 工作结束后怎样归档、重开与修正经验
@@ -776,7 +755,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：是否沿用现有归档约束？改变重开语义时怎样兼容并保留历史；错误经验怎样失效并传到已采用项目？
 - 验证：已验收成果出现新问题时保留旧结论及新事实；失效经验有替代说明，后续 AI 不继续把它当有效规则。
 - 相关：TB-07、TB-11、TB-16、TB-17
-- 来源：[本轮提出，源于26·实践演进](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#evolution)、[16·父仓与工具](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)
+- 来源：[本轮提出，源于26·实践演进](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#evolution)、[16·父仓与工具](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)
 - 落地关联：未转需求
 
 ## TB-26 · 当前不建设桌面会话远程控制
@@ -790,7 +769,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：若未来重新考虑远程控制，另行讨论用户需求、产品能力与授权；本轮不据此建开发任务。
 - 验证：外部接入无需接管现有桌面会话；内部执行不以突破这个边界为前提。
 - 相关：TB-08、TB-09
-- 来源：[26·协作边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
+- 来源：[26·协作边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
 - 落地关联：不转需求，保留边界
 
 ## TB-27 · AI 登记错误以后如何纠正
@@ -804,7 +783,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：谁可更正归因与有效记录，何时撤回、何时形成后继决定；纠正如何传到已经开工的人和 AI？
 - 验证：更正一条已被执行端读取的误登记，原记录与理由可追溯，受影响者知道当前有效依据，未假装已发生的动作被撤销。
 - 相关：TB-03、TB-06、TB-07、TB-12
-- 来源：[本轮补充，源于26·可见可纠正](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 来源：[本轮补充，源于26·可见可纠正](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
 - 落地关联：未转需求
 
 ## TB-28 · 两路执行的真实副作用如何协调
@@ -818,7 +797,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：怎样识别写入冲突、部分成功和重复副作用，谁决定暂停、整合或补偿？何种并行可自然允许？
 - 验证：用合成目标模拟一端已写入但丢回报，另一端接续；先核对实际结果，不盲目重做，必要补偿有明确承担者。
 - 相关：TB-08、TB-09、TB-11、TB-12
-- 来源：[本轮补充，源于26·两种执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)
+- 来源：[本轮补充，源于26·两种执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)
 - 落地关联：未转需求
 
 ## TB-29 · AI 越来越强，人的价值与责任在哪里
@@ -832,7 +811,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：哪些判断需要人参与，哪些可以委托？能力、判断权与责任怎样匹配？当资深者与新同事、人与AI意见不同时，怎样让依据进入共同讨论？
 - 验证：复盘一次AI执行顺利但人的判断改变了结果的真实事项，也找一次人工介入没有增加价值的反例；辨认人贡献了什么、哪里可以更少干预。
 - 相关：TB-03、TB-04、TB-10、TB-11、TB-17、TB-21、TB-22
-- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有认知流动讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有认知流动讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
 - 落地关联：待共创，尚未确定落地安排
 
 ## TB-30 · 个体自主行动，怎样形成可靠的共同承诺
@@ -846,7 +825,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：何时自己决定，何时征求意见，何时重新形成共同约定？同人跨活动、多人并行和临时求助如何接续？怎样避免透明变成监控、协同变成等待？
 - 验证：跟随一项真实工作跨人或跨执行方式推进，记录实际沟通、依赖与等待；比较哪些登记帮助接续，哪些只增加负担，并保留无需交接的完整案例。
 - 相关：TB-01、TB-02、TB-07、TB-08、TB-09、TB-10、TB-12、TB-13、TB-19、TB-26、TB-27、TB-28
-- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有设计之道](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有设计之道](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
 - 落地关联：待共创，尚未确定落地安排
 
 ## TB-31 · 个人的判断与经验，怎样成为组织可以继续使用的智慧
@@ -860,7 +839,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：哪些经验值得共享，谁来判断它适用于下一件事？少数意见和失败怎样留下？AI总结把分歧抹平或读者理解不同，应怎样发现和纠正？
 - 验证：追踪一条从会议产生的认识，经过登记、争议、采用，再到另一项目反馈；同时找一条保存了却没人能用的记录，比较问题出在哪里。
 - 相关：TB-05、TB-06、TB-07、TB-14、TB-15、TB-16、TB-17、TB-18、TB-23、TB-25、TB-27
-- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有认知流动讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有认知流动讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
 - 落地关联：待共创，尚未确定落地安排
 
 ## TB-32 · 怎样判断团队更有价值、成员也在成长
@@ -874,7 +853,7 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：什么变化算改善，谁的体验需要进入评价？速度与质量、个人效率与团队收益冲突时怎样判断？困难问题与失败探索的贡献如何被理解？
 - 验证：选一次真实试点，保留使用前的具体困难、实际结果、参与者反馈与意外成本；寻找与预期相反的证据，再决定继续、调整或停止哪部分建设。
 - 相关：TB-11、TB-14、TB-16、TB-17、TB-20、TB-21、TB-22、TB-25
-- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有人的体验讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有人的体验讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
 - 落地关联：待共创，尚未确定落地安排
 
 ## TB-33 · 管理方法怎样从实践生长，并持续接受修正
@@ -888,8 +867,8 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：怎样分清偶然成功、特定场景经验和可迁移方法？谁能提出修订，怎样处理反例、旧版本和项目例外？如何避免规范越来越多却不再服务真实工作？
 - 验证：取一条已采用的规则，记录一次支持案例与一次失效或冗余案例，修订后在下一项工作检验；允许结论是保留、限定、简化或撤销。
 - 相关：TB-04、TB-12、TB-13、TB-16、TB-17、TB-19、TB-20、TB-21、TB-23、TB-24、TB-25
-- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有演进讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#evolution)、[规范漂移问题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)
-- 落地关联：本次教练建议已转为父级闭环并接受反例修订，见[22号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)；跨项目有效性待实践
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有演进讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#evolution)、[规范漂移问题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)
+- 落地关联：本次教练建议已转为父级闭环并接受反例修订，见[22号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)；跨项目有效性待实践
 
 ## TB-34 · 项目集、共同目标与跨项目承诺
 - 类别：建设议题
@@ -902,5 +881,5 @@ Git过渡核对的是事项ID、有效要求的来源版本／commit，没有假
 - 待定：共同成果由谁验收，跨项目冲突谁协调？依赖变化怎样通知并重作约定？人同时被多个AI请求时怎样取舍？受限信息怎样只共享允许披露的影响？
 - 验证：合成推演全绿却未集成、上游接口变更、同人多任务冲突、混合版本汇总、共同故障、多方共享成果；再选一条真实跨仓依赖验证，未做规模负载测试。
 - 相关：TB-02、TB-07、TB-10、TB-11、TB-12、TB-14、TB-22、TB-23、TB-30、TB-31、TB-32
-- 来源：[26·规模推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#scale)、[推演与蓝图维护来由](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/6173f48db7cec1f3ea480e43bea67a8941446406/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#portfolio-stress-and-blueprint)
+- 来源：[26·规模推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#scale)、[推演与蓝图维护来由](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#portfolio-stress-and-blueprint)
 - 落地关联：概念推演，未转开发；五项焦点不变，19号首轮不自动扩围
