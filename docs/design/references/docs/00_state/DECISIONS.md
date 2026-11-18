@@ -1,8 +1,81 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71afe19f9cb6bdf0d846527dcae3a3ac47effa95/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/55d0354f406ada35b11348c50944d0d96b054892/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-036"></a>
+
+## DEC-036
+
+```json
+{
+  "id": "DEC-036",
+  "subject": "teambuddy/integration-responsibility-and-method-delivery",
+  "question": "谁承担整合责任，子项目经验怎样进入共同方法并让人和AI获知？",
+  "context": "用户要求父仓方法更新进入Thoth并保留理由，纠正设计讨论应留子项目，赞同按协作情况灵活指定整合负责人，并要求更新26／17。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "按事项和阶段指定人的整合责任，由其AI调用现有技能；子项目保留讨论，父仓维护共同方法，Thoth引用更新与影响。",
+      "assessment": "符合用户明确的灵活协作与责任到人要求，保留各内容唯一维护源。"
+    },
+    {
+      "id": "O2",
+      "description": "把整合固定给某个人或独立AI，并把子项目日常设计讨论一并当成父仓方法更新。",
+      "assessment": "不符合本轮澄清，会混淆责任和方法的生效边界，不采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用O1的责任与维护分工。当前整合者可随事项／阶段安排，不由AI猜定；职责与权限分开。Thoth应让人和AI获知父仓共同规范／Skill的有效更新及理由，原讨论和证据留子项目。26／17的研究源与父仓阅读副本保持单向维护。",
+  "decided_by": "用户（明确提出方法更新诉求、纠正维护位置并赞同灵活指定整合责任）",
+  "decided_at": "2026-11-18T21:59:12Z",
+  "rationale": "让责任清楚而人员安排灵活，让经验能进入下一次工作，同时避免搬运日常讨论、重复维护或误把通知当采用。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "现有work-deliver及发布／采用记录可作为起点，跨分支进展汇集与方法更新送达仍须设计和真实验证。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17与既有议题反映本轮边界，父仓阅读副本保持来源一致。",
+      "check_when": "本轮文档交付及同步检查"
+    },
+    {
+      "id": "E2",
+      "expected": "后续使用可查本次整合责任与范围，并能区分共同方法发布、获知和实际采用。",
+      "check_when": "相应功能与真实使用分别验收"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-026",
+    "DEC-030",
+    "DEC-034",
+    "DEC-035"
+  ],
+  "record_note": "确认目标和责任分工，不冻结新接口／Task模型或通知策略，不授权云部署、强制升级、项目权威迁移或本轮立即发布Skill新版本。下一开发范围由19号建议供讨论。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#roles-and-method-delivery",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#integration-responsibility",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#method-updates"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "将本轮分工和诉求写回26／17，核对开发范围；跨仓同步结果由父仓CURRENT与SOURCE登记。",
+      "status": "completed",
+      "updated_at": "2026-11-18T21:59:12Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#roles-and-method-updates"
+      ]
+    }
+  ],
+  "feedback": []
+}
+```
 
 <a id="dec-035"></a>
 

@@ -1,20 +1,22 @@
 # CURRENT
 
 project_id: team-governance
-status: blueprint_review_complete
-baseline_commit: 467ab23641e2a6173ff8f4a9d222b5d0b82d4951
-active_task: 同步身份状态核对、26／17蓝图复盘与多人分支进展推演。
-last_completed: Thoth文档a276f0bc9ad1c1a3f8b300326501bbd5023fbc59及研究71afe19f9cb6bdf0d846527dcae3a3ac47effa95已推送核验；SOURCE及11份阅读依赖已同步校验。
-next_action: 讨论普通协作事项与可执行Task关系，沿一件真实工作核对各分支记录怎样汇成共享进展，再选择工程切片。
-blocked_by: 真实Gitee与桌面客户端仍待配置联调；普通事项登记、多执行回报与原生地图的完整使用链尚未验证。
+status: scope_review_complete
+baseline_commit: 28ea15af38f04e0f7be928f95c4e2a61b75fdb5f
+active_task: 同步灵活整合责任、父仓方法更新送达及Thoth完整改造范围核对。
+last_completed: 研究55d0354f406ada35b11348c50944d0d96b054892已推送核验；SOURCE及11份阅读依赖已同步，源文件和输出逐一校验。源仓仍为a276f0bc9ad1c1a3f8b300326501bbd5023fbc59，没有新产品实现。
+next_action: 建议先围绕当前真实工作明确普通协作事项与多个执行回报的验收情境，再形成契约、独立审计并分派前后端；字段及存储选择由工程负责。
+blocked_by: 下一工程方案无新的未决业务阻断；真实多人试用需实际参与安排，真实OAuth与连接器需管理员配置，共享上线前需确定部署和访问范围。
 
-## 本轮：核对真实状态，回到共同蓝图
+## 本轮：责任明确而安排灵活，区分已验基础与完整能力
 
-身份实现和工程检查已有证据，原MS-021仍为doing、TD-063仍待真实外部条件；安排增量MS-022已验范围不变。18保留全部14条ID和状态，修正来源中过时说明，并直接展示阶段证据与下一步。源仓validate:repo、两生成器检查、10项构建器测试及主会话Node VM核验通过；独立只读复核无阻断，未新做浏览器目视或真实账号联调。
+整合由协作中按事项或阶段指定的具体人负责，其AI调用现有work-deliver等技能；职责不自动授予写权限或验收权。具体项目讨论和证据留子项目，共同规范／Skill由父仓维护。26／17仍在TASE-006维护，父仓是阅读副本；同步不等于发布方法。Thoth应让人和AI知道共同方法改了什么、为什么及影响，触发与采用反馈仍待开发。
 
-26／17记录：有出处不保证仍有效；工程基础通过不证明人已省心；真实Git读链与native写链尚未围绕同一工作贯通。普通协作与可执行Task的关系先讨论，不以影子Task或删除门禁隐藏缺口。用户追问的多人分支已在17展开：现场记录在分支，执行AI发布可复核回报，整合AI更新共享原事项，代码合并与进展整合分开；自动采集、完整多人进展接口仍待开发。
+19新增范围核对，17开发视图直接读取该摘要：单项目读链、身份工程及已有原生Task的安排记录有验证证据；普通事项与多执行回报、完整交接／变更／验收、两路执行、共享运行、方法和信息入口尚待贯通。没有把D编号完成数当完成率；没有变更18或原NTH事项状态。
 
-见[17号多人分支推演](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#branch-progress-flow)与[蓝图复盘](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#blueprint-reflection)。建议未变成新批准的业务语义。PROJECTS只更新thoth-dev固定read_ref；legacy、原入口及方法0.3.0不变。README移除重复且过时的实施状态，实时进展仍回CURRENT和子仓。
+本轮独立只读复核无范围阻断；17生成一致性、链接、唯一标识与锚点呈现检查通过。父仓11份副本与SOURCE哈希一致；未重跑产品测试、真实OAuth、厂商连接器或云部署。本轮不修改PROJECTS、规范／Skill或方法0.3.0，不切换项目权威。
+
+见[17号责任与方法分工](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#roles-and-method-updates)、[19号剩余范围和下一步](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#completion-review)。跨仓同步的实际结果以本入口和SOURCE为依据，不另造子项目执行账。
 
 以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
