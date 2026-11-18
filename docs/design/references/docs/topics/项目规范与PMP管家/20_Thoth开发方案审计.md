@@ -1,8 +1,38 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/3d3fd8fa083a4a0397aded9e54336ecda6fd0ad1/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/484b5371fac0afcbdd891ba3737ebffd70120ec2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
 
 # Thoth 开发方案审计
 
-审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/3d3fd8fa083a4a0397aded9e54336ecda6fd0ad1/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
+<a id="formal-read-chain"></a>
+
+## 最新实施审计：正式读取接口与真实App
+
+本轮继续既有实施授权，基线为Thoth `f616d505816a3780daa7e45fa584686cafdf060e`、研究仓 `3d3fd8fa083a4a0397aded9e54336ecda6fd0ad1`、父仓 `ad88d8f9aef5984bc9271d3f90c297bdeb0504ce`。主会话负责原记录、集成与验收；接口、App在两个独立clone实施，第三个Agent只读审查。以下结论属于本轮，后文保留前轮方案和切片审计。
+
+**结论：NTH-TD-057／058／059及NTH-MS-020的单项目本机只读范围已通过工程验收。** 依据原仓NTH-EV-081，不能推广为共享系统、真人身份或写链已完成。
+
+| 检查点 | 实际证据与边界 |
+|---|---|
+| 正式链路 | 三类语义Client/RPC：Workspace项目发现、快照、选点上下文；宿主绑定限制仓库、版本和文件范围，读前及回包前重核。实际Client/WebSocket及构建后的App调用通过 |
+| 旧值与权限 | V1在V2和重启后仍可核验；过期、损坏、未知、缩范围、撤销或Workspace归档明确拒绝；当前刷新可从获准原文重建派生缓存，不静默替换旧选择 |
+| 页面实物 | 实际源提交经独立副本进入真实daemon和Web；字段及提交出处、统计范围／总数／成员、同快照上下文预览通过；Tasks和Schedules可进入；真实撤销绑定后全部旧信息清除 |
+| 回归 | API实施端Foundation665项、相关模块累计30项；App端39项地图/i18n、9项Tasks及14项store/composer，类型检查与Web构建通过；主仓完成daemon/Web构建及实际浏览器验收，角色标签修复另有7项组件回归 |
+| 无业务副作用 | 浏览器确实发出3类读取RPC，未发出任务／决定／审批／建Agent／发送消息命令；Task列表不变，原仓HEAD／状态不变，隔离来源HEAD／状态／index字节不变；不使用真实Provider |
+| 视觉与证据 | 主会话目视1440和700宽度：关系图、密集卡片与出处可读，窄屏横向滚动；长英文挤压角色标签已修复。Verification行有出处，但完整验收报告正文仍未接入 |
+
+独立审查修复了旧null被误说成未记载、未分派与coverage原因不一致、坏缓存阻止显式刷新、撤权后仍留下旧值等问题。验收脚本也修正了启动失败清理真实dist的风险、Windows loader文件URL、错误的写命令名字和只看统计弹层不查组成的不足；安全问题在实际启动前已修复。
+
+首次共享checkout验收发现index仅mtime缓存变化，blob／mode／暂存内容未变；无法确定刷新进程，正常Workspace getter及新增reader均有只读边界。最终验收使用真实提交的临时独立clone，保留字节级断言，并继续核对原仓未变，没有删除断言或以合成数据冒充真实项目。构建、浏览器及临时daemon都在本轮独占环境执行，未接管用户运行实例。
+
+整合端补充：Foundation结构／格式／lint／构建／类型及highlight66通过后，protocol曾因依赖文件EBUSY出现worker错误，该次未作为通过；确认可读后限制2个worker重跑432项，随后relay37、client130通过，必要阶段合计665项完成。没有改业务行为或删断言。源码及原记录已保存为72775068de17c65733d9101c0070b560a8f1e5c7并核对Gitee main。
+
+未覆盖：共享成员身份与权限、Gitee接入、AI委托、正式写链、完整验收报告取文、真实模型回答、双路执行、云端部署、容量上限压测、打包桌面和原生移动端。用户提出Gitee账号统一人的身份，已记录为D-06候选；本轮不把clientId、责任角色、Git作者姓名当认证证明。方法包不升级。
+
+---
+
+## 历史：最初方案审查
+
+
+审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/484b5371fac0afcbdd891ba3737ebffd70120ec2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
 
 ## 审查分工与依据
 
