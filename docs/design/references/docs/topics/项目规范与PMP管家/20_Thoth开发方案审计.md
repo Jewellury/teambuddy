@@ -1,8 +1,8 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/19280141029157a3d833872fcf93eb29f0e46cda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/3d3fd8fa083a4a0397aded9e54336ecda6fd0ad1/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
 
 # Thoth 开发方案审计
 
-审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/19280141029157a3d833872fcf93eb29f0e46cda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
+审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/3d3fd8fa083a4a0397aded9e54336ecda6fd0ad1/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
 
 ## 审查分工与依据
 
@@ -78,3 +78,18 @@ Thoth依据固定于`100593a7563c78c05d1d96c2f15eeba589effa84`，工作区和暂
 基线曾有已有RPC计数146与实际148不符，修复测试后保留唯一性与schema断言；根格式工具顺带规范了7个既有文件，主会话核对仅排版差异。整合时4个本轮文件格式检查失败，修正后重跑Foundation通过。来源范围、失败修复与实际命令保存在源码仓NTH-EV-080／lessons-learned，不以旧EV078／079的运行记录代替本轮证据。
 
 改动影响链是配置选项→protocol契约→core投影→daemon Git读取→导出JSON→研究草图；没有改旧RPC注册、Task状态机、数据库、Provider或正式App。下一阶段才扩展registry／client／daemon session及App，因此这些集成能力、历史所见缓存和撤权不能计作已通过。未启动用户daemon、未使用真实Provider或凭据、未云部署；研究仓和父仓采用包保持0.3.0，没有因本次改造再发布一套方法。
+
+
+<a id="record-maintenance-followup"></a>
+
+## 实践经验的接续核对
+
+用户认可草图形式，并明确认可“AI维护少量关键记录，程序稳定传递信息”的判断，要求写入26／18及开发文档。26保存原则，18解释真实来源与能力边界，19将七项经验映射原D及NTH任务，源码仓lessons-learned保留英文开发入口。这里记录的是理念与后续要求；没有把形式认可当成正式接口、业务验收或全员采用通过。
+
+复查代码确认：v1仍将Not assigned、未知及缺字段等归为null，当前unknowns也可能统一写not recorded。先前修正的是页面不武断解释空值，尚未完成结构化原因细分；该要求进入057—059。状态读取不核验所有外部证据，成员身份也未建立；证据导航、正式验收及身份分别保留原实施边界。
+
+又发现两处重复接续：todo尾部仍指056，project-index的旧Top Next Action段仍指055，Current Truth已指057。本轮把重复值改为指向唯一Current Truth，Wiki事项及原认证条件保留。没有为此新增工具或自动纠偏能力。后续验收应同时看原记录与生成视图，不能只证明页面选中的字段正确。
+
+本轮只改文档、草图说明和生成数据版本；验证范围为差异、链接、生成一致性及记录接续，不重复计入上一轮17／664项代码测试。方法包仍为0.3.0，父仓按原单向同步规则更新。
+
+独立只读复核未发现事实或接续阻断，057 Follow-up的一处重复措辞已删除。Thoth本轮5份开发文档通过仓库规则和格式检查；26／18的原则原文及唯一HTML锚点、决定卡JSON及编号也已核对。此前功能测试结果没有被当成本轮重新执行的证明。

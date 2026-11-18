@@ -1,8 +1,69 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/19280141029157a3d833872fcf93eb29f0e46cda/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/3d3fd8fa083a4a0397aded9e54336ecda6fd0ad1/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-034"></a>
+
+## DEC-034
+
+```json
+{
+  "id": "DEC-034",
+  "subject": "teambuddy/record-maintenance-responsibility",
+  "question": "怎样落实人、AI与程序在过程管理中的分工？",
+  "context": "用户认可真实草图形式并明确认可此前分工判断，要求写入26／18及开发经验。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "把少量关键记录维护好，是AI必须承担的工作；程序负责让这些记录稳定地流动到各处。人继续自然地讨论、安排、判断，AI承接记录和更新，系统把来源、变化与缺口呈现出来。",
+      "assessment": "用户确认，沿既有记录与授权边界落实。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "把少量关键记录维护好，是AI必须承担的工作；程序负责让这些记录稳定地流动到各处。人继续自然地讨论、安排、判断，AI承接记录和更新，系统把来源、变化与缺口呈现出来。",
+  "decided_by": "用户（明确认可并要求记录）",
+  "decided_at": "2026-11-18T05:52:44.663531Z",
+  "rationale": "把记录维护与机械传递由AI和程序承接，让人保留真实沟通、判断与责任。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "当前自动化起于已提交选定记录，会议提炼、写回、身份与正式读链并未全链验证。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／18保存原则，开发文档把实践经验接到原事项，已修复与待实现分开。",
+      "check_when": "本轮文档交付"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-025",
+    "DEC-029",
+    "DEC-033"
+  ],
+  "record_note": "保留一父平级子项目、原状态权威及验收门禁；不把本次理念认可当成功能或团队采用验收。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#record-maintenance-principle",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#record-maintenance"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "更新总纲、草图说明和既有开发记录，移除重复实时接续值并同步父仓。",
+      "status": "completed",
+      "updated_at": "2026-11-18T05:52:44.663531Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#record-maintenance-lessons"
+      ]
+    }
+  ],
+  "feedback": []
+}
+```
 
 <a id="dec-033"></a>
 
