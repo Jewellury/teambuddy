@@ -1,22 +1,20 @@
 # CURRENT
 
 project_id: team-governance
-status: implementation_checkpoint
-baseline_commit: 6d383491f18c91b388818f5e1cd02e5beb43d61f
-active_task: 同步Thoth安排记录工程成果与阶段复盘；用户已授权继续，最终独立实现审计待资源。
-last_completed: Thoth 15d52e8f74b5682ddf6e47bdef02863f8ab06295和研究d6d3e19b9528e6e040c37cf870ae195e71d415b4已正常推送；26阅读副本与依赖已同步固定版本。
-next_action: 审阅资源恢复后完成原TD-066独立实现审计，再沿26／17确认的蓝图推进；父仓不复制子项目业务状态。
-blocked_by: 最终实现独立审阅受工作区额度限制；真实Gitee／厂商连接器／部署和实际项目迁移尚待配置及后续确认，不阻断本轮已完成的工程与文档同步。
+status: audit_complete
+baseline_commit: 5d2820192b9f79fc2f5553630d288f8ef4d5d27e
+active_task: 同步Thoth独立审计、修复复验与真实草图；沿原蓝图接续。
+last_completed: Thoth 6f8256ff827cfc801a0465a802ad7278b8748af9和研究a142897447ffd8ca53ff38471e2353a4cbd0b112已正常推送核验；原TD-064—066及MS-022的recorded-only工程增量验证通过。
+next_action: 回26／17与19核对下一D-07切片；父仓只保存登记和共享阅读入口，不复制子仓业务状态。
+blocked_by: 本轮审计无未关闭的范围内问题；真实Gitee／厂商连接器、完整接续、native完整地图、实际项目迁移和共享部署仍为独立工作。
 
-## 本轮：首条安排记录工程与阶段复盘
+## 本轮：独立审计与经验进入后续实施
 
-用户认可复盘后恢复实施，并要求阶段成果后先总结经验，再带着结论继续。当前核心目标和蓝图稳定，没有需要用户重新拍板的工程歧义。人负责判断与安排、AI维护少量关键记录、程序可靠传播有依据的信息；这个分工已经同时落实到26／17与开发案例。
+NTH-EV-085关闭五项增量发现：授权生效点、native读取的绑定连续性、实际权限展示、旧权限消费者撞号、中文与传输预算。沿调用链发现的旧CLI误报也已修复。独立审阅者交叉复核，主会话核对16个整合文件；整合Foundation669项、安排29项、身份33项，App129项与CLI8项及相关构建通过。Windows清理失败和本轮浏览器补查未启动均明确保留，未冒称全通过。
 
-原NTH-EV-084记录首条安排登记、上下文和持久回执，以及App显式授权的工程证据。TD-064／065实现完成，TD-066保留最终独立实现审计缺口，MS-022尚未验证通过。主会话在两名实施Agent额度中断后核对隔离产物并接管；协议预审独立完成，最终实现审计没有被测试替代。真实账号、完整接手／合同生效、native完整地图与云端运行仍未验。
+18从子仓固定提交生成，原完成项全部保留。26的目标和“人判断、AI维护关键记录、程序可靠传播”的分工保持稳定；17／19／20更新审计与下一步范围，经验写回Thoth原lessons-learned及开发手册。没有发布新方法包，也没有把真实项目迁移到Thoth。
 
-18保留三个阶段、十一项真实工作，从子仓固定提交生成；已完成项不清空。26／17是持续蓝图，19／20保存范围、经验和检查点。SOURCE保存研究提交与哈希，PROJECTS只更新Thoth的read_ref；legacy权威、原.agent-os入口与方法包0.3.0保持，不把授权登记接口的实现当作真实项目已迁移。
-
-阶段经验：未知写入结果先按原commandId查回执；页面展示实际允许动作；真实Web补足组件测试；本轮成功回执不能沿用上轮passed。详见[19号复盘](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#coach-continuation)和[20号当前检查点](../docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-engineering-checkpoint)。
+SOURCE记录研究提交与阅读依赖哈希；PROJECTS只更新thoth-dev的固定read_ref。legacy权威、原.agent-os入口和方法0.3.0不变。详见[20号当前审计](../docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-independent-audit)与[19号阶段复盘](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#coach-continuation)。工程验证不等于真实账号接入或团队实际采用。
 
 以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
