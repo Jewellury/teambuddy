@@ -435,7 +435,7 @@
   <h2 class="section-title" id="identity-access">人的身份统一，工具受托，项目权限只维护一处</h2>
   <div class="decision"><span class="tag">用户确认 · 持续实施</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
   <p>基础项目权限在Gitee维护，Thoth服务端核验并派生；读取仓库、修改代码不自动取得需求批准或验收权。父仓目录可读不授予子仓权限，只读成员的新项目登记经申请和授权集成，不把待登记写成完成。实际执行者、代办归属人、决定来源与下一接手人分别记录。</p>
-  <div class="note">身份与鉴权读链已完成本机工程验证，原完成读链保留；用户认可复盘后已恢复实施；首条安排登记、可查回执和App显式授权通过本机工程验证，最终独立实现审计仍待完成。记录不等于接手或合同生效，真实Git项目尚未迁移。真实Gitee配置／继承权限／撤权、桌面连接器均须实测。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation">身份切片方案</a>、<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。</div>
+  <div class="note">身份工程验证、真实账号接入与团队采用分别验收；安排记录成功不等于接手或合同生效。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。当前工程证据与外部前置条件见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-checkpoint">19号当前推进</a>，独立审计见<a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-independent-audit">20号</a>；身份原则见<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。本页不另维护实时工程状态。</div>
   <p>工具的只读授权不代表上游Gitee令牌也只读；云端共享前须核验真实授权范围、凭据保存与恢复边界。当前未部署、未选云厂商，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#hosting-risk">免费云与凭据风险评估</a>。</p>
   <h2 class="section-title">吸收项目管理中真正帮助工作的部分</h2>
   <div class="questions">
@@ -490,7 +490,7 @@
 
 <div class="page page-break" id="rollout">
   <h1>落地视角 · Git 过渡，独立子仓纳管</h1>
-  <div class="subtitle"><span class="tag">用户确认</span>Thoth 上线前用 Git；本地父仓已建，远端推送曾返回 403，尚未共享</div>
+  <div class="subtitle"><span class="tag">用户确认</span>Thoth 上线前用 Git；父仓已建立远端，成员实际访问与采用分别验证</div>
   <div class="lead"><b>尚未上线 Thoth 的项目，以约定 Git 记录作为正式任务、决定与验收依据。</b>这是一种明确的过渡工作方式。每类事实只有一个可定位的入口，CURRENT 与父级总览引用它；不要求填写不存在的 Thoth Task ID。</div>
   <table class="compare">
     <thead><tr><th>所处阶段</th><th>正式依据与写回</th><th>不能混淆的事实</th></tr></thead>
@@ -665,6 +665,7 @@
   <h1>蓝图视角 · 心中有共同设计，实践中持续校准</h1>
   <div class="subtitle">用户明确：26号是总纲，17号是作战图；后续建设随时回看有无冲突、有无补充</div>
   <div class="lead"><b>稳定的是共同目标、设计原则与已确认边界；具体方案可以有依据地改变。</b>每次建设应知道自己服务哪项诉求，哪些部分沿用，哪些新事实需要补充或修正。</div>
+  <div class="note" id="practice-reflection"><b>本轮实践复盘：</b>有出处不等于仍有效，AI更新原记录时还要核对受影响的下一步与证据；工程通过不等于真实协作已顺畅。现有Git读链与native登记写链尚未围绕同一件真实工作贯通，普通协作事项与可执行Task的关系须先讲清。下一步建议用一件真实工作检验人是否少重复解释、少提醒登记、后来者能否接上；不把这个建议当成新架构决定。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#blueprint-reflection">17号复盘与缺口</a>。</div>
   <div class="loop"><div class="node"><b>26 · 总纲</b>为什么做<br>原则与边界</div><div class="arrow">→</div><div class="node"><b>17 · 作战图</b>架构、重点、议题<br>明确与待定</div><div class="arrow">→</div><div class="node"><b>开发与验证</b>19号候选映射<br>子仓正式工作</div><div class="arrow">→</div><div class="node"><b>反馈与修订</b>实际证据与反例<br>回到26／17</div></div>
   <h2 class="section-title">AI随工作完成三次核对</h2>
   <table class="compare"><thead><tr><th>时机</th><th>自然完成的动作</th><th>避免增加负担</th></tr></thead><tbody>
@@ -689,4 +690,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ a142897447ffd8ca53ff38471e2353a4cbd0b112; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 6173f48db7cec1f3ea480e43bea67a8941446406; edit the source, then run sync_design.py. -->

@@ -1,20 +1,20 @@
 # CURRENT
 
 project_id: team-governance
-status: audit_complete
-baseline_commit: 5d2820192b9f79fc2f5553630d288f8ef4d5d27e
-active_task: 同步Thoth独立审计、修复复验与真实草图；沿原蓝图接续。
-last_completed: Thoth 6f8256ff827cfc801a0465a802ad7278b8748af9和研究a142897447ffd8ca53ff38471e2353a4cbd0b112已正常推送核验；原TD-064—066及MS-022的recorded-only工程增量验证通过。
-next_action: 回26／17与19核对下一D-07切片；父仓只保存登记和共享阅读入口，不复制子仓业务状态。
-blocked_by: 本轮审计无未关闭的范围内问题；真实Gitee／厂商连接器、完整接续、native完整地图、实际项目迁移和共享部署仍为独立工作。
+status: blueprint_review_complete
+baseline_commit: f8bdb03e1f8c1614af6209a5240fb464c22faa0b
+active_task: 同步身份状态核对、26／17蓝图复盘与多人分支进展推演。
+last_completed: Thoth文档a276f0bc9ad1c1a3f8b300326501bbd5023fbc59及研究6173f48db7cec1f3ea480e43bea67a8941446406已推送核验；SOURCE及11份阅读依赖已同步校验。
+next_action: 讨论普通协作事项与可执行Task关系，沿一件真实工作核对各分支记录怎样汇成共享进展，再选择工程切片。
+blocked_by: 真实Gitee与桌面客户端仍待配置联调；普通事项登记、多执行回报与原生地图的完整使用链尚未验证。
 
-## 本轮：独立审计与经验进入后续实施
+## 本轮：核对真实状态，回到共同蓝图
 
-NTH-EV-085关闭五项增量发现：授权生效点、native读取的绑定连续性、实际权限展示、旧权限消费者撞号、中文与传输预算。沿调用链发现的旧CLI误报也已修复。独立审阅者交叉复核，主会话核对16个整合文件；整合Foundation669项、安排29项、身份33项，App129项与CLI8项及相关构建通过。Windows清理失败和本轮浏览器补查未启动均明确保留，未冒称全通过。
+身份实现和工程检查已有证据，原MS-021仍为doing、TD-063仍待真实外部条件；安排增量MS-022已验范围不变。18保留全部14条ID和状态，修正来源中过时说明，并直接展示阶段证据与下一步。源仓validate:repo、两生成器检查、10项构建器测试及主会话Node VM核验通过；独立只读复核无阻断，未新做浏览器目视或真实账号联调。
 
-18从子仓固定提交生成，原完成项全部保留。26的目标和“人判断、AI维护关键记录、程序可靠传播”的分工保持稳定；17／19／20更新审计与下一步范围，经验写回Thoth原lessons-learned及开发手册。没有发布新方法包，也没有把真实项目迁移到Thoth。
+26／17记录：有出处不保证仍有效；工程基础通过不证明人已省心；真实Git读链与native写链尚未围绕同一工作贯通。普通协作与可执行Task的关系先讨论，不以影子Task或删除门禁隐藏缺口。用户追问的多人分支已在17展开：现场记录在分支，执行AI发布可复核回报，整合AI更新共享原事项，代码合并与进展整合分开；自动采集、完整多人进展接口仍待开发。
 
-SOURCE记录研究提交与阅读依赖哈希；PROJECTS只更新thoth-dev的固定read_ref。legacy权威、原.agent-os入口和方法0.3.0不变。详见[20号当前审计](../docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-independent-audit)与[19号阶段复盘](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#coach-continuation)。工程验证不等于真实账号接入或团队实际采用。
+见[17号多人分支推演](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#branch-progress-flow)与[蓝图复盘](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#blueprint-reflection)。建议未变成新批准的业务语义。PROJECTS只更新thoth-dev固定read_ref；legacy、原入口及方法0.3.0不变。README移除重复且过时的实施状态，实时进展仍回CURRENT和子仓。
 
 以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
