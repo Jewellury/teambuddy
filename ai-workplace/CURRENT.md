@@ -1,12 +1,24 @@
 # CURRENT
 
 project_id: team-governance
-status: paused_for_user_review
-baseline_commit: 4cc9f753f841098a7a371575443f4198492835b1
-active_task: 身份工程阶段收口；用户要求先讨论再继续实施。
-last_completed: Thoth身份、仓库核权和只读工具连接工程已保存至b66d78205929c99d2cab86247deda8297e24e5b9；研究bbbdbfc592d3930015e4f0609baa4f0c0b17e123更新26／17／18／19／20，均已正常推送。
-next_action: 等待用户明确恢复；最终窄屏完整截图、真实Gitee与厂商客户端联调另验，不启动后续功能或部署。
-blocked_by: 当前为用户主动暂停；真实OAuth应用、部署地址和服务商尚未确定，正式业务写链及团队上线未验收。
+status: implementation_checkpoint
+baseline_commit: 6d383491f18c91b388818f5e1cd02e5beb43d61f
+active_task: 同步Thoth安排记录工程成果与阶段复盘；用户已授权继续，最终独立实现审计待资源。
+last_completed: Thoth 15d52e8f74b5682ddf6e47bdef02863f8ab06295和研究d6d3e19b9528e6e040c37cf870ae195e71d415b4已正常推送；26阅读副本与依赖已同步固定版本。
+next_action: 审阅资源恢复后完成原TD-066独立实现审计，再沿26／17确认的蓝图推进；父仓不复制子项目业务状态。
+blocked_by: 最终实现独立审阅受工作区额度限制；真实Gitee／厂商连接器／部署和实际项目迁移尚待配置及后续确认，不阻断本轮已完成的工程与文档同步。
+
+## 本轮：首条安排记录工程与阶段复盘
+
+用户认可复盘后恢复实施，并要求阶段成果后先总结经验，再带着结论继续。当前核心目标和蓝图稳定，没有需要用户重新拍板的工程歧义。人负责判断与安排、AI维护少量关键记录、程序可靠传播有依据的信息；这个分工已经同时落实到26／17与开发案例。
+
+原NTH-EV-084记录首条安排登记、上下文和持久回执，以及App显式授权的工程证据。TD-064／065实现完成，TD-066保留最终独立实现审计缺口，MS-022尚未验证通过。主会话在两名实施Agent额度中断后核对隔离产物并接管；协议预审独立完成，最终实现审计没有被测试替代。真实账号、完整接手／合同生效、native完整地图与云端运行仍未验。
+
+18保留三个阶段、十一项真实工作，从子仓固定提交生成；已完成项不清空。26／17是持续蓝图，19／20保存范围、经验和检查点。SOURCE保存研究提交与哈希，PROJECTS只更新Thoth的read_ref；legacy权威、原.agent-os入口与方法包0.3.0保持，不把授权登记接口的实现当作真实项目已迁移。
+
+阶段经验：未知写入结果先按原commandId查回执；页面展示实际允许动作；真实Web补足组件测试；本轮成功回执不能沿用上轮passed。详见[19号复盘](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#coach-continuation)和[20号当前检查点](../docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-engineering-checkpoint)。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 本轮：身份工程检查点与暂停
 

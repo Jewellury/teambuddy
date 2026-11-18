@@ -433,9 +433,9 @@
   </table>
   <div class="scenario"><b>会议约定示例（合成）：</b>会上已约定“接口完成后由小王联调”，小王已同意。接口完成后，小张让 AI 登记，AI 关联原约定和成果，说明条件已满足、下一步由小王联调。尚未实际开工仍如实显示；不另要求小王重复同意。若只有小张单方安排、承接未知，才保留待承接。</div>
   <h2 class="section-title" id="identity-access">人的身份统一，工具受托，项目权限只维护一处</h2>
-  <div class="decision"><span class="tag">用户确认 · 工程阶段收口</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
+  <div class="decision"><span class="tag">用户确认 · 持续实施</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
   <p>基础项目权限在Gitee维护，Thoth服务端核验并派生；读取仓库、修改代码不自动取得需求批准或验收权。父仓目录可读不授予子仓权限，只读成员的新项目登记经申请和授权集成，不把待登记写成完成。实际执行者、代办归属人、决定来源与下一接手人分别记录。</p>
-  <div class="note">身份与鉴权读链已完成本机工程验证，原完成读链保留；用户要求先阶段收口，讨论后再继续。正式写链尚未接通。真实Gitee配置／继承权限／撤权、桌面连接器均须实测。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation">身份切片方案</a>、<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。</div>
+  <div class="note">身份与鉴权读链已完成本机工程验证，原完成读链保留；用户认可复盘后已恢复实施；首条安排登记、可查回执和App显式授权通过本机工程验证，最终独立实现审计仍待完成。记录不等于接手或合同生效，真实Git项目尚未迁移。真实Gitee配置／继承权限／撤权、桌面连接器均须实测。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation">身份切片方案</a>、<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。</div>
   <p>工具的只读授权不代表上游Gitee令牌也只读；云端共享前须核验真实授权范围、凭据保存与恢复边界。当前未部署、未选云厂商，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#hosting-risk">免费云与凭据风险评估</a>。</p>
   <h2 class="section-title">吸收项目管理中真正帮助工作的部分</h2>
   <div class="questions">
@@ -523,7 +523,7 @@
   <div class="subtitle"><span class="tag">用户确认</span>后续设计与实现持续遵循；真实使用反馈决定怎样做减法</div>
   <div class="lead"><b>顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</b>人专注目标、判断与合作，AI 接住记忆、整理和衔接。记录从工作中自然产生，共同方法在下一次行动中发挥作用。</div>
 
-  <div class="decision" id="record-maintenance"><span class="tag">用户确认 · 实践中的分工</span><p><b>把少量关键记录维护好，是AI必须承担的工作；程序负责让这些记录稳定地流动到各处。</b></p><p>人继续自然地讨论、安排、判断，AI承接记录和更新，系统把来源、变化与缺口呈现出来。</p><p>关键记录围绕有效目标、责任与下一动作、变化决定、成果验收及其来源，随实际事项取用。AI依据人的真实安排维护原记录；程序按明确规则传递、校验与呈现，保留版本和未知。这一分工是后续建设的约束，自动捕获会议、授权写回与真实团队无感仍须逐段验证。</p><p class="sources">实际机制见<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#record-maintenance">18号来源说明</a>；经验如何进入开发见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#record-maintenance-lessons">19号实践要求</a>。</p></div>
+  <div class="decision" id="record-maintenance"><span class="tag">用户确认 · 实践中的分工</span><p><b>把少量关键记录维护好，是AI必须承担的工作；程序负责让这些记录稳定地流动到各处。</b></p><p>人继续自然地讨论、安排、判断，AI承接记录和更新，系统把来源、变化与缺口呈现出来。</p><p>关键记录围绕有效目标、责任与下一动作、变化决定、成果验收及其来源，随实际事项取用。AI依据人的真实安排维护原记录；程序按明确规则传递、校验与呈现，保留版本和未知。这一分工是后续建设的约束，自动捕获会议、授权写回与真实团队无感仍须逐段验证。</p><p><b>过程管理也要接受实践检验：</b>每次经验要能改变下一次动作。确定性的重复步骤交给程序，责任和事实判断保留依据；后续真实试用观察人新增的操作、重复解释和接续是否顺利。阶段通过不能替代真实使用的轻松。有可独立验收的阶段成果时，先短暂停下复盘实际经验，再带着结论继续；重大未定取舍交有权的人判断，已授权且明确的工作持续推进。</p><p class="sources">实际机制见<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#record-maintenance">18号来源说明</a>；经验如何进入开发见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#record-maintenance-lessons">19号实践要求</a>。</p></div>
 
   <h2 class="section-title">机械维护尽量无感，关键变化清楚可见</h2>
   <table class="compare">
@@ -604,7 +604,7 @@
   <h2 class="section-title">权限先留位置，不先建设复杂矩阵</h2>
   <div class="questions">
     <div><span class="tag proposed">建议</span><b>稳定归属：</b>记录关联项目 ID；本机路径不是权限依据。</div>
-    <div><span class="tag">用户确认 · 工程阶段收口</span><b>身份分开：</b>Gitee核验人，AI工具受托连接Thoth，机器承载执行；仓库基础权限由服务端核验沿用，业务决定仍按事项责任。Git作者姓名不证明身份，真实外部接入仍待验证。见<a href="#identity-access">身份与授权</a>。</div>
+    <div><span class="tag">用户确认 · 持续实施</span><b>身份分开：</b>Gitee核验人，AI工具受托连接Thoth，机器承载执行；仓库基础权限由服务端核验沿用，业务决定仍按事项责任。Git作者姓名不证明身份，真实外部接入仍待验证。见<a href="#identity-access">身份与授权</a>。</div>
     <div><span class="tag proposed">建议</span><b>统一检查：</b>服务端检查项目访问，未来同时约束接口、搜索和跨项目视图。</div>
     <div><span class="tag proposed">建议</span><b>均按授权：</b>内外执行都按授权写回，绑定要求版本；执行完成不自动等于人已验收。</div>
   </div>
@@ -682,11 +682,11 @@
   <tr><td>语义与反复问题</td><td>矛盾或过时状态交具备能力的审阅者核对；反复问题交教练提炼方法候选。</td><td>重大取舍由有权人员决定；已有授权内照常修正，不每次让人审批。</td></tr></table>
   <p><strong>接入也要顺手完成：</strong>新建项目时接入本机提交钩子；首次拉仓、换机或首次接手时由AI补齐，日常接续顺手核验。已装就复用，不让人逐轮提醒。普通git clone不会带走本机钩子；只读参与及未知既有钩子不自动修改。旧项目沿原ID和真实入口登记，缺少独立工作账就保留未知，不为适配工具制造一份账。见<a href="references/docs/01_logs/26号设计理念共创记录.md#hook-onboarding-and-legacy-id">本轮澄清</a>。</p>
   <div class="note">父级0.3.0已在父仓与本研究仓本地采用：沿用进入、保存、巡检和教练Skill，向执行AI提供带来源的入口声明、方法版本与关键缺口；已装本机Git提交触发，完成收口后普通commit复核；运行证据与未覆盖边界分别记录。范围外正文、语义、其他写端和共享采用不能自动算通过；桌面会话自动触发与Thoth接入另验。只因文件旧或目录不同不能判定失序。实际状态与证据见<a href="references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md">22号实施记录</a>及<a href="references/docs/00_state/DECISIONS.md#dec-031">DEC-031</a>，TASE-006已沿旧ID与真实入口登记为平级子项目；缺省工作账保留未知。入场补充见<a href="references/docs/00_state/DECISIONS.md#dec-032">DEC-032</a>，对应17号TB-01／16／33，不改变五项重点。</div>
-  <div class="scenario"><b>当前建设现场：</b>用户已授权实施，先将18号更新为本次thoth-dev改造的真实进展：一个阶段目标、四项协作工作。状态只在子仓原记录维护，固定提交经同一读取模块生成草图；每个字段、关系和数字能查依据。主会话负责决定、整合与验收，来源与页面Agent隔离实施，独立审阅检查反例。正式Client/RPC、App协作图及本机整链已通过NTH-EV-081；旧快照、撤权和来源反例分别验证，离线草图不代替服务端能力。19号保留14项设计关联，首轮D-01—05映射原NTH编号；后续写链、两路执行和多人共享未因本轮自动完成。<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md">看进展入口与来源说明</a> · <a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#formal-read-chain">看验证边界</a>。</div>
+  <div class="scenario"><b>当前建设现场：</b>用户已授权实施，先将18号更新为本次thoth-dev改造的真实进展：三个阶段目标、十一项协作工作，已完成成果继续保留。状态只在子仓原记录维护，固定提交经同一读取模块生成草图；每个字段、关系和数字能查依据。主会话负责决定、整合与验收，来源与页面Agent隔离实施，独立审阅检查反例。正式Client/RPC、App协作图及本机整链已通过NTH-EV-081；旧快照、撤权和来源反例分别验证，离线草图不代替服务端能力。19号保留14项设计关联，首轮D-01—05映射原NTH编号；首条安排登记与回执沿D-07推进；记录成功不表示对方已接手或合同已生效，真实项目不自动迁移。两路执行和多人共享未因本轮自动完成。<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md">看进展入口与来源说明</a> · <a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#formal-read-chain">看验证边界</a>。</div>
   <div class="note">这借鉴了基准管理、变更控制与需求追溯的思路；我们采用适合当前工作的轻量形式，不增设统一审批流水线。依据见<a href="references/docs/00_state/DECISIONS.md#dec-030">蓝图对齐决定</a>、<a href="references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint">本轮来由</a>与<a href="https://www.pmi.org/learning/library/configuration-management-help-controlling-changes-7842">PMI配置管理讨论</a>。</div>
   <div class="foot">TASE-006 · 26 · 16 / 16 · 共同蓝图与持续对齐</div>
 </div>
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ bbbdbfc592d3930015e4f0609baa4f0c0b17e123; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ d6d3e19b9528e6e040c37cf870ae195e71d415b4; edit the source, then run sync_design.py. -->

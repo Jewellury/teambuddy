@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bbbdbfc592d3930015e4f0609baa4f0c0b17e123/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/d6d3e19b9528e6e040c37cf870ae195e71d415b4/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -60,6 +60,16 @@ record_schema: decision/v2
       "evidence": [
         "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation"
       ]
+    },
+    {
+      "id": "A2",
+      "action": "用户认可复盘后恢复实施：补齐身份窄屏、沿既有D-07分段实现安排记录与可查回执，真实Git项目不自动切换。",
+      "status": "in_progress",
+      "updated_at": "2026-11-18T12:40:56.135144Z",
+      "evidence": [
+        "docs/01_logs/26号设计理念共创记录.md#coach-resume-arrangements",
+        "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#arrangement-write-slice"
+      ]
     }
   ],
   "feedback": [
@@ -67,6 +77,12 @@ record_schema: decision/v2
       "observation": "身份工程已集成与验证，真实Gitee／厂商连接器／云端及最终窄屏视觉未验；用户要求阶段收口，讨论后再继续。",
       "evidence": [
         "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#identity-engineering-checkpoint"
+      ]
+    },
+    {
+      "observation": "用户已要求继续实施；NTH-EV-083补齐窄屏，真实Gitee和厂商客户端仍待配置。D-07子片在显式native Task权威下登记recorded_only安排，接手与合同生效未由记录自动完成。",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-increment-review"
       ]
     }
   ]
