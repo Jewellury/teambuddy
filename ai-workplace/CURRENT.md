@@ -1,12 +1,20 @@
 # CURRENT
 
 project_id: team-governance
-status: formal_local_read_chain_verified
-baseline_commit: ad88d8f9aef5984bc9271d3f90c297bdeb0504ce
-active_task: 收口Thoth首轮正式只读链，父仓同步蓝图、经验及固定来源观察。
-last_completed: Thoth 72775068de17c65733d9101c0070b560a8f1e5c7已推送，NTH-EV-081验证正式Client/RPC、保留快照与真实App；研究484b5371fac0afcbdd891ba3737ebffd70120ec2已推送并刷新26／17／18／19／20，父仓按同步工具保存11份阅读文件及来源摘要。
-next_action: 回看正式App使用反馈，沿既有D-06与写链确定下一切片；Gitee统一人的身份仍是候选，不据讨论自动实施OAuth。
-blocked_by: 本轮无实施阻断；共享成员身份、AI委托、正式写链、完整验收报告取文、模型回答、两路执行、云端与真实团队仍未验收。
+status: identity_implementation_active
+baseline_commit: 4cc9f753f841098a7a371575443f4198492835b1
+active_task: 同步已批准的人的身份与工具授权方案，原NTH账实施D-06身份切片。
+last_completed: Thoth 7fc413f8792d2b7a4d3ceab820a5be68d9305dee与研究bdd72b10ddae7d902fe5d9f8a682601a6767d867已正常推送；26记录人的稳定身份、工具受托与沿仓库核权，18新增真实身份阶段并保留已完成读链。
+next_action: Thoth隔离实施后端、正式App与限域工具连接，按独立预审反例整合验证；真实Gitee配置、继承权限和外部客户端接入另验。
+blocked_by: 本轮无工程实施阻断；真实OAuth尚待管理员配置；正式业务写链、企微团队入口及云端共享未验收。
+
+## 本轮：身份方向确认并恢复实施
+
+用户已确认Gitee登录核验人、稳定member_id、工具限域可撤销授权、基础项目权限沿仓库，不注册手机号或绑定各家AI订阅账号。研究DEC-035与Thoth NTH-CD-108保存决定；原MS-021／TD-060—063保存实施任务，不另建第二份状态账。
+
+父仓以同步工具更新26阅读副本与直接依赖，SOURCE记录研究固定提交与哈希。PROJECTS的Thoth固定观察推进至7fc413f；登记、legacy权威、方法包0.3.0及其他子项目保持。独立预审提出登录链接转交、旧入口旁路、读取途中撤权与跨端点凭据四个反例，代码验收尚待完成。18为两个阶段、八项真实工作；浏览器刷新不自动扫描仓库。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 本轮：正式读取链的工程验收
 

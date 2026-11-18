@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/484b5371fac0afcbdd891ba3737ebffd70120ec2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bdd72b10ddae7d902fe5d9f8a682601a6767d867/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
 
 # Thoth 开发方案审计
 
@@ -32,7 +32,7 @@
 ## 历史：最初方案审查
 
 
-审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/484b5371fac0afcbdd891ba3737ebffd70120ec2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
+审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bdd72b10ddae7d902fe5d9f8a682601a6767d867/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
 
 ## 审查分工与依据
 
@@ -123,3 +123,22 @@ Thoth依据固定于`100593a7563c78c05d1d96c2f15eeba589effa84`，工作区和暂
 本轮只改文档、草图说明和生成数据版本；验证范围为差异、链接、生成一致性及记录接续，不重复计入上一轮17／664项代码测试。方法包仍为0.3.0，父仓按原单向同步规则更新。
 
 独立只读复核未发现事实或接续阻断，057 Follow-up的一处重复措辞已删除。Thoth本轮5份开发文档通过仓库规则和格式检查；26／18的原则原文及唯一HTML锚点、决定卡JSON及编号也已核对。此前功能测试结果没有被当成本轮重新执行的证明。
+
+<a id="identity-boundary-review"></a>
+
+## 身份切片的开工边界核对
+
+用户已按DEC-035批准身份方案并恢复实施，原读链验收继续有效。源码原账以NTH-CD-108／REQ-036／AC-033／MS-021追加TD-060—063。审计重点：真实主体不能由clientId声明；旧WS会话复用、RPC、二进制与HTTP入口不能旁路；AI授权不超过成员当前项目权限；仓库权不替代业务决定；退出或撤权后旧快照与在途回包不能继续显示。
+
+已发现旧WS按clientId复用Session，故仅在collaboration请求上加memberId不足以实现认证。采用显式团队入口边界并限制未经鉴权的旧功能，保留本机单操作者产品的原范围，不声称云部署完成。当前仅开工审查，尚未取得本切片独立代码验收；第三方真实配置及多人调用仍须单独验证。
+
+### 独立预审补充：身份实施的四个反例
+
+独立审计依据Thoth `7fc413f8792d2b7a4d3ceab820a5be68d9305dee`的设计；此处是实施门槛，尚不是代码验收通过。
+
+1. 原发起端创建登录、把链接交给别人登录，再轮询换得别人会话：跨浏览器登录须显示正在授权的客户端和可核对码，明确确认；state、cookie与loginSecret各自承担不同约束，secret不得进入URL、页面或日志。
+2. 仅限制新RPC仍从旧proxy、upgrade、broadcast、clientId续会话或binary访问：团队模式须在共用入口前封口，独立team会话不加入旧Session及广播集合。
+3. 读取过程中撤销父仓、子仓或工具授权，旧结果仍返回：读取前后复核，人、父仓准入、子仓权限和grant取交集；权限查询失败显示不可核验并拒绝，snapshotId不是访问凭证。公开仓可读不等于团队成员。
+4. 相同serverId更换服务器地址后携带旧凭据，或以工具label／昵称冒充人：凭据同时绑定受配置的连接端点，换端点清身份；工具只读授权不能扩权或管理授权；历史责任字段不能凭名字相似认领。
+
+以上已交给后端及前端实现者，后续须以实际提交、反例测试和独立代码复核收口。企微团队机器人仍需真实发起人映射及权限隔离验证，当前不复用个人授权替其他人执行。

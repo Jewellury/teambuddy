@@ -1,8 +1,70 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/484b5371fac0afcbdd891ba3737ebffd70120ec2/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bdd72b10ddae7d902fe5d9f8a682601a6767d867/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-035"></a>
+
+## DEC-035
+
+```json
+{
+  "id": "DEC-035",
+  "subject": "teambuddy/human-identity-and-project-access",
+  "question": "多产品拼接下怎样统一人的身份、AI代办和项目权限，避免重复维护？",
+  "context": "用户先暂停写链讨论身份，明确责任到人；核实连接器、Gitee权限接口与企微不同模式后批准方案并恢复实施。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "Gitee核验人，稳定member_id；AI工具连接Thoth取得限域可撤销授权；基础权限沿仓库，业务责任沿事项；保留父子仓独立权限。",
+      "assessment": "用户确认，逐段实施并区分工程与真实接入验证。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用O1，先完成D-06身份与鉴权读链，再接正式业务写链；原读链成果保留，企微团队入口待单独核验。",
+  "decided_by": "用户（明确批准上述方案并要求继续实施）",
+  "decided_at": "2026-11-18T08:44:19.283275Z",
+  "rationale": "人的动作少，成员授权不重复维护，AI代办有责任归属；跨产品权限不能靠名称或同一机器猜测。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "真实Gitee应用配置、继承权限和撤权、客户端连接及企微双账号行为尚待实测。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "同一成员经认证访问项目，其AI受委托且可撤销；旧接口不能绕过团队权限。",
+      "check_when": "D-06工程与真实接入分别验收"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-028",
+    "DEC-029",
+    "DEC-033",
+    "DEC-034"
+  ],
+  "record_note": "不授权云部署、接管用户运行中会话或把Git事项自动切成Thoth权威；第三方身份平台未选型，手机号注册不进入一期。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#identity-and-access-approved",
+    "output/26_协同平台一页纸_架构与待讨论问题.html#identity-access"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "记录到26／17／19及原NTH账，按隔离分派实施身份切片、刷新18并同步父仓。",
+      "status": "planned",
+      "updated_at": "2026-11-18T08:44:19.283275Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation"
+      ]
+    }
+  ],
+  "feedback": []
+}
+```
 
 <a id="dec-034"></a>
 
