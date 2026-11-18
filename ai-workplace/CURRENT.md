@@ -1,12 +1,18 @@
 # CURRENT
 
 project_id: team-governance
-status: local_ready_shared_pending
-baseline_commit: 4180a05962f62d6adc9e73376d9ab102bf596da4
+status: remote_pushed_runtime_verification_pending
+baseline_commit: 05553adccad8c25edf14ed5439a614841edc71af
 active_task: 0.3.0入场与旧ID兼容已采用；TASE-006已登记，回到Thoth D-01契约及首条真实读链。
-last_completed: 34项projects、12项methods测试及合成新项目完整入场通过；两仓采用0.3.0、既有hook复用、沙盒读取已验；TASE-006经工具登记并读回，26及11份阅读文件已同步并核验研究提交f5ab9df7f4665b501e3671b694467a6a2eb21c05。
-next_action: 按19号明确真实字段映射、快照保存与失效策略、共同基线，再分派首轮；远端共享仍待403恢复条件。
-blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+last_completed: 34项projects、12项methods测试及合成新项目完整入场通过；两仓采用0.3.0、既有hook复用、沙盒读取已验；TASE-006经工具登记并读回，26及11份阅读文件已同步并核验研究提交b7f2d24591156d36d82bf7d29485b5e90c9d7c6b。
+next_action: 按18／19讨论真实改造内容、展示层次和有版本的快照接源，再冻结D-01及分派首轮；18号HTML仍为合成演示。
+blocked_by: 先前403已解除，本轮正常push及远端main核对成功；ETL与Thoth尚未采用，真实多人／其他客户端／平台链仍待验证。
+
+## 本轮接续：已推送与真实内容草图讨论
+
+父仓05553ad及研究仓f5ab9df已正常推送，远端main逐仓核对一致。研究仓通过同仓HTTPS完成，没有关闭SSH主机校验或改origin。用户授权后续本线修改在验证及本地提交后直接正常push；遇到冲突或鉴权等实质阻断据实处理，不强推。仓库推送不把业务状态自动变为shared，不等于所有同事已经采用。
+
+建议草图先用本次真实改造议题，区别研究仓19号候选与源码仓正式工作；默认突出阶段成果及需要判断／接续／影响交付的事项，执行细节按需展开。接源采用有版本、可重建的只读快照，后端就绪后沿用同一查询语义。当前只保存讨论，18号HTML和Thoth源码未改。
 
 ## 本轮实施：入场接入与旧项目登记
 
@@ -14,7 +20,7 @@ blocked_by: 远端读取及普通push均返回403 Access denied，当前未推�
 
 0.3.0补齐初始化／首次clone／换机／接续的hook接入时机，不新增Skill。新scaffold生成profile及包字节规则；实际安装仍由入场动作完成，普通clone不自动提醒。先收口旧版commit并归档回执，再升级两仓；已有hook核验为already_installed。新包继承所在目录现有权限，实际沙盒读取通过，未变更已有ACL或追加账户授权。
 
-34项projects与12项methods测试通过，独立审查无剩余阻断；合成新项目实际验证缺save提交被拒绝、save后普通提交通过。证据与未知范围见[22号阅读副本](../docs/design/references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md)。没有推送；共享、其他客户端、真实多人和Thoth正式链另验。
+34项projects与12项methods测试通过，独立审查无剩余阻断；合成新项目实际验证缺save提交被拒绝、save后普通提交通过。证据与未知范围见[22号阅读副本](../docs/design/references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md)。前轮交付时尚未推送；本轮仓库版本已推送，其他客户端、真实多人和Thoth正式链另验。
 
 ## 前轮实施：进入与收口闭环
 

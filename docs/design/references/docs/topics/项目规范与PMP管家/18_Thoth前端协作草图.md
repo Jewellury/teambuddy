@@ -1,8 +1,8 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)；不在此副本独立修订。
 
 # Thoth 前端协作草图
 
-[打开一页作战图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html) · [回到17号台账](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html#frontend)
+[打开一页作战图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html) · [回到17号台账](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html#frontend)
 
 用户先指出信息密度不足，随后指出看不清当前用户需要做什么，并澄清核心要求：**前端展示的每个业务信息都要有出处，不只是AI回答附引用。** 草图03让用户同屏看全局、看自己的动作，点任意业务信息先查依据，再问AI或请教练复看。目标是提高单位屏幕内可理解的信息量，不是缩小字号塞入所有原文；当前三项工作同屏，跨项目聚合与大量事项的展开还需继续推演。
 
@@ -75,13 +75,37 @@
 | 所见版本 | `workspace-authority-store.ts`的getTaskContext(revision)对不超前的revision仍返回当前内容 | 不能当历史快照API使用。需补可复核的所见快照或版本化读取，并检查回答时是否已变化 |
 | 身份与来源 | 当前clientId、actorId、会话与运行身份不能直接当真实成员和委托 | 在服务端核验成员、AI委托、项目与来源权限；读取与写入均覆盖，仓库成员权限不自动迁移 |
 
-相关议题沿用TB-02、03、08、09、14、15及ARC-02、06、07，不新建一套平行需求清单。[04号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)是主架构入口，[12号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)保留技术适配依据，[共创记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#frontend-draft-01)保存逐轮草图的来由和实际核验。
+相关议题沿用TB-02、03、08、09、14、15及ARC-02、06、07，不新建一套平行需求清单。[04号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)是主架构入口，[12号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)保留技术适配依据，[共创记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#frontend-draft-01)保存逐轮草图的来由和实际核验。
 
 下一轮可对着图判断：个人动作是否明确，逐项出处是否足以复核，以及事项增多时怎样聚合；真实来源与AI入口的接入方式继续讨论。具体布局与接口仍待共创，不把每个示例字段直接当作已批准开发需求。
 
 
 ## 主动纠偏后的展示补充
 
-本轮先调整[19号方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f5ab9df7f4665b501e3671b694467a6a2eb21c05/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)，原HTML草图仍为合成情境。后续实现应在项目区域说明读取范围，异常标记紧邻字段，来源侧栏展开版本、检查范围、缺口及差异；不能将结构检查通过显示成项目整体健康或业务完成。待我处理仍依据人的真实安排，不把所有环境告警自动指派给当前用户。
+本轮先调整[19号方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)，原HTML草图仍为合成情境。后续实现应在项目区域说明读取范围，异常标记紧邻字段，来源侧栏展开版本、检查范围、缺口及差异；不能将结构检查通过显示成项目整体健康或业务完成。待我处理仍依据人的真实安排，不把所有环境告警自动指派给当前用户。
 
 选点提问预览包含所见值、对应来源／检查版本和关键缺口；保留有效旧快照，失权或无法核验时拒绝。查询不触发修复；本地修复由该现场授权工具执行，页面可定位问题及相关负责人。无需增加审计主导航、健康排行榜或常驻教练角色。具体契约及反例随D-01—05冻结，当前草图尚未接入真实检查工具。
+
+
+## 下一轮建议：真实议题、分层展示与渐进接源
+
+用户建议用本次thoth-dev前后端改造验证草图。采用真实议题能同时检验页面、记录缺口与协作方式；以下为接入建议，HTML仍为synthetic-v3，尚未实现新数据链。
+
+| 展示层次 | 本次例子 | 展示原则 |
+|---|---|---|
+| 阶段成果／里程碑 | 第一条真实读链：看到改造事项、查出处、带所见上下文提问 | 当前为建议目标，验收条件可展开；未排期不显示完成率 |
+| 协作事项 | D-01字段映射、D-03来源依据、D-04地图、D-05所见上下文；例如“页面V1、来源V2时如何回答” | 需要共同判断、接续或影响交付就值得突出，即使事项很小 |
+| 执行细节 | 函数改动、调试、测试命令、脚本及日志 | 按需在事项中展开，仓库保存原记录；异常影响协作时再提升到关注区 |
+
+这是展示层次，不增加多层父项目，不强制把每项工作拆成固定岗位步骤。Thoth可以承载细任务，但地图不默认平铺所有细节。项目总览和个人视角的关注范围可以不同，未登记安排不得变成个人待办。里程碑是验收节点，不能用子任务勾完数量自动宣布达成。
+
+真实来源分开标示：本次适配目标、候选与依赖目前在研究仓19号；开发事实、正式原ID、决定和证据仍读thoth-dev原.agent-os入口及Git。不能为了看起来真实而把D编号变成已开工任务，或把NTH-TD-055既有Wiki工作改名成本次适配。缺少真人负责人、接手或完成证据就显示未记载。
+
+建议接入次序：
+
+1. 对齐D-01，从已授权的入口与固定提交提取；一条展示字段保留对象／原ID、字段值、来源项目与路径、commit或明确工作区指纹、片段定位、事实／建议／未知性质。统计和关系附组成及推导规则，避免手抄另一份进度。
+2. 生成可丢弃重建的展示快照，嵌入离线HTML，页面和选点AI上下文读同一份快照。本地file页面不直接任意扫描其他仓库；目前没有后台实时同步。阶段收口先更新原记录，再刷新快照，显示本次读取版本及覆盖。
+3. 只读后端具备后，以同一字段语义和查询契约替换数据提供方式；保留所见快照、差异、权限和缺失语义。现有getTaskContext旧revision仍给当前内容，不能用来伪造历史所见。
+4. 正式切换到Thoth时，按已约定方式映射原事项、对账并切换权威；不让Git与Thoth两份状态同时独立生效。草图和正式前端保持信息及互动验收的一致性，布局依据真实密度与使用反馈调整，不承诺像素不变。
+
+第一步可先展示D-01—05真实候选与已知缺口，检验用户能否看清“当前正在澄清什么、缺什么决定、下一步做什么”。具体快照格式、采集器与HTML替换待下一轮落地；本轮只记录讨论。[原始讨论与核查](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#real-draft-and-work-granularity)。
