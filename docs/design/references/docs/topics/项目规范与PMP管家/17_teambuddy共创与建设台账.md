@@ -1,0 +1,833 @@
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.md)；不在此副本独立修订。
+
+# teambuddy 共创与建设台账
+
+围绕真实问题，让不同人的判断、AI 的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。
+
+这是 teambuddy 探索 AI 时代团队组织协作的小作战地图：从大问题到当前认识，从具体建设到实践反馈。Thoth 是重要载体，与父项目方法、个人 AI、知识库和日常沟通一起接受检验。讨论状态不等于开发进度，探索也可以通过沟通约定、规范或实践试验推进。
+
+用户以知识经济时代管理思想的探索为参照，强调“苔花如米小，也学牡丹开”：从真实团队起步，敢于提出大问题，也敢于在实践中检验、修正自己的答案。我们在探索自己的管理方法，尚不宣称已形成成熟或普适的理论。
+
+## 怎么看与维护
+
+- [打开可筛选总览](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html)。本 Markdown 是全局议题与架构的唯一维护源，开发候选维护于19号；HTML 由 `python scripts/build_teambuddy_ledger.py` 从项目根目录生成；不分别编辑两份清单。
+- 26号保存理念，04号维护主架构，12号细化技术切片；本台账把整体架构、技术调整、页面推演与原始议题连起来。页面新增三个架构页签，原全局／组织探索／Thoth相关筛选保留在“议题台账”。正式工作入口保存范围、责任、排期与验收，本项目实时接续仍看CURRENT。
+- “方向明确”表示诉求明确，方案和实现可能仍有缺口；“已有建议”尚需讨论或核验；“待展开”是助手本轮补充、尚未充分讨论的问题，不代表用户已确认建设方向，所链26视角是推导依据；“当前不做”保存明确边界。空白清单不是穷尽证明。
+- 一次讨论优先修订原条目。TB编号保持稳定，不因排序改变；拆分、合并或否定时保留旧编号与去向。重要取舍进入 DECISIONS，详细来由引用原记录，不复制全部对话。
+- 探索命题可以从问题、直觉、设想和分歧开始，逐步形成解释，再寻找反例与实践检验。“验证”列保存待选择的检验思路，不构成本轮执行要求。建设议题逐步明确使用者、触发情境、期望行为、范围和完成依据。落地可以是研究案例、沟通约定、方法版本或开发需求；填写“落地关联”后，只在正式入口维护执行状态。允许一题多项成果、多题共用一次试验，不要求所有思想问题都转成软件功能。
+- 全局可先讨论 TB-29—33 的五个开放命题，它们是助手对用户探索方向的展开，尚待共创，不是预设答案。Thoth改造可继续从 TB-02 的共享对象、TB-08/09 的两路执行、TB-14/15 的页面入口切入；两种讨论相互提供证据，没有先完成全部理论才能建设的门槛。
+
+## 共同蓝图与项目集推演
+
+[26号总纲](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#blueprint)保存为什么做与已确认边界，本17号显示关系、缺口、重点与落地去向；19号保存开发候选，子仓记录实际执行。后续启动、遇到冲突和交付时，沿原TB／D编号对照相关版本并带回反馈，见[DEC-030](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/00_state/DECISIONS.md#dec-030)。不要求每步新写报告，不把共创建议整份冻结为批准基准。
+
+[项目集规模推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#scale)暴露了平级登记之外的关系：**项目身份、共同目标分组、跨项目承诺**应分开表达。同一项目可服务多个目标，不因此复制项目和事项。各仓全绿不代表共同成果已经成立；变化影响、人的注意力冲突与协调决定需要可见。详见TB-34及[讨论来由](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#portfolio-stress-and-blueprint)。
+
+这是合成反例的概念压力测试，未做巨型系统负载测试，以下均为助手建议：汇总保留覆盖范围、版本、未知与分歧；权限不足不能泄露受限项目存在性或数量，由有权人员发布允许共享的影响说明；跨项目承诺保留交付方、依赖方、条件、版本、证据与协调责任。可先用少量真实记录验证，不预建多层父仓、自动资源排程或全图平台。五项焦点不变，19号首轮不自动扩围。
+
+规范持续有效还需要主动发现偏离。用户指出不规范环境可能误导较弱模型；建议将已有进入／保存／巡检检查接到实际工具入口，机械检查、明确可重建修复、语义判断分开，向执行AI给出有效版本和关键缺口。当前只有分散检查及Skill约定，统一触发和环境纠偏未实现，见TB-16／33及[主动纠偏讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)。
+
+## 开发方案与审计
+
+用户已认可前端基本方向，要求先整理开发台账与方案审计，再讨论如何分派实施。[19号开发方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)把前后端改造整理为14项候选，建议首轮聚焦D-01—05的真实只读链；[20号独立审计](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)记录发现、修订和放行边界。HTML的“开发方案”视图直接读取19号表格，不新增一份开发进度；正式状态仍在thoth-dev既有入口。当前尚未启动源码改造。
+
+## 当前前端草图
+
+[18号可点击草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html)将目标、事项、人与AI、下一步、结果和卡点连在同一张图上，顶部突出当前成员需要做什么；点字段或连线先查看具体出处，再预览带上下文的提问；[草图说明](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)保存信息密度反馈、人和AI共用事实的设计及当前源码映射。以下UI-01—06仍是信息视角，不代表需要六套独立页面。当前草图为合成情境，未连接业务。用户明确页面每个业务信息都要有出处，子仓记录是依据入口；字段、个人动作、关系、统计及筛选均能追溯文件、版本、片段或计算过程，见[18号来源链](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#repository-evidence)。
+
+## 当前聚焦与推进次序
+
+用户已明确同意当前聚焦TB-02、03、08、09、15。这五项成为当前确认的讨论重点，尚不表示具体技术方案或开发排期已获批准；其余推进次序仍为建议。根据新发现调整时，保留原编号与确认来由。
+
+- 当前聚焦五条：TB-02共享事项与工作区、TB-03人和AI身份、TB-08桌面接入、TB-09内部执行、TB-15事项详情。先澄清共同对象、谁代表谁、两路如何围绕同一事项，再用同屏作战图与点信息提问检验是否自然；已有安排、要求变化与验收作为关联情境一起推演，不另开一堆并行事项。
+- 随后衔接：在上述边界较清楚后展开正式动作、证据、入口、地图与可靠性等关联建设。身份、变更和恢复的必要约束现在就要带入，不表示可以到后期才补安全或一致性。
+- 待触发：保留生态接入及其他问题，在真实场景或依赖就绪时展开；出现阻塞核心路径的新证据可提前。
+- 持续探索：TB-29—33是贯穿建设的组织问题，可随真实经历讨论，不排在软件开发之后；当前不做的边界单独保留。
+
+## 现状依据与边界
+
+现状复用当前对话的源码与页面核对，绑定 thoth-dev `100593a7563c78c05d1d96c2f15eeba589effa84`；源码变化后重新核验。真实前端已在隔离本机环境查看首页、项目与新工作区入口，未运行真实 Provider。共享云端、完整桌面接入及两路切换没有联通验收。
+
+已有受限 A1 历史证据：该提交报告六项测试通过；`packages/daemon/src/server/workspace-authority/a1-evidence.test.ts` 直接使用 WorkspaceAuthorityStore，以 client-A/B 字段验证决定存储、归因字段保存及重开 SQLite 后读取。它不等于正式双 RPC 客户端、daemon 进程重启或真实成员认证验收。本轮只读复核测试范围，没有重跑 Thoth 测试。
+
+旧交接文档另有 DeepSeek loop、outbox 和 pilot 工作台的历史报告；保留其历史意义，版本和具体覆盖范围尚需对齐当前代码，不整体继承为当前验收结论。出处见[历史交接](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/00_specs/thoth%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91_%E4%BA%A4%E6%8E%A5%E6%96%87%E6%A1%A3_%E4%BE%9B%E5%85%B1%E5%88%9B%E8%AE%A8%E8%AE%BA.md)。
+
+本轮新建台账、两名子 Agent 只读复核覆盖与技术边界；用户随后将定位明确为teambuddy全局探索，原改造点保留，并新增五个开放命题及多视角查看。没有修改Thoth、团队规范或已发布Skill。旧阶段A草案作为技术起点保留，不自动成为当前开发承诺。
+
+后续架构补充：沿用同一源码提交，三名子Agent只读核对文档、后端与前端。新增图中组件和八组调整是当前讨论稿；六个页面区域是信息布局推演，后四个可属于同一事项详情。主架构详见[04号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)，当前源码与边界见[12号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)。没有实施平台改造。
+
+关系图补充：用户指出卡片不能清晰表达关系和依赖。本轮将整体关系、Thoth内部调用及关键改造依赖画成带方向与含义的连线图；图中目标关系仍为适配讨论稿，点击节点可回原组件／议题详情。图形数据与说明一同维护于本文件。
+
+<!-- diagrams:start -->
+```json
+[
+{
+  "id": "team-relations",
+  "title": "teambuddy：共同状态与两路执行",
+  "size": [1140, 760],
+  "nodes": [
+    {"id": "knowledge", "ref": "SYS-01", "box": [30, 200, 260, 90], "title": "真实沟通与共同知识", "lines": ["会议 · Wiki · 纪要", "来源不会自动成为正式决定"], "kind": "external"},
+    {"id": "methods", "ref": "SYS-02", "box": [830, 35, 260, 86], "title": "父项目 teambuddy", "lines": ["项目登记 · 规范 · Skill", "本地已建，平台登记待接"], "kind": "existing"},
+    {"id": "web", "ref": "SYS-04", "box": [430, 35, 280, 86], "title": "人的工作台与作战地图", "lines": ["看进展、卡点与下一步", "从同一正式状态派生"], "kind": "adapt"},
+    {"id": "authority", "ref": "SYS-03", "box": [425, 305, 290, 110], "title": "Thoth 共享协作服务", "lines": ["正式事项 · 有效要求 · 决定", "责任 · 证据 · 验收", "已有内核，共享适配待做"], "kind": "adapt"},
+    {"id": "desktop", "ref": "SYS-05", "box": [30, 485, 260, 90], "title": "个人＋桌面 AI", "lines": ["原会话自主执行", "主动读取、登记、回报"], "kind": "external"},
+    {"id": "managed", "ref": "SYS-06", "box": [830, 305, 260, 110], "title": "Thoth 内部执行", "lines": ["CLI／Provider · 明确授权", "已有内部路径", "共享接续尚待验证"], "kind": "existing"},
+    {"id": "repos", "ref": "SYS-07", "box": [425, 650, 290, 85], "title": "独立子仓与工程工具", "lines": ["代码 · 文档 · 提交 · 检查", "各自保有原始成果事实"], "kind": "external"}
+  ],
+  "edges": [
+    {"source": "knowledge", "target": "authority", "label": ["来源与授权登记"], "points": [[290, 245], [350, 245], [350, 335], [425, 335]], "label_at": [350, 294], "kind": "work", "both": false},
+    {"source": "methods", "target": "authority", "label": ["项目登记映射", "待接"], "points": [[830, 80], [770, 80], [770, 280], [670, 280], [670, 305]], "label_at": [770, 225], "kind": "work", "both": false},
+    {"source": "web", "target": "authority", "label": ["正式命令"], "points": [[520, 121], [520, 305]], "label_at": [480, 215], "kind": "work", "both": false},
+    {"source": "authority", "target": "web", "label": ["状态／回执"], "points": [[630, 305], [630, 121]], "label_at": [675, 215], "kind": "work", "both": false},
+    {"source": "desktop", "target": "authority", "label": ["主动查询／回报"], "points": [[290, 515], [350, 515], [350, 385], [425, 385]], "label_at": [350, 450], "kind": "work", "both": false},
+    {"source": "authority", "target": "desktop", "label": ["上下文／回执"], "points": [[470, 415], [470, 540], [290, 540]], "label_at": [388, 540], "kind": "work", "both": false},
+    {"source": "authority", "target": "managed", "label": ["授权调度"], "points": [[715, 345], [830, 345]], "label_at": [773, 329], "kind": "work", "both": false},
+    {"source": "managed", "target": "authority", "label": ["运行回报"], "points": [[830, 390], [715, 390]], "label_at": [773, 409], "kind": "work", "both": false},
+    {"source": "desktop", "target": "repos", "label": ["代码／成果"], "points": [[160, 575], [160, 690], [425, 690]], "label_at": [285, 690], "kind": "work", "both": true},
+    {"source": "managed", "target": "repos", "label": ["代码／成果"], "points": [[960, 415], [960, 690], [715, 690]], "label_at": [850, 690], "kind": "work", "both": true},
+    {"source": "repos", "target": "authority", "label": ["版本与证据引用"], "points": [[570, 650], [570, 415]], "label_at": [570, 595], "kind": "work", "both": false},
+    {"source": "methods", "target": "desktop", "label": ["方法版本 → 个人AI"], "points": [[960, 35], [960, 10], [15, 10], [15, 530], [30, 530]], "label_at": [190, 25], "kind": "method", "both": false},
+    {"source": "methods", "target": "managed", "label": ["方法版本"], "points": [[960, 121], [960, 305]], "label_at": [960, 220], "kind": "method", "both": false},
+    {"source": "repos", "target": "methods", "label": ["反馈／教练候选"], "points": [[715, 715], [1110, 715], [1110, 80], [1090, 80]], "label_at": [1010, 715], "kind": "method", "both": false}
+  ],
+  "note": "实线是工作信息与调用，虚线是方法与学习反馈；箭头不是固定流程。个人桌面AI主动接入，图中没有平台远控桌面会话的调度线。"
+},
+{
+  "id": "thoth-relations",
+  "title": "Thoth：沿同一正式内核适配共享协作",
+  "size": [1140, 770],
+  "boundary": [15, 145, 1110, 420],
+  "nodes": [
+    {"id": "entry", "ref": "ARC-06", "box": [370, 20, 400, 80], "title": "Web／桌面工具／来源连接", "lines": ["通过现有client＋protocol扩展正式接入"], "kind": "external"},
+    {"id": "auth", "ref": "ARC-02", "box": [30, 190, 280, 90], "title": "成员、AI委托与项目访问", "lines": ["扩展现有auth／session", "不再以clientId替代成员"], "kind": "adapt"},
+    {"id": "api", "ref": "ARC-03", "box": [410, 190, 310, 90], "title": "统一正式命令与查询", "lines": ["daemon领域动作", "登记安排 · 修订要求 · 回报"], "kind": "adapt"},
+    {"id": "query", "ref": "ARC-07", "box": [830, 190, 280, 90], "title": "跨项目查询与订阅", "lines": ["地图、详情、待我关注", "派生状态，不独立生效"], "kind": "adapt"},
+    {"id": "execution", "ref": "ARC-04", "box": [30, 390, 280, 90], "title": "两路执行契约与校验", "lines": ["共用Task与有效依据", "生命周期分开表达"], "kind": "adapt"},
+    {"id": "core", "ref": "ARC-01", "box": [410, 390, 310, 115], "title": "原生 Task／Authority 内核", "lines": ["要求 · 决定 · 证据 · Review", "扩展共享归属与人的安排", "ARC-01／03／05"], "kind": "existing"},
+    {"id": "store", "ref": "ARC-08", "box": [830, 390, 280, 115], "title": "现有持久化基础", "lines": ["SQLite权威 · catalog · blobs", "保留唯一状态位置", "归属映射与迁移仍待验证"], "kind": "existing"},
+    {"id": "desktop", "ref": "TB-08", "box": [30, 650, 280, 85], "title": "个人桌面 AI", "lines": ["自主管理会话与执行", "外部正式接口待接"], "kind": "external"},
+    {"id": "provider", "ref": "SYS-06", "box": [410, 650, 310, 85], "title": "内部 Orchestrator／Harness", "lines": ["调用具体CLI／Provider", "保留已有运行与恢复路径"], "kind": "existing"},
+    {"id": "recovery", "ref": "ARC-08", "box": [830, 650, 280, 85], "title": "可靠性贯穿全部动作", "lines": ["版本 · 幂等 · 回执 · 恢复", "不是其他改完后再补"], "kind": "constraint"}
+  ],
+  "edges": [
+    {"source": "entry", "target": "auth", "label": ["请求与来源"], "points": [[370, 60], [170, 60], [170, 190]], "label_at": [235, 120], "kind": "work", "both": false},
+    {"source": "auth", "target": "api", "label": ["身份／范围"], "points": [[310, 235], [410, 235]], "label_at": [360, 215], "kind": "work", "both": false},
+    {"source": "api", "target": "core", "label": ["领域动作"], "points": [[540, 280], [540, 390]], "label_at": [515, 335], "kind": "work", "both": false},
+    {"source": "core", "target": "api", "label": ["结果／回执"], "points": [[620, 390], [620, 280]], "label_at": [660, 335], "kind": "work", "both": false},
+    {"source": "api", "target": "query", "label": ["查询／订阅"], "points": [[720, 235], [830, 235]], "label_at": [775, 215], "kind": "work", "both": false},
+    {"source": "core", "target": "query", "label": ["事实投影"], "points": [[720, 425], [780, 425], [780, 330], [900, 330], [900, 280]], "label_at": [900, 330], "kind": "work", "both": false},
+    {"source": "core", "target": "store", "label": ["事务与引用"], "points": [[720, 470], [830, 470]], "label_at": [775, 451], "kind": "work", "both": true},
+    {"source": "core", "target": "execution", "label": ["执行契约"], "points": [[410, 425], [310, 425]], "label_at": [360, 406], "kind": "work", "both": false},
+    {"source": "execution", "target": "core", "label": ["结果校验"], "points": [[310, 460], [410, 460]], "label_at": [360, 483], "kind": "work", "both": false},
+    {"source": "desktop", "target": "execution", "label": ["经鉴权正式接口", "主动回报"], "points": [[125, 650], [125, 480]], "label_at": [125, 585], "kind": "work", "both": false},
+    {"source": "execution", "target": "desktop", "label": ["上下文／回执"], "points": [[230, 480], [230, 650]], "label_at": [235, 530], "kind": "work", "both": false},
+    {"source": "execution", "target": "provider", "label": ["内部调度 ↔ 运行回报"], "points": [[290, 480], [290, 610], [560, 610], [560, 650]], "label_at": [465, 610], "kind": "work", "both": true}
+  ],
+  "note": "虚线框表示建议的共享服务职责边界，不要求拆微服务。蓝色保留已有基础，橙色需要扩展；箭头展示目标调用关系，不代表新接口已实现。权限检查还须覆盖查询结果、订阅与证据访问。 下部为执行关系，实际请求均须经过上方鉴权与正式接口，内部执行也校验授权凭据。"
+},
+{
+  "id": "thoth-dependencies",
+  "title": "改造依赖：哪些能力需要先讲清",
+  "size": [1140, 590],
+  "nodes": [
+    {"id": "objects", "ref": "ARC-01", "box": [40, 35, 280, 75], "title": "ARC-01 共享归属", "lines": ["项目／Task／执行环境"], "kind": "adapt"},
+    {"id": "identity", "ref": "ARC-02", "box": [430, 35, 280, 75], "title": "ARC-02 身份与委托", "lines": ["谁调用、替谁、作用范围"], "kind": "adapt"},
+    {"id": "evidence", "ref": "ARC-05", "box": [820, 35, 280, 75], "title": "ARC-05 依据与验收", "lines": ["输入版本／成果／接受"], "kind": "adapt"},
+    {"id": "commands", "ref": "ARC-03", "box": [430, 210, 280, 75], "title": "ARC-03 正式动作", "lines": ["登记／变更／接续"], "kind": "adapt"},
+    {"id": "connectors", "ref": "ARC-06", "box": [40, 395, 280, 75], "title": "ARC-06 多入口接入", "lines": ["Web／桌面／Wiki／Skill"], "kind": "adapt"},
+    {"id": "projection", "ref": "ARC-07", "box": [430, 395, 280, 75], "title": "ARC-07 地图投影", "lines": ["跨项目汇总与详情"], "kind": "adapt"},
+    {"id": "execution", "ref": "ARC-04", "box": [820, 395, 280, 75], "title": "ARC-04 两路执行", "lines": ["内部与外部回报契约"], "kind": "adapt"},
+    {"id": "recovery", "ref": "ARC-08", "box": [40, 520, 1060, 55], "title": "ARC-08 可靠性与切换贯穿全部改造", "lines": ["版本／幂等／恢复／权限边界；TB-20上游兼容同样持续核验"], "kind": "constraint"}
+  ],
+  "edges": [
+    {"source": "objects", "target": "commands", "label": ["稳定归属"], "points": [[180, 110], [180, 160], [480, 160], [480, 210]], "label_at": [300, 160], "kind": "depends", "both": false},
+    {"source": "identity", "target": "commands", "label": ["授权语义"], "points": [[570, 110], [570, 210]], "label_at": [620, 160], "kind": "depends", "both": false},
+    {"source": "commands", "target": "connectors", "label": ["复用正式动作"], "points": [[430, 250], [180, 250], [180, 395]], "label_at": [180, 330], "kind": "depends", "both": false},
+    {"source": "commands", "target": "projection", "label": ["统一业务含义"], "points": [[570, 285], [570, 395]], "label_at": [640, 340], "kind": "depends", "both": false},
+    {"source": "commands", "target": "execution", "label": ["统一执行入口"], "points": [[710, 250], [850, 250], [850, 395]], "label_at": [810, 285], "kind": "depends", "both": false},
+    {"source": "evidence", "target": "execution", "label": ["依据与结果契约"], "points": [[960, 110], [960, 395]], "label_at": [990, 330], "kind": "depends", "both": false}
+  ],
+  "note": "箭头为“前置语义 → 使用它的能力”，只保留关键设计依赖，不是开发排期。ARC-04与05需要一起推演；对象、授权和恢复约束也共同作用于地图与所有入口。"
+}
+]
+```
+<!-- diagrams:end -->
+
+<!-- architecture:start -->
+## SYS-01 · 真实沟通与共同知识
+- 定位：来源与共同理解
+- 现状：沟通已存在，工具连接待核验
+- 职责：会议、群聊、口头与电话产生真实安排；Wiki、文档与表格保存背景、分歧和需求输入。
+- 连接：AI取得信息后引用原件与版本，按已有授权登记到正式事项；Thoth状态可作为知识视图的引用。
+- 边界：原文不是自动生效的指令。已有人的安排不重复批准，缺少信息保留未知；Wiki产品与API尚未选定。
+- 关联：TB-05、TB-06、TB-18、TB-23、TB-31
+- 来源：[04·当前架构](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+
+## SYS-02 · 父项目 teambuddy
+- 定位：共同方法与项目登记
+- 现状：本地父仓与方法包已建
+- 职责：维护平级子项目登记、共同规范、Skill、教练经验及方法版本，让经验被下一项工作采用。
+- 连接：初始化同次完成父级登记，未来请求Thoth关联项目；方法进入个人AI与内部执行，实践反馈再回父级。
+- 边界：父级不复制事项进度。建议父仓主写仓库登记、Thoth维护工作状态；双向改同一字段前先明确归属。新子仓独立Git，已有ETL不搬迁。
+- 关联：TB-01、TB-16、TB-17、TB-19、TB-33
+- 来源：[04·当前架构](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[16·本地建设](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)
+
+## SYS-03 · Thoth 共享协作服务
+- 定位：正式工作与共同状态
+- 现状：已有本地内核，共享适配待做
+- 职责：保存事项、有效要求、决定、人的安排、成果与验收关系；支持可查回执、版本冲突与恢复。
+- 连接：Web、个人AI、初始化和来源适配器通过同一正式接口读写；两路执行围绕同一Task回报；地图由这些事实生成。
+- 边界：接入后只有一个正式任务权威。保留现有Task内核，Task与共享项目、权威Workspace的具体映射待验证；不直接增建另一套任务数据库。
+- 关联：TB-02、TB-03、TB-07、TB-12、TB-13、TB-20
+- 来源：[04·关键边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[12·当前适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## SYS-04 · 人的工作台与作战地图
+- 定位：共同状态的可视入口
+- 现状：已有前端，当前围绕Workspace
+- 职责：让人看见卡点、变化、需要判断或帮助的事；从全局进入具体事项，也可直接登记和纠正。
+- 连接：页面读取正式服务及其派生汇总，操作返回同一命令接口；事实、AI解释和过期状态清楚区分。
+- 边界：地图不独立保存一套完成状态。显示已执行不等于业务已接受；页面不要求固定岗位流转，也不暴露不必要的运行细节。
+- 关联：TB-10、TB-14、TB-15、TB-21、TB-32
+- 来源：[04·页面推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)、[12·前端核对](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## SYS-05 · 个人与桌面 AI
+- 定位：自主执行路径
+- 现状：个人产品可用，正式接入待做
+- 职责：在各自电脑和原会话里理解问题、执行与维护过程；可以跨澄清、开发、检查等活动。
+- 连接：调用正式工具接口读取工作和依据，登记进展与成果；通过已授权的接续保留同一事项身份。
+- 边界：Thoth不控制或唤醒已有桌面会话；登记安排不代表AI已经启动。外部执行不能伪装内部Provider运行。
+- 关联：TB-08、TB-10、TB-12、TB-26、TB-30
+- 来源：[04·两路执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+
+## SYS-06 · Thoth 内 CLI／Provider 执行
+- 定位：平台管理的执行路径
+- 现状：已有内部运行，双路接续待验
+- 职责：在明确授权的环境中运行任务，记录实际运行、采用依据、事件和成果。
+- 连接：保留现有Harness和运行恢复，扩展共享事项与结果契约；可独立全程完成，也可与桌面路径有依据地接续。
+- 边界：能力按具体Provider验证；内部停止机制不自动适用于桌面会话。更强模型不自动解决授权、环境与成果验收。
+- 关联：TB-09、TB-11、TB-12、TB-20、TB-28
+- 来源：[12·两路适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## SYS-07 · 独立子仓与工程事实
+- 定位：代码、文档与成果依据
+- 现状：独立仓已存在，平台连接待补
+- 职责：保留代码、工程文档、ai-workplace必要过程材料、提交和检查证据；作为项目问题回答的事实依据入口。AI引用所属子仓文件、版本及片段，临时产物不淹没仓库。
+- 连接：两路执行读写各自受控环境并提供可访问的版本引用；Thoth关联成果与有效要求，教练提炼经验回父级。
+- 边界：共享项目不等于共享checkout；代码事实由Git及工程工具负责。个人绝对路径不能作为别人可复核的成果交付。
+- 关联：TB-01、TB-11、TB-16、TB-17、TB-25
+- 来源：[04·状态归属](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+
+## ARC-01 · 共享项目、事项与执行环境分开关联
+- 现状：Project带本机路径，Workspace带cwd，Task归属workspaceId；换目录不是简单换一个标签。
+- 调整：先建立稳定共享项目与仓库关系，保留Task唯一归属和ID；每次执行另关联方式、成员与执行Workspace。
+- 取舍：优先试验稳定权威Workspace加多个执行环境的映射。若原内核不支持，再讨论存储边界；不先决定搬库或增建第二任务表。
+- 验证：两个成员使用不同checkout接续同一Task，要求、历史与责任连续；登记重试不产生重复项目。
+- 关联：TB-01、TB-02、TB-13
+- 来源：[12·ARC-01源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## ARC-02 · 可验证成员、AI委托与统一权限入口
+- 现状：共享口令、clientId和station不足以证明成员身份；过程决定目前使用user:clientId归因。
+- 调整：把实际调用者、委托成员、原决定者和沟通来源分开。统一服务端项目／动作检查覆盖读取、写入、搜索、订阅及证据访问。
+- 取舍：初期可简单授权，未来再扩矩阵；身份登记不自动授予业务工具权限。内外执行都遵守其实际委托范围。
+- 验证：撤销某项目委托后，页面、API和订阅一致受限；AI代记会议决定仍显示真实调用者与原决定者。
+- 关联：TB-03、TB-04、TB-23、TB-27
+- 来源：[12·ARC-02源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## ARC-03 · 正式工作与已有安排共用领域动作
+- 现状：业务Task创建仍绑定Provider与来源turn/card；决定记录不自动修订合同，Store拒绝ai:记录decision。
+- 调整：提供统一的事项登记、已有安排登记、接续和正式修订动作。保留真实AI归因，依据授权记录已发生的人类决定，未定内容仍为建议。
+- 取舍：不能简单删掉门禁或把AI改名user。既有安排、授权证据与合法合同转换须一起设计；不要求人再演一遍会议批准。
+- 验证：会议已明确的条件性交接可登记；单方提议不冒充已承接。R2未生效时保留R1正式版本并显示变更待生效；已明确暂停、撤回授权或禁止的动作不能因应用失败而继续。R2生效而执行未采用时显示接续缺口。
+- 关联：TB-06、TB-07、TB-10、TB-27
+- 来源：[12·ARC-03源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## ARC-04 · 内部与桌面两路执行契约
+- 现状：内部路径已有Harness、代次与运行凭据；生产结果转换仍要求对应内部执行。
+- 调整：内部继续使用Harness；桌面通过正式开工、回报和查询契约接入。两路共用Task、依据、代次及结果含义，分别管理生命周期。
+- 取舍：接口包装不足以替代领域适配。外部AI不伪造RuntimeBundle，平台不能把取消请求写成桌面已停止；副作用需单独协调。
+- 验证：两路各自完成一次事项，再做一次接续；旧运行晚到与结果未知不会覆盖新要求或导致盲目重复动作。
+- 关联：TB-08、TB-09、TB-12、TB-28
+- 来源：[12·ARC-04源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## ARC-05 · 输入依据、成果与接受保持连续
+- 现状：已有Evidence、Review和完成权威区分；getTaskContext传revision仍返回当前内容，不是历史快照查询。
+- 调整：明确开工输入快照、要求版本、产物版本和人的接受来源；两路成果进入同一证据与验收关系。
+- 取舍：执行成功、检查通过、业务接受分别表达。只做适用的检查，真实沟通中已接受可授权登记；不能用最新上下文冒充旧输入。
+- 验证：R1测试结果晚到仍可追溯，但不能直接关闭R2；另一成员可打开成果并判断验收范围。
+- 关联：TB-07、TB-11、TB-25
+- 来源：[12·ARC-05源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## ARC-06 · 外部入口与共同方法接入
+- 现状：已有Wiki来源元组与候选回执、部分正式client接口；初始化尚未接通Thoth，具体企微／Wiki产品待核验。
+- 调整：Web、桌面工具、初始化Skill与来源适配器调用同一领域动作；区分候选摄入和依据已有授权的正式登记。
+- 取舍：先选一条真实接入路径。连接器负责引用、翻译和恢复，不自作业务决定；父项目登记字段的主写方要明确。
+- 验证：同一纪要重复投递只形成一次关联；普通保存不改要求，初始化失败保留待同步；方法版本能进入下一实际任务。
+- 关联：TB-01、TB-05、TB-06、TB-08、TB-16、TB-17、TB-18
+- 来源：[12·ARC-06源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## ARC-07 · 跨项目读模型与可解释地图
+- 现状：已有单Workspace任务查询、详情和更新广播，缺少跨项目业务责任与接续全貌。
+- 调整：从同一正式状态派生人的关系图与AI结构化查询；目标、责任、下一步和卡点同屏，突出当前成员已有安排中的动作。每个字段保留出处，汇总保留组成与计算条件。点对象、字段或连线提问时绑定所见值、Task修订、要求版本、来源版本与允许访问的邻接信息，正式动作仍写回同一接口。
+- 取舍：可以建缓存或索引，不能另养一份会独立生效的看板。项目事实回到所属子仓记录查证，答案附文件、版本、片段；缺失记未知，Thoth登记与仓库不一致时呈现差异。AI摘要与事实区分；汇总、事件流与原文访问同样检查权限。
+- 验证：一端改变有效要求或安排，另一端详情与地图一致更新；提问期间状态变化可辨识，缺少依据不编造因果或接续；对象、邻接关系及原始来源均校验权限。现有getTaskContext(revision)不能作为历史快照验收依据。
+- 关联：TB-04、TB-10、TB-14、TB-15、TB-21
+- 来源：[12·ARC-07源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)、[18·人和AI共用事实](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
+
+## ARC-08 · 可靠操作、共享部署与切换恢复
+- 现状：已有SQLite事务、命令去重和部分恢复；仍是本机预览，A1不能证明全链路可靠性。
+- 调整：逐类动作统一操作号、版本与可查询回执，明确共享服务存储及备份恢复；按项目对账切换Git到Thoth。
+- 取舍：先保留一个权威服务和现有存储，不先分布式化。断线只留待提交动作；记录幂等不保证实际操作没有重复。
+- 验证：保存后丢回执、服务中断、旧入口晚到及备份恢复均可对账；catalog、blob和成果引用随状态一起恢复。
+- 关联：TB-12、TB-13、TB-19、TB-24、TB-28
+- 来源：[12·ARC-08源码与验证](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## UI-01 · 跨项目地图与待我关注
+- 问题：哪里卡住了，哪些事需要我判断或帮助？
+- 展示：平级项目与当前目标｜卡点与待决定事项｜下一动作及承担者｜依据、更新时间与过期提示
+- 动作：在同屏关系图中定位注意项，点任意业务信息或连线先查看出处，再提问或回应；个人动作按成员和已有安排派生，统计可展开组成；大量事项的聚合待推演。
+- 改造：保留首页和侧栏基础；将当前项目／Provider配置重心转向共同工作。现有Tasks随工作区，无工作区时会转到会话列表。
+- 依赖：ARC-01、ARC-02、ARC-03、ARC-07
+- 关联：TB-02、TB-04、TB-10、TB-14
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## UI-02 · 项目入口与自然登记
+- 问题：这件事属于哪个项目，是先记下来还是现在开始做？
+- 展示：项目身份与目标｜代码、知识与方法入口｜相关工作事项｜待澄清信息与已有安排
+- 动作：关联既有项目、登记问题或事项，必要时再选择执行环境。
+- 改造：区分项目登记、正式事项创建、执行工作区创建。现有/new有空工作区分支，非空聊天才需要Provider；它仍不是共享事项创建入口。
+- 依赖：ARC-01、ARC-02、ARC-03、ARC-06
+- 关联：TB-01、TB-02、TB-15、TB-16
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## UI-03 · 事项详情与自然接续
+- 问题：为什么做，现在理解到哪一步，接下来谁推进？
+- 展示：背景、来源与关键分歧｜当前有效要求｜当前承担者与活动｜下一步、所需帮助与真实交接条件
+- 动作：点图上对象、字段或关系就地查看具体出处，进一步提问或请教练复看；需要时补背景、纠正记录、求助、按已有沟通安排接续。提问本身不触发业务修改。
+- 改造：保留现有任务列表与详情，把运行术语收进诊断区，补业务责任与下一步。求助不自动转责，同人继续不强造交接。
+- 依赖：ARC-01、ARC-02、ARC-03、ARC-07
+- 关联：TB-03、TB-06、TB-10、TB-15
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)、[18·可点击草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html)、[讨论要点](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
+
+## UI-04 · 理解变化与人的决定
+- 问题：为什么变了，现在按哪版做，还有什么没有决定？
+- 展示：提议、已有决定与待核实｜原沟通、决定者与登记者｜要求变化及影响｜正式生效与执行采用情况
+- 动作：登记已有决定、提出变化、处理真正未定取舍，查看冲突及应用结果。
+- 改造：复用合同、决定历史与冲突提示；把业务决定与立即启动执行分开。已有明确安排无需再次形式批准。
+- 依赖：ARC-02、ARC-03、ARC-05、ARC-08
+- 关联：TB-06、TB-07、TB-12、TB-27
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## UI-05 · 两路执行与接续记录
+- 问题：这次在哪里做，用了什么依据，换方式还能接上吗？
+- 展示：执行方式与实际成员／AI｜开工依据与环境｜成果及最后可信状态｜待提交、未知、已停止与接续关系
+- 动作：查看回报、核实未知结果、按能力发起或接续；内部运行控制仅对相应内部执行可用。
+- 改造：保留内部执行和时间线，增加外部自主执行记录。平台不显示“已启动桌面AI”来代替安排登记，不给已有桌面会话套上远程停止按钮。
+- 依赖：ARC-01、ARC-04、ARC-05、ARC-08
+- 关联：TB-02、TB-08、TB-09、TB-12、TB-26、TB-28
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## UI-06 · 成果、检查与接受
+- 问题：交付了什么，符合当前要求吗，别人能复核吗？
+- 展示：成果及可访问版本｜对应要求与检查范围｜已验、未验及缺口｜实际接受依据或返工安排
+- 动作：查看产物、补充证据、送验、按授权接受或退回；记录现实中已发生的接受。
+- 改造：复用Review、Evidence与历史，补可打开的具体成果及与要求的对应；按任务适用检查，不能用运行完成自动代替接受。
+- 依赖：ARC-02、ARC-03、ARC-05、ARC-07
+- 关联：TB-07、TB-10、TB-11、TB-23
+- 来源：[12·前端组件与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+## CASE-01 · 用同一件真实问题推演各个视角
+- 说明：以下是合成情境，尚未运行；每一步都可直接回到相关页面或议题讨论。并非所有工作必须走完这些步骤。
+- 沟通：会议已约定小王负责口径修正，小李让AI登记原安排和来源。事项详情显示责任与下一步，不重复要求小王批准已确认事实。
+- 执行：小王和桌面AI按R1开工，成果引用子仓提交。执行区显示方式、依据与最后可信状态；这不代表业务已接受。
+- 变化：新的口径形成R2，决定区显示原因和生效结果；若R2已生效但执行仍按R1，标出采用缺口，旧结果不能自动关闭R2。
+- 接续：在授权和环境明确后，后续可由Thoth内部执行，也可继续桌面完成。先核实旧运行与副作用，再登记接续，保持同一Task。
+- 反馈：成果按当前要求接受，复看发现的方法问题进入父级候选；下一工作实际采用后回填效果。地图汇总变化，教练不另造任务权威。
+- 关联：TB-06、TB-07、TB-08、TB-09、TB-10、TB-11、TB-17、TB-31、TB-33
+- 来源：[04·贯穿情境与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/04_%E5%A4%9AAI%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3.md#teambuddy-current-architecture)
+## CASE-02 · 用正在进行的Thoth二开检验协作设计
+- 说明：用户进一步明确：正在进行的Thoth二开本身就是试点工作，不必另找一项人为设计的任务。从当前架构讨论、自然形成的改造、开发审阅及使用反馈中持续检验；已有二开正在推进，teambuddy协作方法和Thoth自管理能力尚未完成验收。当前两个子项目是mid-data-etl（增量导出）和thoth-dev。父登记此前遗漏后者，现已补登记；登记、采用规范、Thoth接入分别记录，不相互冒充。thoth-dev保留原址、原.agent-os过程入口和独立pilot/test-wiki仓，不新建平行工作账。
+- 沟通：直接跟随正在进行的Thoth二开，把当前五项讨论、后续实际实现和使用反馈连成同一个实践案例；从自然形成的一项改造开始观察，不另立试点工程，也不要求为了试验制造任务。人在现有讨论或会议明确目标、责任与验收，AI关联原记录、TB编号、当前提交和下一步；实际开发者与接手人按真实安排登记，不预先指定岗位流水线。主会话负责范围和集成判断，开发会话在自己的工作副本实施，独立审阅验证结果；无人接手时如实留空。
+- 执行：当前二开继续沿现有Git与.agent-os入口推进，在真实工作中核对父方法包差异并按需采用。Thoth逐步用已验证的能力管理自己的开发；新能力先在独立测试环境，以明确标注的测试记录验证项目／事项身份、人员与代理归因、桌面回报和详情显示；测试数据不成为正式状态。内部CLI路径已有基础，可在同一契约下验证，暂不要求两路一起上线。功能逐步可用，协作试点不等待Thoth完工；自动登记、共同状态和两路接续尚未验证的部分不冒称已能自管理。
+- 变化：遇到真实范围调整，AI登记原意、沟通依据、影响与人的决定，执行端重新读取有效要求；未明确的安排不能补写成事实。试验必须覆盖一次重复回报、一次旧版本回报和一次中断恢复；若缺少真实异常，以隔离测试补充并标为测试，不能假冒实践反馈。原有试点Wiki和本机运行数据不随父登记自动纳管。
+- 接续：进入正式使用前，先对本次实际启用的入口验证事项与版本读取、归因、授权、重试去重、冲突提示、重启恢复以及结果与验收区分；增加第二条执行路径时，再检验同一事项的跨入口读取与接续。满足后由项目明确切换authority：记录切换点与对账结果，旧入口只读保留；不同时维护两个可写正式任务源。断线时保留待发送动作，不静默退回Git另写正式决定。未达标则继续用既有入口开发，修正测试环境。
+- 反馈：每个真实小交付后，人或AI按需调用教练视角，复看“哪里要人重复解释、哪里误记或漏记、另一位能否接续、哪些记录没人用”。保留具体案例与反例，项目内先纠正，共性经验再提交父项目方法候选；验证有效后才更新规范Skill。17只关联案例与认识，开发进度仍在子项目唯一入口。试点成功是少重复输入、关键变化能追溯、接手人理解正确，而不是文档变多。
+- 关联：TB-02、TB-03、TB-08、TB-09、TB-15、TB-16、TB-17、TB-19、TB-21、TB-32、TB-33
+- 来源：[当前二开即试点的澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)、[原安排与边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#diagrams-and-thoth-pilot)、[架构与适配依据](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#teambuddy-adaptation)
+
+<!-- architecture:end -->
+
+## TB-01 · 项目创建后自然登记
+- 类别：建设议题
+- 领域：协作对象
+- 落点：父项目、Thoth、个人AI
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：新建子项目时，同次完成父级登记并连接 Thoth，让人少记一个操作。
+- 认识：设计保留父目录内和外部建独立子仓，并在同次工作中登记父级。用户认为外置更自然；两种位置都不改变独立仓库及其权限边界。当前工具init固定父仓projects目录，register接受既有外部路径；新项目直接指定外部位置的统一初始化能力待补，未改变已发布默认。手工建目录不会自动触发登记，父级到Thoth链尚未接通。
+- 待定：如何让初始化Skill沿人已选定的目录建仓并自动登记，内外都自然可用？是否调整默认位置尚待后续落地；重试、重名、已有项目认领和登记失败怎样呈现？
+- 验证：一句话新建项目后能从父仓和 Thoth 找到同一项目；失败显示待同步，重试不重复创建。
+- 相关：TB-02、TB-03、TB-16、TB-19
+- 来源：[26·建设](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)、[16·本地交付](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)、[内外建仓的新想法](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)
+- 落地关联：未转需求
+
+## TB-02 · 共享项目、事项与执行工作区
+- 类别：建设议题
+- 领域：协作对象
+- 落点：Thoth、个人AI
+- 讨论：已有建议
+- 优先级：当前聚焦
+- 诉求：换人、换机器、换 AI，仍围绕同一项工作继续；项目不被某个本机目录绑定。
+- 认识：原生 Workspace 对应 cwd/worktree，Task 归属 Workspace；共享项目与本地执行环境分开关联是当前建议。 规模推演建议把身份登记与目标分组分开，允许一项目服务多个共同目标。
+- 待定：怎样映射稳定项目 ID、正式 Task 与多个执行环境，保留原内核且不新建第二份任务权威？
+- 验证：同一事项在两个成员的独立 checkout 接续，目标、决定、历史连续；无需共写一个目录。
+- 相关：TB-01、TB-04、TB-08、TB-09、TB-20
+- 来源：[26·工作区](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[源码观察](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 落地关联：未转需求
+
+## TB-03 · 人、AI、运行与工位身份
+- 类别：建设议题
+- 领域：协作对象
+- 落点：团队协作、Thoth、个人AI、企微
+- 讨论：已有建议
+- 优先级：当前聚焦
+- 诉求：能说明谁作安排、AI 替谁登记、谁实际执行；换机器不丢成员身份。
+- 认识：现有服务口令、clientId、callerAgentId 和 station 不等于真实成员认证；工位也不等于账号。
+- 待定：成员怎样入场，桌面 AI 怎样取得可撤销的委托？已有沟通中的决定者与实际登记者如何同时表达？
+- 验证：小李的 AI 登记会议上小王已接受的安排，保留决定来源，实际调用仍归因小李的受托 AI。
+- 相关：TB-04、TB-06、TB-08、TB-10
+- 来源：[26·身份](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[当前身份边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 落地关联：未转需求
+
+## TB-04 · 为未来项目权限留位置
+- 类别：建设议题
+- 领域：协作对象
+- 落点：Thoth、知识库
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：当前保持简单，将来能按项目限制访问，不推倒重建。
+- 认识：用户明确预留方向，并提出由各独立远端仓库管理代码及仓库文档的成员权限。此边界由独立仓库决定，与本机目录在父目录内外无关。Thoth／Wiki已保存的需求、摘要、证据与附件仍需自己的项目访问控制；父级登记不自动授予子仓权限，仓库成员关系也不自动同步为Thoth授权。稳定项目归属、成员委托与统一检查为建议。
+- 待定：初期谁可读写哪些项目？跨项目视图、搜索和证据链接怎样遵守同一权限？
+- 验证：收紧一个项目权限后，页面、AI 接口及跨项目汇总一致限制访问；本机目录名不能授予权限。
+- 相关：TB-02、TB-03、TB-13、TB-23
+- 来源：[26·权限预留](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[仓库与平台权限的澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#current-work-and-repository-location)
+- 落地关联：未转需求
+
+## TB-05 · Wiki 文档与多维表格共管
+- 类别：建设议题
+- 领域：认知与约定
+- 落点：知识库、Thoth、个人AI
+- 讨论：方向明确
+- 优先级：待触发
+- 诉求：人和 AI 都能维护需求背景与分类视图，并自然关联正式事项。
+- 认识：文档解释背景、表格便于组织；Wiki 修改不自动改变有效要求。具体 Gitee 产品、接口和连接尚未核验。
+- 待定：选哪一种 Wiki/表格能力？页面、表格行与事项怎样对应，人工和 AI 同时修改怎样保留双方内容？
+- 验证：同一需求的文档和表格能找到关联事项；正式状态来自同一来源，页面建议不会直接替换有效要求。
+- 相关：TB-06、TB-07、TB-12、TB-18
+- 来源：[26·共同入口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)、[26·协作关系](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
+- 落地关联：未转需求
+
+## TB-06 · 真实沟通进入共同认识
+- 类别：建设议题
+- 领域：认知与约定
+- 落点：团队协作、个人AI、Thoth、知识库
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：接住会议、群聊、口头和电话中的安排，保留判断理由、分歧与新认识。
+- 认识：会议是主要线下来源；纪要可落子项目，已有原件按位置和版本引用。AI 按取得的信息及已有授权登记，已明确安排不重复签收。
+- 待定：哪些入口触发整理？怎样标明提议、已决定和待核实？信息不足或涉及多项目时如何补齐？
+- 验证：会议已约定且对方同意的条件性交接，在条件满足后直接登记；未知承接仍保留未知，不凭 AI 摘要制造批准。
+- 相关：TB-03、TB-05、TB-07、TB-10、TB-17
+- 来源：[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)、[真实沟通澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#principle-and-human-arrangements)
+- 落地关联：未转需求
+
+## TB-07 · 正式要求、决定与变更生效
+- 类别：建设议题
+- 领域：认知与约定
+- 落点：Thoth、个人AI、父项目
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：所有参与者知道当前有效要求；需求变更的理由、影响和生效情况可追溯。
+- 认识：已有决定与合同修订机制、受限 A1 存储测试；“决定已记录”“要求已生效”“执行端已采用”是不同事实。
+- 待定：通用过程决定怎样接现有合同路径？哪些更新只记进展，哪些需要变更要求；失败时谁处理、如何展示？
+- 验证：R1 改 R2，两端读同一有效版本；正式变更未生效时 R1 仍有效，R2 已生效但执行端未采用时显示接续缺口，不回退有效要求；旧结果不自动完成 R2。
+- 相关：TB-06、TB-08、TB-09、TB-11、TB-12
+- 来源：[26·变更](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[12·阶段A草案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#scope)
+- 落地关联：未转需求
+
+## TB-08 · 个人桌面 AI 接入正式工作
+- 类别：建设议题
+- 领域：执行与接续
+- 落点：Thoth、个人AI
+- 讨论：方向明确
+- 优先级：当前聚焦
+- 诉求：保留 Codex 桌面端、WorkBuddy 等成熟产品，在原会话里读取任务、登记进展并回传成果。
+- 认识：已有 Task/上下文读接口与部分写入口；现有 MCP 偏内部 Agent，生产创建与结果提交仍绑定内部运行语义。
+- 待定：先接哪个客户端，使用什么稳定工具接口？外部执行如何合法创建、关联和报告，断线如何接续？
+- 验证：不开内部 Provider 也能完成一次外部执行回报；无须伪造内部运行 ID、绕过正式接口或直接改数据库。
+- 相关：TB-02、TB-03、TB-07、TB-11、TB-12
+- 来源：[26·两种执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[接口缺口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 落地关联：未转需求
+
+## TB-09 · 保留 Thoth 内执行并支持接续
+- 类别：建设议题
+- 领域：执行与接续
+- 落点：Thoth、个人AI
+- 讨论：方向明确
+- 优先级：当前聚焦
+- 诉求：Thoth 内 CLI/Provider 执行与个人桌面方式共存，未来按能力和任务需要选择。
+- 认识：原系统已有内部执行路径；两路围绕同一正式事项是用户方向，跨入口切换协议尚未确定。
+- 待定：执行环境在哪里，谁授权，如何交付代码和上下文？切换时怎样处理未结束的旧执行及资源占用？
+- 验证：分别全程采用任一路径；再验证一次有依据的接续，事项身份和要求连续，旧执行状态未知不冒称已停止。
+- 相关：TB-02、TB-07、TB-08、TB-12、TB-13
+- 来源：[26·执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)、[DEC-026](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/00_state/DECISIONS.md#dec-026)
+- 落地关联：未转需求
+
+## TB-10 · 自然接续、阻塞与求助
+- 类别：建设议题
+- 领域：执行与接续
+- 落点：团队协作、Thoth、个人AI
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：看清下一步由谁推进、需要谁帮助；不强制经过固定岗位或为同人继续制造交接。
+- 认识：实际处理者按真实沟通安排下一位；提议、承接与开工分开。原生澄清 Handoff 不等于跨人的业务交接。
+- 待定：共同推进、临时求助、退回、无人接住和跨项目依赖怎样表达，哪些变化需要通知？ 跨项目约定受影响时，谁有权协调并重新取得相关人的承诺？
+- 验证：一人完成澄清与开发，只请同事判断口径；负责人不被自动转移。真实交接保留成果、未决点和原约定。
+- 相关：TB-03、TB-06、TB-14、TB-18、TB-22
+- 来源：[26·自然接续](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)、[26·认知流动](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 落地关联：未转需求
+
+## TB-11 · 成果、可访问证据与验收
+- 类别：建设议题
+- 领域：执行与接续
+- 落点：Thoth、个人AI、工程工具
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：知道成果针对什么要求、别人能否复核、由谁接受；执行成功不冒充业务完成。
+- 认识：源码已有 Review、证据和完成权威区分；外部产物引用、人的实际接受和不同任务的检查方式仍需适配。
+- 待定：代码、文档、测试证据怎样可访问并绑定版本？何种事项需要独立检查，验收退回如何接续？ 共用成果被多方采用时，各方接受范围及版本怎样分别留据？
+- 验证：接口已测试但页面未验收时不显示全部完成；若当前范围仅接口则不追加无关门槛。本机路径不能充当共同交付。
+- 相关：TB-07、TB-08、TB-09、TB-16、TB-23
+- 来源：[26·作战地图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#map)、[26·过程管理](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#workspace)
+- 落地关联：未转需求
+
+## TB-12 · 并发、断线与未知结果恢复
+- 类别：建设议题
+- 领域：执行与接续
+- 落点：Thoth、个人AI、工程工具
+- 讨论：已有建议
+- 优先级：随后衔接
+- 诉求：多人、多 AI 重复或同时回报时，不丢决定、不重复生效、不用旧结果覆盖新要求。
+- 认识：已有版本检查、持久记录及部分恢复基础；受限存储测试不代表正式接口、跨客户端或进程故障链全部通过。
+- 待定：操作号、冲突、待提交动作和查询回执如何贯通两路？取消请求、停止结果与晚到回报怎样处理？
+- 验证：丢回执后查询并重试得到同一结果；两个客户端基于旧版本改动产生可见冲突；重启后恢复真实中间状态。
+- 相关：TB-07、TB-08、TB-09、TB-19、TB-24
+- 来源：[12·A验收草案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#acceptance)、[26·Git过渡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)
+- 落地关联：未转需求
+
+## TB-13 · 团队可访问的共享服务
+- 类别：建设议题
+- 领域：产品与运行
+- 落点：Thoth、工程运行
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：不同电脑上的成员访问同一协作状态，协同层可部署到团队可达的云端。
+- 认识：当前真实预览为本机隔离服务；local-first daemon 不能直接等同生产多人服务。运行数据库不通过同步盘多机共写。
+- 待定：共享服务、运行存储与执行节点怎样部署？初期访问入口、身份接入及服务维护由谁承担？
+- 验证：两台机器经正式入口看到同一事项，个人掉线不影响其他成员；服务恢复后正式决定仍可查。
+- 相关：TB-02、TB-03、TB-04、TB-09、TB-24
+- 来源：[26·共享协同](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)、[11·代码与运行数据边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/11_Thoth%E6%BA%90%E7%A0%81%E6%A0%B8%E5%AF%B9%E4%B8%8E%E5%8D%8F%E4%BD%9C%E5%AE%9E%E9%AA%8C.md#checkout)
+- 落地关联：未转需求
+
+## TB-14 · 跨项目作战地图与待我关注
+- 类别：建设议题
+- 领域：产品与运行
+- 落点：Thoth
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：一眼看到各子项目的有效目标、卡点、待决定、所需帮助与下一步，找到自己需要关注的事。
+- 认识：已看真实首页和项目/工作区入口，当前重心是本机执行；跨项目业务地图需要新的聚合与呈现。 规模推演建议汇总同时显示覆盖、版本和未知，局部绿灯不能推出整体成功。
+- 待定：首页最重要的三类信息是什么？怎样区分事实、AI 摘要、过期数据及跨项目依赖，避免只看完成百分比？
+- 验证：成员能指出一件卡住的事、原因与可帮助者，并打开原始依据；无须先进入某个 Provider 会话。
+- 相关：TB-02、TB-04、TB-10、TB-15、TB-21
+- 来源：[26·地图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#map)、[真实前端观察](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md)
+- 落地关联：未转需求
+
+## TB-15 · 事项详情与自然创建入口
+- 类别：建设议题
+- 领域：产品与运行
+- 落点：Thoth
+- 讨论：已有建议
+- 优先级：当前聚焦
+- 诉求：一页看清事项、关系与关键情况，以图为主，减少来回切页；明确当前用户需要做什么，每个业务信息都有可查出处，AI读取同一份结构化事实；登记工作不必先选择执行产品。
+- 认识：实见带对话的 /new 入口要求项目和Provider；本轮源码补核发现空工作区创建另有分支，不要求先选Provider。无当前工作区时Tasks曾落到会话历史；已有单Workspace详情含目标、决定、证据与时间线，未实见完整业务数据详情。
+- 待定：一屏保留哪些判断必需信息，大量事项怎样聚合？怎样绑定所见版本、授权邻接上下文与原始依据；页面内AI和个人桌面AI先接哪一个？项目登记、正式事项与启动执行仍需分别表达。
+- 验证：不切页即可指出目标、承担者、下一步、卡点及当前用户动作；字段、统计与关系无需先问AI即可查原始依据或计算过程，未知承接不被补成安排，过期或不可访问上下文明确显示；已有安排可直接登记，两路执行仍围绕同一事项。
+- 相关：TB-07、TB-08、TB-09、TB-10、TB-14
+- 来源：[12·薄工作卡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/12_Thoth%E8%BF%91%E6%9C%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%98%B6%E6%AE%B5A%E4%BA%A7%E5%93%81%E8%A6%81%E6%B1%82.md#scope)、[26·诉求澄清](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#clarification)、[18·一页作战图与AI适配](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)
+- 落地关联：未转需求
+
+## TB-16 · 父子规范、Skill 与文件治理接上平台
+- 类别：建设议题
+- 领域：方法与生态
+- 落点：父项目、个人AI、工程工具、Thoth
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：AI 接住日常过程维护，代码仓保持清楚，平台不要求人再录一遍同样的信息。
+- 认识：父仓已有两主六共用、十 Skill 与本地工具；过程落 ai-workplace，临时产物有边界。通用审查/合并/联调门槛仍待按情境简化。 用户指出规范会在实践中漂移，较弱模型可能被过时环境误导；现有检查分散，进入和保存主要依赖AI主动调用。
+- 待定：哪些 Skill 改为调用 Thoth，哪些继续维护本地？怎样发布和核验实际采用，保留旧项目入口及必要例外？ 如何将按项目类型选择的检查接到实际入口，保留例外、给出覆盖与版本，并在已有授权内修复确定性偏差？
+- 验证：普通小事项无需逐项填不适用；同事拉仓得到必要代码与文档，临时脚本不会变成几百个无关变更。 注入坏链接、旧状态冒充当前、缺失依赖与未知写端；发现差异且不误改合法legacy布局。尚未运行这组试验。
+- 相关：TB-01、TB-07、TB-11、TB-17、TB-19
+- 来源：[26·AI过程管理](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#workspace)、[26·Skill](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#skills)、[16·实施](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)、[主动纠偏与能力边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)
+- 落地关联：未转需求
+
+## TB-17 · 教练及管理 AI 从实际流程生长
+- 类别：建设议题
+- 领域：方法与生态
+- 落点：父项目、个人AI、Thoth
+- 讨论：方向明确
+- 优先级：待触发
+- 诉求：把真实纠正和好经验变成下一次能用的方法，未来父项目与 Thoth 可接模型辅助管理。
+- 认识：早期教练是现有 AI 的一种工作方式，通过 Skill 主动调用并同次写回；共享常驻 Agent 并非前提。
+- 待定：项目修正、经验候选、发布采用怎样接续？父级巡检、Thoth 管理建议与教练各管什么，如何避免擅自改正式状态？
+- 验证：先修当前工作，再检验可迁移候选及不适用反例；下一实际任务取得适用版本、采用并回填效果或额外负担。无新认识不造文档，AI 建议不自动成为共同规则。
+- 相关：TB-06、TB-14、TB-16、TB-21、TB-25
+- 来源：[26·教练](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#coach)、[26·管理模型](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#handoff)
+- 落地关联：未转需求
+
+## TB-18 · 企微、WorkBuddy 与日常工具入口
+- 类别：建设议题
+- 领域：方法与生态
+- 落点：企微、个人AI、Thoth、知识库
+- 讨论：方向明确
+- 优先级：待触发
+- 诉求：使用已注册企微，让个人助手访问相应文档、知识库与工具，把消息连接到明确事项。
+- 认识：注册企微不等于连接器、成员身份、文档权限及 Thoth 已互通；产品入口与授权范围仍需分别核验。
+- 待定：先接哪种个人/群入口？哪些通知真正有用，如何避免重复催办，以及从消息回到准确项目和版本？
+- 验证：已有群聊约定能被授权整理并关联事项；敏感内容不扩散，已沟通事实不因缺少系统回执被判未通知。
+- 相关：TB-03、TB-05、TB-06、TB-10、TB-23
+- 来源：[26·协作关系](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)、[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 落地关联：未转需求
+
+## TB-19 · Git 过渡与 Thoth 切换
+- 类别：建设议题
+- 领域：方法与生态
+- 落点：父项目、Thoth、工程工具
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：Thoth 上线前能正式协作，接入后仍清楚唯一有效记录在哪里。
+- 认识：当前按登记使用 Git；父仓仍有远端403阻塞。切换时对账在途工作，接入后断线不能自动改用另一套权威。
+- 待定：迁移哪些历史与在途记录？旧客户端晚到写入如何处理，失败回退如何对账而不丢已生效变化？
+- 验证：保留业务标识切换一件在途工作；旧入口不会继续独立生效，断线保存待提交动作并在恢复后核对。
+- 相关：TB-01、TB-07、TB-12、TB-16
+- 来源：[26·过渡](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#rollout)、[14·原实施方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/14_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%8D%8F%E4%BD%9C%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88.md)
+- 落地关联：未转需求
+
+## TB-20 · Thoth 契合度与上游吸收成本
+- 类别：建设议题
+- 领域：选型与体验
+- 落点：Thoth、父项目
+- 讨论：已有建议
+- 优先级：随后衔接
+- 诉求：说明为何继续选 Thoth，以及能否保留上游价值并持续成长。
+- 认识：任务、要求、决定、证据、恢复和内部执行有复用价值；多人共享及外部执行的适配成本尚未验证。
+- 待定：哪些扩展可放在稳定边界，哪些必须改核心？什么代价或验证失败会让我们重新考虑底座？
+- 验证：用一件真实事项验证两路接续，再吸收一次实际更新并复验关键场景；合并无冲突不等于行为兼容。
+- 相关：TB-02、TB-08、TB-09、TB-12、TB-21
+- 来源：[26·底座检验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#clarification)、[累计源码与选型讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#cognitive-flow-and-dual-execution)
+- 落地关联：未转需求
+
+## TB-21 · 真实试点与人的负担反馈
+- 类别：建设议题
+- 领域：选型与体验
+- 落点：团队协作、父项目、Thoth、个人AI
+- 讨论：方向明确
+- 优先级：随后衔接
+- 诉求：用真实工作判断是否省心、认知是否接续，而不是用文档数、测试数或 AI 自评代替。
+- 认识：已有本地工具与合成情境验证；真实团队无感效果未验证。信息可进入上下文和 Skill 可被发现都不保证恰当写回。
+- 待定：先选哪件真实工作、哪些参与者？如何观察重复说明、提醒登记、误解与返工，又不让测量增加负担？
+- 验证：遇到一次需求变化或认知补充后，后来者能继续；必要判断可见，团队不需要反复提醒“记一下、找那份文档”。
+- 相关：TB-06、TB-10、TB-14、TB-16、TB-20
+- 来源：[26·人的体验](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)、[26·认知接续](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#continuity)
+- 落地关联：未转需求
+
+## TB-22 · 多事项竞争时怎样作取舍
+- 类别：建设议题
+- 领域：待补齐问题
+- 落点：团队协作、父项目、Thoth
+- 讨论：待展开
+- 优先级：待触发
+- 诉求：本轮补充问题：AI 能并行更多工作后，人的注意力、决定时间和跨项目资源怎样分配？
+- 认识：已讨论责任与阻塞，还没有明确优先级冲突、容量限制和成本预算的处理方式；不能直接引入复杂排期制度。
+- 待定：两件事都急、同一个人被多处需要时，谁作取舍，Thoth 应显示什么；模型费用与资源上限如何约定？ 同一个人同时收到多个项目AI请求时，怎样显现注意力冲突而不自动替人承诺？
+- 验证：推演两个项目争用同一人的判断或执行资源，相关人能理解取舍原因，系统不替人承诺不存在的容量。
+- 相关：TB-09、TB-10、TB-14
+- 来源：[本轮提出，源于26·自然协作](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 落地关联：未转需求
+
+## TB-23 · 资料共享范围与保留边界
+- 类别：建设议题
+- 领域：待补齐问题
+- 落点：团队协作、父项目、Thoth、知识库、企微
+- 讨论：待展开
+- 优先级：待触发
+- 诉求：本轮补充问题：哪些原材料可进入共同状态或模型上下文，哪些只共享摘要与引用？
+- 认识：已要求授权与项目权限，也强调不搬运全部记录；原始纪要、业务数据、模型输入和保留期限尚未形成具体约定。
+- 待定：不同来源如何定共享范围、脱敏、保留与删除规则？成员退出或权限收紧后，证据链接怎样继续合规可查？ 跨项目展示如何避免泄露受限对象的存在性与数量，仅共享获准披露的影响？
+- 验证：一份含受限内容的纪要只让有权成员取得原文，其他人仍能看到允许共享的工作结论与来源说明。
+- 相关：TB-04、TB-05、TB-06、TB-11、TB-18
+- 来源：[本轮提出，源于26·来源与授权](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)
+- 落地关联：未转需求
+
+## TB-24 · 共享服务由谁维护与恢复
+- 类别：建设议题
+- 领域：待补齐问题
+- 落点：Thoth、工程运行
+- 讨论：待展开
+- 优先级：待触发
+- 诉求：本轮补充问题：云端故障、升级或数据损坏时，团队怎样恢复工作？
+- 认识：已有任务级持久化、部分恢复实现与受限历史证据；服务维护责任、备份恢复、升级回退与可接受中断尚未讨论清楚。
+- 待定：谁接故障，哪些数据必须备份，如何验证恢复和升级回退？内置模型执行的资源故障如何隔离？
+- 验证：恢复一次备份或回退一次升级后，正式决定、在途事项和证据关联能对账；不能以备份文件存在代替恢复成功。
+- 相关：TB-09、TB-12、TB-13、TB-19、TB-20
+- 来源：[本轮提出，源于26·共享部署](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
+- 落地关联：未转需求
+
+## TB-25 · 工作结束后怎样归档、重开与修正经验
+- 类别：建设议题
+- 领域：待补齐问题
+- 落点：团队协作、父项目、Thoth
+- 讨论：待展开
+- 优先级：待触发
+- 诉求：本轮补充问题：任务完成、需求放弃或项目结束后，留下什么，出现新问题时从哪里继续？
+- 认识：当前父仓 contracts/work.md 规定归档后只读、后续新建关联事项；平台是否沿用，以及项目归档和旧经验失效尚未展开。父仓取得方式见16号。
+- 待定：是否沿用现有归档约束？改变重开语义时怎样兼容并保留历史；错误经验怎样失效并传到已采用项目？
+- 验证：已验收成果出现新问题时保留旧结论及新事实；失效经验有替代说明，后续 AI 不继续把它当有效规则。
+- 相关：TB-07、TB-11、TB-16、TB-17
+- 来源：[本轮提出，源于26·实践演进](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#evolution)、[16·父仓与工具](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/16_%E7%88%B6%E5%AD%90%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%E5%8C%85_%E5%AE%9E%E6%96%BD%E4%B8%8E%E9%AA%8C%E8%AF%81.md)
+- 落地关联：未转需求
+
+## TB-26 · 当前不建设桌面会话远程控制
+- 类别：范围边界
+- 领域：当前边界
+- 落点：Thoth、个人AI
+- 讨论：当前不做
+- 优先级：当前不做
+- 诉求：保留个人与自己的桌面 AI 工作方式；当前不让 Thoth 主动唤醒或控制某个已有桌面会话。
+- 认识：这是用户明确边界；不排除由 Thoth 在受管环境中接 CLI 执行，也不排除桌面 AI 主动调用协同接口。
+- 待定：若未来重新考虑远程控制，另行讨论用户需求、产品能力与授权；本轮不据此建开发任务。
+- 验证：外部接入无需接管现有桌面会话；内部执行不以突破这个边界为前提。
+- 相关：TB-08、TB-09
+- 来源：[26·协作边界](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#collaboration)
+- 落地关联：不转需求，保留边界
+
+## TB-27 · AI 登记错误以后如何纠正
+- 类别：建设议题
+- 领域：待补齐问题
+- 落点：团队协作、个人AI、Thoth
+- 讨论：待展开
+- 优先级：待触发
+- 诉求：本轮补充问题：AI 把口头约定理解错、关联错项目或记错决定者以后，如何让真实工作恢复一致？
+- 认识：已要求关键变化可见可纠正，但更正权限、历史保留和已经采用错误记录的参与者怎样获知，尚未展开。
+- 待定：谁可更正归因与有效记录，何时撤回、何时形成后继决定；纠正如何传到已经开工的人和 AI？
+- 验证：更正一条已被执行端读取的误登记，原记录与理由可追溯，受影响者知道当前有效依据，未假装已发生的动作被撤销。
+- 相关：TB-03、TB-06、TB-07、TB-12
+- 来源：[本轮补充，源于26·可见可纠正](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 落地关联：未转需求
+
+## TB-28 · 两路执行的真实副作用如何协调
+- 类别：建设议题
+- 领域：待补齐问题
+- 落点：Thoth、个人AI、工程工具
+- 讨论：待展开
+- 优先级：待触发
+- 诉求：本轮补充问题：桌面和 Thoth 内执行同时工作、或接续时旧运行尚未结束，怎样避免重复修改实际业务对象？
+- 认识：正式记录幂等不保证外部操作只发生一次；工作事项一致与实际动作安全是两个需要分别验证的边界。
+- 待定：怎样识别写入冲突、部分成功和重复副作用，谁决定暂停、整合或补偿？何种并行可自然允许？
+- 验证：用合成目标模拟一端已写入但丢回报，另一端接续；先核对实际结果，不盲目重做，必要补偿有明确承担者。
+- 相关：TB-08、TB-09、TB-11、TB-12
+- 来源：[本轮补充，源于26·两种执行](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#execution)
+- 落地关联：未转需求
+
+## TB-29 · AI 越来越强，人的价值与责任在哪里
+- 类别：探索命题
+- 领域：组织探索
+- 落点：团队协作、个人AI、共同方法
+- 讨论：已有建议
+- 优先级：持续探索
+- 诉求：让人的判断、经验与创造力充分发挥，同时说得清共同承诺由谁承担。
+- 认识：助手提出的开放命题：AI增强执行能力以后，人的价值可能更多体现在发现问题、判断取舍、理解情境与承担责任；不能据此预先规定人人必须变成管理者。
+- 待定：哪些判断需要人参与，哪些可以委托？能力、判断权与责任怎样匹配？当资深者与新同事、人与AI意见不同时，怎样让依据进入共同讨论？
+- 验证：复盘一次AI执行顺利但人的判断改变了结果的真实事项，也找一次人工介入没有增加价值的反例；辨认人贡献了什么、哪里可以更少干预。
+- 相关：TB-03、TB-04、TB-10、TB-11、TB-17、TB-21、TB-22
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有认知流动讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 落地关联：待共创，尚未确定落地安排
+
+## TB-30 · 个体自主行动，怎样形成可靠的共同承诺
+- 类别：探索命题
+- 领域：组织探索
+- 落点：团队协作、个人AI、共同方法
+- 讨论：已有建议
+- 优先级：持续探索
+- 诉求：人和自己的AI能够自然推进工作，其他人仍知道可以依赖什么、哪里需要一起判断。
+- 认识：助手提出的开放命题：共同目标、有效约定和可见变化可能比固定岗位流水线更重要；自主不是各自为战，过程可见也不意味着所有行为都要集中批准。
+- 待定：何时自己决定，何时征求意见，何时重新形成共同约定？同人跨活动、多人并行和临时求助如何接续？怎样避免透明变成监控、协同变成等待？
+- 验证：跟随一项真实工作跨人或跨执行方式推进，记录实际沟通、依赖与等待；比较哪些登记帮助接续，哪些只增加负担，并保留无需交接的完整案例。
+- 相关：TB-01、TB-02、TB-07、TB-08、TB-09、TB-10、TB-12、TB-13、TB-19、TB-26、TB-27、TB-28
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有设计之道](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 落地关联：待共创，尚未确定落地安排
+
+## TB-31 · 个人的判断与经验，怎样成为组织可以继续使用的智慧
+- 类别：探索命题
+- 领域：组织探索
+- 落点：团队协作、知识库、共同方法
+- 讨论：已有建议
+- 优先级：持续探索
+- 诉求：不同人的认识能够汇合、被理解和质疑，在下一次行动中继续发挥作用。
+- 认识：助手提出的开放命题：记录只是起点，共同认识还需要保留来由、分歧与适用条件，并在后续工作中被采用和检验；文档数量不代表组织智慧。
+- 待定：哪些经验值得共享，谁来判断它适用于下一件事？少数意见和失败怎样留下？AI总结把分歧抹平或读者理解不同，应怎样发现和纠正？
+- 验证：追踪一条从会议产生的认识，经过登记、争议、采用，再到另一项目反馈；同时找一条保存了却没人能用的记录，比较问题出在哪里。
+- 相关：TB-05、TB-06、TB-07、TB-14、TB-15、TB-16、TB-17、TB-18、TB-23、TB-25、TB-27
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有认知流动讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#cognition)
+- 落地关联：待共创，尚未确定落地安排
+
+## TB-32 · 怎样判断团队更有价值、成员也在成长
+- 类别：探索命题
+- 领域：组织探索
+- 落点：团队协作、共同方法
+- 讨论：已有建议
+- 优先级：持续探索
+- 诉求：建设是否值得，应由真实问题解决得怎样、共同能力是否增长来判断。
+- 认识：助手提出的开放命题：成果质量、人的负担、判断与学习、协作可靠性都值得观察；不能用生成量、任务数或AI运行时长代替价值，也不预设一套绩效考核体系。
+- 待定：什么变化算改善，谁的体验需要进入评价？速度与质量、个人效率与团队收益冲突时怎样判断？困难问题与失败探索的贡献如何被理解？
+- 验证：选一次真实试点，保留使用前的具体困难、实际结果、参与者反馈与意外成本；寻找与预期相反的证据，再决定继续、调整或停止哪部分建设。
+- 相关：TB-11、TB-14、TB-16、TB-17、TB-20、TB-21、TB-22、TB-25
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有人的体验讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#principle)
+- 落地关联：待共创，尚未确定落地安排
+
+## TB-33 · 管理方法怎样从实践生长，并持续接受修正
+- 类别：探索命题
+- 领域：组织探索
+- 落点：团队协作、父项目、共同方法
+- 讨论：已有建议
+- 优先级：持续探索
+- 诉求：敢于提出自己的管理思想，也能让实际经历改变它，逐步形成团队可使用的方法。
+- 认识：助手提出的开放命题：从一个问题形成当前解释，用真实案例检验，再把有效做法沉淀进共同方法；完整初期能力与按需使用可以并存，实践中发现冗余就减掉。 用户明确26总纲／17作战图要持续回看；已确认目标与新建议分开，修订由实践证据进入原条目。 一次失序由原维护者修正，反复发生再由教练提出规则或工具改进；不把教练变成每步审批。
+- 待定：怎样分清偶然成功、特定场景经验和可迁移方法？谁能提出修订，怎样处理反例、旧版本和项目例外？如何避免规范越来越多却不再服务真实工作？
+- 验证：取一条已采用的规则，记录一次支持案例与一次失效或冗余案例，修订后在下一项工作检验；允许结论是保留、限定、简化或撤销。
+- 相关：TB-04、TB-12、TB-13、TB-16、TB-17、TB-19、TB-20、TB-21、TB-23、TB-24、TB-25
+- 来源：[用户探索方向与助手命题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#teambuddy-method-exploration)、[既有演进讨论](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#evolution)、[规范漂移问题](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#active-governance)
+- 落地关联：待共创，尚未确定落地安排
+
+## TB-34 · 项目集、共同目标与跨项目承诺
+- 类别：建设议题
+- 领域：跨项目协作
+- 落点：团队协作、Thoth、父项目
+- 讨论：已有建议
+- 优先级：待触发
+- 诉求：用很多项目相互依赖的情境，检验局部自主能否形成可验证的共同成果，找出小团队设计遗漏。
+- 认识：平级登记保存身份；目标／项目集是多对多分组；依赖是有条件的承诺。单项目完成率不能代替整体价值，摘要要保留版本、覆盖、未知与分歧。
+- 待定：共同成果由谁验收，跨项目冲突谁协调？依赖变化怎样通知并重作约定？人同时被多个AI请求时怎样取舍？受限信息怎样只共享允许披露的影响？
+- 验证：合成推演全绿却未集成、上游接口变更、同人多任务冲突、混合版本汇总、共同故障、多方共享成果；再选一条真实跨仓依赖验证，未做规模负载测试。
+- 相关：TB-02、TB-07、TB-10、TB-11、TB-12、TB-14、TB-22、TB-23、TB-30、TB-31、TB-32
+- 来源：[26·规模推演](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#scale)、[推演与蓝图维护来由](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#portfolio-stress-and-blueprint)
+- 落地关联：概念推演，未转开发；五项焦点不变，19号首轮不自动扩围

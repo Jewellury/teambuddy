@@ -2,11 +2,23 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: 6ac74cf4cc374817897d5831450766e3747aaeae
-active_task: 讨论Thoth开发方案与分派，前端基本方向已认可；本轮只交方案和审计。
-last_completed: 19号形成14项前后端开发候选，20号独立审计发现已修订；17号增加同源开发视图。26阅读依赖同步至2e3e753960566515b8c349d04bb05c30519e17c3。
+baseline_commit: aafb60550194d56dc6aa7deb24214a53f4fc3468
+active_task: 围绕26总纲与17作战图继续共创；先讨论规范主动纠偏的调用边界及项目集推演对19号的影响，再确定分派。
+last_completed: 26新增规模与蓝图视角，17补TB-34；研究仓入口和规范试用已核查。26及直接阅读依赖同步至71ed0554762cf6a5040be16ada68b57d609f378b。
 next_action: 本机Git取得teambuddy远端访问权限后，按用户已有推送授权核对远端历史、普通推送main并核验共享分支和正式工作回执。ETL原整合端按采用说明安排自己的方法安装，真实成员与其他客户端逐个入场验证。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
+
+## 本轮接续：共同蓝图与研究仓规范试用
+
+研究仓CURRENT从约530行整理为82行，旧轮次完整回查；原无聊天上下文AI在修订后复查可接续。26新增规模和蓝图视角，17新增TB-34，五项重点未变。最新[共创记录](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint)连接21号核查；未来建设按影响范围回看26／17和有效决定，建议不自动成为开发排期。
+
+本轮沿既有工具同步10份阅读文件及SOURCE清单：新增17／18说明、19开发方案与20审计的直接阅读摘存。交互HTML及更深历史仍链接研究源固定提交，未推送前不承诺远端可读。未升级规范、Skill、发布包或登记工具，未改Thoth／ETL。
+
+PROJECTS仍只登记mid-data-etl和thoth-dev。建议TASE-006作为平级研究设计子项目，原址、原ID和docs保留；现有父工具拒绝大写ID，work导航与正文语义也待明确。尚未决定登记，不改身份或手写绕过校验。真实开发尚未按19号启动，远端403本轮未重试。
+
+新增[规范主动纠偏讨论](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#active-governance)：已有分散检查与进入／保存／巡检Skill，可靠统一触发仍待做。建议复用工具检查、有限修复、能力复核与教练反馈；此轮只补设计，未启动自动化或改发布包。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 当前接续：Thoth开发方案与审计
 

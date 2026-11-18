@@ -1,8 +1,102 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/2e3e753960566515b8c349d04bb05c30519e17c3/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/71ed0554762cf6a5040be16ada68b57d609f378b/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-030"></a>
+
+## DEC-030
+
+```json
+{
+  "id": "DEC-030",
+  "subject": "teambuddy/blueprint-alignment",
+  "question": "后续共创与实现怎样保持共同蓝图，避免随局部开发偏离？",
+  "context": "用户指定26号与专题17号为teambuddy建设总纲和作战图，要求后续持续回看冲突与补充，并邀请无聊天上下文的AI共创。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "沿26总纲、17作战图与关键决定持续对齐，设计可被实践证据修订。",
+      "assessment": "用户明确要求。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "26号维护设计总纲，专题17号维护作战图。后续建设、分派、实现和交付按影响范围对照其有效版本及相关决定；冲突与新认识要明确记录和处置，不靠聊天记忆维持蓝图。稳定目标与已确认边界，保留建议、未定问题和实践修订空间。",
+  "decided_by": "用户（明确指定总纲与作战图的持续参照作用）",
+  "decided_at": "2026-11-17",
+  "rationale": "让缺少聊天上下文的参与者仍能理解当前方向，局部实施可追溯到共同目标，避免悄悄偏离。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "过程维护由AI随实际工作完成；不增加每步审批或强制报告，具体跨项目集机制仍是建议。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "新AI从README与CURRENT找到当前主线、确认范围、下一步和跨仓边界。",
+      "check_when": "本次独立接续复查"
+    },
+    {
+      "id": "E2",
+      "expected": "26／17补录项目集推演，后续工作能引用原议题并带回验证反馈。",
+      "check_when": "本轮文档交付及后续真实开发"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-025",
+    "DEC-027",
+    "DEC-029"
+  ],
+  "record_note": "未决定将研究仓正式登记、修改项目身份或升级父级工具；未批准项目集新架构、多层父仓和完整D项实施。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#blueprint",
+    "docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "更新26／17与入口并完成独立接续复查。",
+      "status": "completed",
+      "updated_at": "2026-11-18T01:25:35Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/21_TASE006规范对照与接续核查.md"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-18T01:25:35Z",
+      "observation": "原先无聊天上下文的只读Agent完成首次入口核查；入口整理后由同一Agent复查，可明确当前主线、五项重点、候选范围、下一步与跨仓写域。不是第二次全新无上下文实验，也不证明所有AI均会自动遵循。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/21_TASE006规范对照与接续核查.md"
+      ]
+    },
+    {
+      "id": "F2",
+      "target_id": "E2",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-18T01:25:35Z",
+      "observation": "26新增规模及蓝图视角，17补TB-34并保留五项重点；网页生成一致、链接与导航已核验。真实开发中的持续对齐仍待实践，尚未改Thoth。",
+      "assessment": "partial",
+      "evidence": [
+        "output/26_协同平台一页纸_架构与待讨论问题.html#blueprint",
+        "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-029"></a>
 
@@ -2114,7 +2208,7 @@ record_schema: decision/v2
     "DEC-017",
     "DEC-015"
   ],
-  "record_note": "补充当前产品范围；DEC-017 减少人的机械过程维护这一体验目标继续有效。此前推演的授权实现不作为本期建设前提。",
+  "record_note": "补充当前产品范围；DEC-017 减少人的机械过程维护这一体验目标继续有效。此前推演的授权实现不作为本期建设前提。本轮修复两处错误路径至06号澄清原记录，只补足澄清出处；未找回历史“两路只读复核”的原始证据，不将链接修复视为该复核已重新验证。",
   "evidence": [
     "docs/topics/项目规范与PMP管家/06_人机沟通带宽与架构元反思_共创讨论.md#identity-and-visual-product",
     "docs/topics/项目规范与PMP管家/04_多AI协作平台架构拆解.md",
@@ -2129,7 +2223,7 @@ record_schema: decision/v2
       "evidence": [
         "docs/topics/项目规范与PMP管家/04_多AI协作平台架构拆解.md",
         "docs/topics/项目规范与PMP管家/05_人与AI协作流程推演.md",
-        "docs/topics/项目规范与PMP管家/03_实践记录.md#identity-and-visual-product"
+        "docs/topics/项目规范与PMP管家/06_人机沟通带宽与架构元反思_共创讨论.md#identity-and-visual-product"
       ]
     }
   ],
@@ -2144,7 +2238,7 @@ record_schema: decision/v2
       "observation": "两路只读复核确认当前身份已用于归因，未保留成员鉴权建设前提；工作台、AI接入与共同记录在图文中明确，人有讨论、安排、确认与纠错入口。仅支持设计表达一致，尚待用户阅读反馈。",
       "assessment": "supported",
       "evidence": [
-        "docs/topics/项目规范与PMP管家/03_实践记录.md#identity-and-visual-product"
+        "docs/topics/项目规范与PMP管家/06_人机沟通带宽与架构元反思_共创讨论.md#identity-and-visual-product"
       ]
     },
     {
