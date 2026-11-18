@@ -433,9 +433,10 @@
   </table>
   <div class="scenario"><b>会议约定示例（合成）：</b>会上已约定“接口完成后由小王联调”，小王已同意。接口完成后，小张让 AI 登记，AI 关联原约定和成果，说明条件已满足、下一步由小王联调。尚未实际开工仍如实显示；不另要求小王重复同意。若只有小张单方安排、承接未知，才保留待承接。</div>
   <h2 class="section-title" id="identity-access">人的身份统一，工具受托，项目权限只维护一处</h2>
-  <div class="decision"><span class="tag">用户确认 · 实施中</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
+  <div class="decision"><span class="tag">用户确认 · 工程阶段收口</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
   <p>基础项目权限在Gitee维护，Thoth服务端核验并派生；读取仓库、修改代码不自动取得需求批准或验收权。父仓目录可读不授予子仓权限，只读成员的新项目登记经申请和授权集成，不把待登记写成完成。实际执行者、代办归属人、决定来源与下一接手人分别记录。</p>
-  <div class="note">已批准设计不等于已接通：先实现身份与鉴权读链，保留已完成读链，再接正式写链。真实Gitee配置／继承权限／撤权、桌面连接器均须实测。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation">身份切片方案</a>、<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。</div>
+  <div class="note">身份与鉴权读链已完成本机工程验证，原完成读链保留；用户要求先阶段收口，讨论后再继续。正式写链尚未接通。真实Gitee配置／继承权限／撤权、桌面连接器均须实测。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation">身份切片方案</a>、<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。</div>
+  <p>工具的只读授权不代表上游Gitee令牌也只读；云端共享前须核验真实授权范围、凭据保存与恢复边界。当前未部署、未选云厂商，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#hosting-risk">免费云与凭据风险评估</a>。</p>
   <h2 class="section-title">吸收项目管理中真正帮助工作的部分</h2>
   <div class="questions">
     <div><b>需求变更：</b>比较新旧范围、验收、资源、进度与依赖；明确谁作取舍。Wiki 修改是输入，正式生效另有依据。</div>
@@ -603,7 +604,7 @@
   <h2 class="section-title">权限先留位置，不先建设复杂矩阵</h2>
   <div class="questions">
     <div><span class="tag proposed">建议</span><b>稳定归属：</b>记录关联项目 ID；本机路径不是权限依据。</div>
-    <div><span class="tag">用户确认 · 实施中</span><b>身份分开：</b>Gitee核验人，AI工具受托连接Thoth，机器承载执行；仓库基础权限由服务端核验沿用，业务决定仍按事项责任。Git作者姓名不证明身份，真实外部接入仍待验证。见<a href="#identity-access">身份与授权</a>。</div>
+    <div><span class="tag">用户确认 · 工程阶段收口</span><b>身份分开：</b>Gitee核验人，AI工具受托连接Thoth，机器承载执行；仓库基础权限由服务端核验沿用，业务决定仍按事项责任。Git作者姓名不证明身份，真实外部接入仍待验证。见<a href="#identity-access">身份与授权</a>。</div>
     <div><span class="tag proposed">建议</span><b>统一检查：</b>服务端检查项目访问，未来同时约束接口、搜索和跨项目视图。</div>
     <div><span class="tag proposed">建议</span><b>均按授权：</b>内外执行都按授权写回，绑定要求版本；执行完成不自动等于人已验收。</div>
   </div>
@@ -688,4 +689,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ bdd72b10ddae7d902fe5d9f8a682601a6767d867; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ bbbdbfc592d3930015e4f0609baa4f0c0b17e123; edit the source, then run sync_design.py. -->

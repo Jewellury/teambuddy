@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bdd72b10ddae7d902fe5d9f8a682601a6767d867/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bbbdbfc592d3930015e4f0609baa4f0c0b17e123/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
 
 # Thoth 开发方案审计
 
@@ -32,7 +32,7 @@
 ## 历史：最初方案审查
 
 
-审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bdd72b10ddae7d902fe5d9f8a682601a6767d867/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
+审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bbbdbfc592d3930015e4f0609baa4f0c0b17e123/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
 
 ## 审查分工与依据
 
@@ -142,3 +142,25 @@ Thoth依据固定于`100593a7563c78c05d1d96c2f15eeba589effa84`，工作区和暂
 4. 相同serverId更换服务器地址后携带旧凭据，或以工具label／昵称冒充人：凭据同时绑定受配置的连接端点，换端点清身份；工具只读授权不能扩权或管理授权；历史责任字段不能凭名字相似认领。
 
 以上已交给后端及前端实现者，后续须以实际提交、反例测试和独立代码复核收口。企微团队机器人仍需真实发起人映射及权限隔离验证，当前不复用个人授权替其他人执行。
+
+
+<a id="identity-engineering-checkpoint"></a>
+
+## 身份工程阶段审计：保存后暂停
+
+审计绑定后端`20eba863ca9665b3862fcdca6e526a73d8d4afb9`、晚绑定测试`94bfda5207fa28509614cf34605674d050b7aa80`及App`8772962b8f746214d664ebe065a7a264ccc04b18`；主会话整合为`bada9a4 / a2edf28 / 086264f`，原NTH-EV-082随`b66d78205929c99d2cab86247deda8297e24e5b9`保存。57个改动路径逐一与受审提交一致。此前提出的代码问题已修复，没有剩余的同范围源码阻断。
+
+| 实际发现 | 修正与验证 |
+|---|---|
+| 确认页自行显示核对码、转交链接可诱导授权 | 核对码仅在原客户端；浏览器要求手工输入，cookie/state/claim重放反例通过 |
+| HTTP大小写、旧RPC／binary／Session可绕新身份入口 | 团队入口独立隔离并拒绝旧路径；实际HTTP混合大小写、同clientId匿名连接等反例通过 |
+| 未知角色命中对象原型；单仓不可核验拖垮其他项目 | 显式Map映射，未知拒绝；仅显示已核验项目并标incomplete，父仓失验则整体拒绝 |
+| 读取后等待权限期间撤权或改变本地绑定 | 读取前后复核人／仓／grant及source scope；真实Client晚绑定反例已补并通过 |
+| 旧全局投影仍初始化；失权留旧数据；过期无法重登 | 团队模式不挂旧功能，身份generation隔离回包并清可见与隐藏节点，过期恢复匿名入口；123项App测试通过 |
+| API手填Origin掩盖真实浏览器行为 | 实际浏览器发现Referrer/CSP问题，改为same-origin与固定Gitee跳转范围，保留严格Origin；正式浏览器最终exit0 |
+
+后端专项包含4项协议／registry、1项Client、13项provider/store、2个真实daemon/HTTP/MCP多情境用例；全Client131、Relay37、既有读链回归及类型检查通过。Foundation原聚合运行曾因新增RPC数量断言中止，修正后补齐受影响与剩余阶段，不把旧失败进程改写为成功。集成格式检查曾受CRLF检出影响，证明内容一致后仅归一受审路径；最终根format与validate通过。
+
+浏览器使用真实App／daemon／Client及实际源码`72775068...`独立副本，仅Gitee外部身份响应为fixture，没有调用模型、真实账号或运行中的用户服务。主会话目视最终宽屏，确认全宽和标签横排；最后窄屏截图不完整，待用户恢复后再验。无新增测试掩盖此边界。
+
+真实Gitee授权及继承权限、实际厂商连接器、云端安全／备份恢复、正式业务写链、移动／打包端仍未通过；当前登录在内存，刷新需重登，工具连接只读。免费云评估是资料核查，不是部署验证。用户要求阶段收口，后续实施已暂停。

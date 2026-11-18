@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bdd72b10ddae7d902fe5d9f8a682601a6767d867/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bbbdbfc592d3930015e4f0609baa4f0c0b17e123/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -55,14 +55,21 @@ record_schema: decision/v2
     {
       "id": "A1",
       "action": "记录到26／17／19及原NTH账，按隔离分派实施身份切片、刷新18并同步父仓。",
-      "status": "planned",
-      "updated_at": "2026-11-18T08:44:19.283275Z",
+      "status": "in_progress",
+      "updated_at": "2026-11-18T09:52:05.862825Z",
       "evidence": [
         "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-implementation"
       ]
     }
   ],
-  "feedback": []
+  "feedback": [
+    {
+      "observation": "身份工程已集成与验证，真实Gitee／厂商连接器／云端及最终窄屏视觉未验；用户要求阶段收口，讨论后再继续。",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#identity-engineering-checkpoint"
+      ]
+    }
+  ]
 }
 ```
 

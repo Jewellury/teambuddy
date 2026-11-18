@@ -1,18 +1,20 @@
 # CURRENT
 
 project_id: team-governance
-status: identity_implementation_active
+status: paused_for_user_review
 baseline_commit: 4cc9f753f841098a7a371575443f4198492835b1
-active_task: 同步已批准的人的身份与工具授权方案，原NTH账实施D-06身份切片。
-last_completed: Thoth 7fc413f8792d2b7a4d3ceab820a5be68d9305dee与研究bdd72b10ddae7d902fe5d9f8a682601a6767d867已正常推送；26记录人的稳定身份、工具受托与沿仓库核权，18新增真实身份阶段并保留已完成读链。
-next_action: Thoth隔离实施后端、正式App与限域工具连接，按独立预审反例整合验证；真实Gitee配置、继承权限和外部客户端接入另验。
-blocked_by: 本轮无工程实施阻断；真实OAuth尚待管理员配置；正式业务写链、企微团队入口及云端共享未验收。
+active_task: 身份工程阶段收口；用户要求先讨论再继续实施。
+last_completed: Thoth身份、仓库核权和只读工具连接工程已保存至b66d78205929c99d2cab86247deda8297e24e5b9；研究bbbdbfc592d3930015e4f0609baa4f0c0b17e123更新26／17／18／19／20，均已正常推送。
+next_action: 等待用户明确恢复；最终窄屏完整截图、真实Gitee与厂商客户端联调另验，不启动后续功能或部署。
+blocked_by: 当前为用户主动暂停；真实OAuth应用、部署地址和服务商尚未确定，正式业务写链及团队上线未验收。
 
-## 本轮：身份方向确认并恢复实施
+## 本轮：身份工程检查点与暂停
 
-用户已确认Gitee登录核验人、稳定member_id、工具限域可撤销授权、基础项目权限沿仓库，不注册手机号或绑定各家AI订阅账号。研究DEC-035与Thoth NTH-CD-108保存决定；原MS-021／TD-060—063保存实施任务，不另建第二份状态账。
+NTH-EV-082保留后端专项、既有读链回归、App123项和实际App／daemon浏览器业务链证据；Gitee外部边界为fixture，不当成真实OAuth实测。TD-060—062为done；TD-063及MS-021未作真实团队上线验收。原MS-020和TD-056—059成果保留。
 
-父仓以同步工具更新26阅读副本与直接依赖，SOURCE记录研究固定提交与哈希。PROJECTS的Thoth固定观察推进至7fc413f；登记、legacy权威、方法包0.3.0及其他子项目保持。独立预审提出登录链接转交、旧入口旁路、读取途中撤权与跨端点凭据四个反例，代码验收尚待完成。18为两个阶段、八项真实工作；浏览器刷新不自动扫描仓库。
+26阅读副本与直接依赖已由同步工具更新，SOURCE记录研究固定提交与哈希；PROJECTS只把Thoth固定观察推进至b66d782。legacy权威、原.agent-os入口和方法包0.3.0保持。18已追加身份阶段和暂停状态，用户刷新页面不会自动扫描仓库。最终宽屏已目视；最终窄屏截图仅捕获身份卡，完整地图视觉待续验。
+
+免费云与账号风险评估见[19号阅读副本](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#hosting-risk)。尚未选定或创建云资源；工具只读授权不代表上游Gitee令牌同样只读，加密也不替代宿主机安全。当前收口仅保存成果、证据与停点。
 
 以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
