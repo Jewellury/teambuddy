@@ -1,8 +1,87 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/55d0354f406ada35b11348c50944d0d96b054892/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/390231d3ae727773ad76ef45d2c3e6f78b77a55f/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-037"></a>
+
+## DEC-037
+
+```json
+{
+  "id": "DEC-037",
+  "subject": "teambuddy/progress-before-code-merge",
+  "question": "进展能否先于功能代码合并汇合，怎样作为开发验收？",
+  "context": "用户认可分支记录经整合AI独立提交到共享原事项的解释，明确要求记录并按此验收，继续实施。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "先有据汇合进展记录，功能代码可以后合并；各阶段证据和状态分别保留。",
+      "assessment": "符合用户确认，保持子仓记录来源与动态整合责任。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用O1作为后续验收预期：各执行端分享固定来源，整合负责人AI独立保存共享进展；代码未合并时仍能并列展示贡献、问题和下一动作，不由分支通过自动认定整体完成。",
+  "decided_by": "用户（本轮明确认可并要求记录、按预期验收和继续推进）",
+  "decided_at": "2026-11-18T22:37:06Z",
+  "rationale": "协作需要及时知道现场事实，不应等到功能代码整合才看到问题；每个结论依然有子仓依据。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "未共享来源不可假定可读；引用目标与本次实际读取的原账区别呈现。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17及19保留确认与正反验收场景。",
+      "check_when": "本轮文档交付"
+    },
+    {
+      "id": "E2",
+      "expected": "两个代码未合并的执行回报可在同一事项并列，且人和AI看到同源依据与缺口。",
+      "check_when": "相应读链和后续完整写链分别验收"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-034",
+    "DEC-036"
+  ],
+  "record_note": "确认行为预期并授权继续；不自动批准项目权威迁移、改变native Task执行门禁或上线部署。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#progress-first-confirmed",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#progress-before-merge-acceptance"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "保存验收预期并完成Git多回报读链增量；完整native写链另行验收，实际结果回原NTH账。",
+      "status": "completed",
+      "updated_at": "2026-11-18T23:40:43.985663Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#progress-before-merge-acceptance"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E2",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-18T23:40:43.985663Z",
+      "observation": "实际前后端报告先进入共享原事项、功能代码后整合；正式Client/App与18同源。AC-035工程验收通过，完整native写链、真实多人及外部连接未验。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#progress-report-contract-audit"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-036"></a>
 

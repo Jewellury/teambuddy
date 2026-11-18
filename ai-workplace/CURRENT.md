@@ -1,12 +1,24 @@
 # CURRENT
 
 project_id: team-governance
-status: scope_review_complete
-baseline_commit: 28ea15af38f04e0f7be928f95c4e2a61b75fdb5f
-active_task: 同步灵活整合责任、父仓方法更新送达及Thoth完整改造范围核对。
-last_completed: 研究55d0354f406ada35b11348c50944d0d96b054892已推送核验；SOURCE及11份阅读依赖已同步，源文件和输出逐一校验。源仓仍为a276f0bc9ad1c1a3f8b300326501bbd5023fbc59，没有新产品实现。
-next_action: 建议先围绕当前真实工作明确普通协作事项与多个执行回报的验收情境，再形成契约、独立审计并分派前后端；字段及存储选择由工程负责。
-blocked_by: 下一工程方案无新的未决业务阻断；真实多人试用需实际参与安排，真实OAuth与连接器需管理员配置，共享上线前需确定部署和访问范围。
+status: progress_read_increment_verified
+baseline_commit: a07ecb735519a699d4b3cdca7ad541a382b89719
+active_task: 同步进展先于代码合并的验收要求、Git多回报读链成果和最终格式兼容复盘。
+last_completed: 研究390231d3ae727773ad76ef45d2c3e6f78b77a55f与源码4e918358f5eba9e2471826bd5b4f20c5e374e224已推送核验；26及11份阅读依赖按SOURCE同步，输出、源文件及实际源提交字节均已校验。PROJECTS固定观察随原NTH-EV-086推进。
+next_action: 设计并独立审计普通协作事项与已确认执行Task的关系，以及正式回报写入、修正和并发；保留已验Git方式，真实切换权威另行验收。
+blocked_by: 本轮工程增量已验；下一方案无新的未决业务阻断。真实OAuth／厂商连接需管理员配置，多人试用需实际参与安排，共享上线前再确定部署和访问范围。
+
+## 本轮：先汇合有据进展，再整合功能代码
+
+用户确认的验收预期进入26／17／19及DEC-037。本次前后端各保存独立报告和被测代码版本，主会话先在原TD-069汇合回报，records-only main9d40ce4仅改原账；真实Client/App验证两份贡献、出处与提问上下文后，再整合代码。MS-023及TD-067—069只在AC-035的Git读链范围验证通过，既有14项保留；全原生写链和真实多人接受尚未完成。
+
+独立审计、实际浏览器及工程证据保存在源码EV-086。最终提交导出又发现Markdown格式化空行使报告漏读，最小修正及格式化Git/RPC回归已通过，最终18再次核验两份回报与旧字段完整。历史报告保留当时状态，最新整合结论回原事项；来源声明不等于认证身份或引用目标已被读取。
+
+本仓仅同步蓝图阅读副本、采用记录和Thoth固定read_ref；子仓仍为legacy，不安装团队包或另建工作账。共同方法版本0.3.0不变，本轮经验进入项目开发记录，不等于方法发布或成员实际采用。具体设计继续在研究源维护。
+
+见[17号作战图来源](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#branch-progress-flow)、[19号验收预期](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#progress-before-merge-acceptance)及[20号审计](../docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#progress-report-contract-audit)。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 本轮：责任明确而安排灵活，区分已验基础与完整能力
 
