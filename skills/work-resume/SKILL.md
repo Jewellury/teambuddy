@@ -9,6 +9,8 @@ description: 在开工、接手、换会话或中断恢复时取得有效要求�
 
 涉及写入的新工作或恢复，先按[检查契约](../../contracts/project-check.md)取得本项目显式profile，调用 `python TOOL_ROOT/tools/project_check.py enter --repo PROJECT_ROOT --profile PROFILE --format text`；旧项目未正式登记也可按已确认入口检查，不为使用工具改ID或创建work.json。未取得profile时按原入口只读调查并明确未接入，不自行猜测通过。
 
+对本次可写项目，用[本地触发安装器](../../contracts/project-hook.md)的默认预演核验hook。`already_installed`直接继续；缺失时沿[入场流程](../team-onboard/SKILL.md)在既有接入授权内补装。首次clone／换机容易漏装，由这一步兜底，不让人每轮手动提醒。未知既有hook和只读项目不改；无法安装就如实保留缺口，按已授权范围继续手工enter/save。
+
 已知本轮写域时用`enter --paths PATH...`声明需记录正文指纹的路径；入口、相关文件和已验证方法包之外只观察Git及文件元数据，外域正文一致性保持未知。不要为“检查全仓”扫描未授权材料。
 
 enter输出是有版本的入口声明与检查范围，不代替下面的任务理解。重复进入沿原receipt接续，只有上轮已通过实际交付检查才用`--renew`开新轮次。不能通过重建receipt掩盖未归属变化。检查失败只影响相关写入，未覆盖、未知写端和语义未验仍明确保留。

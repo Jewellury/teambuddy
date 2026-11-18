@@ -14,6 +14,8 @@ build按release-spec.json显式目录取文件，输出必须不存在；包自�
 
 install完整方法包进入目标`.team-governance/versions/<version>`，在`.agents/skills/<name>/SKILL.md`生成薄发现入口，转读完整方法；adoption.json记录版本、历史、项目例外和生成入口校验值。未知同名入口或被修改的受管入口均拒绝覆盖。升级仅删除已登记且校验未变的退役入口，回退保留历史和例外。当前固定初期十项；以后删减Skill须同步版本包完整性规则和验收，不能仅删文件。
 
+新发布及安装的临时包目录以唯一名称新建，沿用所在项目目录的权限继承，再校验并原子改名；不使用会在Windows留下私有目录ACL的0700临时目录。不修改任何已有目录ACL、不指定Codex账户、不突破上层权限。目标原本不可读时仍需明确处理，安装后须以实际运行账户验证读取。
+
 安装失败保留install-journal.json。确认写入端已停止后使用recover，核对前/后SHA恢复上次采用，遇到独立修改停止处理。异常留下`.local/method-install.lock`时先核实写入端，再仅清理该已确认的锁；不能按时间自动抢占。
 
 Codex在当前仓库根以内扫描`.agents/skills`，因此独立子仓应安装自己的入口，不能假设继承父Git根之外的Skill。依据：[官方本地Skill发现说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。这里安装的只是方法入口；各产品实际发现/调用需要另验。未验证的WorkBuddy/Claude可先显式引用完整Skill路径，不宣称自动发现已接通。

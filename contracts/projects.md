@@ -6,7 +6,7 @@
 
 父仓是同事首先 clone 的入口。新子项目默认位于父仓 `projects/<project_id>/`，各自独立 Git；父仓忽略其源码。既有外部项目通过 `.local/checkouts.json` 映射保留原址。父仓必须已是 Git 仓，忽略 `.local/` 和 `projects/*`，且没有跟踪这些本机状态或子源码。需要当前调用包内的 `tools/work.py` 和 `VERSION` 才可创建新项目，工作记录格式由工作工具独立维护；不会退回父仓维护源或其他checkout寻找替代版本。
 
-以下 `PARENT`、`CHILD` 是业务目录占位符，`TOOL_ROOT` 是实际调用的锁定发布包根，例如子仓的 `.team-governance/versions/<version>`；维护源也可作为明确选择的工具版本。工具包与业务父仓不是同一概念，`--parent` 只指定登记和本机映射的数据目标。`project_id` 使用小写字母、数字和短横线；负责人 `owner` 是可核对的成员声明，不等于认证。
+以下 `PARENT`、`CHILD` 是业务目录占位符，`TOOL_ROOT` 是实际调用的锁定发布包根，例如子仓的 `.team-governance/versions/<version>`；维护源也可作为明确选择的工具版本。工具包与业务父仓不是同一概念，`--parent` 只指定登记和本机映射的数据目标。`project_id` 使用字母、数字和短横线，既有ID保留原大小写；新建项目仍只接受小写。登记和本机映射拒绝仅大小写不同的重复身份，查询须使用原登记拼写，拼写不一致返回规范ID而不创建别名；负责人 `owner` 是可核对的成员声明，不等于认证。
 
 ```text
 python TOOL_ROOT/tools/projects.py inspect --path CHILD
@@ -20,15 +20,15 @@ python TOOL_ROOT/tools/projects.py recover --parent PARENT --transaction TRANSAC
 ```
 
 - `inspect --path`：只读确认子仓根、HEAD、分支、状态摘要、同仓合法内部 linked worktree、未跟随链接及扫描范围。可用 `--max-entries N` 调整目录枚举上限，默认250000；超限返回失败，不把未检查部分说成已通过。只枚举目录元数据，不读业务文件。
-- `init`：可额外指定 `--remote URL`、`--branch main`；默认分支main。只允许不存在的新目标，生成独立 Git、README、AGENTS、`.gitignore`、`ai-workplace/README.md`、CURRENT、DECISIONS，并调用同包工作工具生成唯一 `ai-workplace/work.json`，最后完成父登记和本机映射。remote可留空；有URL仅配置origin，不连接或新建远端。目标已存在时拒绝，不按新项目覆盖；旧项目用register，未完事务用recover。
+- `init`：可额外指定 `--remote URL`、`--branch main`；默认分支main。只允许不存在的新目标，生成独立 Git、README、AGENTS、`.gitignore`、`.gitattributes`、`ai-workplace/README.md`、CURRENT、DECISIONS及`ai-workplace/project-check.json`，并调用同包工作工具生成唯一 `ai-workplace/work.json`，最后完成父登记和本机映射。检查profile引用同包版本；`.gitattributes`保留安装版本包的原始字节。生成配置不代表方法已安装或钩子已启用，入场Skill负责本机核验与接续。remote可留空；有URL仅配置origin，不连接或新建远端。目标已存在时拒绝，不按新项目覆盖；旧项目用register，未完事务用recover。
 - `register`：读取一个完整项目记录与既有 Git 根；只写父登记、父级本机映射和恢复记录，绝不修改子仓。`--record` 是单项对象，不是整个PROJECTS文件。相同登记和路径可重复；同ID不同登记、不同本机路径或同目录重复ID均拒绝，交整合者审查差异。旧ID以README中的规范 `project_id:` 声明辅助核对；无声明不擅自补写。可用 `--max-entries N` 调整边界检查限额。
-- `snapshot`：无 `--id` 时观察全部登记，有ID只看所选项目。每子仓只解析一次登记 `read_ref` 到自己的提交SHA，随后所有入口从该提交读取，输出blob、SHA256、大小和发现。默认不输出正文；`--include-content` 才输出已登记入口的UTF-8正文。不是远端新鲜度核验，不fetch，不以脏工作区补足提交中缺失的文件。不递归复制全部文档和历史，不以结构齐全替代内容正确或用户验收。
+- `snapshot`：无 `--id` 时观察全部登记，有ID只看所选项目。每子仓只解析一次登记 `read_ref` 到自己的提交SHA，随后所有入口从该提交读取，输出blob、SHA256、大小和发现。默认不输出正文；`--include-content` 才输出已登记入口的UTF-8正文。不是远端新鲜度核验，不fetch，不以脏工作区补足提交中缺失的文件。不递归复制全部文档和历史，不以结构齐全替代内容正确或用户验收。legacy省略work时，快照在`entries.work`返回`{"path":null,"status":"not_registered"}`，在`unknowns`记录`WORK_ENTRY_NOT_REGISTERED`，汇总状态为`observed_with_unknowns`；已登记入口读取完整可退出0，但这不代表正式工作状态已知。
 - `obtain`：只有显式调用并带 `--apply` 才联网clone所选项目；不会连带获取其他项目。按登记地址和ref在父级本机暂存区clone、核对、落到 `projects/id` 并写映射。没有远端地址时明确失败。已有映射则只读检查并返回 `already_mapped`，不pull或覆盖；存在未映射目标时拒绝，须先显式register核对归属。新clone不递归获取submodule。
 - `recover`：无apply展示指定事务；带apply继续同一事务，不换ID重新创建。完成事务仅核对登记/映射，没有重建模板或覆盖后续成果。缺失依赖、未知改动或归属冲突仍失败并保留现场。
 
 ## 共享登记与本机映射
 
-根 `PROJECTS.json` 遵循 `team-projects/v2`，`parent_project_id` 标识父项目，`projects` 数组中的项目ID唯一。记录样例：
+根 `PROJECTS.json` 遵循 `team-projects/v2`，`parent_project_id` 标识父项目，`projects` 数组中的项目ID按大小写不敏感比较保持唯一，但保存和引用时保留原拼写。记录样例：
 
 ```json
 {
@@ -50,7 +50,7 @@ python TOOL_ROOT/tools/projects.py recover --parent PARENT --transaction TRANSAC
 }
 ```
 
-`read_ref` 必须为完整 `refs/heads/...`、`refs/tags/...` 或40位提交SHA，不接受含糊HEAD。`checkout_rel` 固定为 `projects/<project_id>`；ETL等本机原址例外放 `.local/checkouts.json`，不把某人的绝对目录共享给其他电脑。五个entries可指定既有项目入口，但必须在子仓内，不能指向Git元数据或越界。注册不重写已有入口、旧ID、ITBUG、DEC或历史任务格式。
+`read_ref` 必须为完整 `refs/heads/...`、`refs/tags/...` 或40位提交SHA，不接受含糊HEAD。`checkout_rel` 固定为 `projects/<project_id>`；ETL等本机原址例外放 `.local/checkouts.json`，不把某人的绝对目录共享给其他电脑。entries可指定既有项目入口，但必须在子仓内，不能指向Git元数据或越界。`git`／`thoth`模式必须保留五个入口；`legacy`没有独立工作正文时允许省略`work`键（不用空字符串或null），其余四个入口仍须真实登记。CURRENT及设计导航不能为凑齐字段冒充工作正文。注册不重写已有入口、旧ID、ITBUG、DEC或历史任务格式。
 
 本机映射为 `{"schema":"checkout-map/v1","paths":{"example-app":"本机绝对路径"}}`。`remote_url` 支持不含连接凭据的HTTP(S)、SSH及用于明确本机Git测试的file地址；无地址用空字符串。已有origin与登记URL不一致时拒绝，不擅自换remote。共享登记不包含token/密码。
 
@@ -84,6 +84,6 @@ python TOOL_ROOT/tools/work.py init --file CHILD/ai-workplace/work.json --projec
 
 ## 验证范围
 
-运行 `python -m unittest discover -s tests -p test_projects.py -v`。测试使用隔离合成Git仓、真实同包work工具、本机file远端，不使用ETL或业务服务；验证新仓父登记闭环、失败恢复、不覆盖用户修改、两个合法内部工作树、未知嵌套仓、独立提交读取、提交缺件及链接拒绝、单项目显式clone和Windows UTF-8输出。额外覆盖比曾失败的集成目录更长的路径、超过260字符的真实原子文件读写、安装包与父源版本不同及包缺依赖不回退。临时目录在测试checkout内，清理前校验归属，以Windows扩展路径处理长文件和Git只读pack，不忽略清理失败。独立开发checkout没有work工具时，测试可显式通过TEAM_PROJECTS_WORK_TOOL指定真实测试依赖；产品代码没有此跨checkout回退。
+运行 `python -m unittest discover -s tests -p test_projects.py -v`。测试使用隔离合成Git仓、真实同包work工具、本机file远端，不使用ETL或业务服务；验证旧ID大小写保留及冲突拒绝、legacy缺work的明确未知、初始化profile与包字节规则、新仓父登记闭环、失败恢复、不覆盖用户修改、两个合法内部工作树、未知嵌套仓、独立提交读取、提交缺件及链接拒绝、单项目显式clone和Windows UTF-8输出。额外覆盖比曾失败的集成目录更长的路径、超过260字符的真实原子文件读写、安装包与父源版本不同及包缺依赖不回退。临时目录在测试checkout内，清理前校验归属，以Windows扩展路径处理长文件和Git只读pack，不忽略清理失败。独立开发checkout没有work工具时，测试可显式通过TEAM_PROJECTS_WORK_TOOL指定真实测试依赖；产品代码没有此跨checkout回退。
 
 未据此验证Gitee可用性、用户真实凭据、团队正式共享、生产运行或所有客户端的Skill发现能力。

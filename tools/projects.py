@@ -111,9 +111,10 @@ def relative(value):
     return str(PurePosixPath(value))
 
 
-def project_id(value):
-    if not isinstance(value, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", value) or len(value) > 80:
-        fail("PROJECT_ID", "project_id 使用不超过80字符的小写字母、数字和短横线。")
+def project_id(value, *, new=False):
+    pattern = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*" if new else r"[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*"
+    if not isinstance(value, str) or not re.fullmatch(pattern, value) or len(value) > 80:
+        fail("PROJECT_ID", "新建项目ID使用不超过80字符的小写字母、数字和短横线；既有ID保留大小写。")
     if value.upper() in {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}:
         fail("PROJECT_ID", "project_id 不能是系统保留名称。")
     return value
@@ -274,14 +275,17 @@ def validate_record(record):
     valid_ref(record.get("read_ref"))
     if record.get("checkout_rel") != f"projects/{pid}":
         fail("CHECKOUT_REL", "默认跨机器 checkout_rel 固定为 projects/<project_id>；本机例外放映射。")
-    entries = record.get("entries")
-    if not isinstance(entries, dict) or set(entries) != set(ENTRIES):
-        fail("ENTRIES", "entries 必须包含 readme/rules/current/decisions/work 五个入口。")
-    for value in entries.values():
-        relative(value)
     authority = record.get("authority", {})
     if not isinstance(authority, dict) or authority.get("mode") not in ("legacy", "git", "thoth") or authority.get("status") not in ("local_candidate", "shared", "transition_pending"):
         fail("AUTHORITY", "authority 的模式或状态无效。")
+    entries = record.get("entries")
+    allowed_entry_sets = [set(ENTRIES)]
+    if authority["mode"] == "legacy":
+        allowed_entry_sets.append(set(ENTRIES) - {"work"})
+    if not isinstance(entries, dict) or set(entries) not in allowed_entry_sets:
+        fail("ENTRIES", "entries 必须包含 readme/rules/current/decisions/work；legacy 无独立工作正文时仅可省略 work。")
+    for value in entries.values():
+        relative(value)
     adoption = record.get("adoption", {})
     if not isinstance(adoption, dict) or not isinstance(adoption.get("exceptions"), list) or not isinstance(adoption.get("status"), str) or "version" not in adoption:
         fail("ADOPTION", "adoption 需含 version/status/exceptions。")
@@ -296,9 +300,10 @@ def load_registry(parent):
     seen = set()
     for item in value["projects"]:
         validate_record(item)
-        if item["project_id"] in seen:
-            fail("DUPLICATE_PROJECT", "父级登记存在重复项目ID。")
-        seen.add(item["project_id"])
+        identity_key = item["project_id"].casefold()
+        if identity_key in seen:
+            fail("DUPLICATE_PROJECT", "父级登记存在重复项目ID（含仅大小写不同的ID）。")
+        seen.add(identity_key)
     return value
 
 
@@ -306,8 +311,16 @@ def load_mapping(parent):
     value = read_json(parent / ".local/checkouts.json", {"schema": MAP_SCHEMA, "paths": {}})
     if value.get("schema") != MAP_SCHEMA or not isinstance(value.get("paths"), dict):
         fail("MAPPING_SCHEMA", "本机映射不符合 checkout-map/v1。")
+    registered = {p["project_id"].casefold(): p["project_id"] for p in load_registry(parent)["projects"]}
+    seen = set()
     for pid, path in value["paths"].items():
         project_id(pid)
+        key = pid.casefold()
+        if key in seen:
+            fail("DUPLICATE_MAPPING", "本机映射存在仅大小写不同的重复项目ID。")
+        seen.add(key)
+        if key in registered and registered[key] != pid:
+            fail("PROJECT_ID_CASE", "本机映射须保留登记ID的原有大小写；未回退到另一个目录。", project_id=registered[key])
         if not isinstance(path, str) or not Path(path).is_absolute():
             fail("MAPPING_PATH", "本机路径必须为绝对路径。")
     return value
@@ -315,9 +328,11 @@ def load_mapping(parent):
 
 def find_record(parent, pid):
     project_id(pid)
-    matches = [p for p in load_registry(parent)["projects"] if p["project_id"] == pid]
+    matches = [p for p in load_registry(parent)["projects"] if p["project_id"].casefold() == pid.casefold()]
     if not matches:
         fail("NOT_REGISTERED", "父级尚未登记此项目。", project_id=pid)
+    if matches[0]["project_id"] != pid:
+        fail("PROJECT_ID_CASE", "请使用登记ID的原有大小写；未创建别名或改写身份。", project_id=matches[0]["project_id"])
     return matches[0]
 
 
@@ -378,7 +393,12 @@ def merge_registration(parent, record, target, check_only=False):
     registry, mapping = load_registry(parent), load_mapping(parent)
     if same_path(target, parent) or within(parent, target):
         fail("PARENT_AS_CHILD", "不能将父仓自身或其祖先登记为子仓。")
-    existing = next((r for r in registry["projects"] if r["project_id"] == record["project_id"]), None)
+    existing = next((r for r in registry["projects"] if r["project_id"].casefold() == record["project_id"].casefold()), None)
+    if existing is not None and existing["project_id"] != record["project_id"]:
+        fail("DUPLICATE_PROJECT", "已有仅大小写不同的项目ID；保留原身份，未重复登记。", project_id=existing["project_id"])
+    aliases = [pid for pid in mapping["paths"] if pid.casefold() == record["project_id"].casefold() and pid != record["project_id"]]
+    if aliases:
+        fail("PROJECT_ID_CASE", "已有本机映射使用不同大小写；先核对原身份，未重复登记。", project_id=aliases[0])
     if existing is not None and existing != record:
         fail("REGISTRATION_CONFLICT", "已有登记内容不同；需审查明确变更，未覆盖。", project_id=record["project_id"])
     current = mapping["paths"].get(record["project_id"])
@@ -411,7 +431,7 @@ def validate_identity(root, record):
     path = checked_path(root / record["entries"]["readme"])
     if path.is_file() and path.stat().st_size <= MAX_ENTRY:
         body = path.read_text(encoding="utf-8-sig")
-        identities = re.findall(r"^project_id:\s*([a-z0-9-]+)\s*$", body, re.M)
+        identities = re.findall(r"^project_id:[ \t]*([^\r\n]*?)[ \t]*$", body, re.M)
         if identities and any(pid != record["project_id"] for pid in identities):
             fail("PROJECT_ID_CONFLICT", "已有README声明不同project_id，未改写或重复登记。")
 
@@ -422,12 +442,18 @@ def scaffold(record):
                "next_action": "从唯一工作记录确定下一项已授权工作；尚无正式任务时由负责人明确。",
                "artifacts": ["README.md", "AGENTS.md", "ai-workplace/DECISIONS.md", "ai-workplace/work.json"],
                "baseline_commit": "none"}
+    profile = {"schema": "team-project-check-profile/v1", "project_id": pid,
+               "entries": dict(record["entries"]), "related_paths": [],
+               "methods": {"adoption": ".team-governance/adoption.json", "expected_version": record["adoption"]["version"]},
+               "writer_checks": {"locks": ["ai-workplace/work.json.lock"], "journals": []}}
     return {
         "README.md": f"# {name}\n\nproject_id: {pid}\n\n先读 [项目规则](AGENTS.md)、[当前接续](ai-workplace/CURRENT.md)、[决定](ai-workplace/DECISIONS.md)及[工作记录](ai-workplace/work.json)。\n\n代码、测试和产品说明按实际技术栈组织。本项目有独立 Git 历史，父级通过 PROJECTS.json 登记；本机路径不作为跨机器依据。\n\n共同规范与 Skill 来自父级 team-governance 的锁定发布版本；安装副本不得独立维护，取得失败明确缺口。尚未声明任何业务功能或部署验收完成。\n",
-        "AGENTS.md": f"# {name} 协作入口\n\nproject_id: {pid}\n\n本文件补充项目具体规则。先读 README、ai-workplace/CURRENT.md 与有效决定；工作事实只在 ai-workplace/work.json 维护，CURRENT 是接续索引。项目明确要求优先于父级通用默认。\n\n同一 checkout 同时只有一个写入和 Git 整合端；并行使用隔离 worktree，保留未知修改。提交只纳入已核验归属的路径；push、外部发送和生产操作遵守相应授权。\n\n代码、测试和正式运行工具按工程用途保存；AI过程材料在 ai-workplace，临时草稿在忽略的 ai-workplace/scratch。必要证据和依赖进入交付，凭据和业务原始数据不得随治理记录共享。\n\n保存、接续与复盘由 AI 在已有授权内完成；人保留目标取舍与成果接受。无新认识不制造复盘文档。首次业务任务先补充真实启动方式与验收条件，不执行示例作为授权。\n",
+        "AGENTS.md": f"# {name} 协作入口\n\nproject_id: {pid}\n\n本文件补充项目具体规则。先读 README、ai-workplace/CURRENT.md 与有效决定；工作事实只在 ai-workplace/work.json 维护，CURRENT 是接续索引。项目明确要求优先于父级通用默认。\n\n同一 checkout 同时只有一个写入和 Git 整合端；并行使用隔离 worktree，保留未知修改。提交只纳入已核验归属的路径；push、外部发送和生产操作遵守相应授权。\n\n代码、测试和正式运行工具按工程用途保存；AI过程材料在 ai-workplace，临时草稿在忽略的 ai-workplace/scratch。必要证据和依赖进入交付，凭据和业务原始数据不得随治理记录共享。\n\n本仓检查配置为 ai-workplace/project-check.json。初始化后或首次在本机进入，由 team-onboard 核验锁定方法与本机钩子；已有有效安装直接复用，不能把生成配置称作已安装。涉及写入时 work-resume 先检查进入状态，work-save 收口核对实际交付。\n\n保存、接续与复盘由 AI 在已有授权内完成；人保留目标取舍与成果接受。无新认识不制造复盘文档。首次业务任务先补充真实启动方式与验收条件，不执行示例作为授权。\n",
         "ai-workplace/CURRENT.md": "# 当前接续\n\n```json\n" + json.dumps(current, ensure_ascii=False, indent=2) + "\n```\n\n本项目尚未验收业务功能；工作状态以 work.json 为准。父级登记和本机初始化不代表远端已共享。\n",
         "ai-workplace/DECISIONS.md": "# 项目决定导航\n\n正式工作决定保存在 work.json；本页通过 operation_id 引用它，按需补充分析和反馈，不另维护生效状态。只记录实际发生的关键选择；没有决定不预造决定卡。\n",
         "ai-workplace/README.md": "# AI过程材料\n\nCURRENT 是唯一接续索引，work.json 是唯一工作及正式决定记录，DECISIONS 提供决定导航与补充分析。按需要建立方案、证据、案例；无实质新内容不建文件。\n\n临时探索放 scratch，收尾将必要代码、工具和证据提升到适当交付位置，清理仅本次明确归属的无用途文件。勿以放进此目录代替整理。\n",
+        "ai-workplace/project-check.json": json_bytes(profile).decode("utf-8"),
+        ".gitattributes": "* text=auto eol=lf\n/.team-governance/versions/** -text\n",
         ".gitignore": "__pycache__/\n*.pyc\n.venv*/\nnode_modules/\n.env\n.env.*\n!.env.example\n!.env.template\n.local/\nai-workplace/scratch/\n",
     }
 
@@ -626,7 +652,7 @@ def cmd_register(args):
 
 def cmd_init(args):
     parent = parent_root(args.parent)
-    pid = project_id(args.id)
+    pid = project_id(args.id, new=True)
     branch = valid_ref("refs/heads/" + args.branch)
     name, owner, url = nonempty(args.name, "name"), nonempty(args.owner, "owner"), remote_url(args.remote)
     version_path = checked_path(Path(__file__).parent.parent / "VERSION")
@@ -681,7 +707,11 @@ def snapshot_one(parent, record, include_content=False):
     root = repository_root(mapped_checkout(parent, record))
     validate_remote(root, record)
     commit = resolve_commit(root, record["read_ref"])
-    entries, findings = {}, []
+    entries, findings, unknowns = {}, [], []
+    if "work" not in record["entries"]:
+        entries["work"] = {"path": None, "status": "not_registered"}
+        unknowns.append({"code": "WORK_ENTRY_NOT_REGISTERED", "entry": "work",
+                         "message": "旧项目未登记独立工作正文；不从CURRENT或设计导航推定正式工作状态。"})
     for key, path in record["entries"].items():
         tree = git(root, "ls-tree", "-z", commit, "--", path).stdout
         records = [part for part in tree.split(b"\0") if part]
@@ -707,7 +737,7 @@ def snapshot_one(parent, record, include_content=False):
         entries[key] = item
     return {"project_id": record["project_id"], "read_ref": record["read_ref"], "commit": commit,
             "authority_declared": record["authority"], "remote_verified": False,
-            "entries": entries, "findings": findings, "ok": not findings}
+            "entries": entries, "findings": findings, "unknowns": unknowns, "ok": not findings}
 
 
 def cmd_snapshot(args):
@@ -722,7 +752,8 @@ def cmd_snapshot(args):
             snapshots.append({"project_id": record["project_id"], "ok": False, "error": {"code": exc.code, "message": str(exc), **exc.details}})
     if digest(json_bytes(load_registry(parent))) != registry_hash:
         fail("REGISTRY_CHANGED", "读取期间父级登记发生变化，本次组合观察不完整。")
-    return {"ok": all(item["ok"] for item in snapshots), "status": "observed", "schema": "project-snapshot/v1",
+    status = "observed_with_unknowns" if any(item.get("unknowns") for item in snapshots) else "observed"
+    return {"ok": all(item["ok"] for item in snapshots), "status": status, "schema": "project-snapshot/v1",
             "registry_sha256": registry_hash, "network_used": False, "projects": snapshots,
             "scope": "每子仓ref仅解析一次并固定自身commit；不证明远端新鲜、正式验收或语义正确，不回退到工作区。"}
 

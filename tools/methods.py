@@ -9,6 +9,7 @@ import re
 import shutil
 import sys
 import tempfile
+import uuid
 
 
 class ReleaseError(Exception):
@@ -51,6 +52,16 @@ def atomic(path, data):
     finally:
         if os.path.exists(temp):
             os.unlink(temp)
+
+
+def package_staging(parent, prefix):
+    # Published method files should inherit the project directory's access rules.
+    # Windows mkdir(mode=0o700), used by mkdtemp, creates a private ACL that
+    # survives rename and can hide the installed package from the project's AI.
+    # Create a fresh unpredictable sibling; never alter ACLs on existing paths.
+    candidate = parent / (prefix + uuid.uuid4().hex)
+    candidate.mkdir(mode=0o777)  # Default inheritance / POSIX umask applies.
+    return candidate
 
 
 def encoded(data):
@@ -137,7 +148,7 @@ def build(root, output):
     manifest = {'schema': 'team-method-release/v1', 'version': version,
                 'skills': skills, 'files': {n: sha(b) for n, b in sorted(files.items())}}
     output.parent.mkdir(parents=True, exist_ok=True)
-    temp = Path(tempfile.mkdtemp(prefix='.release-', dir=output.parent))
+    temp = package_staging(output.parent, '.release-')
     try:
         for name, data in files.items():
             atomic(safe_path(temp, name), data)
@@ -146,7 +157,7 @@ def build(root, output):
         os.replace(temp, output)
     finally:
         if temp.exists():
-            shutil.rmtree(temp)  # mkdtemp-owned, never a caller-supplied deletion target
+            shutil.rmtree(temp)  # exclusively created staging directory, never a caller-supplied target
     return {'status': 'built', 'version': version, 'files': len(files), 'path': str(output)}
 
 
@@ -200,7 +211,7 @@ def install(package, target, action='install'):
                 raise ReleaseError('Same version has different content; bump VERSION')
         else:
             destination.parent.mkdir(parents=True, exist_ok=True)
-            temp = Path(tempfile.mkdtemp(prefix='.install-', dir=destination.parent))
+            temp = package_staging(destination.parent, '.install-')
             try:
                 for name in [*manifest['files'], 'release.json']:
                     atomic(safe_path(temp, name), (package / name).read_bytes())

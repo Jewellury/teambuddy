@@ -45,6 +45,26 @@ class MethodReleaseTests(unittest.TestCase):
         self.assertEqual(['keep legacy CURRENT'], m.read_json(adoption)['exceptions'])
         self.assertEqual(3, len(m.read_json(adoption)['history']))
 
+    def test_staging_collision_preserves_existing_directory(self):
+        class FixedName:
+            hex = 'collision'
+        existing = self.base / '.release-collision'
+        existing.mkdir()
+        sentinel = existing / 'sentinel'
+        sentinel.write_bytes(b'other writer')
+        with patch.object(m.uuid, 'uuid4', return_value=FixedName()):
+            with self.assertRaises(FileExistsError): m.package_staging(self.base, '.release-')
+        self.assertEqual(b'other writer', sentinel.read_bytes())
+
+    def test_staging_is_unique_and_build_leaves_no_partial_directory(self):
+        first = m.package_staging(self.base, '.release-')
+        second = m.package_staging(self.base, '.release-')
+        self.assertNotEqual(first, second)
+        first.rmdir(); second.rmdir()
+        self.build()
+        self.assertFalse(list(self.base.glob('.release-*')))
+        self.assertEqual('0.1.0', m.verify(self.package)['version'])
+
     def test_missing_reference_blocks_build(self):
         (self.root / 'norms/rule.md').unlink()
         with self.assertRaises(m.ReleaseError): self.build()

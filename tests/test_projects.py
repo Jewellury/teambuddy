@@ -309,6 +309,131 @@ class ProjectBehavior(unittest.TestCase):
         committed = self.git(child, "show", "HEAD:" + record["entries"]["current"]).stdout.decode("utf-8")
         self.assertEqual(result["projects"][0]["entries"]["current"]["content"], committed)
 
+    def test_legacy_uppercase_id_and_missing_work_preserve_source(self):
+        pid = "TASE-006-agent-architecture"
+        child, record = self.child(pid, legacy=True)
+        old_work = record["entries"].pop("work")
+        (child / old_work).unlink()
+        self.commit(child, old_work)
+        before = {entry: (child / entry).read_bytes() for entry in record["entries"].values()}
+        head = self.git(child, "rev-parse", "HEAD").stdout
+        status = self.git(child, "status", "--porcelain=v1", "-z").stdout
+        result = self.register(child, record)
+        self.assertTrue(result["registration_complete"])
+        self.assertEqual(result["project_id"], pid)
+        self.assertEqual(self.projects.find_record(self.parent, pid), record)
+        self.assertEqual(self.projects.load_mapping(self.parent)["paths"][pid], str(child))
+        self.assertEqual(head, self.git(child, "rev-parse", "HEAD").stdout)
+        self.assertEqual(status, self.git(child, "status", "--porcelain=v1", "-z").stdout)
+        self.assertEqual(before, {entry: (child / entry).read_bytes() for entry in record["entries"].values()})
+        self.assertFalse((child / "ai-workplace").exists())
+        snapshot = self.cli("snapshot", "--parent", self.parent, "--id", pid, "--include-content")
+        observed = snapshot["projects"][0]
+        self.assertEqual(snapshot["status"], "observed_with_unknowns")
+        self.assertEqual(observed["entries"]["work"], {"path": None, "status": "not_registered"})
+        self.assertEqual(observed["unknowns"][0]["code"], "WORK_ENTRY_NOT_REGISTERED")
+        self.assertEqual(observed["commit"], head.decode().strip())
+        self.assertEqual(observed["findings"], [])
+        self.assertEqual(observed["entries"]["current"]["content"], before[record["entries"]["current"]].decode())
+
+    def test_new_id_stays_lowercase_and_lookup_does_not_create_case_alias(self):
+        result = self.cli("init", "--parent", self.parent, "--id", "New-project", "--name", "Name", "--owner", "member-a", "--apply", ok=False)
+        self.assertEqual(result["error"]["code"], "PROJECT_ID")
+        self.assertFalse((self.parent / "projects/New-project").exists())
+        child, record = self.child("TASE-006-agent-architecture", legacy=True)
+        self.register(child, record)
+        for command in ("snapshot", "obtain"):
+            result = self.cli(command, "--parent", self.parent, "--id", "tase-006-agent-architecture", ok=False)
+            self.assertEqual(result["error"]["code"], "PROJECT_ID_CASE")
+            self.assertEqual(result["error"]["project_id"], record["project_id"])
+        self.assertEqual(len(self.projects.load_registry(self.parent)["projects"]), 1)
+
+    def test_case_only_duplicate_registry_and_registration_are_rejected(self):
+        original = self.record("Legacy-project", legacy=True)
+        alias = self.record("legacy-project", legacy=True)
+        self.write_registry([original, alias])
+        with self.assertRaises(self.projects.ProjectError) as caught:
+            self.projects.load_registry(self.parent)
+        self.assertEqual(caught.exception.code, "DUPLICATE_PROJECT")
+        self.write_registry([original])
+        before = (self.parent / "PROJECTS.json").read_bytes()
+        with self.assertRaises(self.projects.ProjectError) as caught:
+            self.projects.merge_registration(self.parent, alias, self.base / "different-repo")
+        self.assertEqual(caught.exception.code, "DUPLICATE_PROJECT")
+        self.assertEqual((self.parent / "PROJECTS.json").read_bytes(), before)
+        self.assertFalse((self.parent / ".local/checkouts.json").exists())
+
+    def test_case_only_mapping_collision_or_mismatch_cannot_fall_back(self):
+        mapping_path = self.parent / ".local/checkouts.json"
+        for paths, expected in (({"Legacy-project": str(self.base / "one"), "legacy-project": str(self.base / "two")}, "DUPLICATE_MAPPING"),
+                                ({"Legacy-project": str(self.base / "one")}, "PROJECT_ID_CASE")):
+            with self.subTest(expected=expected):
+                self.write_registry([] if expected == "DUPLICATE_MAPPING" else [self.record("legacy-project", legacy=True)])
+                self.projects.atomic_json(mapping_path, {"schema": "checkout-map/v1", "paths": paths})
+                with self.assertRaises(self.projects.ProjectError) as caught:
+                    self.projects.load_mapping(self.parent)
+                self.assertEqual(caught.exception.code, expected)
+        # An orphan mapping also prevents a second spelling from being registered.
+        self.write_registry([])
+        with self.assertRaises(self.projects.ProjectError) as caught:
+            self.projects.merge_registration(self.parent, self.record("legacy-project", legacy=True), self.base / "new")
+        self.assertEqual(caught.exception.code, "PROJECT_ID_CASE")
+
+    def test_readme_uppercase_or_malformed_identity_is_not_silently_ignored(self):
+        child, record = self.child("TASE-006-agent-architecture", legacy=True)
+        wrong = self.record("tase-006-agent-architecture", legacy=True)
+        for identity in ("TASE-006-agent-architecture", "", "invalid_id"):
+            with self.subTest(identity=identity):
+                (child / "README.md").write_text("project_id: " + identity + "\n", encoding="utf-8")
+                with self.assertRaises(self.projects.ProjectError) as caught:
+                    self.projects.validate_identity(child, wrong)
+                self.assertEqual(caught.exception.code, "PROJECT_ID_CONFLICT")
+        self.assertEqual(self.projects.load_registry(self.parent)["projects"], [])
+
+    def test_only_legacy_may_omit_work_and_never_accepts_null_or_extra_entries(self):
+        for mode in ("legacy", "git", "thoth"):
+            record = self.record("existing-project", legacy=mode == "legacy")
+            record["authority"]["mode"] = mode
+            record["entries"].pop("work")
+            if mode == "legacy":
+                self.assertEqual(self.projects.validate_record(record), record)
+            else:
+                with self.assertRaises(self.projects.ProjectError) as caught:
+                    self.projects.validate_record(record)
+                self.assertEqual(caught.exception.code, "ENTRIES")
+        for entry in (None, "", "../external.md"):
+            record = self.record("existing-project", legacy=True)
+            record["entries"]["work"] = entry
+            with self.assertRaises(self.projects.ProjectError) as caught:
+                self.projects.validate_record(record)
+            self.assertEqual(caught.exception.code, "INVALID_PATH")
+        record = self.record("existing-project", legacy=True)
+        record["entries"]["invented"] = "README.md"
+        with self.assertRaises(self.projects.ProjectError) as caught:
+            self.projects.validate_record(record)
+        self.assertEqual(caught.exception.code, "ENTRIES")
+
+    def test_scaffold_profile_matches_package_and_preserves_version_bytes(self):
+        (self.parent / "VERSION").write_text("9.9.9\n", encoding="utf-8")
+        self.projects.cmd_init(self.init_args())
+        child = self.parent / "projects/new-project"
+        profile = self.projects.read_json(child / "ai-workplace/project-check.json")
+        self.assertEqual(profile["project_id"], "new-project")
+        self.assertEqual(profile["entries"], self.projects.ENTRIES)
+        self.assertEqual(profile["methods"]["expected_version"], "0.1.0")
+        self.assertEqual(profile["methods"]["adoption"], ".team-governance/adoption.json")
+        # The profile is executable by the real checker contract, not a second schema.
+        checker_path = SCRIPT.with_name("project_check.py")
+        spec = importlib.util.spec_from_file_location("real_project_check", checker_path)
+        checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(checker)
+        self.assertEqual(checker.load_profile(child, "ai-workplace/project-check.json"), profile)
+        package_file = ".team-governance/versions/0.1.0/sample.txt"
+        result = self.git(child, "check-attr", "text", "--", package_file).stdout.decode()
+        self.assertIn(": text: unset", result)
+        self.assertFalse((child / ".git/hooks/pre-commit").exists())
+        self.assertIn("首次在本机进入", (child / "AGENTS.md").read_text(encoding="utf-8"))
+
     def test_registration_keeps_other_records_and_rejects_id_mismatch(self):
         a, ra = self.child("project-a")
         b, rb = self.child("project-b")

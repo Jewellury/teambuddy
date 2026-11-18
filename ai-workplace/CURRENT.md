@@ -2,8 +2,8 @@
 
 project_id: team-governance
 status: local_ready_shared_pending
-baseline_commit: a89473f066a24eb8fc9edc55ae49491fa1a93064
-active_task: 父级0.2.1闭环本地采用与验证完成，接续Thoth D-01契约讨论及D-02—05首条真实读链。
+baseline_commit: 4180a05962f62d6adc9e73376d9ab102bf596da4
+active_task: 0.3.0候选已修订入场时机与旧ID兼容；先收口旧轮，再安装验证并登记TASE-006。
 last_completed: enter／repair／save／gate及Git触发已接入，四项原有Skill修订；119项整合与随后29项checker验证完成。26／17／19／20按闭环结果校准，26及11份阅读文件已同步研究提交584894f1185d8f2f4e9f4e0e3130303d4612c769。
 next_action: 按19号明确真实字段映射、快照保存与失效策略、共同基线，再分派首轮；远端共享仍待403恢复条件。
 blocked_by: 远端读取及普通push均返回403 Access denied，当前未推送，不能称团队已启用；ETL有活跃写端和保留的嵌套独立工作副本，方法尚未采用。
