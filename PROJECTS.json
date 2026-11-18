@@ -38,7 +38,7 @@
       "project_id": "thoth-dev",
       "display_name": "Thoth 二次开发",
       "remote_url": "git@gitee.com:jewel-lu/thoth-dev.git",
-      "read_ref": "100593a7563c78c05d1d96c2f15eeba589effa84",
+      "read_ref": "33ea37b000c06875a9394b3f30f1df6ca1b50fe4",
       "owner": "thoth-integrator",
       "entries": {
         "readme": "source/thoth/README.md",
@@ -59,7 +59,7 @@
         "exceptions": [
           "旧仓保持原址；沿用source/thoth/.agent-os入口，未安装团队包或创建平行工作账。",
           "人工只读登记：pilot/test-wiki为嵌套独立试点仓，本次排除不纳管、不读取业务内容；未宣称严格inspect/register通过。依据见docs/adoption/thoth-dev.md。",
-          "project-index和todo有历史状态漂移，后续由原开发整合端校正；登记不代表这些文字是当前安排。",
+          "用户已授权本共创主会话接管本轮改造整合；原project-index已校正，NTH-TD-056真实来源与草图切片已验证，下一项NTH-TD-057。旧历史仍不自动成为当前安排。",
           "owner仅为整合责任角色，真人映射尚待落实；read_ref仅为本轮固定观察基线，不代表远端最新或方法已采用。"
         ]
       },

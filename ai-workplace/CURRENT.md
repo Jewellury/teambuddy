@@ -1,12 +1,20 @@
 # CURRENT
 
 project_id: team-governance
-status: remote_pushed_runtime_verification_pending
-baseline_commit: 05553adccad8c25edf14ed5439a614841edc71af
-active_task: 0.3.0入场与旧ID兼容已采用；TASE-006已登记，回到Thoth D-01契约及首条真实读链。
-last_completed: 34项projects、12项methods测试及合成新项目完整入场通过；两仓采用0.3.0、既有hook复用、沙盒读取已验；TASE-006经工具登记并读回，26及11份阅读文件已同步并核验研究提交b7f2d24591156d36d82bf7d29485b5e90c9d7c6b。
-next_action: 按18／19讨论真实改造内容、展示层次和有版本的快照接源，再冻结D-01及分派首轮；18号HTML仍为合成演示。
-blocked_by: 先前403已解除，本轮正常push及远端main核对成功；ETL与Thoth尚未采用，真实多人／其他客户端／平台链仍待验证。
+status: source_draft_verified_formal_read_chain_pending
+baseline_commit: 2a35034f93c705a50168ae8ea13b794f115cf029
+active_task: Thoth首轮D-01—05已启动；真实来源与草图切片已验证，父仓同步蓝图与固定观察版本。
+last_completed: Thoth33ea37b已正常推送；17项模块与Foundation664项通过。研究18号已换成真实来源快照，26／17／19／20及接续已保存为19280141029157a3d833872fcf93eb29f0e46cda，父仓按单向工具同步阅读副本。
+next_action: NTH-TD-057正式只读RPC、可信项目绑定与所见快照；之后058接App、059整链验收。18号读取子仓记录生成，不维护平行进度账。
+blocked_by: 本轮无实施阻断；正式App、多人身份、Provider、云端与真实团队验收仍待后续，不据草图通过宣称完成。
+
+## 本轮：真实进展进入草图
+
+用户已明确实施授权。主会话负责需求、调度、整合与验收，来源与页面Agent分别在独立clone实施，独立审阅反例。18号展示一个阶段目标、四项工作、字段出处和依赖；当前查看者身份未解析，不虚构个人待办。数据为指定提交，更新须先保存子仓原记录，再导出、生成。
+
+PROJECTS中Thoth的read_ref推进到33ea37b，仍是legacy固定观察，不切换权威或安装团队包；采用记录保存依据。26号阅读副本及依赖来自研究1928014，SOURCE清单标记哈希。两仓方法版本仍为0.3.0。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 本轮接续：已推送与真实内容草图讨论
 

@@ -1,8 +1,88 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b7f2d24591156d36d82bf7d29485b5e90c9d7c6b/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/19280141029157a3d833872fcf93eb29f0e46cda/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-033"></a>
+
+## DEC-033
+
+```json
+{
+  "id": "DEC-033",
+  "subject": "teambuddy/thoth-read-chain-implementation",
+  "question": "怎样开始前后端改造并让人通过草图看到真实进展？",
+  "context": "用户已审阅前期方案与讨论，本轮明确授权实施、要求主会话分派，并先更新草图。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "先实施D-01—05的真实读链，按原NTH任务记录推进；来源与页面隔离实施、独立审阅，主会话整合。",
+      "assessment": "采用，保留后续写链与两路执行的独立验收。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "先交付真实来源与进展草图，再接正式RPC、App及整链验证。草图从子仓固定提交生成，状态不重复维护；每字段出处、未知与验收边界保持。",
+  "decided_by": "用户（明确开始实施并要求先更新草图）",
+  "decided_at": "2026-11-18T05:20:28.719175Z",
+  "rationale": "让建设过程本身检验teambuddy理念，人无需另填进度表而能依据真实记录反馈。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "离线草图不替代正式接口、App、身份或Provider验收。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "18号能展示本次真实分派和进展，方案、总纲与接续一致。",
+      "check_when": "首个实施切片交付"
+    },
+    {
+      "id": "E2",
+      "expected": "正式前后端沿同一查询语义接通，并提供版本和访问边界证据。",
+      "check_when": "NTH-TD-057—059验收"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-028",
+    "DEC-029",
+    "DEC-030"
+  ],
+  "record_note": "用户同时确认另一AI已结束写入，可由本会话核对整合；延续已授权正常push，不强推。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#real-read-implementation",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "实现并验证真实来源与草图，沿原NTH记录接续后续工作。",
+      "status": "completed",
+      "updated_at": "2026-11-18T05:20:28.719175Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.html"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-18T05:26:55.535254Z",
+      "observation": "NTH-TD-056来源与草图切片已验证，17项模块测试、664项Foundation及8项打包测试通过；正式RPC／App仍由057—059继续。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#real-read-slice"
+      ]
+    }
+  ]
+}
+```
 
 <a id="dec-032"></a>
 
