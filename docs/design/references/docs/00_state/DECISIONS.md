@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f11f6fe914365f4f5a63c7c741160add6fad1a7c/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/aaa26d9a2e2e18aeef1e6677fb499020a02056a6/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
