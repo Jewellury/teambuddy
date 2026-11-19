@@ -94,6 +94,32 @@
           "read_ref在本机解析并固定本次commit；不证明远端最新、团队共享或Thoth正式登记；本机已验证采用及hook，其他客户端与真实多人另验。"
         ]
       }
+    },
+    {
+      "project_id": "fofrelay",
+      "display_name": "FOFRelay",
+      "remote_url": "",
+      "read_ref": "refs/heads/main",
+      "owner": "jiwaiji",
+      "entries": {
+        "readme": "README.md",
+        "rules": "AGENTS.md",
+        "current": "ai-workplace/CURRENT.md",
+        "decisions": "ai-workplace/DECISIONS.md",
+        "work": "ai-workplace/work.json"
+      },
+      "checkout_rel": "projects/fofrelay",
+      "authority": {
+        "mode": "git",
+        "status": "local_candidate",
+        "branch": "refs/heads/main",
+        "remote": null
+      },
+      "adoption": {
+        "version": "0.3.0",
+        "status": "pending",
+        "exceptions": []
+      }
     }
   ]
 }

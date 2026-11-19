@@ -1,13 +1,27 @@
 # CURRENT
 
 project_id: team-governance
-status: onboarding_ready_for_trial
-baseline_commit: c5e23983e2ef7adc86f08f65c63473e43fc3798c
-active_task: 补齐同事冷启动说明和父仓开发者登记路径，同步26／17的组织协作复盘；继续保持Git过渡。
-last_completed: 冷启动话、父仓开发者登记路径与Git边界已落地；26及11份阅读依赖已按研究9822eed20f8bf148d766de06c977a54297a7b799同步并检查通过，来源已在Gitee。Thoth规划4f09ae84ea3a878878d04f6bd3400ef73c1ff8dd已共享，原事项全部保留。
-next_action: 同事沿README冷启动真实入场，从已有记录反馈接续摩擦；共同规范贡献与生效管理沿17号TB-35继续讨论。Thoth实现由其原MS-024／TD-070—072推进。
-blocked_by: 用户确认团队成员已获父仓开发者权限；各成员实际认证、分支保护、子仓权限与客户端入场尚待实测。真实OAuth／厂商连接和共享部署仍另行验证。
+status: member_onboarding_fofrelay_local_verified
+baseline_commit: 2df5ff9c2dcadf3d697cded27e27e3c36e7dcfa5
+active_task: 团队成员金英杰首次入场，新建FOFRelay本地子仓、完成父级登记与本机hook接入，按授权核验父仓共享。
+last_completed: 整合远端2df5ff9（DEC-038冷启动说明）无强推；本机父仓hook安装并读回，enter/save闭环通过；FOFRelay以fofrelay独立Git初始化、0.3.0方法包与hook入场、W-1工作账写入并读回、子仓提交1c9a5b9经hook gate复核；父级登记写入PROJECTS.json并读回一致。
+next_action: 父仓提交登记并按授权推送核验共享；子仓远端地址与权限由负责人确认后再推送并verify-shared，未确认前保持local_candidate；之后再明确FOFRelay第一项业务工作。
+blocked_by: 子仓远端不存在或未授权（SSH publickey拒绝、HTTPS交互禁用），未知确切地址，未猜测或强推；WorkBuddy客户端Skill原生发现未实测，按显式路径调用；分支保护与真实多人试用另验。
 
+
+## 本轮：成员金英杰入场与FOFRelay初始化（本地已验，父仓待共享）
+
+成员声明：称呼金英杰、Gitee账号jiwaiji，仅用于归因，非账号认证；署名只写入本机各仓`.git/config`，凭据未进文件与聊天。按DEC-038本项目授权由成员AI处理本次登记提交、推送与远端读回。
+
+入场：本机父仓为全新clone、无hook；按预演基线安装pre-commit并读回（version/profile可执行），工具契约确认。沙箱Python shim对`mkdir(exist_ok=True)`误报EEXIST，采用`python3 -S`跳过注入完成安装，属本机运行适配，不改共享包或全局配置。父仓enter取得正文基线，checked_with_unknowns，语义、写端独占与共享另验。
+
+建仓：init以小写ID`fofrelay`、显示名FOFRelay、owner`jiwaiji`建立独立Git，五个入口、检查profile、唯一work.json齐全；父级登记与`.local/checkouts.json`本机映射读回一致，`registration_complete=true`、`shared_verified=false`。既有仓库未重复初始化。子仓安装0.3.0方法包（10个发现入口）、pre-commit hook，enter/save（index与commit）通过；W-1工作账经create预演→应用→query读回成立，完成发现→读取→调用→写回→读回实测。子仓提交1c9a5b9，hook gate自动复核放行。
+
+共享边界：父仓先在落后1提交（远端2df5ff9为冷启动说明）时以fast-forward整合、未强推。子仓远端候选均不可达，未配置origin、未猜测地址、未创建远端；子仓保持local_candidate。父仓提交登记后按授权推送并读回远端SHA；推送成功不等于团队已采用或子仓已共享。
+
+工具与方法版本0.3.0不变，未改规范／Skill、未改其他项目登记或业务仓。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 本轮：同事冷启动与真实Git协作
 
