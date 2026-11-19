@@ -1,8 +1,79 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/69619f086826030e79c7081b473ad257ec70bb7e/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ed6fa24f54d2030cc216171d682c8504a2bfba31/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-039"></a>
+
+## DEC-039
+
+```json
+{
+  "id": "DEC-039",
+  "subject": "teambuddy/source-backed-coordinator-registration",
+  "question": "会议纪要中的TODO和负责人由谁登记，是否另设协调者名单？",
+  "context": "用户纠正本人逐项认领、仅当前处理者账号录入的工程假设，说明通常由协调者统一登记会议TODO及负责人；随后明确选择项目写权限成员受人指示即可代登记已有安排。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "沿项目写权限，受人指示有据代登记，不另设协调者名单。",
+      "assessment": "用户选择；沿用仓库授权基础，避免重复维护登记名单。"
+    },
+    {
+      "id": "O2",
+      "description": "仅另行指定的协调者可代登记，另维护名单或委托。",
+      "assessment": "未采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "项目有写权限的成员，受人指示可以代登记已有会议或正常协作安排，不另维护协调者名单。分别保存安排依据、认证的实际登记者及其AI、负责人。会议已明确安排可直接记录责任，不要求负责人先创建待办或重复签收；待定事项保持待定。纪要确定负责人不自动证明其个人同意或账号确认。AI仍需相应显式动作授权，登记不赋予决定、验收或额外仓库权限。",
+  "decided_by": "用户（纠正会议协作场景并明确选择O1）",
+  "decided_at": "2026-11-19T02:58:55Z",
+  "rationale": "让系统承接已发生的真实协作，避免身份校验被误做成人人亲自录入；责任归因与安排来源继续可追溯。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "来源由获授权的人和AI忠实登记；系统可核验调用者和访问权限，不能仅凭引文证明会议事实或个人同意。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "协调者一次指示即可让AI记录明确TODO及负责人，页面不伪称负责人认证或已开工。",
+      "check_when": "AC-037正式接口与页面工程验收及随后真实团队试用"
+    },
+    {
+      "id": "E2",
+      "expected": "旧普通记录授权不扩大；无需另设协调者名单，记录和更正仍保留来源、真实归因与并发保护。",
+      "check_when": "协议审查与权限、竞争、更正反例验证"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-025",
+    "DEC-035",
+    "DEC-038"
+  ],
+  "record_note": "修正未交付工程草案的角色限制，不修改父仓权限或发布共同方法0.3.0的新版本；完整需求批准、验收与迁移仍另验。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#handoff",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#completion-review"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "修订原NTH契约和前后端实现，独立审阅，再同步26／17及父仓阅读副本。",
+      "status": "in_progress",
+      "updated_at": "2026-11-19T02:58:55Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#natural-handoff-audit"
+      ]
+    }
+  ],
+  "feedback": []
+}
+```
 
 <a id="dec-038"></a>
 

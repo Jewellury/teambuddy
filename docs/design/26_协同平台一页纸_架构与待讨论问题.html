@@ -421,7 +421,8 @@
 <div class="page page-break" id="handoff">
   <h1>接续视角 · 人指定下一位，AI 接住过程</h1>
   <div class="subtitle"><span class="tag">用户明确</span>顺着正常协作建立习惯，避免重复填表和签收仪式</div>
-  <div class="lead"><b>人作出交接安排，让 AI 登记和接续。</b>安排可能已在工作群说过、在线下或电话中沟通过，也可能在会议上事先约定。AI 根据人提供的说明或可取得的记录整理；已明确承接就记录已有事实，不要求登记后重新通知或签收。只有承接情况确实不明时才澄清。</div>
+  <div class="lead"><b>人作出安排，让 AI 登记和接续。</b>常见入口是会议纪要中的 TODO、负责人和下一动作，由会议记录者或本次协调者让 AI 统一登记；不要求每个负责人亲自创建待办。安排也可能已在工作群、线下或电话中明确。AI按已有安排保留出处，不要求登记后重新通知或签收；只有确实待定的内容才保留待确认。</div>
+  <div class="decision"><b>安排依据、实际登记者、负责人分开。</b>纪要写“由小王负责”，就记录“会议安排小王负责”，不能额外推断小王本人同意或已用账号确认。协调者是本次承担整理登记的人，不自动成为决定者或执行人，也不要求是固定岗位。日常由当前处理者指定下一位与由谁操作登记是两个问题；可以由获授权的协调者及其 AI 代录。用户已确认：项目有写权限的成员，受人指示即可代登记已有安排，不另维护协调者名单。AI使用相应的显式动作授权；登记权不扩大决定或验收权限。</div>
   <table class="compare">
     <thead><tr><th>需要分清</th><th>回答什么</th><th>怎样自然记录</th></tr></thead>
     <tbody>
@@ -432,6 +433,7 @@
     </tbody>
   </table>
   <div class="scenario"><b>会议约定示例（合成）：</b>会上已约定“接口完成后由小王联调”，小王已同意。接口完成后，小张让 AI 登记，AI 关联原约定和成果，说明条件已满足、下一步由小王联调。尚未实际开工仍如实显示；不另要求小王重复同意。若只有小张单方安排、承接未知，才保留待承接。</div>
+  <div class="scenario"><b>把登记、接续和执行说清楚：</b>你正在使用的桌面 AI 可以直接登记“开发完成，等小王测试”；这不要求 Thoth 再新开一次 AI 执行，也不等于系统已启动测试、改了已确认要求或认定验收通过。若要更新“现在由谁接着做”，AI按已有沟通调用明确的承接动作。由小张代记“小王在会上已同意”时，保留小张的实际登记身份和原约定，不能冒称小王用账号确认过。承接成立与是否开工分别说明，没有开工记录就显示“开工情况未记录”。</div>
   <div class="decision" id="integration-responsibility"><span class="tag">用户确认</span><b>整合责任随事项和阶段指定，责任落到具体人。</b>项目不必固定由某个人整合；人可以在实际协作中安排本次整合者，由他的AI按已有授权调用 <code>work-deliver</code> 等技能。共同记录保留负责范围、当前承担者和安排依据；换人时自然接续，未知时不由AI猜定。登记职责不自动授予仓库写权限或业务验收权；同一共享写入位置同一时刻仍有明确整合端。</div>
   <h2 class="section-title" id="identity-access">人的身份统一，工具受托，项目权限只维护一处</h2>
   <div class="decision"><span class="tag">用户确认 · 持续实施</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
@@ -699,4 +701,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 69619f086826030e79c7081b473ad257ec70bb7e; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ ed6fa24f54d2030cc216171d682c8504a2bfba31; edit the source, then run sync_design.py. -->
