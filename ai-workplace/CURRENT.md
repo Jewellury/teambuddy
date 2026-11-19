@@ -2,7 +2,7 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: ee9b1563c353b0504bd5a6b5fd4fbde0335b1dc7
+baseline_commit: eec001d909668f595aba3f9e390e1b7aa6bcef85
 active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
 last_completed: 新加坡正式网页已通过两台设备的入口检查，NTH-TD-081 已验证。首位参与者完成 Gitee 登录，当时目录为空；现场汇总为 1 名已核验成员、1 名持有效真人凭据的成员。[工程现场 EV-101](https://gitee.com/jewel-lu/thoth-dev/blob/bd9391e1b22ce455d9d2eadab628c20aa33369ce/source/thoth/.agent-os/acceptance-report.md#nth-ev-101--first-real-member-admission-on-the-pilot-site) 此后经益明授权，正式站发布父仓、TASE-006、Thoth 和 FOFRelay，从 7 份 Git 原件读取 84 条记录（1 条工作、42 张决定卡、37 条工程里程碑及事项、4 条工作），缺件为 0。每仓抽查一项均能回到原提交；匿名无权读取目录。[工程现场 EV-102](https://gitee.com/jewel-lu/thoth-dev/blob/fa97b3e9f8b8692e7c5b7844e64c852badb836e0/source/thoth/.agent-os/acceptance-report.md#nth-ev-102--td-083-four-read-only-projects-published) 一名成员已确认目录可见四项。正式主机将工程源从 `bd9391e` 更新到 `fa97b3e` 后，NTH-TD-083 的“下一步”旧选点保留原值与原提交，新值可回到新提交，字段比较为 `value_changed`。[工程现场刷新回执](https://gitee.com/jewel-lu/thoth-dev/blob/25b23291f8f4c2b6b952f20edbff0f36f8d1015b/source/thoth/.agent-os/acceptance-report.md#deployed-engineering-source-refresh)
 next_action: 益明协调 NTH-TD-082／083 的成员验收。益明确认目前只有一位成员可参与，可沿用现有登录打开 GOV-START-01 等原项。待第二位成员可参与，再核对两人的获准目录，在各自浏览器刷新同一事项、比对新旧出处，随后观察撤权。当前试点网页提供查询，四仓工作继续按 Gitee 开发者权限写入原记录。26 号的正式接入目标由 Thoth 保存任务、有效决定和验收，权威切换须单独对账。TD-084 已在隔离环境读回旧选点、当前值和撤权结果。现场仍需用独立保管的备份和密钥验证实际恢复点。TD-085 汇总双人试用，MS-026 已过 1/5。[工程恢复验收](https://gitee.com/jewel-lu/thoth-dev/blob/bd603bcd4ceef5f24f0a248a9152f4186e48f23e/source/thoth/.agent-os/acceptance-report.md#encrypted-restore-with-a-retained-original-selection) [26 号权威切换](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#rollout) · [19 号现场记录](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td083-site-sources)
@@ -11,7 +11,7 @@ blocked_by: 已参与的一名成员确认看见四个项目，打开具体事�
 
 ## 主动带教设计的阅读入口
 
-接手 Thoth 的 AI 可从原工程索引进入这次带教试验，查看一位没有聊天上下文的接手者如何分辨成员实见、工程验证和现场待办。[工程接手经验](https://gitee.com/jewel-lu/thoth-dev/blob/b04f48243aced8e85ca84b4d60dd110b64b942bc/source/thoth/.agent-os/lessons-learned.md#yiming-pilot-handoff)
+接手 Thoth 的 AI 可从原工程索引进入这次带教试验，查看一位没有聊天上下文的接手者如何分辨成员实见、工程验证和现场待办。[工程 main 接手入口](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/project-index.md#teambuddy-lead-handoff) · [本阶段的经验及实际应用](https://gitee.com/jewel-lu/thoth-dev/blob/bd603bcd4ceef5f24f0a248a9152f4186e48f23e/source/thoth/.agent-os/lessons-learned.md#yiming-pilot-handoff)
 
 用户认可在需要的交棒中，由前一AI带一小段实际工作：传递目标、当前重点与取舍依据，新AI先提出下一步和理由，针对差异交流后独立行动，理解稳定后放手。文档规范与复述是基础，效果看独立结果和用户是否少重复解释。前任暂任教练，不收回主导或审批权；具体触发、交流、退出与前任不可用时的接续尚待益明及其AI共创，未发布共同Skill或新上线门禁。
 
