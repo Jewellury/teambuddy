@@ -2,11 +2,11 @@
 
 project_id: team-governance
 status: external_child_location_preferred
-baseline_commit: 9f62550e1a57f447a3cbf1ea4729159dd3baff2e
+baseline_commit: 22980f3568361f605d681b6d149e341979afa1b3
 active_task: 更新同事冷启动说明：子项目优先建在teambuddy外，保持独立Git并同次登记父仓；不搬迁现有仓。
-last_completed: README可复制启动话、目录示例与AGENTS已明确外置优先；核对0.3.0工具init/obtain仍默认父内、register支持既有外部仓，说明了当前可行路径；共同方法包不变。
+last_completed: README可复制启动话、目录示例与AGENTS已明确外置优先；核对0.3.0工具init/obtain仍默认父内、register支持既有外部仓，说明了当前可行路径；共同方法包不变；已整合同事cf56bd6的FOFRelay远端及共享核验回报，PROJECTS逐字保留，未代验其环境。
 next_action: 成员按外置优先的启动话开展项目入场；已有位置与登记保持，实际远端和共享仍分别核验。Thoth协调登记及研究蓝图由原实施线继续，后续同步阅读副本。
-blocked_by: FOFRelay子仓远端与权限、WorkBuddy原生发现仍按成员回报待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
+blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
 
 
 ## 本轮：冷启动优先外置子项目
@@ -14,6 +14,13 @@ blocked_by: FOFRelay子仓远端与权限、WorkBuddy原生发现仍按成员回
 用户要求在启动说明中强调子仓优先位于teambuddy之外，仅在父仓登记。README和本仓规则入口已同步，内部独立仓仍保留为可选位置，不迁移已有项目。未修改PROJECTS、工具实现、已发布0.3.0方法包或共同方法治理；旧工具的父内默认与外置登记路径已明确，不把文案更新冒充工具功能已完成。
 
 以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
+
+## 本轮：FOFRelay 子仓推送与共享核验
+
+成员在个人 Gitee 账号 jiwaiji 下建成 `fofrelay.git`（组织 zhixian-laboratory 下仍为404）。子仓 origin 配为该 HTTPS 地址，本地提交 1c9a5b9（初始化）与 c3fb856（补登记权威配置）依次推送，远端 SHA 读回一致。按 work 契约核对项目登记后，把子仓工作账与父级登记的 authority.remote/ref 从空补齐；`work.py verify-shared --operation-id create-W-1` 返回 shared_verified，remote_commit=c3fb856。父级登记 read_ref 固定为该提交，authority.status=shared，共享边界仅限本次观察提交，不代表团队采用或独立证据。
+
+父仓 origin 已由 SSH 切为 HTTPS（系统钥匙串缓存凭据），本轮 pull/push 双向通；整合了 zgq 的远端提交 9f62550（架构文档同步），线性快进、未强推。明文 PAT 未写入任何共享文件或对话，用后应删除桌面临时凭据文件。
+
 
 ## 本轮：详细架构与工程证据同步
 

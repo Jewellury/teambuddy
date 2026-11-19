@@ -98,8 +98,8 @@
     {
       "project_id": "fofrelay",
       "display_name": "FOFRelay",
-      "remote_url": "",
-      "read_ref": "refs/heads/main",
+      "remote_url": "https://gitee.com/jiwaiji/fofrelay.git",
+      "read_ref": "c3fb8567039787ad46a56279f15bc8dd6f3d3977",
       "owner": "jiwaiji",
       "entries": {
         "readme": "README.md",
@@ -111,14 +111,19 @@
       "checkout_rel": "projects/fofrelay",
       "authority": {
         "mode": "git",
-        "status": "local_candidate",
+        "status": "shared",
         "branch": "refs/heads/main",
-        "remote": null
+        "remote": "https://gitee.com/jiwaiji/fofrelay.git"
       },
       "adoption": {
         "version": "0.3.0",
-        "status": "pending",
-        "exceptions": []
+        "status": "local_installed_verified_remote_shared",
+        "exceptions": [
+          "子仓远端由成员在个人账号 jiwaiji 下创建；HTTPS origin 已配置，本地提交已推送并读回一致。",
+          "work.py verify-shared 对 create-W-1 返回 shared_verified，remote_commit=c3fb8567039787ad46a56279f15bc8dd6f3d3977；这是该次观察提交的证明，不代表团队已采用或独立证据。",
+          "read_ref 固定为本次共享核验的提交 SHA；远端后续变化须重新固定并核验，不冒充最新。",
+          "组织 zhixian-laboratory 下无同名远端（404）；真实多人、分支保护、客户端原生Skill发现另行验证。"
+        ]
       }
     }
   ]
