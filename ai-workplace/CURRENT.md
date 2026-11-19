@@ -2,18 +2,18 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: 3f3403e5c8eb9f9d87cfa34528d5902c3776e10e
+baseline_commit: ddc935501b7c128edaa031caad6afff339b6a2c1
 active_task: 益明（liuyiming）及其 AI 负责 Thoth 改造整合。当前目标 MS-026 是让两位真实成员在不同设备使用同一个团队网页。各项目继续以原 Git 工作账协作。
-last_completed: TD-080 的正式 Web 选点取证已通过 EV-092。人和 AI 可核对同一版本、字段与引用，按需展开原文及项目覆盖范围。FOFRelay 的固定提交 41b53789027d46ab09828a0d17a92f00c2c98983 有三项，W-2 方案仍归 jiwaiji，W-3 审计由 zgq456 承接。
+last_completed: 已同步研究主线的 26 号和直接依据。TD-080 以真实 W-3 在离线草图并列原动作和阅读提议，要求版本不同时提示核对；正式 Web 保留 EV-092 的选点验收。TD-079 在 EV-093 实测依赖投递前本机原项已更新、首次推送被拒后按原候选恢复并读回。共享站点现场验收仍为 0/5。
 next_action: 首次共享部署待进行。按 TD-081 选定获准主机与操作人，部署正式 Web 和团队 daemon，取得共享 HTTPS 地址后登记 Gitee 回调。EV-091 的本机预演已走到 Gitee 确认页。五项现场验收均待通过，分别为共享 HTTPS 入口、真实 Gitee 登录与权限、获准 Git 来源刷新、备份恢复／回退、双人双设备放行。
 blocked_by: 共享主机、维护人和正式 OAuth 应用尚待落实。WorkBuddy 原生发现与分支保护的核实仍沿原安排。
 
 ## 蓝图与工程依据
 
 - 26 号“我们的道”写明及时更新由谁承担、在什么时点触发、漏记后如何补救，以及怎样观察工作现场。[在变化发生时更新原记录](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#timely-record)
-- HelixHarness 的取舍进入总纲，接口、责任与反例进入作战图。[26 号全局设计](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#helix-adoption) · [17 号工程对照](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#helix-system-design)
-- TD-079、TD-080 继续进行。两项隔离试验观察到工作 AI 无额外登记提醒时分别写回并共享改派与验证结果。真实项目采用、共享失败后的主动补救，以及同一采样间隔内的先后顺序仍待验证。[19 号过程与复核材料](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-producer-trial)
-- 研究版本 `f7fefc00dff0acd87b8afa40dc69e7ca54de37f2` 的 11 份阅读输出已同步。18 号从 Thoth 原账 `469c6a8fc7e55fb4f9c817c600871e3680850fc6` 读取 7 个里程碑、30 条工作事项，从 FOFRelay 读取 W-1 至 W-3。阅读副本与研究版本的对应关系见来源清单。[18 号选点与固定版本](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#point-evidence) · [来源清单](../docs/design/SOURCE.json)
+- HelixHarness 已逐项核对七个设计方向在 Thoth 的实现。另复跑插件 13 项与可选平台 25 项定向测试，吸收同源事实、解读过期、阶段证据、执行重领和校准教练试题等机制。[26 号设计](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#helix-field-principles) · [逐问核对与试验命令](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#question-by-question)
+- 益明已按 zgq 的阶段提交经验核对实际提交、复盘并补验“事项 R2／阅读提议 R1”；TD-079 两项新行为证据仍沿原工作账，跨会话持续离线与日常团队采用待验。[19 号两次观察](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-workflow-trials) · [阶段复盘实例](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#checkpoint-applied)
+- 研究版本 `3b57c995db189fe3b9d566e076a3927bf70413fb` 的 11 份阅读输出已同步。18 号引用工程 `2393d83c808a221a212d4323bb3b6c26fcd330b4` 的 37 项和 FOFRelay `b0f7348c2547f3cc87cb8850cb96301c11b2e18c` 的三项。W-3 审计仍归 zgq456，jiwaiji 获邀阅读阶段成果，尚未承接或验收。[18 号研究说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
 
 ## 本轮：真实协作反馈与父仓名册方向
 

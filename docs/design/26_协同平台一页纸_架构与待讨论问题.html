@@ -715,7 +715,7 @@
   <div class="scenario"><b>当前建设现场：</b>用户已授权实施，先将18号更新为本次thoth-dev改造的真实进展：阶段与事项按原NTH账持续追加，已完成成果继续保留。状态只在子仓原记录维护，固定提交经同一读取模块生成草图；每个字段、关系和数字能查依据。主会话负责决定、整合与验收，来源与页面Agent隔离实施，独立审阅检查反例。正式Client/RPC、App协作图及本机整链已通过NTH-EV-081；旧快照、撤权和来源反例分别验证，离线草图不代替服务端能力。19号保留14项设计关联，首轮D-01—05映射原NTH编号；既有Task的安排登记与回执已有工程验证，普通事项、并列回报及执行关联继续沿D-07推进；记录成功不表示对方已接手或合同已生效，真实项目不自动迁移。两路执行和多人共享未因本轮自动完成。<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md">看进展入口与来源说明</a> · <a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#formal-read-chain">看验证边界</a>。</div>
   <div class="note">这借鉴了基准管理、变更控制与需求追溯的思路；我们采用适合当前工作的轻量形式，不增设统一审批流水线。依据见<a href="references/docs/00_state/DECISIONS.md#dec-030">蓝图对齐决定</a>、<a href="references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint">本轮来由</a>与<a href="https://www.pmi.org/learning/library/configuration-management-help-controlling-changes-7842">PMI配置管理讨论</a>。</div>
   <section id="helix-adoption" aria-labelledby="helix-heading">
-    <h2 class="section-title" id="helix-heading">从 HelixHarness 学到的七件事，怎样放进 teambuddy</h2>
+    <h2 class="section-title" id="helix-heading">从 HelixHarness 到 teambuddy：七个问题与落地检验</h2>
     <p>HelixHarness 把项目知识、开发约束、任务要求和验证材料分开组织，让执行者在工作变到下一步时重新选择依据。我们把这个思路用于同一个问题：一件事换了人、版本或仓库，哪些事实还能用，哪些要重新问？下表是设计与试验方向。现场放行仍以各项真实回执为准。</p>
     <table class="compare"><thead><tr><th>遇到的困难</th><th>在我们的系统里怎样处理</th><th>怎样知道做对了</th></tr></thead><tbody>
     <tr><td>一个问题带出整个项目</td><td>从有权访问的项目、所见快照和选中字段开始。默认给值、出处、和该点有关的缺口；点原文、关系或项目覆盖再取下一层。人和 AI 读同一份内容。</td><td>问 W-2 方案负责人时能核对 jiwaiji；查审计才展开 W-3。换项目或撤权后重新检查。</td></tr>
@@ -728,9 +728,21 @@
     </tbody></table>
     <p class="sources">技术契约、权限、反例和分阶段落地见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#helix-system-design">17号设计与验收</a>。已研究的上游依据为同一固定版本的<a href="https://github.com/didi/helixharness/blob/5bde4b3865cc30f678d0ca939c0b6ccd1e069557/helixharness/reference/loading-protocol.md">加载协议</a>、<a href="https://github.com/didi/helixharness/blob/5bde4b3865cc30f678d0ca939c0b6ccd1e069557/helixharness/scripts/workflow.py#L1524-L1577">评审范围检查</a>和<a href="https://github.com/didi/helixharness/blob/5bde4b3865cc30f678d0ca939c0b6ccd1e069557/README.md#L115-L151">维护者评估平台</a>。这里采用机制与反例，沿用团队自己的执行入口、访问权限和方法发布方式。</p>
   </section>
+  <section id="helix-field-principles" aria-labelledby="helix-field-heading">
+    <h3 class="section-title" id="helix-field-heading">人和 AI 说的是哪一个版本的事实？</h3>
+    <p>FOFRelay 的 W-3 给了一个现成考题。顶层下一步仍写着「开工」，后续已有阶段成果，并向 jiwaiji 提出阅读接续。页面要让人同时看到两份依据；AI 在这个位置回答时也要看到它们。当前责任仍归 zgq456。有人被请来阅读，尚需本人回应才能知道是否接手。若只获准读到其中一份，页面就说明自己查到了哪一份。</p>
+    <p>Helix 的页面和 AI 解读按同一批事实计算。一旦相关事实改变，旧解读从当前页撤下，原解读仍可回查。我们也应把解释连到产生它的事实、版本和读取范围。刷新后答得不一样，读者应能点出究竟是多了一条交接、要求变了，还是此前缺的材料终于可读。</p>
+    <ul>
+      <li><b>在合适的阶段查合适的证据。</b>规划中的工作可以只有目标与下一步；声称上线，应能打开现场验证。一个非空报告能被机器找到，仍需有人判断它究竟验证了什么。</li>
+      <li><b>让两条执行路径保留各自贡献。</b>桌面 AI 和 Thoth 内执行围绕同一原事项工作。一次执行重派后，旧执行者的迟到回报仍有作者和出处；只有符合当前安排和版本的动作才能推进当前工作。</li>
+      <li><b>先检验教练的考题。</b>拿责任已经确定、旧提议还在的案例，检验旧判断确实答错、修订后能答对；再给接手者一个没讲过的案例。统计追问须说明观察了多少段、哪几句真是提醒，给同事补充一个新问题应按正常讨论计算。</li>
+      <li><b>让返工落在出错的地方。</b>阶段意见引用错了，可基于已有产物重新审阅；缺现场证据，就补对应的验证。每项结论都应能找到与这项判断相称的材料。</li>
+    </ul>
+    <p class="sources">七项在本系统各到了哪一步、固定源码及各反例见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#helix-field-check">17号工程核对</a>。现场题目、可复跑命令及仍需由真人回答的问题见<a href="references/docs/01_logs/26号设计理念共创记录.md#question-by-question">逐问落实与实验证据</a>。</p>
+  </section>
   <div class="foot">TASE-006 · 26 · 16 / 16 · 共同蓝图与持续对齐</div>
 </div>
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ f7fefc00dff0acd87b8afa40dc69e7ca54de37f2; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 3b57c995db189fe3b9d566e076a3927bf70413fb; edit the source, then run sync_design.py. -->
