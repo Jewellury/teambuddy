@@ -1,15 +1,24 @@
 # CURRENT
 
 project_id: team-governance
-status: member_onboarding_fofrelay_local_verified
-baseline_commit: 2df5ff9c2dcadf3d697cded27e27e3c36e7dcfa5
-active_task: 团队成员金英杰首次入场，新建FOFRelay本地子仓、完成父级登记与本机hook接入，按授权核验父仓共享。
-last_completed: 整合远端2df5ff9（DEC-038冷启动说明）无强推；本机父仓hook安装并读回，enter/save闭环通过；FOFRelay以fofrelay独立Git初始化、0.3.0方法包与hook入场、W-1工作账写入并读回、子仓提交1c9a5b9经hook gate复核；父级登记写入PROJECTS.json并读回一致。
-next_action: 父仓提交登记并按授权推送核验共享；子仓远端地址与权限由负责人确认后再推送并verify-shared，未确认前保持local_candidate；之后再明确FOFRelay第一项业务工作。
-blocked_by: 子仓远端不存在或未授权（SSH publickey拒绝、HTTPS交互禁用），未知确切地址，未猜测或强推；WorkBuddy客户端Skill原生发现未实测，按显式路径调用；分支保护与真实多人试用另验。
+status: architecture_synced_and_member_trial_started
+baseline_commit: 89afe52a79688bb384c263ea0d612535cddac5bc
+active_task: 同步26总纲、17技术细图与Thoth原生协作工程证据；保留同事FOFRelay入场与登记回报，继续Git过渡。
+last_completed: 研究69619f086826030e79c7081b473ad257ec70bb7e及Thoth a81c31a6e5b738d8bbb8db999ae3487b1241ed66均已推送核验；26和11份阅读依赖同步检查通过。父仓89afe52的FOFRelay登记已在Gitee核验，本轮完整保留。子仓本机入场是原成员的回报，本会话未复跑其环境。
+next_action: FOFRelay负责人继续确认子仓远端与首项业务工作；同事沿README开展真实Git协作并反馈接续摩擦。主会话围绕正式承接／需求变更继续细化Thoth；共同方法贡献与生效管理沿TB-35讨论。
+blocked_by: FOFRelay子仓远端与权限、WorkBuddy原生发现仍按成员回报待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
 
 
-## 本轮：成员金英杰入场与FOFRelay初始化（本地已验，父仓待共享）
+## 本轮：详细架构与工程证据同步
+
+17号保留全局图与依赖图，补足正式写入、同源读取和对象权威三张细图；原35条议题保留。18在研究源保留22条记录，仅推进AC-036对应的四条。原生事项、并列回报、更正和已有Task关联已有有界工程证据，真实thoth-dev仍以Git原账为准。
+
+26及依赖从研究已提交版本单向同步；本轮只更改Thoth固定read_ref，不改变项目权限、共同方法0.3.0或其他项目登记。TB-35保持待讨论，不把开发者写权限自动等同于共同方法发布决定权。
+
+整合时发现父仓已前进到同事的89afe52，旧本机回执正确报告HEAD漂移。本次改用独立副本完成同步与正常推送，不覆盖原工作目录；完整保留FOFRelay登记和下面的入场回报。父仓远端共享已核实，子仓共享及真实采用不能由父登记推定。
+
+## 已收到的成员入场回报（父登记已共享，子仓待共享）
+
 
 成员声明：称呼金英杰、Gitee账号jiwaiji，仅用于归因，非账号认证；署名只写入本机各仓`.git/config`，凭据未进文件与聊天。按DEC-038本项目授权由成员AI处理本次登记提交、推送与远端读回。
 

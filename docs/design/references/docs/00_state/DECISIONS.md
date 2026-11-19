@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9822eed20f8bf148d766de06c977a54297a7b799/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/69619f086826030e79c7081b473ad257ec70bb7e/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -59,14 +59,29 @@ record_schema: decision/v2
     {
       "id": "A1",
       "action": "交付可复制入场说明，更新总纲和作战图，按既有流程同步父仓阅读副本。",
-      "status": "in_progress",
-      "updated_at": "2026-11-19T00:57:57Z",
+      "status": "completed",
+      "updated_at": "2026-11-19T02:15:14Z",
       "evidence": [
         "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#organic-collaboration-trial"
       ]
     }
   ],
-  "feedback": []
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-19T02:15:14Z",
+      "observation": "冷启动话、父仓开发者与Git过渡说明已在父仓2df5ff9交付并推送；本轮进一步更新细化架构图及工程反馈，阅读副本随研究源版本同步。实际同事采用仍未验证。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#organic-collaboration-trial",
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#native-collaboration-audit"
+      ]
+    }
+  ]
 }
 ```
 

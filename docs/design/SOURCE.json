@@ -1,34 +1,34 @@
 {
   "schema": "design-mirror/v1",
   "source_repository": "https://gitee.com/jewel-lu/tase-006-agent-architecture",
-  "source_commit": "9822eed20f8bf148d766de06c977a54297a7b799",
+  "source_commit": "69619f086826030e79c7081b473ad257ec70bb7e",
   "source_entry": "output/26_协同平台一页纸_架构与待讨论问题.html",
   "target_entry": "docs/design/26_协同平台一页纸_架构与待讨论问题.html",
   "source_files": {
-    "docs/00_state/DECISIONS.md": "4ddab29b2aa03fb7bd142c59eba44fe95999cbe5d2e81c26eae475f975529c79",
+    "docs/00_state/DECISIONS.md": "d028bedecc063607d79c96548520ddbb073cd22e5d8027745a2dd6795f0f8a9b",
     "docs/01_logs/26号设计理念共创记录.md": "33ed87addbba9a96e61a6b70d4e45c8a9a7898cb3727facab823d135d7a9422b",
     "docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md": "0c914abaeaf0a23393f8a082767448f071350dc2cd5c191fd3c907736138231c",
     "docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md": "e2dfd12904fac131571abda0c73cb1003eec81ac275aeecd757fe8243778e7a7",
     "docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md": "67ba2b192fec1c86371f0eebb01ef76908bd7e80f00c522df4f05b8c83611140",
-    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md": "44c82bc838558ec3a7d51808c17ea89dee470ad299bc4ae999b5a8be1c4702e2",
-    "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md": "9f0a7d9ab7be568a37d64c6edeeb05af529606c800c5e4b07d9d84c063e769c7",
-    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md": "a9eb104a9f93698f3c4b5a70bedaa4251845009acf42ebe754c9117feab6fdb4",
-    "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md": "f90cf621c8238f88780b10bdb09691f78ce36d2879fca116bad9e8946c70160d",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md": "64a75f7d672d85e44c3b55c6eda149c672d261b4bc414d3c10efed9c726bbd94",
+    "docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md": "d8863de30a09e0468408c80523279bddf4ab5cb9c57d8e0f178005a40bba6796",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md": "9eaf5cab1520580c954ab59f94b53708457c5864e26698f6e82a9811615ab328",
+    "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md": "cf8f4fdd3162c727e5f2e17bb82a0dc989904dad9205c5f6f4873e6fbe0594b6",
     "docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md": "c6ca31c881f66eff3c59ed1e174cbfcf70c1bf4337c20120c57f8f0b68b0f3ce",
-    "output/26_协同平台一页纸_架构与待讨论问题.html": "bce2963d4396191c360f179044e4065fc83860c71ad8c36dc9951cb8c983c553"
+    "output/26_协同平台一页纸_架构与待讨论问题.html": "5e1d961ab03685d39587341015ca5798d7abd1e0d4ca130f0a35a3004a53050a"
   },
   "generated_files": {
-    "docs/design/26_协同平台一页纸_架构与待讨论问题.html": "04af247237740bd408c62581ddd11b2aeb9691e3fef063320666448f28ddd1e6",
-    "docs/design/references/docs/00_state/DECISIONS.md": "e0d8aedf589b1b156288dbc8bd7cf0550a2191e3657e21243df9487b111f7976",
-    "docs/design/references/docs/01_logs/26号设计理念共创记录.md": "d323445e7da98e7e25f211a85946a94cbb1f07a5aab532336ee8cd8bd70e762b",
-    "docs/design/references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md": "b4799bffb2fc370642220dbb79b19ff50f9068ba620c15db8a4afdf46d1c555b",
-    "docs/design/references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md": "3dd4e6417fd8feecaf2c6b1a0152d44ff67e57dd0e3a380af278a1869fbd9890",
-    "docs/design/references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md": "c2b5f51ba898df540dc37767cd92574eac155a998fa11d02a366884a468d6c1b",
-    "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md": "5c8c3b9e068dd361d2e4f6ef0dd9af8805da5a8969be127553ddfe4c6086bea9",
-    "docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md": "5d788d653e2fe9d1a55147383e1476bdafb70fbcc3ef5ab4efda255c4064799f",
-    "docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md": "366647af93ebad6e4547d27208fa35d11f668427b58b6fd0b1e7a2042f2e49f4",
-    "docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md": "bb874e0ab33670494d846c1ef67c3b45d04f7b44bbe73f958548185e1fbe7b64",
-    "docs/design/references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md": "da5a77c71f531a7dc7cd88ae361c8702af5cf4a330799a153e23455c055cd9a6"
+    "docs/design/26_协同平台一页纸_架构与待讨论问题.html": "0fb97b74ed43e12dd27b7d23e1c86ee224fd8c002957b95ed9a9cd1e9e155c2b",
+    "docs/design/references/docs/00_state/DECISIONS.md": "51af59bafbb60391b97cc92f754db5e288d99b158ac0e1c1c51d7b96a0bd0178",
+    "docs/design/references/docs/01_logs/26号设计理念共创记录.md": "2375a2ec81fd094ef74c44dd83371c8b6905eddaf155a2323ae461cd84f9c345",
+    "docs/design/references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md": "546e7364dc0e20e04df2dfebbd6712fb061d9a7193a3906b1cfd00eee6e7705b",
+    "docs/design/references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md": "27cc1be9fba0f45fc6f56abf5ad7bd108dbf9b4b85c099ae34915489239876d4",
+    "docs/design/references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md": "d55d8e9328fe46d7fad9cd8c96ddc37e127155e9e11cfa5d19e8cb492eb5310d",
+    "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md": "176d669fe6c2594aad1f194e029846fcde6fd3166de521cb136322849b7020dc",
+    "docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md": "cb7c0d26f7d16fabfb1cac4c34501a2027055bd1c403d8d7ec3c63c51262ee73",
+    "docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md": "eee30d5bc42da89bf4a5ea6a2319cae782e5991e3ea507a46b4e78f534b2446d",
+    "docs/design/references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md": "fb70a6435bd4e1d7315384dac93ca5c639e4ec16a03cc42ef53e074cceb2eebe",
+    "docs/design/references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md": "e46d64031ad9e2954098d3bb7a93fbf2ded51e32d2815be6081eed27125d87eb"
   },
   "policy": "source_only; direct references offline, deeper history pinned to source Git; no background sync"
 }
