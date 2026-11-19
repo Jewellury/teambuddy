@@ -1,12 +1,19 @@
 # CURRENT
 
 project_id: team-governance
-status: architecture_synced_and_member_trial_started
+status: architecture_synced_and_fofrelay_shared
 baseline_commit: 89afe52a79688bb384c263ea0d612535cddac5bc
-active_task: 同步26总纲、17技术细图与Thoth原生协作工程证据；保留同事FOFRelay入场与登记回报，继续Git过渡。
-last_completed: 研究69619f086826030e79c7081b473ad257ec70bb7e及Thoth a81c31a6e5b738d8bbb8db999ae3487b1241ed66均已推送核验；26和11份阅读依赖同步检查通过。父仓89afe52的FOFRelay登记已在Gitee核验，本轮完整保留。子仓本机入场是原成员的回报，本会话未复跑其环境。
-next_action: FOFRelay负责人继续确认子仓远端与首项业务工作；同事沿README开展真实Git协作并反馈接续摩擦。主会话围绕正式承接／需求变更继续细化Thoth；共同方法贡献与生效管理沿TB-35讨论。
-blocked_by: FOFRelay子仓远端与权限、WorkBuddy原生发现仍按成员回报待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
+active_task: 保留26总纲、17技术细图与Thoth原生协作工程证据；FOFRelay子仓已推送并共享核验，继续Git过渡。
+last_completed: 研究69619f086826030e79c7081b473ad257ec70bb7e及Thoth a81c31a6e5b738d8bbb8db999ae3487b1241ed66均已推送核验；26和11份阅读依赖同步检查通过。父仓89afe52的FOFRelay登记已在Gitee核验，本轮完整保留。FOFRelay子仓远端（成员个人账号jiwaiji）已建，HTTPS origin配置、本地提交推送并读回一致；work.py verify-shared对create-W-1返回shared_verified（remote_commit=c3fb856）。
+next_action: FOFRelay负责人明确首项业务工作；同事沿README开展真实Git协作并反馈接续摩擦。主会话围绕正式承接／需求变更继续细化Thoth；共同方法贡献与生效管理沿TB-35讨论。
+blocked_by: WorkBuddy原生发现、真实多人协作与分支保护仍待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。FOFRelay子仓远端与权限已接通，此项不再阻塞。
+
+
+## 本轮：FOFRelay 子仓推送与共享核验
+
+成员在个人 Gitee 账号 jiwaiji 下建成 `fofrelay.git`（组织 zhixian-laboratory 下仍为404）。子仓 origin 配为该 HTTPS 地址，本地提交 1c9a5b9（初始化）与 c3fb856（补登记权威配置）依次推送，远端 SHA 读回一致。按 work 契约核对项目登记后，把子仓工作账与父级登记的 authority.remote/ref 从空补齐；`work.py verify-shared --operation-id create-W-1` 返回 shared_verified，remote_commit=c3fb856。父级登记 read_ref 固定为该提交，authority.status=shared，共享边界仅限本次观察提交，不代表团队采用或独立证据。
+
+父仓 origin 已由 SSH 切为 HTTPS（系统钥匙串缓存凭据），本轮 pull/push 双向通；整合了 zgq 的远端提交 9f62550（架构文档同步），线性快进、未强推。明文 PAT 未写入任何共享文件或对话，用后应删除桌面临时凭据文件。
 
 
 ## 本轮：详细架构与工程证据同步
