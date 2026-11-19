@@ -1,8 +1,65 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/15ef0c84477f13ff956d76055adf7230c9e47ab4/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/b372812060404276f36b592800b8b7371a8d8f46/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-042"></a>
+
+## DEC-042
+
+```json
+{
+  "id": "DEC-042",
+  "subject": "teambuddy/guided-ai-handoff",
+  "question": "新AI接手后怎样从读懂资料走到能独立推进，减少热手变冷手与用户重复解释？",
+  "context": "用户发现规范文档仍不足以让新AI迅速掌握项目，明确认可前一AI主动带一段实际工作的思路，要求写入26号并交益明AI继续共创自然机制。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "以有效记录为基础，在有需要的交棒中重叠一小段工作，解释取舍、校准理解、用独立行动检验后放手。",
+      "assessment": "认可设计方向，具体机制待共创。"
+    },
+    {
+      "id": "O2",
+      "description": "仅以文档齐全和接手者复述作为接续充分条件。",
+      "assessment": "不足以证明独立判断与执行能力。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "主动带教补足规范记录：前任交代关键取舍及依据，接手者提出下一步与理由，针对差异交流后独立做一小段，并用不同情境检验迁移。前任暂任教练，理解稳定后退出日常介入；具体触发、交流、退出和前任不可用时的接续由益明及其AI继续设计。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-19T12:38:29Z",
+  "rationale": "需要传递当前重点、取舍理由和判断边界，让用户少重复解释，并保留接手者自主闭环。",
+  "assumptions": [
+    "前任可用时能解释已有依据，但其判断仍可被挑战；不可用时的恢复途径待设计。",
+    "文档及时性仍是基础；交接不能保证消除模型能力差距。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "新AI能在当前接续范围独立选择并完成下一段工作，守住有效目标、版本和权限，识别未知。",
+      "check_when": "获授权的真实接续试验"
+    },
+    {
+      "id": "E2",
+      "expected": "减少用户重复解释与可避免误判，带教不造成永久等待或逐项审批。",
+      "check_when": "结合独立工作结果及实际沟通负担回看"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-030",
+    "DEC-040"
+  ],
+  "record_note": "认可原则不等于已实施、团队效果已验证或共同Skill已发布；不新增当前上线门禁。本卡时间为记录本轮明确认可时的登记时刻。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#guided-handoff",
+    "docs/01_logs/26号设计理念共创记录.md#guided-handoff",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#guided-handoff-design"
+  ]
+}
+```
 
 <a id="dec-040"></a>
 

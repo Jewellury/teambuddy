@@ -2,11 +2,18 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: de9a1e2d74f2ceb16df7ab6b8cb97567cc18ac68
+baseline_commit: 27ecc7f04d066977c3966c9f16d56bd650a8a859
 active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
 last_completed: 工程 NTH-EV-095 已用真实 Git、正式 Web 和本机服务核到首批四个项目；平台建设组三项按访问权过滤，FOFRelay 单列。NTH-EV-094 演练换机，复得相同来源和成员身份并复测已撤授权。Gitee 为合成身份，五项共享站点现场验收仍为 0/5。
 next_action: 按优先级落实 NTH-TD-081 的免费主机、持久存储及操作人。部署取得共享 HTTPS 后登记 Gitee 回调，用实际授权账号验证项目集内外的访问、原 Git 记录、更新与恢复，并由益明在 NTH-TD-085 汇集五项现场证据。
 blocked_by: 尚缺获准免费主机及操作人、真实 OAuth 应用和双人现场验证。迁机须有机外一致备份、独立保存的密钥及切换前核对。
+
+
+## 主动带教设计的阅读入口
+
+用户认可在需要的交棒中，由前一AI带一小段实际工作：传递目标、当前重点与取舍依据，新AI先提出下一步和理由，针对差异交流后独立行动，理解稳定后放手。文档规范与复述是基础，效果看独立结果和用户是否少重复解释。前任暂任教练，不收回主导或审批权；具体触发、交流、退出与前任不可用时的接续尚待益明及其AI共创，未发布共同Skill或新上线门禁。
+
+研究源 `b372812060404276f36b592800b8b7371a8d8f46` 的26号及11份阅读输出已生成同步；来源与输出摘要保存在[清单](../docs/design/SOURCE.json)。先读[26号原则](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#guided-handoff)，再到[17号给益明的共创问题](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#guided-handoff-design)。用户将通知益明阅读，本轮未替其发送消息或启动试验。工程进度、成员与项目登记保持原来源。
 
 ## 蓝图与工程依据
 

@@ -213,11 +213,25 @@
   <h2 class="section-title">3. 用一次真实交接验证是否真正接上</h2>
   <div class="scenario">
     <b>试验载体：</b>选择一项真实 IT 需求，例如跨前后端接续并验收；这是选定的实验情境，不要求每件事按此顺序或岗位流转。<br>
-    <b>认知接续：</b>换一位接手者和一个全新 AI 会话，不依靠当事人口头重讲，也能说出当前目标、关键方案为什么这样定、做到哪里、下一步是什么。<br>
+    <b>认知接续：</b>换一位接手者和一个全新 AI 会话，先沿有效记录理解目标、取舍和下一步；需要时由前一 AI 带一小段实际工作，减少人反复重讲。能复述只是起点，独立行动还要检验。<br>
     <b>版本接续：</b>要求从 R1 变为 R2 后，接手者使用当前有效版本；R1 的旧结果可以保留为历史证据，但不能自动算成 R2 已完成。<br>
     <b>团队复盘：</b>检查哪些记录真正有用、哪些只是负担、哪些判断被误解，以及哪些经验值得进一步流动。
   </div>
 
+  <section id="guided-handoff" aria-labelledby="guided-handoff-heading">
+    <h2 class="section-title" id="guided-handoff-heading">4. 主动带一段，把判断能力接过去</h2>
+    <div class="lead"><b>文档及时、规范是接续的基础；新 AI 能独立推进下一段工作，才说明真正接上手。</b>用户指出“热手变冷手”：资料虽在，轻重判断、取舍理由和对真实诉求的理解仍可能丢失。本轮已认可主动带教的方向，具体机制交益明及其 AI 继续共创。</div>
+    <div class="steps">
+      <div class="step"><b>交代关键取舍</b>目标、当前重点、理由与易错处</div>
+      <div class="step"><b>新 AI 提出行动</b>下一步、依据与尚不理解的地方</div>
+      <div class="step"><b>针对差异带教</b>回原证据，允许质疑和修正</div>
+      <div class="step"><b>独立做一小段</b>用真实工作及不同情境检验</div>
+      <div class="step"><b>理解稳定后放手</b>少量经验写回，前任退出日常介入</div>
+    </div>
+    <p><b>一个已观察到的误解：</b>TD-079的目标包含“及时更新与接续”，只会复述仍可能把重心放在接续摘要上。带教要传递其中的取舍：先使工作变化及时进入原记录，再检验后来者能否据此行动。随后换一种变化，观察新 AI 是否独立用上。</p>
+    <div class="decision"><b>教练由交棒自然触发：</b>前一 AI 暂时帮助下一位形成判断，不成为永久审批人。双方依据有效决定、原始证据和工作结果核对；前任也可能判断错。目标是胜任当前接续范围，不要求复制全部聊天或抹平模型能力差距。重复解释减少、第一段独立工作抓住重点且守住边界，才是有效证据。</div>
+    <p class="note">重叠多久、怎样直接问答、前任不可用时怎样继续，以及怎样观察额外负担，仍待设计。简单接续不强制完整流程，不能依赖人替 AI 来回传话，也不先建立常驻教练或新审批门。讨论入口见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#guided-handoff-design">17号给益明的共创问题</a>；认可范围见<a href="references/docs/00_state/DECISIONS.md#dec-042">DEC-042</a>。</p>
+  </section>
   <div class="keyline">判断“接续”是否有效，不看保存了多少文档，而看后来的人能否少重复、少误解，并能在前人的判断上继续推进。</div>
   <div class="goal">让每个人的判断能够被看见、被理解、被挑战，也被后来的工作继续接住。</div>
   <div class="foot">TASE-006 · 26 · 2 / 16 · 认知接续</div>
@@ -230,6 +244,7 @@
   <div class="lead"><b>“培养”不是先追求模型微调，也不是堆提示词。</b>现阶段是让 Agent 逐步获得我们定义任务、作出取舍、使用工具、遵守边界和提交验收证据的方式；底层模型可以更换，团队已验证的能力应当尽量可迁移。</div>
 
   <h2 class="section-title">1. 教练从已有工作中生长出来</h2>
+  <p><b>交棒就是一个自然场景：</b>前一 AI 可暂任教练，围绕下一段真实工作解释取舍、校准理解，再退出日常介入。已有接续与教练 Skill 是候选承载处；具体触发和交流方式尚未发布成共同方法。见<a href="#guided-handoff">主动带教的接续原则</a>。</p>
   <div class="loop">
     <div class="node"><b>正常工作</b>纠正、卡点与好方法</div><div class="arrow">→</div>
     <div class="node"><b>调用教练</b>复看原因与适用条件</div><div class="arrow">→</div>
@@ -745,4 +760,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 15ef0c84477f13ff956d76055adf7230c9e47ab4; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ b372812060404276f36b592800b8b7371a8d8f46; edit the source, then run sync_design.py. -->
