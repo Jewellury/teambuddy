@@ -1,8 +1,22 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md)；不在此副本独立修订。
 
 # Thoth 前端协作草图
 
-[打开真实进展草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html) · [17号全局作战图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html#frontend) · [19号方案与分派](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)
+[打开真实进展草图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.html) · [17号全局作战图](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.html#frontend) · [19号方案与分派](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)
+
+<a id="multiple-projects"></a>
+
+## 第二个真实项目：FOFRelay
+
+用户要求把有权读取的FOFRelay及待办也放进作战图。这轮扩展沿用同一正式读取链：Thoth原`.agent-os`用Markdown适配，FOFRelay用团队`team-work/v1`适配，各自从固定提交导出；草图只组合独立快照，不在研究仓另建业务解析器或影子任务账。顶部同时给出项目与接续概览，再选项目查看字段、依据和AI上下文；项目内相同的事项号不能串到其他项目。
+
+FOFRelay来源为`bf03483846fce295f48253676a5fea7d2147567b`的`ai-workplace/work.json`修订3。原账有两项：W-1“项目初始化与成员入场”、W-2“Relay投前AI原生试点方案”；两项都仍记作`ready`，负责人都是`jiwaiji`。W-2交接是`offered`，拟接手人为`jewel-lu`，还不是已承接。登记中的Claude及其人类归属是来源声明，不冒充Thoth已认证身份。方案正文不在本次读取范围，页面只保留它的来源引用。
+
+W-1的下一步仍含已过时的推送准备文字；`CURRENT`另报告共享核验完成。程序忠实呈现原工作账，不根据摘要悄悄改掉状态。需要原项目执行AI在真实授权下更新原事项，下一次导出才会反映。`local_candidate`也是原回执状态，不代表程序刚核验远端失败；本次取得的固定Git提交与业务接受是不同证据。
+
+**有权看项目，不等于每项工作都由当前查看者接手。** 本机Git保存的登录信息不能直接充当已验证的Gitee用户身份；本次账号接口未成功验证，离线页继续显示未认证观察视角，不把`jewel-lu`的待接续自动映射给`zgq456`。当前组合是明确选取的两个项目，不宣称已自动发现所有授权仓库；也不是带撤权能力的在线个人工作台。
+
+实际实现、核验版本与未覆盖部分见[20号本轮审计](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#fofrelay-map)。FOFRelay原账、归属、提议和方法包不因展示发生修改。
 
 用户认可复盘后已恢复实施；状态来自原NTH账，工程完成与真实接入验收分开。当前页面已使用本次thoth-dev改造的真实记录：已验证的读链阶段NTH-MS-020及四项工作NTH-TD-056—059继续保留；身份与工具接入阶段NTH-MS-021及四项工作NTH-TD-060—063继续承接，063的窄屏已验证，真实账号联调仍待配置；追加安排登记阶段NTH-MS-022及NTH-TD-064—066，以及多分支回报阶段MS-023和TD-067—069。它是固定提交的离线展示快照，不是实时服务；正式RPC、App接入及本机整链已由NTH-TD-057—059完成工程验证，依据NTH-EV-081；离线文件与正式服务是两种消费方式。当前离线查看者身份未建立，因此显示“本次工作视角”，不伪造个人待办或接手人。
 
@@ -16,11 +30,13 @@
 
 自然承接阶段MS-025及TD-073—075已按AC-037完成工程验收，证据回原NTH-EV-088。该阶段来源为`a7c96c1541857069bf043f31f8997e95eaf6fdb4`，当时快照`51615354905df8050e9eb2e3493341ef3b06b41d3939b6f234f6d728e4a9d808`；共26条记录，仅推进本片四条，前22条业务字段与历史回报逐项核对不变。正式页面已验证有来源的会议安排、待定／撤回、更正、本人承接、要求差异和依据更新；公开接口与页面使用合成Gitee边界，两位测试身份不等于真实团队采用。AI登记进展不要求Thoth另起执行；会议已安排负责人时，项目有写权限的成员可受人指示统一登记，分别保留依据、实际登记者和负责人；不要求负责人再认领，也不补造本人同意。登记不自动改变已确认要求、启动测试或认定验收。
 
-当前快照已更新至`10167ee98c790a0faf1ea6662f4762a5226ebb72`（`b96f94550898c6fa1b833d4cf0707774e5f027e25c50e71ab7ac1dbf1672ff12`），追加TD-076“接手人识别与展示”，现共27条。该项为backlog、待实名领取，是新同事首个工作包建议，不代表已经分派、承接或实现。原26条状态、完成证据与历史回报保留，仅身份阶段的下一动作补充了可独立准备的TD-076；真实OAuth配置仍回TD-063。分工和验收见[19号当前分派](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#completion-review)。
+此前`10167ee98c790a0faf1ea6662f4762a5226ebb72`快照有27条，TD-076当时为待领取。当前改由`93c2220d458a77e9b94bddad2ec4efcee55ec255`导出（`743fcdc04be8e33cdf46feedbefaaf3c4605b236f6e80c4c2b96e07295a44411`），共31条：保留原27条，追加已验证的TD-077、多种主动参与／转交待设计TD-078，以及指派liuyiming的记录及时性调研TD-079和多项目／多轮呈现TD-080。除TD-076推进到方案阶段doing外，原有事项状态与历史回报保留。真实OAuth配置仍回TD-063。
+
+TD-076保留早期用户转述，追加益明／liuyiming的固定方案提交和本次独立审阅两份回报，点开可看分别是谁回报、哪个版本和什么结论；不等待功能分支合并。原方案需按用户新选择改为父仓姓名／Gitee账号／昵称名册，尚无功能交付或业务接受。TD-079是zgq按用户指示发起、指派liuyiming的ready工作，没有虚构对方已开始。当前通用回报能留痕，专用送审流程、手工子任务层级和完整转交入口仍是明确缺口；见[19号范围](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#work-breakdown-review)。
 
 ## 进展先汇合，代码可以后合并
 
-这是用户确认的验收预期，具体正反场景见[19号验收表](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#progress-before-merge-acceptance)。执行AI先在各自分支保存报告和证据；本次整合负责人的AI读取已共享的固定提交，把协作所需的回报独立写进共享原事项。程序再把同一原账送到正式页面和18号，不要求先合并功能代码。
+这是用户确认的验收预期，具体正反场景见[19号验收表](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#progress-before-merge-acceptance)。执行AI先在各自分支保存报告和证据；本次整合负责人的AI读取已共享的固定提交，把协作所需的回报独立写进共享原事项。程序再把同一原账送到正式页面和18号，不要求先合并功能代码。
 
 本片已按NTH-EV-086完成Git读链工程验收；上一工程验收检查点为`4e918358f5eba9e2471826bd5b4f20c5e374e224`。本次以原NTH-TD-069承接前后端贡献，新增阶段MS-023及工作TD-067—069；原14项继续保留。选中事项可并列查看各份回报：谁的贡献、做了什么、问题、下一动作，以及报告、被测代码、要求各自的固定版本。分支验证、代码整合、集成验证和整体接受分别展示；没有记录就显示未知，不能用测试通过代替人的接受。历史回报保留报告当时的状态，当前整合结论看原事项的验证说明与证据。
 
@@ -40,7 +56,7 @@
 
 本轮自动化从已提交的选定记录开始，来源选择是明确配置，页面不会自动理解全仓或证明团队整体进展。会议提炼、正式写回和真人身份仍待验证；正式服务已保留可核验的所见快照，空值兼容扩展为未分派／未记载／歧义／不可读。旧快照没有细分原因时保持未知。显示“验证通过”需要可继续查看其验收证据，读取状态本身不完成验收。
 
-这轮经验已归入[19号后续开发要求](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#record-maintenance-lessons)；[20号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#record-maintenance-followup)区分已修复、仍待实现及本次文档核验，实际状态继续回子仓原NTH记录。
+这轮经验已归入[19号后续开发要求](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#record-maintenance-lessons)；[20号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#record-maintenance-followup)区分已修复、仍待实现及本次文档核验，实际状态继续回子仓原NTH记录。
 
 ## 一页看什么
 
@@ -58,7 +74,7 @@
 
 原事实在thoth-dev的`source/thoth/.agent-os/architecture-milestones.md`和`todo.md`。同目录`designs/teambuddy-map-sources.json`只选择项目和事项，不保存第二份状态。父仓登记指向项目，CURRENT／project-index定位现场，具体字段仍回原事项正文。D编号保留设计映射，不冒充执行任务。
 
-[导出快照](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%8D%8F%E4%BD%9C%E5%BF%AB%E7%85%A7.json)记录项目、原ID、字段值、来源文件、固定commit、行段、原文与内容指纹。每个字段分别引用来源；关系引用原依赖记录；统计从同一快照计算并列出条件和全部状态输入，未知不算零。来源不可读、未记载和明确未分派不能解释成现实中没有沟通。页面中的中文译述保留原英文，只有原字段完全匹配时使用，来源改变后显示新原文，避免旧译文掩盖变化。
+[导出快照](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%8D%8F%E4%BD%9C%E5%BF%AB%E7%85%A7.json)记录项目、原ID、字段值、来源文件、固定commit、行段、原文与内容指纹。每个字段分别引用来源；关系引用原依赖记录；统计从同一快照计算并列出条件和全部状态输入，未知不算零。来源不可读、未记载和明确未分派不能解释成现实中没有沟通。页面中的中文译述保留原英文，只有原字段完全匹配时使用，来源改变后显示新原文，避免旧译文掩盖变化。
 
 本轮读取器只读取明确选择的已提交材料；未提交内容不会悄悄进入快照。Git模式不创建Thoth Task或权威数据库。读取采用一次解析的提交，拒绝越界路径和Git链接对象，清理会重定向仓库的Git环境变量。Markdown代码示例、注释和子标题中的历史字段不作为当前元数据；原文始终是数据，不产生执行授权。
 
@@ -83,7 +99,7 @@
     → 原事项更新；必要设计认识回到26／17
 ```
 
-阶段按原记录中已登记的归属关系分组；已完成阶段紧凑保留，可展开查看证据。跨阶段依赖单独标出，未确定归属的事项不擅自归类。当前快照包含三个阶段、十一项工作，新增阶段不清空已完成成果。
+阶段按原记录中已登记的归属关系分组；已完成阶段紧凑保留，可展开查看证据。跨阶段依赖单独标出，未确定归属的事项不擅自归类。各项目和阶段的数量由所选快照计算，新增项目或事项不清空已完成成果。
 
 一次阶段收口刷新一次快照，不要求人再填一份表。浏览器普通刷新只重读已经生成的HTML，不会自动扫描仓库。机器检查通过也不等于业务接受；实现完成、验证通过和用户反馈分别保存。
 
@@ -92,6 +108,14 @@
 ```text
 npm run export:collaboration-map -- --repo <thoth-dev仓根> --ref <完整提交> --config source/thoth/.agent-os/designs/teambuddy-map-sources.json --output <新的临时JSON路径>
 ```
+
+FOFRelay使用同一导出入口，显式选择现有工作记录格式；无需往子仓补一份Thoth配置或迁移原账：
+
+```text
+npm run export:collaboration-map -- --repo <fofrelay仓根> --ref <完整提交> --format team-work/v1 --config ai-workplace/work.json --output <新的临时JSON路径>
+```
+
+经核验的结果保存为[FOFRelay导出快照](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_FOFRelay%E5%8D%8F%E4%BD%9C%E5%BF%AB%E7%85%A7.json)。两份快照都保留各自的内容摘要、来源提交、字段行号；JSON来源另带JSON Pointer。界面中的交接细节和提问上下文来自所选项目的同一份快照，不从另一个项目猜人名或动作。
 
 先验证新导出，再将其更新为研究仓的`18_Thoth协作快照.json`。CLI拒绝覆盖既有输出，避免误写来源；研究仓生成命令：
 
@@ -106,10 +130,10 @@ Thoth的protocol定义快照，core做纯投影，daemon读取Git，导出入口
 
 NTH-EV-080记录早期固定读取与离线草图；NTH-EV-081记录正式Client/WebSocket、服务端保留快照与真实App验收。主会话实际构建daemon和Web，在隔离运行环境中读取真实源码提交的独立副本，对照字段原值、出处、任务统计组成和提问所见版本，检查Tasks／Schedules导航，实际撤销绑定后旧图及旧上下文消失；未调用模型或发起业务写入。1440／700宽度截图已目视核对，窄屏地图保留横向滚动。
 
-真实来源副本保留原提交和文件，不是合成项目；它隔离共享checkout的Git元数据刷新干扰，原仓HEAD／状态与副本HEAD／状态／index字节均核对未变。来源异常、V1→V2、重启、撤权、过期和损坏反例见[20号正式读链审计](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#formal-read-chain)。详细工程证据在Thoth原NTH-EV-081；18只展示所选提交的原记录，不再建立完成状态账。
+真实来源副本保留原提交和文件，不是合成项目；它隔离共享checkout的Git元数据刷新干扰，原仓HEAD／状态与副本HEAD／状态／index字节均核对未变。来源异常、V1→V2、重启、撤权、过期和损坏反例见[20号正式读链审计](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md#formal-read-chain)。详细工程证据在Thoth原NTH-EV-081；18只展示所选提交的原记录，不再建立完成状态账。
 
 原NTH-EV-081的读链验收不覆盖多人身份、Gitee登录、AI委托、完整验收报告正文读取、真实模型回答、正式写链、云部署和真实团队使用；身份工程另由NTH-EV-082记录。当前“验证记载”取原事项Verification行及其出处，完整报告未选入读取范围时明确提示，不能把状态文字当验收全文。用户对正式产品的反馈与工程验证分开，Gitee身份与仓库权限沿用已按DEC-035获准实施；后续NTH-MS-021新增显示，原读链验证保留，实际联通仍待证据。
 
-前几轮合成草图用于澄清信息密度、个人动作和逐字段出处，已由真实来源视图替换。原讨论保留在[共创记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#frontend-draft-01)及Git历史；[26号总纲](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#blueprint)继续约束目标、自然接续和认知流动。
+前几轮合成草图用于澄清信息密度、个人动作和逐字段出处，已由真实来源视图替换。原讨论保留在[共创记录](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/01_logs/26%E5%8F%B7%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5%E5%85%B1%E5%88%9B%E8%AE%B0%E5%BD%95.md#frontend-draft-01)及Git历史；[26号总纲](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/output/26_%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%80%E9%A1%B5%E7%BA%B8_%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%BE%85%E8%AE%A8%E8%AE%BA%E9%97%AE%E9%A2%98.html#blueprint)继续约束目标、自然接续和认知流动。
 
-历史身份／安排检查点依据NTH-EV-082：TD-060—062实现完成，TD-063的窄屏缺口已由NTH-EV-083关闭，真实接入仍待配置；MS-021不宣称全部验收。当时固定检查点为6f8256ff827cfc801a0465a802ad7278b8748af9：NTH-EV-085已完成独立交叉审计和修复复验，D-07的TD-064—066及MS-022在recorded-only增量内验证通过。此前完成项与阶段历史继续保留；普通原生地图与自然接续此后分别按AC-036／037取得工程证据，真实账号接入仍待验证。实际状态沿原台账追加。详情见[19号当前推进](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)，继续保留原MS-020及四项完成工作。
+历史身份／安排检查点依据NTH-EV-082：TD-060—062实现完成，TD-063的窄屏缺口已由NTH-EV-083关闭，真实接入仍待配置；MS-021不宣称全部验收。当时固定检查点为6f8256ff827cfc801a0465a802ad7278b8748af9：NTH-EV-085已完成独立交叉审计和修复复验，D-07的TD-064—066及MS-022在recorded-only增量内验证通过。此前完成项与阶段历史继续保留；普通原生地图与自然接续此后分别按AC-036／037取得工程证据，真实账号接入仍待验证。实际状态沿原台账追加。详情见[19号当前推进](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)，继续保留原MS-020及四项完成工作。

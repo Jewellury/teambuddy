@@ -1,8 +1,109 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-040"></a>
+
+## DEC-040
+
+```json
+{
+  "id": "DEC-040",
+  "subject": "teambuddy/autonomous-bounded-delivery",
+  "question": "怎样让同事和其AI独立闭环，又能在代码合并前看到进展？",
+  "context": "TD-076最初的先交方案等主会话要求导致额外等待，用户明确纠正。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "交付目标、边界、蓝图与相关经验，同事自主闭环，整合端协调冲突及成果。",
+      "assessment": "采用。"
+    },
+    {
+      "id": "O2",
+      "description": "所有方案先由主会话批准再实施。",
+      "assessment": "不采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "边界内自主调查、设计、实现、验证和复盘；重大未定取舍才讨论。提交和审阅分别保留固定引用与归因；共享进展先汇合，代码可以后合并。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-19T06:16:34Z",
+  "rationale": "传递判断依据，避免把整合者变成日常工作审批瓶颈。",
+  "assumptions": [],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "同事按原工作包独立交付，草图在代码合并前展示实际回报。",
+      "check_when": "TD-076下一次真实交付"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-037"
+  ],
+  "record_note": "已收到方案及独立审阅，不等于功能验收或自主协作效果验证完成。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#autonomous-delivery",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#completion-review"
+  ]
+}
+```
+
+<a id="dec-041"></a>
+
+## DEC-041
+
+```json
+{
+  "id": "DEC-041",
+  "subject": "teambuddy/parent-team-roster",
+  "question": "固定团队怎样用姓名、Gitee账号和会议昵称找到接手人？",
+  "context": "用户在讨论实例成员查询可见范围时，提出由团队负责人在父仓维护简单名册。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "沿已有MEMBERS.json维护团队称呼与账号，认证及项目权限另行核验。",
+      "assessment": "采用此方向。"
+    },
+    {
+      "id": "O2",
+      "description": "以Thoth全实例注册成员搜索作为候选来源。",
+      "assessment": "原方案据新方向调整，不继续作为默认。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "负责人维护姓名、Gitee账号、常用昵称。名册用于解释称呼，不认证用户、不授子仓权限；歧义不自动选择，未有可信原生绑定时不造UUID。保留名册固定来源与资料证据层级，父仓写权限不等于已实施文件级维护保护。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-19T06:16:34Z",
+  "rationale": "固定团队先使用简单可查的共享资料，减少内部ID与目录系统带来的负担。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "真实姓名、账号和昵称由团队负责人提供，AI不推断补造。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "会议昵称可解析或明确歧义，名册未认证成员仍不会越权承接原生工作。",
+      "check_when": "TD-076工程验收和真实试用"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-035",
+    "DEC-039"
+  ],
+  "record_note": "父仓已有占位名册；完整条目与功能未完成，共同方法0.3.0不升级。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#team-roster",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#completion-review"
+  ]
+}
+```
+
 
 <a id="dec-039"></a>
 

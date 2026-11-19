@@ -38,7 +38,7 @@
       "project_id": "thoth-dev",
       "display_name": "Thoth 二次开发",
       "remote_url": "git@gitee.com:jewel-lu/thoth-dev.git",
-      "read_ref": "10167ee98c790a0faf1ea6662f4762a5226ebb72",
+      "read_ref": "93c2220d458a77e9b94bddad2ec4efcee55ec255",
       "owner": "thoth-integrator",
       "entries": {
         "readme": "source/thoth/README.md",
@@ -99,7 +99,7 @@
       "project_id": "fofrelay",
       "display_name": "FOFRelay",
       "remote_url": "https://gitee.com/jiwaiji/fofrelay.git",
-      "read_ref": "c3fb8567039787ad46a56279f15bc8dd6f3d3977",
+      "read_ref": "bf03483846fce295f48253676a5fea7d2147567b",
       "owner": "jiwaiji",
       "entries": {
         "readme": "README.md",

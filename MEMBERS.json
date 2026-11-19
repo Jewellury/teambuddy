@@ -4,6 +4,7 @@
     {
       "member_id": "project-initiator",
       "display_name": "项目发起人",
+      "aliases": [],
       "identity_status": "declared_in_current_conversation_not_account_authentication",
       "tools_observed": ["Codex"],
       "account_links": []
