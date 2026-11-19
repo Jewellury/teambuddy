@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ed6fa24f54d2030cc216171d682c8504a2bfba31/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/d3160ba48ed77fb9c3a6a553c0897692eeac9e2a/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
@@ -64,14 +64,41 @@ record_schema: decision/v2
     {
       "id": "A1",
       "action": "修订原NTH契约和前后端实现，独立审阅，再同步26／17及父仓阅读副本。",
-      "status": "in_progress",
-      "updated_at": "2026-11-19T02:58:55Z",
+      "status": "completed",
+      "updated_at": "2026-11-19T04:01:57Z",
       "evidence": [
         "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#natural-handoff-audit"
       ]
     }
   ],
-  "feedback": []
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-19T04:01:57Z",
+      "observation": "AC-037工程验证了协调者有据代登记、独立实际登记者与负责人、未开工／访问未知的如实展示；主仓a7c96c1已推送。Gitee边界合成，真人协作省力程度仍待实际采用反馈。",
+      "assessment": "unknown",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#natural-handoff-audit"
+      ]
+    },
+    {
+      "id": "F2",
+      "target_id": "E2",
+      "action_ids": [
+        "A1"
+      ],
+      "observed_at": "2026-11-19T04:01:57Z",
+      "observation": "独立审查及整链反例验证旧授权不升级、来源与实际归因分离、并发／更正和要求差异；未新增协调者名单。26／17已承接原则，父仓既有阅读副本已同步该原则，本轮进一步同步工程证据。",
+      "assessment": "supported",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#natural-handoff-audit"
+      ]
+    }
+  ]
 }
 ```
 

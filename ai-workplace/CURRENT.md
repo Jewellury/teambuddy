@@ -1,11 +1,11 @@
 # CURRENT
 
 project_id: team-governance
-status: external_child_location_preferred
-baseline_commit: fcc9ed12e6b6b1352b3f5b93acaf9d9813cd87e2
-active_task: 更新同事冷启动说明：子项目优先建在teambuddy外，保持独立Git并同次登记父仓；不搬迁现有仓。
-last_completed: README可复制启动话、目录示例与AGENTS已明确外置优先；核对0.3.0工具init/obtain仍默认父内、register支持既有外部仓，说明了当前可行路径；共同方法包不变；已整合同事cf56bd6的FOFRelay远端及共享核验回报，PROJECTS逐字保留，未代验其环境。26及11份阅读依赖现同步研究ed6fa24；Thoth只读观察7578e92仅含下一阶段计划和会议代登记澄清，产品实现／整合验收仍在进行。已保留成员1c217f0回报的外置迁移与核验；个人绝对路径已从共享说明去除，原审计提交保留。
-next_action: 成员按外置优先的启动话开展项目入场；已有位置与登记保持，实际远端和共享仍分别核验。Thoth协调登记及研究蓝图由原实施线继续，继续按源码工程证据同步阅读副本。
+status: external_child_guidance_and_handoff_evidence_synced
+baseline_commit: 9deb3ddf1950568a4c7e9577206dace371980a33
+active_task: 冷启动继续优先在teambuddy外建立独立子仓并同次登记；同步26／17目录约定及Thoth责任接续的工程证据。
+last_completed: README启动话与AGENTS已共享外置优先约定，0.3.0工具默认和可行登记路径写明。26及11份阅读输出同步研究d3160ba，Thoth固定观察a7c96c1已推送：MS-025／TD-073—075按AC-037工程验证，原进展保留。完整保留成员FOFRelay共享及外置迁移回报，本会话未复跑其环境。
+next_action: 成员按外置优先启动话完成项目入场，用真实Git协作反馈接续体验；Thoth沿原NTH账细化下一片需求变更与成果接受。方法0.3.0和TB-35共同方法治理讨论保持。
 blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
 
 
@@ -13,9 +13,9 @@ blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核�
 
 用户要求在启动说明中强调子仓优先位于teambuddy之外，仅在父仓登记。README和本仓规则入口已同步，内部独立仓仍保留为可选位置，不迁移已有项目。目录偏好更新没有改工具实现、已发布0.3.0方法包或共同方法治理；旧工具的父内默认与外置登记路径已明确，不把文案更新冒充工具功能已完成。
 
-26／17同步了会议协调登记决定：有项目写权限的成员受人指示可统一记录既有安排，分别保存实际登记者、来源与负责人，不要求人人另行认领。来源SOURCE固定到研究ed6fa24，Thoth的read_ref只推进至计划记录7578e92；不把协议完成当后端或整链验收。FOFRelay登记及回报完整保留。
+26／17进一步统一外置优先，并记录会议协调登记的工程验证：有项目写权限的成员受人指示可统一记录既有安排，分别保存实际登记者、来源与负责人，不要求人人另行认领。SOURCE固定到研究d3160ba；Thoth的read_ref推进到a7c96c1，EV-088保存独立审阅、Foundation 682项、App 162项及真实构建页面流程。Gitee为合成边界，真实OAuth、真人多人采用和部署仍另验；既有Git项目权威与方法0.3.0不变。18保留26条，仅推进本片四条，旧22条业务字段不变。FOFRelay登记及成员回报完整保留。
 
-## 本轮：FOFRelay 子仓迁至桌面独立目录（外置约定首个落地）
+## 成员回报：FOFRelay 子仓迁至桌面独立目录
 
 以下为成员回报，本会话未独立复跑其环境。成员明确 FOFRelay 应作为单独项目、不放进 TeamBuddy 目录。核对：子仓本就是独立 Git 仓、独立远端（jiwaiji/fofrelay.git），父仓 `.gitignore` 的 `/projects/*` 使其代码从未进入父仓，`git ls-files projects/fofrelay/` 为空；与父仓相关的仅剩本机文件夹位置与父级登记两项。这与本父仓"子项目优先外置"的当前约定一致。
 

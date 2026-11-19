@@ -328,7 +328,7 @@
     <tbody>
       <tr><td>Wiki</td><td>需求、背景、讨论、方案与知识；文档和多维表格可共同呈现，人和 AI 都可参与维护。具体产品及接口待核验；页面变化不自动改变正式要求。</td></tr>
       <tr><td>Thoth</td><td>承接团队正式接受的工作，包括澄清、调查、开发与验证，不限于已经排期的开发。把某段讨论转成正式任务，是明确承担与确定依据的动作。</td></tr>
-      <tr><td>Gitee</td><td>计划承载父仓、独立子仓及 Wiki。本地初始化已能登记父子关系；新项目默认位于父目录 projects 下，但保留独立 Git。自动登记 Thoth 尚未接通。</td></tr>
+      <tr><td>Gitee</td><td>计划承载父仓、独立子仓及 Wiki。本地工具已能登记父子关系。当前优先在 teambuddy 外新建独立子仓，再同次在父仓登记；父内仍可选。0.3.0 初始化工具的父内默认尚未改变，AI按外置约定先建／取得仓库再登记。自动登记 Thoth 尚未接通。</td></tr>
       <tr><td>企微与微信生态</td><td>企微连接人、消息和个人 WorkBuddy；文档、知识库等工具按实际产品和个人权限接入。入口消息回到明确项目与任务，不自动成为有效决定。</td></tr>
     </tbody>
   </table>
@@ -511,7 +511,7 @@
   <div class="decision"><b>切换时一次对清：</b>对账在途工作、交接、决定和证据，保留业务 ID，核验权威配置并停用旧正式写入口。旧客户端晚到动作转新入口重新核对；Git 旧记录转历史或投影，回退也需对账。此为目标契约，迁移工具尚未实现。</div>
   <h2 class="section-title">统一从父项目开始，新项目自然完成登记</h2>
   <div class="two">
-    <div class="card continuity"><h3>父项目：teambuddy</h3><p>同事先拉取父仓，AI 在 <code>projects/项目ID/</code> 新建独立子仓，并同次完成父级登记与方法安装。人不用另记“去父仓登记”。</p><p>子仓完整包含代码与文档；父仓忽略子代码。更新父仓取得共同方法，AI 按参与范围取得子仓，各仓历史和版本独立。</p></div>
+    <div class="card continuity"><h3>父项目：teambuddy</h3><p>同事先拉取父仓，AI 优先在 teambuddy 之外（例如同级）新建独立子仓，并同次完成父级登记与方法安装。人不用另记“去父仓登记”。用户明确选择时仍可建在 <code>projects/项目ID/</code>；已有项目不要求搬迁。</p><p>子仓完整包含代码与文档；父仓忽略子代码。更新父仓取得共同方法，AI 按参与范围取得子仓，各仓历史和版本独立。</p></div>
     <div class="card coach"><h3>首个子项目：mid-data-etl</h3><p>作为已有项目保留原址和独立 Git，父级兼容登记；不搬现有代码、状态、台账及 worktree。</p><p>原整合端继续负责业务及入口适配。26号以研究仓为维护源，父仓保存阅读副本；更新源后同步、核验并分别保存版本。</p></div>
   </div>
   <h2 class="section-title">建设顺序与主会话责任</h2>
@@ -701,4 +701,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ ed6fa24f54d2030cc216171d682c8504a2bfba31; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ d3160ba48ed77fb9c3a6a553c0897692eeac9e2a; edit the source, then run sync_design.py. -->
