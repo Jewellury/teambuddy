@@ -1,13 +1,19 @@
 # CURRENT
 
 project_id: team-governance
-status: architecture_synced_and_member_trial_started
-baseline_commit: 89afe52a79688bb384c263ea0d612535cddac5bc
-active_task: 同步26总纲、17技术细图与Thoth原生协作工程证据；保留同事FOFRelay入场与登记回报，继续Git过渡。
-last_completed: 研究69619f086826030e79c7081b473ad257ec70bb7e及Thoth a81c31a6e5b738d8bbb8db999ae3487b1241ed66均已推送核验；26和11份阅读依赖同步检查通过。父仓89afe52的FOFRelay登记已在Gitee核验，本轮完整保留。子仓本机入场是原成员的回报，本会话未复跑其环境。
-next_action: FOFRelay负责人继续确认子仓远端与首项业务工作；同事沿README开展真实Git协作并反馈接续摩擦。主会话围绕正式承接／需求变更继续细化Thoth；共同方法贡献与生效管理沿TB-35讨论。
+status: external_child_location_preferred
+baseline_commit: 9f62550e1a57f447a3cbf1ea4729159dd3baff2e
+active_task: 更新同事冷启动说明：子项目优先建在teambuddy外，保持独立Git并同次登记父仓；不搬迁现有仓。
+last_completed: README可复制启动话、目录示例与AGENTS已明确外置优先；核对0.3.0工具init/obtain仍默认父内、register支持既有外部仓，说明了当前可行路径；共同方法包不变。
+next_action: 成员按外置优先的启动话开展项目入场；已有位置与登记保持，实际远端和共享仍分别核验。Thoth协调登记及研究蓝图由原实施线继续，后续同步阅读副本。
 blocked_by: FOFRelay子仓远端与权限、WorkBuddy原生发现仍按成员回报待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
 
+
+## 本轮：冷启动优先外置子项目
+
+用户要求在启动说明中强调子仓优先位于teambuddy之外，仅在父仓登记。README和本仓规则入口已同步，内部独立仓仍保留为可选位置，不迁移已有项目。未修改PROJECTS、工具实现、已发布0.3.0方法包或共同方法治理；旧工具的父内默认与外置登记路径已明确，不把文案更新冒充工具功能已完成。
+
+以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
 ## 本轮：详细架构与工程证据同步
 
