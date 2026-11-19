@@ -4,7 +4,7 @@ project_id: team-governance
 status: external_child_location_preferred
 baseline_commit: 22980f3568361f605d681b6d149e341979afa1b3
 active_task: 更新同事冷启动说明：子项目优先建在teambuddy外，保持独立Git并同次登记父仓；不搬迁现有仓。
-last_completed: README可复制启动话、目录示例与AGENTS已明确外置优先；核对0.3.0工具init/obtain仍默认父内、register支持既有外部仓，说明了当前可行路径；共同方法包不变；已整合同事cf56bd6的FOFRelay远端及共享核验回报，PROJECTS逐字保留，未代验其环境。
+last_completed: README可复制启动话、目录示例与AGENTS已明确外置优先；核对0.3.0工具init/obtain仍默认父内、register支持既有外部仓，说明了当前可行路径；共同方法包不变；已整合同事cf56bd6的FOFRelay远端及共享核验回报，PROJECTS逐字保留，未代验其环境。成员金英杰按外置约定把FOFRelay本机checkout从父内projects/fofrelay整体迁至桌面/Users/jinyingjie/Desktop/FOFRelay，历史/远端/hook完好，新路径gate与共享核验仍通过；这是外置目录约定的首个落地实例。
 next_action: 成员按外置优先的启动话开展项目入场；已有位置与登记保持，实际远端和共享仍分别核验。Thoth协调登记及研究蓝图由原实施线继续，后续同步阅读副本。
 blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
 
@@ -12,6 +12,14 @@ blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核�
 ## 本轮：冷启动优先外置子项目
 
 用户要求在启动说明中强调子仓优先位于teambuddy之外，仅在父仓登记。README和本仓规则入口已同步，内部独立仓仍保留为可选位置，不迁移已有项目。未修改PROJECTS、工具实现、已发布0.3.0方法包或共同方法治理；旧工具的父内默认与外置登记路径已明确，不把文案更新冒充工具功能已完成。
+
+## 本轮：FOFRelay 子仓迁至桌面独立目录（外置约定首个落地）
+
+成员金英杰明确 FOFRelay 应作为单独项目、不放进 TeamBuddy 目录。核对：子仓本就是独立 Git 仓、独立远端（jiwaiji/fofrelay.git），父仓 `.gitignore` 的 `/projects/*` 使其代码从未进入父仓，`git ls-files projects/fofrelay/` 为空；与父仓相关的仅剩本机文件夹位置与父级登记两项。这与本父仓"子项目优先外置"的当前约定一致。
+
+操作：将整个子仓（含 .git、提交历史 1c9a5b9→c3fb856、远端、pre-commit hook、五入口、0.3.0 方法包）从 `projects/fofrelay` 整体移至 `/Users/jinyingjie/Desktop/FOFRelay`。hook 因用 `git rev-parse --show-toplevel` 动态定位、profile 为仓内相对路径而仍自包含；本机检查收据（被忽略的 `.local/project-check/` 派生缓存）原绑定旧路径，按其"可丢弃派生材料"契约删除并重新 enter 建立新路径基线，随后 repair + save index 收口。复验：gate rc=0、verify-shared=shared_verified（remote_commit=c3fb856）、本地与远端 0/0 同步。`PROJECTS.json` 的 `checkout_rel` 按契约仍固定 `projects/fofrelay`（跨机器默认取得位置，不代表项目必须位于那里），个人实际目录只记在本机被忽略的 `.local/checkouts.json`，不共享绝对路径；仅在 fofrelay 登记的 exceptions 补记本次迁移事实。
+
+推送时发现远端已由 zgq 推进到 638cab5（含外置规范更新 22980f3 与对我上轮 FOFRelay 共享记录的合并保留），分叉 1/2。未强推：以远端最新为基线，确认对方已逐字保留我的 FOFRelay 共享登记后，仅重放本轮的"位置迁移"增量，历史线性、不覆盖对方内容。
 
 以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。
 
