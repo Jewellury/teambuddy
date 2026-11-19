@@ -2,11 +2,11 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: 3d5075e69bc8c268fcbdcab2f95ceed50d83c8a8
+baseline_commit: e0b2010c8dddd202716a3a7d481298fc3c995398
 active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
-last_completed: 部署负责人已在腾讯云控制台核对新加坡 Ubuntu 实例运行中，规格为 2 核、4 GB 内存、60 GB 系统盘，首期一个月已付款。首次多因素验证已扫码。实机团队服务与反向代理已启动，回环返回 200。电脑通过受信 HTTPS 读到正式首页及 3 个脚本，当次同源 WSS 返回团队模式。发起人用第二台设备确认看到“协作作战图或登录提示”。NTH-EV-096 已在本地 2 核 4 GB Ubuntu 验证正式页面、整机重启与加密还原。NTH-EV-095 保存四个原 Git 来源及撤权后的网页，NTH-EV-094 验证换机后同一成员与记录。四仓读取与撤权先前使用合成身份。NTH-TD-081 共享入口通过，五项现场验收已过 1 项。[工程现场 EV-097](https://gitee.com/jewel-lu/thoth-dev/blob/18d22fe729927ba4e90f1b6271d757e6e504b8ea/source/thoth/.agent-os/acceptance-report.md#nth-ev-097--td-081-singapore-host-provisioning)
-next_action: NTH-TD-082 正在进行。正式网页已开放 Gitee 登录，独立客户端经同源 WSS 确认可登录，匿名读取项目被拒。益明已接首次真人验收，待其完成回调、通过父仓协作者校验并取得 Thoth 凭据。正式站点当前绑定 0 个项目。待绑定后再核对两位成员可见的项目及撤权结果。TD-083 至 085 分别验四仓记录、独立备份恢复和双人试用。[工程现场 EV-100](https://gitee.com/jewel-lu/thoth-dev/blob/612fafdb2d734bc47e08510eed77170e2e567e98/source/thoth/.agent-os/acceptance-report.md#nth-ev-100--td-082-team-sign-in-activated)
-blocked_by: 益明的真实准入结果、四个项目的现场绑定、成员可见范围及双人试用待核验。迁机须有可独立取得的备份、另存的恢复凭据和实际还原回执。
+last_completed: 新加坡正式网页已通过两台设备的入口检查，NTH-TD-081 已验证。首位参与者完成 Gitee 登录，当时目录为空；现场汇总为 1 名已核验成员、1 名持有效真人凭据的成员。[工程现场 EV-101](https://gitee.com/jewel-lu/thoth-dev/blob/bd9391e1b22ce455d9d2eadab628c20aa33369ce/source/thoth/.agent-os/acceptance-report.md#nth-ev-101--first-real-member-admission-on-the-pilot-site) 此后经益明授权，正式站发布父仓、TASE-006、Thoth 和 FOFRelay，从 7 份 Git 原件读取 84 条记录（1 条工作、42 张决定卡、37 条工程里程碑及事项、4 条工作），缺件为 0。每仓抽查一项均能回到原提交；匿名无权读取目录。[工程现场 EV-102](https://gitee.com/jewel-lu/thoth-dev/blob/fa97b3e9f8b8692e7c5b7844e64c852badb836e0/source/thoth/.agent-os/acceptance-report.md#nth-ev-102--td-083-four-read-only-projects-published) 另有一名成员在会话中反馈，发布后刷新目录可见获准的四个项目。
+next_action: 益明协调 NTH-TD-082／083 的成员验收。由两位权限不同的成员分别核对目录、打开同一条双方有权读取的原记录，经实际 Git 更新后刷新并核对新旧出处，再观察撤权。当前试点网页提供查询，四仓工作继续按 Gitee 开发者权限写入原记录。26 号的正式接入目标由 Thoth 保存任务、有效决定和验收，权威切换须单独对账。TD-084 验独立备份恢复，TD-085 汇总双人试用；MS-026 已过 1/5。[26 号权威切换](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#rollout) · [19 号现场记录](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td083-site-sources)
+blocked_by: 目前只有一名成员的目录回报。打开具体事项、第二名成员的实际范围、共享选点跨更新刷新及撤权仍待现场回执。迁机须有可独立取得的备份、另存的恢复凭据和实际还原回执。
 
 
 ## 主动带教设计的阅读入口
@@ -20,7 +20,7 @@ blocked_by: 益明的真实准入结果、四个项目的现场绑定、成员�
 - 26 号“我们的道”写明及时更新由谁承担、在什么时点触发、漏记后如何补救，以及怎样观察工作现场。[在变化发生时更新原记录](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#timely-record)
 - HelixHarness 已逐项核对七个设计方向在 Thoth 的实现。另复跑插件 13 项与可选平台 25 项定向测试，吸收同源事实、解读过期、阶段证据、执行重领和校准教练试题等机制。[26 号设计](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#helix-field-principles) · [逐问核对与试验命令](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#question-by-question)
 - 益明已按 zgq 的阶段提交经验核对实际提交、复盘并补验“事项 R2／阅读提议 R1”；TD-079 两项新行为证据仍沿原工作账，跨会话持续离线与日常团队采用待验。[19 号两次观察](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-workflow-trials) · [阶段复盘实例](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#checkpoint-applied)
-- 研究版本 `0bd9c109e02ca6dd6f6258d23fb033ec7fa31459` 的 11 份阅读输出已同步。18 号将本父仓、TASE-006 和 Thoth 放入建设项目集，FOFRelay 单列。草图的工程账快照固定在 `612fafdb2d734bc47e08510eed77170e2e567e98`，线上运行源码为 `f3fc633fa28cc827a6efd545cbcd70ae08179eb6`。父仓与研究提供可追溯阅读入口，Thoth 与 FOFRelay 保留已取得的两份完整草图快照。zgq 的 TD-079 输入回执与漏记检查提案见研究 17、19 号，持续监控仍待独立验证。[18号草图说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
+- 研究版本 `522c6c3132b7325ec83125a395dd9b019b21dadd` 的 11 份阅读输出已同步。18 号将本父仓、TASE-006 和 Thoth 放入建设项目集，FOFRelay 单列。草图的工程账快照固定在 `fa97b3e9f8b8692e7c5b7844e64c852badb836e0`，线上运行源码为 `f3fc633fa28cc827a6efd545cbcd70ae08179eb6`。父仓与研究提供可追溯阅读入口，Thoth 与 FOFRelay 保留已取得的两份完整草图快照。zgq 的 TD-079 输入回执与漏记检查提案见研究 17、19 号，持续监控仍待独立验证。[18号草图说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
 
 ## 本轮：真实协作反馈与父仓名册方向
 
