@@ -2,18 +2,18 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: ddc935501b7c128edaa031caad6afff339b6a2c1
-active_task: 益明（liuyiming）及其 AI 负责 Thoth 改造整合。当前目标 MS-026 是让两位真实成员在不同设备使用同一个团队网页。各项目继续以原 Git 工作账协作。
-last_completed: 已同步研究主线的 26 号和直接依据。TD-080 以真实 W-3 在离线草图并列原动作和阅读提议，要求版本不同时提示核对；正式 Web 保留 EV-092 的选点验收。TD-079 在 EV-093 实测依赖投递前本机原项已更新、首次推送被拒后按原候选恢复并读回。共享站点现场验收仍为 0/5。
-next_action: 首次共享部署待进行。按 TD-081 选定获准主机与操作人，部署正式 Web 和团队 daemon，取得共享 HTTPS 地址后登记 Gitee 回调。EV-091 的本机预演已走到 Gitee 确认页。五项现场验收均待通过，分别为共享 HTTPS 入口、真实 Gitee 登录与权限、获准 Git 来源刷新、备份恢复／回退、双人双设备放行。
-blocked_by: 共享主机、维护人和正式 OAuth 应用尚待落实。WorkBuddy 原生发现与分支保护的核实仍沿原安排。
+baseline_commit: de9a1e2d74f2ceb16df7ab6b8cb97567cc18ac68
+active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
+last_completed: 工程 NTH-EV-095 已用真实 Git、正式 Web 和本机服务核到首批四个项目；平台建设组三项按访问权过滤，FOFRelay 单列。NTH-EV-094 演练换机，复得相同来源和成员身份并复测已撤授权。Gitee 为合成身份，五项共享站点现场验收仍为 0/5。
+next_action: 按优先级落实 NTH-TD-081 的免费主机、持久存储及操作人。部署取得共享 HTTPS 后登记 Gitee 回调，用实际授权账号验证项目集内外的访问、原 Git 记录、更新与恢复，并由益明在 NTH-TD-085 汇集五项现场证据。
+blocked_by: 尚缺获准免费主机及操作人、真实 OAuth 应用和双人现场验证。迁机须有机外一致备份、独立保存的密钥及切换前核对。
 
 ## 蓝图与工程依据
 
 - 26 号“我们的道”写明及时更新由谁承担、在什么时点触发、漏记后如何补救，以及怎样观察工作现场。[在变化发生时更新原记录](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#timely-record)
 - HelixHarness 已逐项核对七个设计方向在 Thoth 的实现。另复跑插件 13 项与可选平台 25 项定向测试，吸收同源事实、解读过期、阶段证据、执行重领和校准教练试题等机制。[26 号设计](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#helix-field-principles) · [逐问核对与试验命令](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#question-by-question)
 - 益明已按 zgq 的阶段提交经验核对实际提交、复盘并补验“事项 R2／阅读提议 R1”；TD-079 两项新行为证据仍沿原工作账，跨会话持续离线与日常团队采用待验。[19 号两次观察](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-workflow-trials) · [阶段复盘实例](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#checkpoint-applied)
-- 研究版本 `3b57c995db189fe3b9d566e076a3927bf70413fb` 的 11 份阅读输出已同步。18 号引用工程 `2393d83c808a221a212d4323bb3b6c26fcd330b4` 的 37 项和 FOFRelay `b0f7348c2547f3cc87cb8850cb96301c11b2e18c` 的三项。W-3 审计仍归 zgq456，jiwaiji 获邀阅读阶段成果，尚未承接或验收。[18 号研究说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
+- 研究版本 `15ef0c84477f13ff956d76055adf7230c9e47ab4` 的 11 份阅读输出已同步。18 号将本父仓、TASE-006 和 Thoth 放入建设项目集，FOFRelay 单列。工程账快照固定在 `e44316df8f366e37494e51cc32c21d4900bd7c38`；父仓与研究提供可追溯阅读入口，Thoth 与 FOFRelay 保留已取得的两份完整草图快照。zgq 的 TD-079 输入回执与漏记检查提案见研究 17、19 号，持续监控仍待独立验证。[18号草图说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
 
 ## 本轮：真实协作反馈与父仓名册方向
 
