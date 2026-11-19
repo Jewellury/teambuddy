@@ -2,11 +2,11 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: 23a9148cf38860337a62c770cebe57a90a0dfbde
+baseline_commit: a9f5d0fc91a075b0b8ddf0ade37ee03344adf0eb
 active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
-last_completed: 部署负责人已在腾讯云控制台核对新加坡 Ubuntu 实例运行中，规格为 2 核、4 GB 内存、60 GB 系统盘，首期一个月已付款。首次多因素验证已扫码。实机团队服务与反向代理已启动，回环返回 200。电脑通过受信 HTTPS 读到正式首页及 3 个脚本，同源 WSS 返回团队模式，Gitee 登录待配置。发起人用第二台设备确认看到“协作作战图或登录提示”。NTH-EV-096 已在本地 2 核 4 GB Ubuntu 验证正式页面、整机重启与加密还原。NTH-EV-095 保存四个原 Git 来源及撤权后的网页，NTH-EV-094 验证换机后同一成员与记录。四仓读取与撤权先前使用合成身份。NTH-TD-081 共享入口通过，五项现场验收已过 1 项。[工程现场 EV-097](https://gitee.com/jewel-lu/thoth-dev/blob/18d22fe729927ba4e90f1b6271d757e6e504b8ea/source/thoth/.agent-os/acceptance-report.md#nth-ev-097--td-081-singapore-host-provisioning)
-next_action: 益明及其 AI 先推进 NTH-TD-082，由 Gitee 应用管理员登记实际回调，再用真实成员核对登录与项目可见范围。TD-083 至 085 分别验四仓记录、独立备份恢复和双人试用。
-blocked_by: 真实 Gitee OAuth、成员可见范围及双人试用仍待现场核验。迁机须有可独立取得的备份、另存的恢复凭据和实际还原回执。
+last_completed: 部署负责人已在腾讯云控制台核对新加坡 Ubuntu 实例运行中，规格为 2 核、4 GB 内存、60 GB 系统盘，首期一个月已付款。首次多因素验证已扫码。实机团队服务与反向代理已启动，回环返回 200。电脑通过受信 HTTPS 读到正式首页及 3 个脚本，当次同源 WSS 返回团队模式。发起人用第二台设备确认看到“协作作战图或登录提示”。NTH-EV-096 已在本地 2 核 4 GB Ubuntu 验证正式页面、整机重启与加密还原。NTH-EV-095 保存四个原 Git 来源及撤权后的网页，NTH-EV-094 验证换机后同一成员与记录。四仓读取与撤权先前使用合成身份。NTH-TD-081 共享入口通过，五项现场验收已过 1 项。[工程现场 EV-097](https://gitee.com/jewel-lu/thoth-dev/blob/18d22fe729927ba4e90f1b6271d757e6e504b8ea/source/thoth/.agent-os/acceptance-report.md#nth-ev-097--td-081-singapore-host-provisioning)
+next_action: NTH-TD-082 正在进行。Gitee 第三方应用已创建，主机上仅管理员可读的两项待启用设置已与维护者指定的原始材料逐项核对。下一步先从权威仓库元数据取得正式父仓的不可变数字 ID，核准完整回调地址并启用配置，再请真实成员核对登录和可见项目。[工程核验 EV-099](https://gitee.com/jewel-lu/thoth-dev/blob/2210961a15a46920aee9c970e099af73bc4ad93d/source/thoth/.agent-os/acceptance-report.md#nth-ev-099--td-082-pending-oauth-settings-verified) TD-083 至 085 分别验四仓记录、独立备份恢复和双人试用。
+blocked_by: Gitee 登录尚未启用，真实账号、成员可见范围及双人试用待现场核验。迁机须有可独立取得的备份、另存的恢复凭据和实际还原回执。
 
 
 ## 主动带教设计的阅读入口
@@ -20,7 +20,7 @@ blocked_by: 真实 Gitee OAuth、成员可见范围及双人试用仍待现场�
 - 26 号“我们的道”写明及时更新由谁承担、在什么时点触发、漏记后如何补救，以及怎样观察工作现场。[在变化发生时更新原记录](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#timely-record)
 - HelixHarness 已逐项核对七个设计方向在 Thoth 的实现。另复跑插件 13 项与可选平台 25 项定向测试，吸收同源事实、解读过期、阶段证据、执行重领和校准教练试题等机制。[26 号设计](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#helix-field-principles) · [逐问核对与试验命令](../docs/design/references/docs/01_logs/26号设计理念共创记录.md#question-by-question)
 - 益明已按 zgq 的阶段提交经验核对实际提交、复盘并补验“事项 R2／阅读提议 R1”；TD-079 两项新行为证据仍沿原工作账，跨会话持续离线与日常团队采用待验。[19 号两次观察](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-workflow-trials) · [阶段复盘实例](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#checkpoint-applied)
-- 研究版本 `f63790468faad528959d667a805398cee89b1104` 的 11 份阅读输出已同步。18 号将本父仓、TASE-006 和 Thoth 放入建设项目集，FOFRelay 单列。草图的工程账快照固定在 `18d22fe729927ba4e90f1b6271d757e6e504b8ea`，线上运行源码为 `f3fc633fa28cc827a6efd545cbcd70ae08179eb6`。父仓与研究提供可追溯阅读入口，Thoth 与 FOFRelay 保留已取得的两份完整草图快照。zgq 的 TD-079 输入回执与漏记检查提案见研究 17、19 号，持续监控仍待独立验证。[18号草图说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
+- 研究版本 `1a5bca2dbaaa3230a83bebc7687991bf78ca5e23` 的 11 份阅读输出已同步。18 号将本父仓、TASE-006 和 Thoth 放入建设项目集，FOFRelay 单列。草图的工程账快照固定在 `2210961a15a46920aee9c970e099af73bc4ad93d`，线上运行源码为 `f3fc633fa28cc827a6efd545cbcd70ae08179eb6`。父仓与研究提供可追溯阅读入口，Thoth 与 FOFRelay 保留已取得的两份完整草图快照。zgq 的 TD-079 输入回执与漏记检查提案见研究 17、19 号，持续监控仍待独立验证。[18号草图说明](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md) · [来源清单](../docs/design/SOURCE.json)
 
 ## 本轮：真实协作反馈与父仓名册方向
 
