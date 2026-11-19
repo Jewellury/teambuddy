@@ -1,11 +1,11 @@
 # CURRENT
 
 project_id: team-governance
-status: real_project_map_and_collaboration_feedback_synced
-baseline_commit: d2e71686d7ac27bf9bb2cf83d338788eabd9e832
-active_task: 同步26／17共创校准、FOFRelay真实读链和同事工作包；父仓继续负责登记、共同方法和阅读副本。
-last_completed: 研究cb166019014d88b35f304e0bd4ba1dbeffe536f3的11份阅读输出已同步，Thoth固定观察为93c2220，FOFRelay为bf03483。草图保留成果并展示31＋2条真实记录；TD-076已有益明的方案及独立审阅，尚未功能完成。zgq按用户指示发起TD-079／080并指派liuyiming，均未报开工。README说明名册与独立clone边界。父仓任务分支已在MEMBERS.json登记四组姓名与Gitee账号（0ef7d1b），待整合。共同方法0.3.0与他人成员回报保留。
-next_action: liuyiming按Thoth原工作包推进TD-076名册查询、TD-079记录及时性调研与TD-080多项目多轮呈现，三项先后未擅定。阶段回报先进入原NTH账、刷新18，功能代码另行整合；团队负责人按已确认的来源补充后续成员及常用昵称。使用独立本地clone，避免同步盘传播本机钩子与检查缓存。
+status: research_map_reading_copy_synced
+baseline_commit: 0f77bf7d85a0568aff32af2e418b754f4e51c42d
+active_task: 父仓同步已发布研究版本的阅读副本；益明／liuyiming及其AI负责后续Thoth改造、原工程台账与研究18号。
+last_completed: 研究 main ee2ffbb1b08e3630b379722cdebec5ea52dfdb43 的11份阅读输出已同步核对；18号基于Thoth 595f5c27aa13f25b87e7274aa587cef3ef3203e2 及FOFRelay bf03483846fce295f48253676a5fea7d2147567b，保留31＋2条真实记录。TD-076和TD-079在各自范围内通过验证，TD-080的离线工作台阶段已验。父仓沿原名册分支合入四组已声明的姓名与Gitee账号，登记内容见MEMBERS.json。
+next_action: TD-080由益明沿原工程账继续，先用一例真实跨项目判断复核首页该显示的事项、行动者和依据，再据此决定正式App增量；前一会话待补问题见研究仓CURRENT。父仓后续按新发布的研究版本单向同步阅读副本。
 blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
 
 

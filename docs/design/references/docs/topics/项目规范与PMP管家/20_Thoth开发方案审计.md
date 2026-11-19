@@ -1,6 +1,14 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
 
 # Thoth 开发方案审计
+
+<a id="focused-work-map"></a>
+
+## 新主导收口与工作台验证
+
+- TD-076 的旧提交与退修意见仍各自保留。修正后的主线 `ba46dc38723e12b43ad197f6b76c864e66ba09d3` 对应 NTH-EV-090／AC-038：最终项目授权的检查时点已修正，历史登记者与当前查看者分开展示。真实 OAuth 联调仍属于 TD-063。
+- TD-079 研究先检验了失效决定和并行报告，随后在 `bf9b044444f9a057a21ad9b86bbbb67a6c71c8a3` 补充真实指令／审阅／变更记录与独立接续。可读出处、局部复现与真实成员采用分别作证。
+- TD-080 以研究 `05ad0ce76546aac76141c15cb83cfe1b420586a2` 和 `3f5ada45bf25efae0f4080ed01fb3e1acad7fd86` 验证默认聚焦、跨项目查证、折叠历史及多轮回报；当前团队视图对齐 Thoth 固定提交 `595f5c27aa13f25b87e7274aa587cef3ef3203e2`，其中该事项仍在推进。相关工作包、模板、源码输入与正式组件映射见[18号说明](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#portfolio-rounds)。两份真实快照在1440和390像素宽屏幕均保留原责任、拟接手者和同一来源范围。单独的合成用例验证进行中为空、部分来源缺失、无效快照、65事项和16回报；没有把模拟工作写进团队记录。
 
 <a id="fofrelay-map"></a>
 
@@ -96,7 +104,7 @@
 
 真实Gitee、厂商连接器、真实Relay网络、来源正文核验、完整接续／合同生效、native完整作战图、真实项目迁移及云部署仍未验。多项目最终同步检查经过代码复核，尚无独立多项目时序测试；当前验收仍是单项目增量。远端核权与本机提交不是跨系统原子事务。
 
-下一切片回[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)与26／17确认范围，正式状态继续只在原NTH账维护。
+下一切片回[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)与26／17确认范围，正式状态继续只在原NTH账维护。
 
 ---
 
@@ -151,7 +159,7 @@
 ## 历史：最初方案审查
 
 
-审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/cb166019014d88b35f304e0bd4ba1dbeffe536f3/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
+审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
 
 ## 审查分工与依据
 
