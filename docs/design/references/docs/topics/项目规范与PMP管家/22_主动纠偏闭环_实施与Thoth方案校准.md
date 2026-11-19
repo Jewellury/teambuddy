@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f7fefc00dff0acd87b8afa40dc69e7ca54de37f2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/22_%E4%B8%BB%E5%8A%A8%E7%BA%A0%E5%81%8F%E9%97%AD%E7%8E%AF_%E5%AE%9E%E6%96%BD%E4%B8%8EThoth%E6%96%B9%E6%A1%88%E6%A0%A1%E5%87%86.md)；不在此副本独立修订。
 
 # 主动纠偏闭环：实施与Thoth方案校准
 
@@ -64,7 +64,7 @@ AI先读AGENTS／README／CURRENT，再由work-resume按profile进入；明确�
 
 Thoth仍为100593a7563c78c05d1d96c2f15eeba589effa84且只读检查时工作区干净。旧project-index记录6afe44c，Wiki outbox旧待办与静态代码有差异，需原整合端分别核对历史表述和实际行为。getTaskContext(old revision)仍返回当前内容，不能用作历史快照。没有运行Thoth测试、接模型或修改业务仓。
 
-本轮结论与实际结果最后回填[17号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.md)、[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)及[20号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/ee2ffbb1b08e3630b379722cdebec5ea52dfdb43/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；26保持总纲，CURRENT保持唯一实时入口。
+本轮结论与实际结果最后回填[17号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f7fefc00dff0acd87b8afa40dc69e7ca54de37f2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/17_teambuddy%E5%85%B1%E5%88%9B%E4%B8%8E%E5%BB%BA%E8%AE%BE%E5%8F%B0%E8%B4%A6.md)、[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f7fefc00dff0acd87b8afa40dc69e7ca54de37f2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)及[20号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/f7fefc00dff0acd87b8afa40dc69e7ca54de37f2/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；26保持总纲，CURRENT保持唯一实时入口。
 
 研究仓已完成一次真实index收口、普通commit触发、实际commit树复验及renew接续；父仓按已保存研究提交同步11份阅读文件并核验来源。最终提交号以本轮交付回复和Git历史为准，不为回填本文自身SHA再改本文。
 

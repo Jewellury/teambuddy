@@ -2,12 +2,18 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: 0f77bf7d85a0568aff32af2e418b754f4e51c42d
-active_task: 父仓同步已发布研究版本的阅读副本；益明／liuyiming及其AI负责后续Thoth改造、原工程台账与研究18号。
-last_completed: 研究 main ee2ffbb1b08e3630b379722cdebec5ea52dfdb43 的11份阅读输出已同步核对；18号基于Thoth 595f5c27aa13f25b87e7274aa587cef3ef3203e2 及FOFRelay bf03483846fce295f48253676a5fea7d2147567b，保留31＋2条真实记录。TD-076和TD-079在各自范围内通过验证，TD-080的离线工作台阶段已验。父仓沿原名册分支合入四组已声明的姓名与Gitee账号，登记内容见MEMBERS.json。
-next_action: TD-080由益明沿原工程账继续，先用一例真实跨项目判断复核首页该显示的事项、行动者和依据，再据此决定正式App增量；前一会话待补问题见研究仓CURRENT。父仓后续按新发布的研究版本单向同步阅读副本。
-blocked_by: WorkBuddy原生发现、真实多人采用与分支保护仍待核实；Thoth真实OAuth／厂商连接、真实多人采用、部署及权威切换另行验证。
+baseline_commit: 3f3403e5c8eb9f9d87cfa34528d5902c3776e10e
+active_task: 益明（liuyiming）及其 AI 负责 Thoth 改造整合。当前目标 MS-026 是让两位真实成员在不同设备使用同一个团队网页。各项目继续以原 Git 工作账协作。
+last_completed: TD-080 的正式 Web 选点取证已通过 EV-092。人和 AI 可核对同一版本、字段与引用，按需展开原文及项目覆盖范围。FOFRelay 的固定提交 41b53789027d46ab09828a0d17a92f00c2c98983 有三项，W-2 方案仍归 jiwaiji，W-3 审计由 zgq456 承接。
+next_action: 首次共享部署待进行。按 TD-081 选定获准主机与操作人，部署正式 Web 和团队 daemon，取得共享 HTTPS 地址后登记 Gitee 回调。EV-091 的本机预演已走到 Gitee 确认页。五项现场验收均待通过，分别为共享 HTTPS 入口、真实 Gitee 登录与权限、获准 Git 来源刷新、备份恢复／回退、双人双设备放行。
+blocked_by: 共享主机、维护人和正式 OAuth 应用尚待落实。WorkBuddy 原生发现与分支保护的核实仍沿原安排。
 
+## 蓝图与工程依据
+
+- 26 号“我们的道”写明及时更新由谁承担、在什么时点触发、漏记后如何补救，以及怎样观察工作现场。[在变化发生时更新原记录](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#timely-record)
+- HelixHarness 的取舍进入总纲，接口、责任与反例进入作战图。[26 号全局设计](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#helix-adoption) · [17 号工程对照](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#helix-system-design)
+- TD-079、TD-080 继续进行。两项隔离试验观察到工作 AI 无额外登记提醒时分别写回并共享改派与验证结果。真实项目采用、共享失败后的主动补救，以及同一采样间隔内的先后顺序仍待验证。[19 号过程与复核材料](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-producer-trial)
+- 研究版本 `f7fefc00dff0acd87b8afa40dc69e7ca54de37f2` 的 11 份阅读输出已同步。18 号从 Thoth 原账 `469c6a8fc7e55fb4f9c817c600871e3680850fc6` 读取 7 个里程碑、30 条工作事项，从 FOFRelay 读取 W-1 至 W-3。阅读副本与研究版本的对应关系见来源清单。[18 号选点与固定版本](../docs/design/references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#point-evidence) · [来源清单](../docs/design/SOURCE.json)
 
 ## 本轮：真实协作反馈与父仓名册方向
 
