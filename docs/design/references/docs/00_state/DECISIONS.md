@@ -1,8 +1,74 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/390231d3ae727773ad76ef45d2c3e6f78b77a55f/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9822eed20f8bf148d766de06c977a54297a7b799/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-038"></a>
+
+## DEC-038
+
+```json
+{
+  "id": "DEC-038",
+  "subject": "teambuddy/member-cold-start-and-git-trial",
+  "question": "成员拥有父仓写权限后怎样冷启动并继续真实协作试用？",
+  "context": "用户确认团队成员均已设为父仓开发者，要求直接给启动说明、更新26／17并继续实施。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "成员AI按已有方法完成本地入场、父登记及获授权的共享核验，Git过渡与Thoth开发并行。",
+      "assessment": "遵循用户实际权限说明，不再假设只能由维护者代推登记。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "本次团队按父仓开发者写权限准备入场；在任务授权内由成员AI处理本次登记提交、推送和远端读回。分支保护及并发冲突按实际规则处理，子仓权限另验。保存组织行为与AI执行的复盘观察问题，继续按已确认蓝图推进；不将讨论整体提升为强制流程。",
+  "decided_by": "用户（本轮明确权限事实并要求落地说明、更新文档与继续实施）",
+  "decided_at": "2026-11-19T00:57:57Z",
+  "rationale": "让新成员从自然目标开始，由AI接住过程与共享，真实试用检验人是否省力。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "父仓开发者角色由用户告知；尚未使用每位同事的账号逐一验证远端分支规则、子仓权限及客户端能力。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "启动话、26／17与父仓入口同步体现写权限及Git过渡，保留本机/共享/采用的区分。",
+      "check_when": "本轮交付"
+    },
+    {
+      "id": "E2",
+      "expected": "真实协作能暴露重复解释、提醒登记、等待整合和AI误解等摩擦，经验用于下一轮修正。",
+      "check_when": "实际成员开始试用后"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-025",
+    "DEC-030",
+    "DEC-037"
+  ],
+  "record_note": "没有授权变更实际仓库权限、部署云端或迁移项目权威；工程设计契约与采用效果分别验证。",
+  "evidence": [
+    "docs/01_logs/26号设计理念共创记录.md#organic-collaboration-and-cold-start",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#organic-collaboration-trial"
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "action": "交付可复制入场说明，更新总纲和作战图，按既有流程同步父仓阅读副本。",
+      "status": "in_progress",
+      "updated_at": "2026-11-19T00:57:57Z",
+      "evidence": [
+        "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#organic-collaboration-trial"
+      ]
+    }
+  ],
+  "feedback": []
+}
+```
 
 <a id="dec-037"></a>
 
