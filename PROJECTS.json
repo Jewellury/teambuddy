@@ -38,7 +38,7 @@
       "project_id": "thoth-dev",
       "display_name": "Thoth 二次开发",
       "remote_url": "git@gitee.com:jewel-lu/thoth-dev.git",
-      "read_ref": "a7c96c1541857069bf043f31f8997e95eaf6fdb4",
+      "read_ref": "10167ee98c790a0faf1ea6662f4762a5226ebb72",
       "owner": "thoth-integrator",
       "entries": {
         "readme": "source/thoth/README.md",
