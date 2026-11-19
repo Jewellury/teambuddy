@@ -8,6 +8,38 @@
       "identity_status": "declared_in_current_conversation_not_account_authentication",
       "tools_observed": ["Codex"],
       "account_links": []
+    },
+    {
+      "member_id": "team-member-001",
+      "display_name": "陆静苹",
+      "aliases": [],
+      "identity_status": "declared_in_current_conversation_not_account_authentication",
+      "tools_observed": [],
+      "account_links": [{"provider": "gitee", "login": "jewel-lu"}]
+    },
+    {
+      "member_id": "team-member-002",
+      "display_name": "张国旗",
+      "aliases": [],
+      "identity_status": "declared_in_current_conversation_not_account_authentication",
+      "tools_observed": [],
+      "account_links": [{"provider": "gitee", "login": "zgq456"}]
+    },
+    {
+      "member_id": "team-member-003",
+      "display_name": "刘益明",
+      "aliases": [],
+      "identity_status": "declared_in_current_conversation_not_account_authentication",
+      "tools_observed": [],
+      "account_links": [{"provider": "gitee", "login": "liuyiming"}]
+    },
+    {
+      "member_id": "team-member-004",
+      "display_name": "金英杰",
+      "aliases": [],
+      "identity_status": "declared_in_current_conversation_not_account_authentication",
+      "tools_observed": [],
+      "account_links": [{"provider": "gitee", "login": "jiwaiji"}]
     }
   ],
   "roles_pending_mapping": [
