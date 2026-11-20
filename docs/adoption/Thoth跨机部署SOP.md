@@ -9,10 +9,37 @@
 | 新建站点，或升级服务端 | 在获准的 Linux 主机构建、配置持久卷、服务、HTTPS 和登录，核对运行版本与业务读链。 |
 | 原主机退出或丢失 | 在隔离的替代主机从经验证的机外备份恢复，再核对记录、身份和撤权。 |
 
+## 从另一台机器进入新加坡正式机
+
+正式站由益明协调运维（NTH-TD-083）。换机后可以从浏览器新标签页开始。云账号须有这台实例的访问权限，项目成员查看 Thoth 时使用自己的 Gitee 账号。
+
+**用浏览器打开 OrcaTerm**
+
+1. 在**实际操作部署的机器**打开实例详情，用有权访问该实例的腾讯云账号登录。核对地域 **新加坡**、实例名 **Ubuntu-FMGI**、实例 ID `lhins-rnwn9jv1`、公网 IPv4 `43.160.207.186`。也可从轻量应用服务器列表选「新加坡」，按实例 ID 定位。若账号看不到该实例，请益明核对账号和地域。[打开 Thoth 实例详情](https://console.cloud.tencent.com/lighthouse/instance/detail?searchParams=rid%3D9&rid=9&id=lhins-rnwn9jv1) · [打开腾讯云轻量应用服务器列表](https://console.cloud.tencent.com/lighthouse/instance/)
+2. 在实例详情右上角点 **登录**，或在 **服务器登录** 中选 **免密登录**，打开 OrcaTerm。遇到身份验证时，由云账号持有人在腾讯云页面完成，再返回终端。若接手的 AI 看不到浏览器，操作者可把该标签页交给**同一台机器**上的 AI，或亲自在终端执行后续命令。交接时回报实例 ID 和「已进入终端」即可。密码、密钥、验证码及带会话的链接留在各自的登录或保管渠道。[腾讯云网页登录说明](https://cloud.tencent.com/document/product/1207/44642)
+
+**已有 SSH 别名的工作机。** 把实际获准的别名赋给 `THOTH_SSH_ALIAS`，用 `ssh -G "$THOTH_SSH_ALIAS" | awk '$1 == "hostname" || $1 == "user" || $1 == "port"'` 核对连接目标，再用 `ssh "$THOTH_SSH_ALIAS"` 登录。别名由各工作机配置，缺少别名时直接走上面的控制台入口。
+
+**进入远程 Linux 终端后先核对现场。** 下列命令只读。保存服务状态、当前 daemon 的完整提交和健康响应。正常运行的试点应见 `ActiveState=active`、非零 `MainPID` 和 HTTP 200。若结果异常，先把实值交给运维负责人排查。Web 有独立版本，发布前的入口摘要用于后文的回退核对。
+
+```bash
+id -un
+systemctl show thoth-team.service -p ActiveState -p MainPID
+cat /opt/thoth/release.commit
+sha256sum /opt/thoth/source/thoth/packages/app/dist/index.html
+curl --max-time 5 -fsS -o /dev/null -w 'Thoth health HTTP %{http_code}\n' http://127.0.0.1:6688/api/health
+```
+
+需要传包时，从 **OrcaTerm 终端顶部 → 文件管理器** 进入本次私有暂存目录，选 **上传文件**。显示传输成功后，在主机执行 `sha256sum`，与构建机另行交付的 SHA-256 对上后再发布。[腾讯云文件管理说明](https://cloud.tencent.com/document/product/1665/84580)
+
+**两种入口暂时都不可用时。** 开发者继续修复、复验和制包。制品通过校验后，在原 NTH 事项写明「候选已准备，待主机发布」，附产品完整提交、复验结果、制品的团队私有取件位置、独立 SHA-256 和现场验收动作。发布范围逐项注明本批涉及的 Web、daemon、反向代理或 Git 来源。益明或已获准的运维者可在自己的机器取包，按原事项确认本批获准的提交与范围，核对旧版本和回退点后发布。
+
+以 TD-080 登录修复为例，EV-110 记录了被测提交和构建端复验。正式站先核对公网入口脚本的 SHA-256 与本批 Web 制品清单一致，再由已登录成员在**同一标签页刷新整个网页**，确认无需再次登录或授权，仍显示同一身份和原先获准的项目。把实发版本和成员实见结果一同写回原事项。页内「刷新记录」用于核对 Git 数据更新。[EV-110 登录修复的构建端验证](https://gitee.com/jewel-lu/thoth-dev/blob/4d61450ef3fdc5ca8041da5ac50cad70eceb9693/source/thoth/.agent-os/acceptance-report.md#nth-ev-110--session-continuity-and-desktop-connector-candidate)
+
 ## 新工作机从哪里开始
 
 - **仓库和工具。** 使用自己获准的 Gitee 账号，安装 Git 和 Python 3。下列工作机示例用 Bash，适用于 macOS、Linux 或启用 WSL 的 Windows。初装和备份命令在目标 Linux 上执行。工作目录自由选择，分开存放产品源码、待传包和私有回执。
-- **站点和访问。** 由试点负责人益明协调目标主机。团队成员用自己的 Gitee 身份进入现有[试点正式站](https://43.160.207.186/)。运维另用获准的腾讯云新加坡实例和本人 SSH，或控制台的 OrcaTerm 与文件管理器。需要二次验证时，由账号持有人在腾讯云完成。Gitee 成员登录、云主机运维、备份库解密分别由对应角色授权。[站点与成员登录依据](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/run-log.md#reply-to-site-entry-1)
+- **成员页面。** 现场验收用成员自己的 Gitee 身份登录。Gitee 成员登录、云主机运维、备份库解密分别由对应角色授权。[打开 Thoth 正式站](https://43.160.207.186/) · [站点与成员登录依据](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/run-log.md#reply-to-site-entry-1)
 - **新机要拿到什么。** 从共享 Git 取得工程索引、原事项、发布候选和工具。从有权运维者取得实例身份、主机访问方式及获准范围。从团队私有保管渠道取得此次确需的制品、校验值或恢复材料。普通来源更新只用 Git 读取、现有主机写入和成员自己的登录。密钥、验证码、带会话的 URL 和完整私有绑定留在原保管处。无需上一位的工作目录、浏览器会话或整个用户配置。
 
 在[团队名册](../../MEMBERS.json)核对负责人的团队账号，通过已有团队联系方式向益明或原 NTH 事项指定的运维人取得实例角色、制品保管位置和联系人。共享回执写保管入口的非敏感名称及负责角色。私有库位置和解密材料由相应保管人分别交给获准操作者。正式恢复库或密钥保管人尚未指定时，将对应恢复步骤标为待办。
