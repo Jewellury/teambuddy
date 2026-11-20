@@ -1,8 +1,40 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/16ac87a5d55fa673af0bcf802c6dac437edeab48/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/89ce7aa7677d6708fcbc460198732a244ce102d2/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-043"></a>
+
+## DEC-043
+
+```json
+{
+  "id": "DEC-043",
+  "subject": "teambuddy/deterministic-coordination",
+  "question": "怎样用确定性程序补足及时写回与及时获知，减少人替AI传话？",
+  "context": "站点入口问题已共享但未观察到接收方回复。用户再次提出程序提醒取得最新分支，认可双向闭环，并明确要求26／17落盘、复用原任务及分派实施。",
+  "options": [
+    {"id": "O1", "description": "程序检测已捕获输入和授权源版本、递交相关差异、检查处理与发布痕迹；AI理解并更新原记录。", "assessment": "采用并沿原任务分派实施。"},
+    {"id": "O2", "description": "继续仅靠AI记得更新和读取，或靠用户逐次转述。", "assessment": "不足以覆盖已观察到的接续断点。"}
+  ],
+  "selected_option": "O1",
+  "decision": "复用TD-079作为程序化收发闭环主任务，由益明／liuyiming及其AI主导；TD-083复用受控站点来源更新，TD-080呈现版本和缺口。自动取得授权固定版本与代码合并分开；在自然工作节点递交相关变化，重要依据变化在依赖动作前核对。原事项保持权威，不另造人工消息账。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T02:02:08Z",
+  "rationale": "让人的意图及时进入原记录并到达下一位，同时保留AI的语义判断和人的责任边界。",
+  "assumptions": ["程序只检查已捕获输入与实际授权来源，不能发现完全未进入系统的线下安排。", "客户端触发与真实站点刷新分别验证；取得内容不等于理解、承接或验收。"],
+  "expected_results": [
+    {"id": "E1", "expected": "原site-entry-1问题经共享、自动发现、递交、回复和请求方读取，减少人工搬运；每段有独立证据。", "check_when": "TD-079真实问答试验"},
+    {"id": "E2", "expected": "故意漏写、重复、断网、旧分支、并发和撤权均留下准确缺口或恢复路径，不丢记录、不重复业务动作。", "check_when": "原任务新增工程反例"},
+    {"id": "E3", "expected": "共享提交、服务端取得版本和页面选点分别核验，主动提出改进与实际责任承接分开。", "check_when": "TD-083／080显示验证及本次主动改进案例回看"}
+  ],
+  "status": "accepted",
+  "related_decisions": ["DEC-030", "DEC-034", "DEC-037", "DEC-040", "DEC-042"],
+  "record_note": "本轮授权原任务增量实施与共享分派，不等于对方已开工或程序已验证；不新授权第三方客户端安装、生产部署、权限变更或共同Skill发布。登记时间采用实际UTC。",
+  "evidence": ["output/26_协同平台一页纸_架构与待讨论问题.html#deterministic-coordination", "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination", "docs/01_logs/26号设计理念共创记录.md#deterministic-coordination"]
+}
+```
 
 <a id="dec-042"></a>
 

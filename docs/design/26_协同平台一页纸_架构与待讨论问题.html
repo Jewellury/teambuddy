@@ -120,7 +120,7 @@
   <a href="#collaboration">⑤ 协作关系</a><a href="#workspace">⑥ AI 过程管理</a>
   <a href="#evolution">⑦ 实践与演进</a><a href="#handoff">⑧ 身份与自然接续</a>
   <a href="#skills">⑨ 规范与 Skill</a><a href="#rollout">⑩ Git 过渡与建设</a>
-  <a href="#principle">⑪ 我们的道与人的体验</a><a href="#timely-record">及时更新原记录</a>
+  <a href="#principle">⑪ 我们的道与人的体验</a><a href="#timely-record">及时更新原记录</a><a href="#deterministic-coordination">及时写回与及时获知</a>
   <a href="#cognition">⑫ 认知流动与自然登记</a><a href="#execution">⑬ 两种执行与工作区</a>
   <a href="#clarification">⑭ 诉求澄清与底座检验</a>
   <a href="#scale">⑮ 项目集与规模推演</a><a href="#blueprint">⑯ 共同蓝图与持续对齐</a>
@@ -548,6 +548,16 @@
   <div class="subtitle"><span class="tag">用户确认</span>后续设计与实现持续遵循；真实使用反馈决定怎样做减法</div>
   <div class="lead"><b>顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</b>人专注目标、判断与合作，AI 接住记忆、整理和衔接。记录从工作中自然产生，共同方法在下一次行动中发挥作用。</div>
 
+  <section class="decision" id="deterministic-coordination" aria-labelledby="deterministic-coordination-title">
+    <h2 class="section-title" id="deterministic-coordination-title">让变化及时写回，也及时被下一位看到</h2>
+    <p><span class="tag">用户认可 · 沿原任务分派实施</span><strong>程序负责让变化被发现、被递交、留下处理痕迹；AI 负责理解变化和更新原记录；人负责目标、责任与重大取舍。</strong>及时更新不能只靠 AI 记得，及时获知也不能一直靠人居中传话。已捕获的变化未处理、记录未共享、接收方尚未取得和页面仍旧，都应有可核查的缺口。</p>
+    <p><b>一条双向闭环：</b>已捕获的工作输入 → AI 判断并更新原事项 → 程序核对共享回执 → 接收端发现相关新版本 → 在自然工作节点递交差异 → AI 处理或回复。Thoth 按同一来源展示进展、版本与尚未接上的环节。发送和回复都回到原事项，不另造需要人维护的消息任务账。</p>
+    <dl><dt><b>先收到新认识，再决定怎样合代码。</b></dt><dd>程序可取得已登记、已授权分支的固定版本；AI 无须先把同事代码合进自己的工作分支，才能读到新要求和回报。分支成果保留贡献者、来源版本及验证状态，不能自动当作已合并或已验收。正式要求的生效仍依据有权者的决定。</dd>
+    <dt><b>融入开工与收尾，尽量少打扰。</b></dt><dd>启动、恢复、压缩后与阶段关键节点递交相关变化；无变化保持安静。重要依据变化在依赖它的动作前核对。AI 未运行时保留待处理信息，下次开工接续；客户端触发能力分别验证，不以自动控制已有桌面会话为前提。</dd>
+    <dt><b>有回执，也保留判断边界。</b></dt><dd>发现、递交、处理、责任承接与完成分别留据；读到不等于理解，理解不等于接受。程序能检查已捕获输入的处理线索、内容版本和发布结果，不能凭空发现未留下任何输入的线下安排，也不能仅凭文件改过就证明语义正确。断网、停机或权限不足显示未知，不显示已经最新；撤权后不继续泄露旧缓存。</dd></dl>
+    <p><b>本次就是主动改进的真实案例：</b>用户提出不再替双方搬运站点链接；AI 据此指出确定性收取与递交的缺口，用户认可方向并授权实施。本会话负责登记和分派，益明及其 AI 沿原 TD-079 主导实现，TD-083 接站点源刷新，TD-080 接页面呈现。保留原负责人和既有成果，不重复建同一任务；已登记不冒充接收方已开工。</p>
+    <p class="note">首个验收用原问题 <code>NTH-TD-082/site-entry-1</code>：问题共享、被发现、回复写回、请求方取得回复并打开站点，每段分别观察；再验故意漏写、重复、断网和旧分支。当前只确认问题已发布，程序闭环和真实接收效果尚待实施验证。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination">17号分工与验收</a>及<a href="references/docs/00_state/DECISIONS.md#dec-043">DEC-043</a>。</p>
+  </section>
   <section class="decision" id="timely-record" aria-labelledby="timely-record-title">
     <h2 class="section-title" id="timely-record-title">在变化发生时更新原记录</h2>
     <p><strong>工作发生有意义的变化，正在工作的 AI 就应及时更新原记录，不等换人、追问或提醒后再补。准确接续是这一能力带来的结果。</strong></p>
@@ -760,4 +770,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 16ac87a5d55fa673af0bcf802c6dac437edeab48; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 89ce7aa7677d6708fcbc460198732a244ce102d2; edit the source, then run sync_design.py. -->
