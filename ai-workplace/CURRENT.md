@@ -1,12 +1,12 @@
 # CURRENT
 
 project_id: team-governance
-status: relationship_authority_blueprint_synced
-baseline_commit: f177f329981159d4911376ec862f25e3f1135515
+status: parent_relationship_register_verified_locally
+baseline_commit: cee804a1ddee50ee199517f7a430e29fd63e025e
 active_task: 首版四项结果按原工程账推进：本会话负责前端／连接器和直接实施TD-079；益明保留TD-083云站与源操作及现场协调。父仓维护登记、共同方法与设计阅读副本；TASE-006保存研究设计，thoth-dev保存工程，FOFRelay为独立试点。
-last_completed: 26号及关联阅读副本已由工具同步研究9f19c50；DEC-050明确关系逐步发现、跨项目关系在父仓唯一登记、子仓贡献并留ID链接，内部事项任务关系归各子仓。工程候选c3248c8通过两份固定真实仓库的本机构建浏览器，EV-111交付fd74860保留证据与剩余项；未云端发布。
+last_completed: 根PROJECT_RELATIONS已建立唯一跨项目关系登记，保留两条原Thoth需求ID及固定出处，补父方法贡献关系；登记说明、AI入口和只读检查工具已落地。9项检查包含固定Git交付、重复/越界引用、声明方及需要/承诺区分；尚未证明云端采用、子仓内容核验或新方法包安装。26阅读副本仍来自研究9f19c50，工程EV-111保留既有地图候选证据。
 first_release_focus: 用户明确首版内核是结构化关系展示与及时更新传递，接入包含桌面端和CLI；按这四项判断新议题优先级，既有成员权限、撤权及恢复验收保留。工程3c43db1已登记CD-132及原TD-085接续；不是完成声明。
-next_action: 按CD-134／TD-088落实父仓唯一跨项目关系来源，子仓保留引用及原业务依据，Thoth只投影；具体登记格式、规范／Skill和自动检查仍待实现验证，本次未发布新方法。工程继续TD-087适用进展排序及首屏布局，再沿TD-083验证源与云站；TD-063真实客户端、TD-079确定性触达及原成员／恢复门禁继续保留。
+next_action: 沿工程TD-088将PROJECT_RELATIONS唯一父源接入实际读取和关系图，核对当前子仓跨项目副本已迁出、固定选点及权限反例；父仓检查工具与登记说明本轮正在验证，未声称云站采用或新方法包发布。
 blocked_by: CLI接入含义仍待明确，尚未选择或授权Thoth托管执行；真实桌面客户端、第二成员及生产恢复门禁待现场验证。父级关系规范与来源适配是已知剩余开发，不是已完成采用。
 
 

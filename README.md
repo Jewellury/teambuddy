@@ -8,6 +8,8 @@ teambuddy也承载我们对AI时代团队组织协作方法的探索：把大问
 
 26号是设计总纲，17号是作战图：后续启动、遇到冲突与交付时按影响范围回看，并将实际反馈带回原议题。最新依据见[蓝图维护与研究仓核查](docs/design/references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint)。项目集推演是建议，五项重点未变；已登记的平级子项目见PROJECTS；17／18完整交互页面仍回研究源，SOURCE保存阅读副本对应的固定提交与引用。
 
+跨项目关系见[唯一登记](PROJECT_RELATIONS.json)与[维护方法](contracts/project-relations.md)：谁发现谁补充，先查原ID；子仓保留引用与自己的业务依据，Thoth据父记录展示。关系是在实践中逐步找出来的，不要求初始化时画完整。
+
 ## 同事怎样开始
 
 **优先把子项目建在 teambuddy 目录外，只在父仓登记。** 例如把两者放在同一个工作目录下，各自使用独立 Git 仓库：

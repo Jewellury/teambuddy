@@ -1,0 +1,80 @@
+{
+  "schema": "team-project-relations/v1",
+  "projectId": "team-governance",
+  "relations": [
+    {
+      "id": "map-needs-shared-blueprint",
+      "from": {
+        "projectId": "thoth-dev",
+        "itemId": "NTH-TD-080"
+      },
+      "to": {
+        "projectId": "TASE-006-agent-architecture"
+      },
+      "kind": "depends_on",
+      "status": "recorded",
+      "statement": "Thoth作战图以研究仓26号总纲和17号蓝图为设计依据。这记录Thoth的需求，不表示研究项目新增了交付承诺。",
+      "claim": "need",
+      "claimantProjectId": "thoth-dev",
+      "evidenceRefs": [
+        {
+          "projectId": "thoth-dev",
+          "commit": "fd74860f4fdda8eafb8429c85884e74d6c9f03ba",
+          "path": "source/thoth/.agent-os/designs/teambuddy-map-structure.json"
+        },
+        {
+          "projectId": "TASE-006-agent-architecture",
+          "commit": "9f19c50c5834d5c839911f3a446341409ba1dcf0",
+          "path": "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md"
+        }
+      ]
+    },
+    {
+      "id": "coordination-needs-real-handoff",
+      "from": {
+        "projectId": "thoth-dev",
+        "itemId": "NTH-TD-079"
+      },
+      "to": {
+        "projectId": "fofrelay"
+      },
+      "kind": "depends_on",
+      "status": "recorded",
+      "statement": "Thoth及时记录与接续验证需要FOFRelay等真实交接场景。这是验证输入需求，不给FOFRelay新增负责人、期限或承诺。",
+      "claim": "need",
+      "claimantProjectId": "thoth-dev",
+      "evidenceRefs": [
+        {
+          "projectId": "thoth-dev",
+          "commit": "fd74860f4fdda8eafb8429c85884e74d6c9f03ba",
+          "path": "source/thoth/.agent-os/designs/teambuddy-map-structure.json"
+        }
+      ]
+    },
+    {
+      "id": "shared-method-supports-thoth",
+      "from": {
+        "projectId": "team-governance"
+      },
+      "to": {
+        "projectId": "thoth-dev"
+      },
+      "kind": "contributes_to",
+      "status": "recorded",
+      "statement": "父仓提供团队共同方法、项目登记和设计阅读入口，支持Thoth协作改造；工程继续沿原legacy台账，此关系不表示工程仓已经安装或采用方法包。",
+      "evidenceRefs": [
+        {
+          "projectId": "team-governance",
+          "commit": "cee804a1ddee50ee199517f7a430e29fd63e025e",
+          "path": "README.md"
+        },
+        {
+          "projectId": "team-governance",
+          "commit": "cee804a1ddee50ee199517f7a430e29fd63e025e",
+          "path": "PROJECTS.json",
+          "itemId": "thoth-dev"
+        }
+      ]
+    }
+  ]
+}

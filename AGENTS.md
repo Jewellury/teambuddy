@@ -8,6 +8,8 @@
 
 新子项目优先建在teambuddy目录外（例如同级），保持独立Git，只在父级登记；这是本父项目当前目录约定，优先于旧共同方法的父内默认。用户明确选择时仍可建在projects/<project_id>/，父仓忽略其源码。现有0.3.0的init／obtain仍默认父内布局，外置时先在目标位置新建并补齐入口或取得独立仓，再用register --path完成父登记与本机映射，不为套用旧工具默认改变位置。初始化和登记须同次闭环，失败保留明确待办；已有仓不搬迁或重建历史。本机绝对路径只存.local/，共享登记保存稳定身份、仓库和相对入口。
 
+跨项目关系唯一维护于根`PROJECT_RELATIONS.json`，按[关系登记](contracts/project-relations.md)由发现者查已有ID后新增或修订；子仓只留引用，内部事项任务关系仍归子仓。需要与承诺分开，父仓写权限不替代他人决定。改动后运行`python tools/project_relations.py check --repo .`并核验实际提交；本父仓扩展尚未打包为新共同方法版本。
+
 涉及写入的新工作／恢复按[运行接续](norms/08_方法发布与运行接续.md)调用进入检查，阶段保存按同一profile收口；本仓profile为`ai-workplace/project-check.json`。结果保留版本、覆盖和未知，不能当语义或写端独占证明；具体命令见[检查契约](contracts/project-check.md)。规则接入不等于已安装客户端自动钩子。
 
 主会话负责调度、契约、整合与验收；并行写入使用独立 checkout，当前 checkout 同时只有一个写端。保留未知变更，按明确路径提交，不使用 git add .、git add -A、reset/clean 清场。用户授权实施范围内允许本地版本保存；推送、外部发送及生产操作遵守对应授权。
