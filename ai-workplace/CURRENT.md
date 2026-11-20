@@ -2,11 +2,11 @@
 
 project_id: team-governance
 status: dense_frontend_verified_joint_release_pending
-baseline_commit: 177e07be90957e3e2e4b32bf1a9c9041ccb32ca5
+baseline_commit: 4bb583a7bdeade272ec5fab69415279991ed4406
 active_task: CD-135紧凑树表、就近详情／关系／出处及受限问答服务已完成本机整合验收。主会话交付TD-087／091候选；益明负责与TD-063批注配套、联合发布及原TD-083现场验收。26已获用户肯定并共享，独立团队CLI账号仍待配置。
 last_completed: 26七命题研究源9a990b3及阅读副本不变，SOURCE保持9a990b38947a533ece62c2c47c582022f103af5d。前端候选20960ff的四仓真实Daemon／Client／构建Web宽窄屏验收已通过，见[EV-115](https://gitee.com/jewel-lu/thoth-dev/blob/345e9bf71d2412c0e91f644045af47215290bff7/source/thoth/.agent-os/acceptance-report.md#nth-ev-115--dense-work-view-and-bounded-web-question-service)；工程交付[345e9bf](https://gitee.com/jewel-lu/thoth-dev/commit/345e9bf71d2412c0e91f644045af47215290bff7)。问答仅验真实未配置回执，未调用模型；身份边界、额外Native项目与三项排序任务为合成情境。[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate) 的配套读取器、协议与 Web 已按原 TD-083 发布到新加坡正式站，沿用原四个 Workspace 并更新来源绑定，四仓共读取 98 条记录。一位真实成员在同一标签页刷新后保持登录，看到 4/4 个授权项目，核对了父仓关系与工程主干的原文。同机独立恢复核验了 6 个 SQLite 数据库和 4 个 Git 仓库。[上线版本 136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5) · [EV-114 正式站回执](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-114--td-083-singapore-release-of-ev-112)
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 益明将前端候选20960ff与TD-063批注候选配套后联合发布，并沿原TD-083保存现场验收；zgq随后做WorkBuddy试用。版本、分工及后续回[工程入口](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/project-index.md)，不从本入口另建执行账。17／18及设计镜像本轮不改。
+next_action: 配对候选231b4bd已通过四仓本机联验。益明按[跨机部署 SOP](../docs/adoption/Thoth跨机部署SOP.md#td-063-与-td-087-配对发布)准备新加坡发布窗口并沿原TD-083保存现场验收，zgq在自己的WorkBuddy核对同一原文。版本、分工及后续回[工程入口](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/project-index.md)。
 blocked_by: TD-087仍doing，真人试读及联合发布待验；TD-091仍doing，团队CLI账号、生产runner、强制上下文隔离与真实模型回答未验，也未实现全仓／26总纲检索。本轮未调用Provider，未把合成Gitee／成员边界当真实团队验收。桌面连接器现场结果沿TD-063，第二位成员权限、正式站撤权／恢复及机外恢复仍各回原事项。共同方法维持0.3.0。
 
 
