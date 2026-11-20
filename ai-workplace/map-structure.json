@@ -1,0 +1,10 @@
+{
+  "schema": "thoth-collaboration-structure/v1",
+  "projectId": "team-governance",
+  "currentFocus": "让成员和 AI 找到各项目的工作入口、看清项目间的依赖，把实践中验证有效的做法沉淀为团队可以复用的协作方法。",
+  "backbone": {
+    "mode": "defined",
+    "itemIds": ["GOV-START-01", "GOV-REVIEW-01"]
+  },
+  "relations": []
+}
