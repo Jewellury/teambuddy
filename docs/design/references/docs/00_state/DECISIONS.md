@@ -1,8 +1,139 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bda52d259afae1d9230c7e1dea5c16b996013282/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-049"></a>
+
+## DEC-049
+
+```json
+{
+  "id": "DEC-049",
+  "subject": "teambuddy/first-release-focus",
+  "question": "首版以哪些结果判断优先级？",
+  "context": "用户说明此前随时共创未明确优先级，现明确内核两项与接入两项。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "结构化关系展示、及时更新传递、桌面接入、CLI接入四项作为首版主线。",
+      "assessment": "把提出顺序与上线优先级分开，按真实闭环验收。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "记录上述四项首版预期；原权限、撤权与恢复条件保留，具体实现方案和未给出的运行授权不由此自动成立。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T07:19:01.100526+00:00",
+  "rationale": "避免共创范围持续扩大而偏离首版结果。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "工程与蓝图按四项结果安排下一步，并明确已有证据和差距。",
+      "check_when": "排期及上线验收"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#first-release-focus",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-focus"
+  ]
+}
+```
+
+<a id="dec-048"></a>
+
+## DEC-048
+
+```json
+{
+  "id": "DEC-048",
+  "subject": "teambuddy/evolving-global-map",
+  "question": "如何保留全局关系与历史，并让规范自然支持项目管理？",
+  "context": "用户要求时间化进展、可演进主干、同图点亮关注项、保留已完成与探索期，补项目集关系及纠正机制。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "记录上述方向，沿原工作包形成有出处、可兼容的分层方案。",
+      "assessment": "保留全局和认识程度，不以填满结构代替管理。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "把用户提出的方向写入26与17；不把助手提出的时间字段、纠正流程或实施分期自动当作已批准实现或已发布初始化规范。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T07:02:51.022856+00:00",
+  "rationale": "人在真实工作中形成方位感与判断，AI获得清晰的目标、结构与反馈。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "蓝图区分当前能力、用户方向、建议机制与待验证范围。",
+      "check_when": "文档交付"
+    },
+    {
+      "id": "E2",
+      "expected": "后续改造按全局保留、出处、时间含义和纠正责任验收。",
+      "check_when": "方案选择与实施"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#evolving-global-map",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#evolving-global-map"
+  ]
+}
+```
+
+<a id="dec-047"></a>
+
+## DEC-047
+
+```json
+{
+  "id": "DEC-047",
+  "subject": "teambuddy/source-coordination-and-desktop-entry",
+  "question": "接入Thoth是否改变Git权威，以及谁实施刷新登录与桌面连接？",
+  "context": "用户报告前端已部署、刷新需要重新登录，要求登记并继续连接器实施；同时反思Git记录、Thoth观察、确定性纪律与平台总体价值。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "沿原项修复会话及连接器；澄清接入展示与权威迁移，新增协调机制保持建议状态。",
+      "assessment": "采用已明确的实施指示，未决架构不自动变成产品。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "本会话承接TD-080刷新登录修复和TD-063桌面MCP增量，益明保留TD-083现场操作；26／17及时更新，18保持冻结。当前Git项目接入展示不迁移权威。协调观察与自然触发方案写明责任和反例，尚不授权切换记录源或扩大权限。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T06:08:20.521915+00:00",
+  "rationale": "减少实际使用摩擦，保留原仓接续依据，避免同步问题遮蔽共同判断的价值。",
+  "assumptions": [
+    "用户所述唯一来源指当前Git项目；具体协调观察产品结构仍是共创建议。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "已有工作在原账登记并可查责任与发布证据。",
+      "check_when": "实施前与交付"
+    },
+    {
+      "id": "E2",
+      "expected": "26／17消除接入即切权及旧阶段状态歧义。",
+      "check_when": "本轮文档检查"
+    },
+    {
+      "id": "E3",
+      "expected": "有效会话同标签刷新可继续、退出和失效仍受限；个人MCP按现有权限接入。",
+      "check_when": "工程验证及各自现场验收"
+    }
+  ],
+  "status": "accepted",
+  "record_note": "仅实施分工和保持现有权威属于本轮决定；协调观察服务、语义噪声过滤和全端自动纪律不是已实现事实。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#source-coordination",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#source-coordination",
+    "docs/01_logs/26号设计理念共创记录.md#source-coordination"
+  ]
+}
+```
 
 <a id="dec-046"></a>
 
