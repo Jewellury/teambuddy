@@ -1,13 +1,13 @@
 # CURRENT
 
 project_id: team-governance
-status: blueprint_mirror_synced_parent_checks_verified
-baseline_commit: 64ab545dc858c095177df8541e783362a2ded0de
-active_task: 首版四项结果按原工程账推进：本会话负责前端／连接器和直接实施TD-079；益明保留TD-083云站与源操作及现场协调。父仓维护登记、共同方法与设计阅读副本；TASE-006保存研究设计，thoth-dev保存工程，FOFRelay为独立试点。
-last_completed: 根PROJECT_RELATIONS唯一关系登记及检查工具保留，10项关系检查通过并补齐显式null声明方、控制字符与超深路径拒绝。26/17阅读副本已从研究d6b1e17e70eebb4bb33270ca2840edb7201bf964同步并经source/hash检查：3份生成输出，9份旧直接引用按未改摘要清理，历史回9f19c50。同步工具20项场景覆盖HTML固定深链、显式清理及中断恢复；未发布共同方法新版，未把工程浏览器或现场采用写成通过。
-first_release_focus: 用户明确首版内核是结构化关系展示与及时更新传递，接入包含桌面端和CLI；按这四项判断新议题优先级，既有成员权限、撤权及恢复验收保留。工程3c43db1已登记CD-132及原TD-085接续；不是完成声明。
-next_action: 回工程TD-088定位正式构建浏览器加载失败的根因，继续受影响的真实浏览器、发布预检与现场绑定；已集成的唯一父源和关系图按原工程证据接续。共同方法仍为0.3.0，父仓阅读维护不代替云端发布。
-blocked_by: 工程最终浏览器验证仍出现加载失败，根因与修复复验待原工程账确认；桌面客户端、第二成员及生产恢复待现场验证。CLI接入含义与Thoth托管执行授权仍未明确；父仓检查与阅读同步通过不表示这些边界已通过。
+status: frontend_candidate_locally_verified_awaiting_yiming_deployment
+baseline_commit: 35039c405d72910c80e4972ab94fa051a7aedb70
+active_task: 本会话专心前端关系表达与剩余适用进展排序；益明负责候选部署及原TD-083云端取源／主机绑定，按用户最新分工继续。TD-079仍由本会话直接实施。父仓维护登记、共同方法与设计阅读副本；各子项目维持独立原账。
+last_completed: 唯一父级关系登记检查10项、设计同步工具20项及研究d6b1e17的3份阅读镜像核验通过。工程候选[136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5)已通过本机构建后的四真实仓源码快照、真实Daemon／Client浏览器验收，涵盖关系出处、宽窄屏及撤权／恢复；原先加载失败与重复取数已修复复验，证据见[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate)。外部Gitee认证边界为受控替身，未据此宣称云端或真实成员采用。
+first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
+next_action: 益明沿原TD-083部署配套读取器／Web，在既有Workspace和主机上采用子仓结构及唯一父级关系绑定并记录实际服务版本；本会话继续TD-087适用进展排序及前端反馈。共同方法仍为0.3.0，26／17阅读镜像固定研究d6b1e17，本次仅收口动态入口；18草图冻结。
+blocked_by: TD-087有效进展适用性排序、真实桌面客户端调用、CLI路径选择、两位成员权限与生产恢复仍有待完成或现场验证；未授权Thoth托管执行。本机撤权／恢复通过不替代这些边界，候选可按既有部署SOP交由益明接续。
 
 
 ## 原记录与共同判断的蓝图校准
