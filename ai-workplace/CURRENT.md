@@ -1,13 +1,13 @@
 # CURRENT
 
 project_id: team-governance
-status: charter_argument_reorganized_frontend_ordering_in_progress
-baseline_commit: 72a61ac5d323183b2759d197251a55ce1ae266ed
-active_task: 按用户反馈将26从技术规则汇总重组为贯通的设计论述，并同步父仓阅读副本。TD-087适用进展排序在隔离分支并行实施，尚待主会话整合；益明继续部署及原TD-083取源／主机绑定。
-last_completed: 26七命题恢复认知流动与能力培养的主线，以情境、取舍和迁移检验解释既有设计；阅读镜像已同步研究9a990b38947a533ece62c2c47c582022f103af5d并通过source/hash检查，17研究正文本轮未改，18冻结。原工程候选[136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5)本机四仓浏览器证据继续见[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate)；这不包含后续TD-087整合或云端采用。
+status: charter_shared_frontend_density_co_creation
+baseline_commit: 3168f99d7927efe8eb2836335d438a9e11f2611f
+active_task: 26已获用户明确肯定并共享；主会话与益明继续“信息密度第一、关系第二”的前端布局共创。聊天内示意供讨论，具体新方案尚未批准；益明保留原TD-083部署与来源绑定职责。
+last_completed: 26七命题研究源9a990b3及父仓阅读副本已共享，SOURCE保持9a990b38947a533ece62c2c47c582022f103af5d。工程排序增量已整合共享到[c193309](https://gitee.com/jewel-lu/thoth-dev/commit/c193309030a1fb124510c3b235a6de58ae05fd4c)，局部工程验收见[EV-113](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-113--applicable-progress-task-ordering)；这不表示TD-087整体体验或云端采用完成。
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 主会话继续整合、验证TD-087适用进展排序及前端反馈；益明沿原TD-083部署配套读取器／Web，在既有Workspace和主机上采用来源与关系绑定，并记录实际服务版本。共同方法保持0.3.0，本轮26修订不改变既有责任、权限或首版范围，方法发布与设计阅读同步分别处理。
-blocked_by: TD-087隔离实现尚未整合验收；真实桌面客户端调用、CLI路径选择、两位成员权限与生产恢复仍待完成或现场验证，未授权Thoth托管执行。26论述与页面检查不代替真实团队采用；工程现状沿原工作账接续。
+next_action: 围绕紧凑总览、重点信息和按选择呈现关系继续共创，具体布局确认后再实施。益明按原TD-083继续固定EV-112候选136a7ed的部署与绑定；本次排序增量不自动替换在途部署候选。后续动作回原工程账，本入口不复制开发清单；17/18及设计镜像本轮不改。
+blocked_by: TD-087仍doing，新布局未批准；排序依据尚未在真实项目采用，配套升级与现场验证回原事项。真实桌面客户端调用、CLI路径选择、两位成员权限及生产恢复仍待各自验收，未授权Thoth托管执行。共同方法维持0.3.0。
 
 
 ## 原记录与共同判断的蓝图校准
