@@ -550,13 +550,21 @@
 
   <section class="decision" id="deterministic-coordination" aria-labelledby="deterministic-coordination-title">
     <h2 class="section-title" id="deterministic-coordination-title">让变化及时写回，也及时被下一位看到</h2>
-    <p><span class="tag">用户认可 · 沿原任务分派实施</span><strong>程序负责让变化被发现、被递交、留下处理痕迹；AI 负责理解变化和更新原记录；人负责目标、责任与重大取舍。</strong>及时更新不能只靠 AI 记得，及时获知也不能一直靠人居中传话。已捕获的变化未处理、记录未共享、接收方尚未取得和页面仍旧，都应有可核查的缺口。</p>
+    <p><span class="tag">用户认可 · 本会话直接实施</span><strong>程序负责让变化被发现、被递交、留下处理痕迹；AI 负责理解变化和更新原记录；人负责目标、责任与重大取舍。</strong>及时更新不能只靠 AI 记得，及时获知也不能一直靠人居中传话。已捕获的变化未处理、记录未共享、接收方尚未取得和页面仍旧，都应有可核查的缺口。</p>
     <p><b>一条双向闭环：</b>已捕获的工作输入 → AI 判断并更新原事项 → 程序核对共享回执 → 接收端发现相关新版本 → 在自然工作节点递交差异 → AI 处理或回复。Thoth 按同一来源展示进展、版本与尚未接上的环节。发送和回复都回到原事项，不另造需要人维护的消息任务账。</p>
     <dl><dt><b>先收到新认识，再决定怎样合代码。</b></dt><dd>程序可取得已登记、已授权分支的固定版本；AI 无须先把同事代码合进自己的工作分支，才能读到新要求和回报。分支成果保留贡献者、来源版本及验证状态，不能自动当作已合并或已验收。正式要求的生效仍依据有权者的决定。</dd>
     <dt><b>融入开工与收尾，尽量少打扰。</b></dt><dd>启动、恢复、压缩后与阶段关键节点递交相关变化；无变化保持安静。重要依据变化在依赖它的动作前核对。AI 未运行时保留待处理信息，下次开工接续；客户端触发能力分别验证，不以自动控制已有桌面会话为前提。</dd>
     <dt><b>有回执，也保留判断边界。</b></dt><dd>发现、递交、处理、责任承接与完成分别留据；读到不等于理解，理解不等于接受。程序能检查已捕获输入的处理线索、内容版本和发布结果，不能凭空发现未留下任何输入的线下安排，也不能仅凭文件改过就证明语义正确。断网、停机或权限不足显示未知，不显示已经最新；撤权后不继续泄露旧缓存。</dd></dl>
-    <p><b>本次就是主动改进的真实案例：</b>用户提出不再替双方搬运站点链接；AI 据此指出确定性收取与递交的缺口，用户认可方向并授权实施。本会话负责登记和分派，益明及其 AI 沿原 TD-079 主导实现，TD-083 接站点源刷新，TD-080 接页面呈现。保留原负责人和既有成果，不重复建同一任务；已登记不冒充接收方已开工。</p>
-    <p class="note">首个验收用原问题 <code>NTH-TD-082/site-entry-1</code>：问题共享、被发现、回复写回、请求方取得回复并打开站点，每段分别观察；再验故意漏写、重复、断网和旧分支。当前只确认问题已发布，程序闭环和真实接收效果尚待实施验证。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination">17号分工与验收</a>及<a href="references/docs/00_state/DECISIONS.md#dec-043">DEC-043</a>。</p>
+    <p><b>本次就是主动改进的真实案例：</b>用户提出不再替双方搬运站点链接；AI 据此指出确定性收取与递交的缺口，用户认可方向并授权实施。用户随后明确：这项程序化任务由本会话直接实施，不再转派。原 TD-079 已更正本增量的执行安排，既有研究成果保留原归属；益明继续统筹其他改造，TD-083 接站点源刷新，TD-080 接页面呈现。责任纠正先写回，再执行依赖它的动作，不重复建同一任务。</p>
+    <p class="note">首个验收用原问题 <code>NTH-TD-082/site-entry-1</code>：问题共享、被发现、回复写回、请求方取得回复并打开站点，每段分别观察；再验故意漏写、重复、断网和旧分支。本机程序首轮11项验证通过；接收方实际读到新安排并回复，又提供macOS反例，修正后12项检查通过。用户早于链接回复已登录，不能用此登录证明自动问答；客户端实际投递、Mac复跑和正式站新源刷新仍各自待验。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination">17号分工与验收</a>及<a href="references/docs/00_state/DECISIONS.md#dec-044">DEC-044执行纠正</a>。</p>
+  </section>
+  <section class="decision" id="first-release-and-upstream" aria-labelledby="first-release-heading">
+    <h2 class="section-title" id="first-release-heading">首版抓住真实协作，上游与智能能力逐步吸收</h2>
+    <p><span class="tag">分工已确认 · 机制待共创</span><b>先让团队看清正在发生的事，再让智能帮助汇合认识。</b>首版聚焦登录、当前进展、下一步、出处和来源时效。用户将正式前端改进交本会话，益明继续站点来源与其他试用；18号保持冻结。</p>
+    <p>平台内的CLI既可以执行具体任务，也可以成为跨项目助理：从相关变化与有权限的事实出发，准备会议、找依赖冲突、解释发布缺口、提出方法改进。模型负责判断，平台保有事实、权限、回执和恢复；不为“有大脑”再复制一份业务状态。管理员能授权的范围与当前提问人能看的范围分别核对，不能把全权限对话共享给所有人。</p>
+    <p>吸收上游应围绕解决真实困难：记录固定基线，按有价值的小段引入、核对冲突与行为，保留我们的原始任务与决定。此次官方开发分支相对记录基线仅增加发布验证文档，没有产品代码；首版不为追更新改道。定期检查、只读跨项目助理是后续建议，尚未新增定时器、管理权限或首版强制功能。</p>
+    <p>这次前端交接已有原处回应：接收AI取得新版本、用程序读出安排并复述正确分工；它还报告macOS路径问题，推动本会话补真实反例并修复。人未搬运安排正文，但曾提醒检查更新；这种证据能说明链条接上了哪一段，不能直接写成“自动协作已经完成”。</p>
+    <p class="sources">分工、原回报、上游固定比较与技术边界见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-and-upstream">17号首版与后续机制</a>及<a href="references/docs/00_state/DECISIONS.md#dec-045">DEC-045</a>。</p>
   </section>
   <section class="decision" id="timely-record" aria-labelledby="timely-record-title">
     <h2 class="section-title" id="timely-record-title">在变化发生时更新原记录</h2>
@@ -770,4 +778,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 89ce7aa7677d6708fcbc460198732a244ce102d2; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ c63684d3c60115065407db6de68887c7cbbd97c6; edit the source, then run sync_design.py. -->

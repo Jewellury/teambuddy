@@ -2,18 +2,20 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: d3a495cc2d97b77b355d64e809e5762fae99071a
+baseline_commit: 39f9163628cdb2699563821d747e499a313c98b6
 active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
 last_completed: 新加坡正式网页已通过两台设备的入口检查，NTH-TD-081 已验证。首位参与者完成 Gitee 登录，当时目录为空；现场汇总为 1 名已核验成员、1 名持有效真人凭据的成员。[工程现场 EV-101](https://gitee.com/jewel-lu/thoth-dev/blob/bd9391e1b22ce455d9d2eadab628c20aa33369ce/source/thoth/.agent-os/acceptance-report.md#nth-ev-101--first-real-member-admission-on-the-pilot-site) 此后经益明授权，正式站发布父仓、TASE-006、Thoth 和 FOFRelay，从 7 份 Git 原件读取 84 条记录（1 条工作、42 张决定卡、37 条工程里程碑及事项、4 条工作），缺件为 0。每仓抽查一项均能回到原提交；匿名无权读取目录。[工程现场 EV-102](https://gitee.com/jewel-lu/thoth-dev/blob/fa97b3e9f8b8692e7c5b7844e64c852badb836e0/source/thoth/.agent-os/acceptance-report.md#nth-ev-102--td-083-four-read-only-projects-published) 一名成员已确认目录可见四项。正式主机将工程源从 `bd9391e` 更新到 `fa97b3e` 后，NTH-TD-083 的“下一步”旧选点保留原值与原提交，新值可回到新提交，字段比较为 `value_changed`。[工程现场刷新回执](https://gitee.com/jewel-lu/thoth-dev/blob/25b23291f8f4c2b6b952f20edbff0f36f8d1015b/source/thoth/.agent-os/acceptance-report.md#deployed-engineering-source-refresh) TD-084 在新加坡主机备份了四个试验仓和六个 SQLite 数据库。Mac 从坚果云项目归档两次还原旧选点和新值，已撤销的凭据均被拒。坚果云客户端回报上传完成。[工程跨机演练 EV-105](https://gitee.com/jewel-lu/thoth-dev/blob/20fbcd10989f990999063cd8353f5131fc4b982c/source/thoth/.agent-os/acceptance-report.md#nth-ev-105--td-084-cross-host-backup-drill)
 next_action: 益明协调 NTH-TD-082／083 的成员验收。益明确认目前只有一位成员可参与，可沿用现有登录打开 GOV-START-01 等原项。待第二位成员可参与，再核对两人的获准目录，在各自浏览器刷新同一事项、比对新旧出处，随后观察撤权。当前试点网页提供查询，四仓工作继续按 Gitee 开发者权限写入原记录。26 号的正式接入目标由 Thoth 保存任务、有效决定和验收，权威切换须单独对账。TD-084 保留演练归档和单独保管的恢复材料。正式数据恢复排期后，益明确认其独立保管与恢复截止点，在替代主机核对当时有效的权限。TD-085 汇总双人试用，MS-026 已过 1/5。 [26 号权威切换](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#rollout) · [19 号现场记录](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td083-site-sources)
 blocked_by: 已参与的一名成员确认看见四个项目，打开具体事项仍待回报。双人网页验收顺延至第二位成员可参与时，届时再核对其实际权限范围、双方刷新同一选点及撤权效果。正式数据的可恢复截止点、替代主机恢复及真人权限仍待现场验证。
 
 
-## 程序化收发闭环的蓝图同步
+## 程序化协作实测与正式前端承接
 
-用户已认可程序发现并递交相关变化、AI理解并及时更新原记录的闭环。26号阅读副本已从研究89ce7aa7677d6708fcbc460198732a244ce102d2同步，17号同步关联TD-079、TD-083和TD-080，范围见[26号原则](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#deterministic-coordination)与[17号分工](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination)。原TD-079负责人仍为益明／liuyiming及其AI；本会话登记分派，不接回工程整合职责。
+26号及关联阅读副本已从研究`c63684d3c60115065407db6de68887c7cbbd97c6`同步。TD-079程序化增量按用户纠正由本会话直接实现；工程`8a3a8a3326e5911508d634d95e956ae3abeb816f`已共享，含路径别名修复，Windows12项Git／子进程检查通过。真实接收方通过新CLI读取了前端安排并原处回复，Mac默认路径复跑与自动桌面递交仍分别待验。见[26号原则](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#deterministic-coordination)和[17号分工与边界](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination)。
 
-当前进展直接看正式Thoth前端；18号草图只保留固定设计／回归参考，不再例行更新。Git共享、服务端取得新版本、页面刷新和接收方处理分别验收。原site-entry-1问题已共享但尚未观察到回复；新增程序机制不能因此记为已实现。共同方法0.3.0及以下需求审计试行成果保持原范围，不因理念更新自动发布新版。
+用户已登录正式站，前端TD-080现由zgq456的本会话接手；益明确认继续TD-083及其他试用。首版优先看清进展、下一步和出处；上游仅新增发布验证文档，吸收机制及平台内跨项目AI先作评估，不新增首版强制功能。当前尚未修改或部署产品前端。详情见[首版与成长路径](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-and-upstream)。
+
+18号草图保持冻结，正式Thoth看进展；Git共享、服务端新源、页面刷新和接收方处理分别验收。共同方法0.3.0与以下需求审计试行成果保持原范围，本轮没有发布新Skill或扩大权限。
 
 ## 本轮：需求审计方法试行
 

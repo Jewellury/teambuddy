@@ -1,8 +1,129 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/89ce7aa7677d6708fcbc460198732a244ce102d2/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/c63684d3c60115065407db6de68887c7cbbd97c6/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-045"></a>
+
+## DEC-045
+
+```json
+{
+  "id": "DEC-045",
+  "subject": "teambuddy/first-release-frontend-ownership",
+  "question": "谁承接正式前端改进，上游和平台AI怎样进入首版考虑？",
+  "context": "用户已登录，明确将益明反馈的前端问题交本会话处理，强调首版正式上线优先，同时要求评估上游更新和平台智能能力。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "本会话承接前端，保留其他分工；上游与平台AI先评估。",
+      "assessment": "采用用户明确安排。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "TD-080正式前端增量由本会话承担，TD-079仍直接实施，益明继续TD-083及其他试用；首版上线优先。上游吸收机制、跨项目智能大脑只登记评估，不视为已批准新功能、权限或部署。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T03:09:14.103481+00:00",
+  "rationale": "减少首版干扰，同时保留后续成长路径。",
+  "assumptions": [
+    "具体工程范围和接手记录以原NTH账为准。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "共享记录明确分工并能核对对方实际读取。",
+      "check_when": "frontend-takeover-1"
+    },
+    {
+      "id": "E2",
+      "expected": "首版实际缺口优先，上游与平台智能建议不自动扩大范围。",
+      "check_when": "TD-080和MS-026后续实施"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-043",
+    "DEC-044"
+  ],
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#first-release-and-upstream",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-and-upstream"
+  ],
+  "actions": [],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [],
+      "observed_at": "2026-11-20T03:09:14.103481+00:00",
+      "observation": "益明AI在工程d7f79ed回复已读取2f4619d并准确说明分工；触发来自推送前检查和人提醒，自动桌面递交未验。",
+      "assessment": "partial",
+      "evidence": [
+        "https://gitee.com/jewel-lu/thoth-dev/blob/d7f79edde2b4c11be436c951eecd34c53c1e3931/source/thoth/.agent-os/run-log.md#td080-frontend-takeover-1"
+      ]
+    }
+  ]
+}
+```
+
+<a id="dec-044"></a>
+
+## DEC-044
+
+```json
+{
+  "id": "DEC-044",
+  "subject": "teambuddy/deterministic-coordination-executor",
+  "question": "谁直接实现本次TD-079程序化协作增量？",
+  "context": "上一轮将任务登记后交给益明，用户明确纠正：这个任务由本会话直接实施，不是分派给其他AI。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "当前主会话直接实现、验证与共享；保留其他任务原分工。",
+      "assessment": "按用户明确指示采用。"
+    },
+    {
+      "id": "O2",
+      "description": "继续分派益明或子Agent实施。",
+      "assessment": "本增量不采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "TD-079本次增量责任按zgq456的用户声明登记，由本会话直接实现，不创建重复任务、不分派其他AI；益明继续统筹其他改造，TD-083和TD-080原分工保留。先更新原任务安排再依赖该安排实施。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T02:47:18.178148+00:00",
+  "rationale": "避免沿用过期分派，并以真实纠正验证及时写回和共享。",
+  "assumptions": [
+    "用户声明不冒充OAuth身份认证。",
+    "实际客户端信任、另一成员接收与云端刷新仍需独立观察。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "本会话交付可运行程序及实测证据，而非再次转派。",
+      "check_when": "TD-079本轮交付"
+    },
+    {
+      "id": "E2",
+      "expected": "用户纠正先入原任务，后续有可核验的共享回执；其他工作分工不被覆盖。",
+      "check_when": "工程CD-127与EV-106"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-043",
+    "DEC-034",
+    "DEC-037"
+  ],
+  "record_note": "对DEC-043执行安排的后续纠正；不改写历史证据，不新增部署、权限或付费资源授权。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#deterministic-coordination",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination",
+    "docs/01_logs/26号设计理念共创记录.md#direct-coordination-implementation"
+  ]
+}
+```
 
 <a id="dec-043"></a>
 
