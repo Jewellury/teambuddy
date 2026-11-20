@@ -6,7 +6,7 @@ baseline_commit: 4bb583a7bdeade272ec5fab69415279991ed4406
 active_task: 首版阶段收口：共同方法0.4.1提供独立子仓监测、开工／收尾入口与客户端hooks安装；Thoth沿原TD-079消费同一运行时。用户已将TD-091团队CLI后续交益明，主会话不再继续扩展其实现。
 last_completed: 方法包、独立子仓接入及原生Thoth入口已验证。父工具157项中155通过、2项因链接能力跳过；后续接入／回退测试6/6通过；Thoth监测回归12/12通过。安装、采用与客户端信任分开，详见[验证记录](../docs/adoption/coordination-0.4.0.md)。26阅读副本仍对应研究源9a990b3。前端与批注联合候选及现场验收回工程EV-117。
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 参与者按team-onboard在自己的checkout采用0.4.1并验证真实客户端事件；项目记录仍回原仓。益明从Thoth原TD-091及project-index接手团队CLI候选、隔离审计问题和目标Linux验收，部署继续沿原TD-083。
+next_action: 参与者按team-onboard在自己的checkout采用0.4.1并验证真实客户端事件；项目记录仍回原仓。益明从Thoth原TD-091及project-index接手团队CLI候选、隔离审计问题和目标Linux验收，部署继续沿原TD-083。 联合候选231b4bd已按[跨机部署SOP](../docs/adoption/Thoth跨机部署SOP.md#td-063-与-td-087-配对发布)准备发布，zgq随后做WorkBuddy现场验证。
 blocked_by: 未声称全员客户端已启用或实际AI已理解提醒。CLI候选存在待闭合隔离问题，未启用到正式问答；目标Linux、团队模型账号与真实回答由益明后续验证。正式站联合发布、WorkBuddy及多人权限等现场门槛仍回工程原账。
 
 
