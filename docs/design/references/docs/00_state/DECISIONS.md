@@ -1,8 +1,59 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/c63684d3c60115065407db6de68887c7cbbd97c6/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/bda52d259afae1d9230c7e1dea5c16b996013282/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-046"></a>
+
+## DEC-046
+
+```json
+{
+  "id": "DEC-046",
+  "subject": "teambuddy/progress-first-workbench",
+  "question": "正式前端怎样聚焦团队进展并继承草图？",
+  "context": "用户认可进展优先、工具入口后置和人／AI共用结构化事实，要求落盘并对照草图优化。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "项目总览、关注事项、按需展开的依据与历史；沿原TD-080改进正式前端。",
+      "assessment": "采用方向，具体排版继续结合实现验证。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "默认以项目进展和下一行动为中心，执行与配置功能次级呈现；密度通过对齐、去重复和层次获得，人和AI共用带版本与出处的结构化事实。18号保持固定参考，继承有效交互并校正其产品化边界。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T03:39:38.358608+00:00",
+  "rationale": "让人一眼掌握当前工作，避免配置入口和长说明遮挡协作进展。",
+  "assumptions": [
+    "来源覆盖、身份与权限须由正式服务核验，离线草图不替代在线能力。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17与工程工作包保存继承、优化、未实现范围。",
+      "check_when": "本轮文档交付"
+    },
+    {
+      "id": "E2",
+      "expected": "成员和AI可从同一选点判断当前事实、下一动作和依据。",
+      "check_when": "TD-080产品实现和真实使用验收"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-045",
+    "DEC-034"
+  ],
+  "record_note": "本轮落盘设计并审视草图；不宣称产品已经改版或上线。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#progress-workbench",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#progress-workbench",
+    "docs/01_logs/26号设计理念共创记录.md#progress-workbench"
+  ]
+}
+```
 
 <a id="dec-045"></a>
 

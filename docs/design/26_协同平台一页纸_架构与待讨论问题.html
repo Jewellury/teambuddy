@@ -120,7 +120,7 @@
   <a href="#collaboration">⑤ 协作关系</a><a href="#workspace">⑥ AI 过程管理</a>
   <a href="#evolution">⑦ 实践与演进</a><a href="#handoff">⑧ 身份与自然接续</a>
   <a href="#skills">⑨ 规范与 Skill</a><a href="#rollout">⑩ Git 过渡与建设</a>
-  <a href="#principle">⑪ 我们的道与人的体验</a><a href="#timely-record">及时更新原记录</a><a href="#deterministic-coordination">及时写回与及时获知</a>
+  <a href="#principle">⑪ 我们的道与人的体验</a><a href="#progress-workbench">以进展为中心</a><a href="#timely-record">及时更新原记录</a><a href="#deterministic-coordination">及时写回与及时获知</a>
   <a href="#cognition">⑫ 认知流动与自然登记</a><a href="#execution">⑬ 两种执行与工作区</a>
   <a href="#clarification">⑭ 诉求澄清与底座检验</a>
   <a href="#scale">⑮ 项目集与规模推演</a><a href="#blueprint">⑯ 共同蓝图与持续对齐</a>
@@ -452,7 +452,7 @@
   <div class="scenario"><b>把登记、接续和执行说清楚：</b>你正在使用的桌面 AI 可以直接登记“开发完成，等小王测试”；这不要求 Thoth 再新开一次 AI 执行，也不等于系统已启动测试、改了已确认要求或认定验收通过。若要更新“现在由谁接着做”，AI按已有沟通调用明确的承接动作。由小张代记“小王在会上已同意”时，保留小张的实际登记身份和原约定，不能冒称小王用账号确认过。承接成立与是否开工分别说明，没有开工记录就显示“开工情况未记录”。</div>
   <div class="decision" id="integration-responsibility"><span class="tag">用户确认</span><b>整合责任随事项和阶段指定，责任落到具体人。</b>项目不必固定由某个人整合；人可以在实际协作中安排本次整合者，由他的AI按已有授权调用 <code>work-deliver</code> 等技能。共同记录保留负责范围、当前承担者和安排依据；换人时自然接续，未知时不由AI猜定。登记职责不自动授予仓库写权限或业务验收权；同一共享写入位置同一时刻仍有明确整合端。</div>
   <h2 class="section-title" id="identity-access">人的身份统一，工具受托，项目权限只维护一处</h2>
-  <div class="note" id="map-scale"><b>项目、事项和执行轮次增加时，作战图仍要帮人找到当前值得关注的事。</b>总览突出目标、卡点和接续，详情展开多轮执行、提交与审阅，不清空已完成成果，也不把所有细节同时摊开。草图和正式前端沿用同一信息语义、来源与AI上下文；当前草图是正式读取模块导出的固定快照，在线权限、更新和多项目汇集仍分别验证。用户已将此优化指派给liuyiming，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#multi-project-presentation">TD-080工作包</a>。</div>
+  <div class="note" id="map-scale"><b>项目、事项和执行轮次增加时，作战图仍要帮人找到当前值得关注的事。</b>总览突出目标、卡点和接续，详情展开多轮执行、提交与审阅，不清空已完成成果，也不把所有细节同时摊开。草图和正式前端沿用同一信息语义、来源与AI上下文；当前草图是正式读取模块导出的固定快照，在线权限、更新和多项目汇集仍分别验证。早期草图由liuyiming推进；后续正式前端按DEC-045由本会话承接，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#multi-project-presentation">TD-080工作包</a>。</div>
   <div class="decision" id="team-roster"><span class="tag">用户提出 · 采用此方向</span><b>固定团队先用简单名册把称呼接起来。</b>由团队负责人在父仓已有 <code>MEMBERS.json</code> 维护姓名、Gitee账号、常用昵称，帮助人和AI理解会议里的称呼，不另造复杂成员管理系统。同名／同昵称保留歧义；没有Thoth认证映射时明确“尚未绑定”，不造内部ID。名册解释“说的是谁”，认证证明“操作的是谁”，仓库权限决定“可以访问什么”，三者不能混为一谈。父仓开发者技术上能改文件，负责人维护是协作约定；尚未设置的文件审阅或保护机制不能说成已经强制执行。</div>
   <div class="decision"><span class="tag">用户确认 · 持续实施</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
   <p>基础项目权限在Gitee维护，Thoth服务端核验并派生；读取仓库、修改代码不自动取得需求批准或验收权。父仓目录可读不授予子仓权限，只读成员的新项目登记经申请和授权集成，不把待登记写成完成。实际执行者、代办归属人、决定来源与下一接手人分别记录。</p>
@@ -557,6 +557,14 @@
     <dt><b>有回执，也保留判断边界。</b></dt><dd>发现、递交、处理、责任承接与完成分别留据；读到不等于理解，理解不等于接受。程序能检查已捕获输入的处理线索、内容版本和发布结果，不能凭空发现未留下任何输入的线下安排，也不能仅凭文件改过就证明语义正确。断网、停机或权限不足显示未知，不显示已经最新；撤权后不继续泄露旧缓存。</dd></dl>
     <p><b>本次就是主动改进的真实案例：</b>用户提出不再替双方搬运站点链接；AI 据此指出确定性收取与递交的缺口，用户认可方向并授权实施。用户随后明确：这项程序化任务由本会话直接实施，不再转派。原 TD-079 已更正本增量的执行安排，既有研究成果保留原归属；益明继续统筹其他改造，TD-083 接站点源刷新，TD-080 接页面呈现。责任纠正先写回，再执行依赖它的动作，不重复建同一任务。</p>
     <p class="note">首个验收用原问题 <code>NTH-TD-082/site-entry-1</code>：问题共享、被发现、回复写回、请求方取得回复并打开站点，每段分别观察；再验故意漏写、重复、断网和旧分支。本机程序首轮11项验证通过；接收方实际读到新安排并回复，又提供macOS反例，修正后12项检查通过。用户早于链接回复已登录，不能用此登录证明自动问答；客户端实际投递、Mac复跑和正式站新源刷新仍各自待验。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination">17号分工与验收</a>及<a href="references/docs/00_state/DECISIONS.md#dec-044">DEC-044执行纠正</a>。</p>
+  </section>
+  <section class="decision" id="progress-workbench" aria-labelledby="progress-workbench-title">
+    <h2 class="section-title" id="progress-workbench-title">先看清进展，再进入工具：人和 AI 共用一份有依据的事实</h2>
+    <p><b>Thoth 首先是一张帮助团队判断下一步的作战地图。</b>默认页面聚焦各项目正在做什么、卡在哪里、需要谁做什么，以及信息从哪里来。CLI 执行、Provider、主机和工具连接放在次级入口，随真实需要调整位置。没有启动 AI 或配置执行工具，也应能看清自己有权查看的进展。</p>
+    <p><b>一眼看到全局，不等于把所有细节同时摊开。</b>项目总览用紧凑对齐的行比较；关注区找到与自己有关、待决定或受阻的事项；点开原地查看依据、依赖和多轮历史。已完成成果保留可查。信息密度来自层次、对齐和去重复，不能靠缩小字或省略未知情况。</p>
+    <p><b>人看的是图与关系，AI 读的是同一组结构化事实。</b>两者共用项目、事项、字段、快照及出处；汇总说明口径与覆盖，解释注明推导。研究决定与开发任务不混算完成率，责任人、下一接手人和实际执行者不混为一人。看见服务当前版本，不等于知道远端没有新变化。</p>
+    <p>18 号草图已有跨项目筛选、行内展开、历史折叠、点字段查依据和同源 AI 提问，继续作为固定参考。正式页面在此基础上压缩顶部长说明、改善项目对齐与关注排序；草图中特定项目的文案判断不搬成通用状态规则。当前沿 TD-080 保存设计，产品改版与实际使用效果另行验收。</p>
+    <p class="sources"><a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#progress-workbench">17号继承清单、数据衔接与验收</a> · <a href="references/docs/00_state/DECISIONS.md#dec-046">DEC-046</a></p>
   </section>
   <section class="decision" id="first-release-and-upstream" aria-labelledby="first-release-heading">
     <h2 class="section-title" id="first-release-heading">首版抓住真实协作，上游与智能能力逐步吸收</h2>
@@ -778,4 +786,4 @@
 </body>
 </html>
 
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ c63684d3c60115065407db6de68887c7cbbd97c6; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ bda52d259afae1d9230c7e1dea5c16b996013282; edit the source, then run sync_design.py. -->
