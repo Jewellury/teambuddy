@@ -67,12 +67,19 @@ Thoth上线前，以各项目登记的Git记录管理正式工作；本地准备
 
 当前建设和验证状态只看[CURRENT](ai-workplace/CURRENT.md)。父仓远端为`https://gitee.com/jewel-lu/teambuddy.git`，本地交付、远端共享和团队采用分别核验，具体证据回CURRENT及各项目采用记录。
 
+## 从实践中沉淀方法
+
+[共同方法试行区](docs/methods/README.md)保存可按任务显式引用的新方法，当前有[需求审计试行规范](docs/methods/需求审计_试行规范.md)。规范提供判断标准，Skill承担按需执行，案例留在子仓，发布包记录共同采用版本。本轮先沿现有work-deliver／work-change／coach-review开展审计与复盘，没有新增Skill、发布新包或升级子项目。开发评审等方法随真实实践再增加。
+
+成员可贡献有来源的改进候选；维护与复核按当次实际安排，候选共享不等于全队强制规则。具体贡献门禁和发布权责仍沿TB-35讨论；本目录记录本轮试行办法，不替代该决定。
+
 ## 按需查方法
 
 | 场景 | 入口 |
 |---|---|
 | 新建、登记和入场 | [初始化](skills/project-init/SKILL.md) · [成员工具入场](skills/team-onboard/SKILL.md) |
 | 开工、变更和交接 | [接续](skills/work-resume/SKILL.md) · [需求变更](skills/work-change/SKILL.md) · [交接承接](skills/work-handoff/SKILL.md) |
+| 需求与汇报审计（试行） | [判断标准与处理办法](docs/methods/需求审计_试行规范.md) · [方法如何维护](docs/methods/README.md) |
 | 交付和整理 | [整合验收](skills/work-deliver/SKILL.md) · [阶段保存](skills/work-save/SKILL.md) |
 | 经验和方法维护 | [教练复盘](skills/coach-review/SKILL.md) · [父级巡检](skills/portfolio-review/SKILL.md) · [发布升级回退](skills/method-release/SKILL.md) |
 

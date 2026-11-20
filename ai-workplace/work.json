@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 10,
+  "revision": 13,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -171,6 +171,60 @@
           "reason": "74项检查及独立Skill工作流通过，实际父仓10项Codex发现，26同步检查与ETL固定入口快照通过。"
         }
       ],
+      "acceptances": [],
+      "feedback": [],
+      "cancellation": null
+    },
+    "GOV-REVIEW-01": {
+      "id": "GOV-REVIEW-01",
+      "title": "从FOFRelay实践形成需求审计试行方法",
+      "owner": "zgq456",
+      "status": "submitted",
+      "next_action": "整理试行正文、方法导航及来源，完成独立内容复核并共享；真实跨任务效果后续观察。",
+      "requirement_revision": 1,
+      "requirements": [
+        {
+          "revision": 1,
+          "text": "按已认可审计思路完成FOFRelay汇报稿审计，将初步需求审计方法在父仓单源落盘，说明与现有规范、Skill、案例及版本采用的关系；标明实际验证与待验，不擅自发布或全员升级。",
+          "operation_id": "create-GOV-REVIEW-01"
+        }
+      ],
+      "executions": [
+        {
+          "id": "start-GOV-REVIEW-01",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+          },
+          "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+          "requirement_revision": 1,
+          "context_ref": "docs/methods/需求审计_试行规范.md"
+        }
+      ],
+      "decisions": [],
+      "handoffs": [],
+      "results": [
+        {
+          "id": "result-GOV-REVIEW-01",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+          },
+          "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+          "requirement_revision": 1,
+          "summary": "已形成需求审计试行v0.1和方法导航，沿FOFRelay真实文档审计应用并独立复核内容及发布依赖边界；不新增Skill、不修改0.3.0包或子仓采用。作者修订效果、陌生任务、边界反例及真实团队采用待验证。",
+          "evidence": [
+            "docs/methods/需求审计_试行规范.md",
+            "docs/methods/README.md",
+            "https://gitee.com/jiwaiji/fofrelay/blob/main/ai-workplace/审计/W-2_W-4_汇报稿需求审计.md"
+          ]
+        }
+      ],
+      "checks": [],
       "acceptances": [],
       "feedback": [],
       "cancellation": null
@@ -482,6 +536,97 @@
         "project_id": "team-governance",
         "work_id": "GOV-START-01",
         "revision": 10,
+        "status": "local_candidate"
+      }
+    },
+    "create-GOV-REVIEW-01": {
+      "request": {
+        "operation_id": "create-GOV-REVIEW-01",
+        "expected_revision": 10,
+        "action": "create",
+        "work_id": "GOV-REVIEW-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+        },
+        "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+        "payload": {
+          "title": "从FOFRelay实践形成需求审计试行方法",
+          "owner": "zgq456",
+          "requirement": "按已认可审计思路完成FOFRelay汇报稿审计，将初步需求审计方法在父仓单源落盘，说明与现有规范、Skill、案例及版本采用的关系；标明实际验证与待验，不擅自发布或全员升级。",
+          "next_action": "整理试行正文、方法导航及来源，完成独立内容复核并共享；真实跨任务效果后续观察。"
+        }
+      },
+      "request_sha256": "6a79de3da0682f7cface7ce672b8d61dce357b5fc656b65666fef6e0470c8392",
+      "receipt": {
+        "operation_id": "create-GOV-REVIEW-01",
+        "request_sha256": "6a79de3da0682f7cface7ce672b8d61dce357b5fc656b65666fef6e0470c8392",
+        "project_id": "team-governance",
+        "work_id": "GOV-REVIEW-01",
+        "revision": 11,
+        "status": "local_candidate"
+      }
+    },
+    "start-GOV-REVIEW-01": {
+      "request": {
+        "operation_id": "start-GOV-REVIEW-01",
+        "expected_revision": 11,
+        "action": "start",
+        "work_id": "GOV-REVIEW-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+        },
+        "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+        "payload": {
+          "requirement_revision": 1,
+          "context_ref": "docs/methods/需求审计_试行规范.md"
+        }
+      },
+      "request_sha256": "9d3fdcd82e69a3b1968b3918ad70bcfcb08c46354027e54ae683110210c619ec",
+      "receipt": {
+        "operation_id": "start-GOV-REVIEW-01",
+        "request_sha256": "9d3fdcd82e69a3b1968b3918ad70bcfcb08c46354027e54ae683110210c619ec",
+        "project_id": "team-governance",
+        "work_id": "GOV-REVIEW-01",
+        "revision": 12,
+        "status": "local_candidate"
+      }
+    },
+    "result-GOV-REVIEW-01": {
+      "request": {
+        "operation_id": "result-GOV-REVIEW-01",
+        "expected_revision": 12,
+        "action": "result",
+        "work_id": "GOV-REVIEW-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+        },
+        "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+        "payload": {
+          "requirement_revision": 1,
+          "summary": "已形成需求审计试行v0.1和方法导航，沿FOFRelay真实文档审计应用并独立复核内容及发布依赖边界；不新增Skill、不修改0.3.0包或子仓采用。作者修订效果、陌生任务、边界反例及真实团队采用待验证。",
+          "evidence": [
+            "docs/methods/需求审计_试行规范.md",
+            "docs/methods/README.md",
+            "https://gitee.com/jiwaiji/fofrelay/blob/main/ai-workplace/审计/W-2_W-4_汇报稿需求审计.md"
+          ]
+        }
+      },
+      "request_sha256": "a197a7f7314f467dc131f9b04a56dd519563ae3f61b62d1bad8808c685b4f5ca",
+      "receipt": {
+        "operation_id": "result-GOV-REVIEW-01",
+        "request_sha256": "a197a7f7314f467dc131f9b04a56dd519563ae3f61b62d1bad8808c685b4f5ca",
+        "project_id": "team-governance",
+        "work_id": "GOV-REVIEW-01",
+        "revision": 13,
         "status": "local_candidate"
       }
     }

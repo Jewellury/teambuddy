@@ -2,12 +2,20 @@
 
 project_id: team-governance
 status: research_map_reading_copy_synced
-baseline_commit: 86a27344fcf1263363863210970ddea5051be172
+baseline_commit: b49e993a7a4aae46df5fd92ba026707baf597b19
 active_task: 益明（liuyiming）及其 AI 整合首版 Thoth。项目集“teambuddy 平台建设”包括本父仓（team-governance，方法与登记）、TASE-006（研究与设计）、thoth-dev（工程）；FOFRelay 作为独立应用试点。各项目沿用原 ID、工作入口和访问权限。
 last_completed: 新加坡正式网页已通过两台设备的入口检查，NTH-TD-081 已验证。首位参与者完成 Gitee 登录，当时目录为空；现场汇总为 1 名已核验成员、1 名持有效真人凭据的成员。[工程现场 EV-101](https://gitee.com/jewel-lu/thoth-dev/blob/bd9391e1b22ce455d9d2eadab628c20aa33369ce/source/thoth/.agent-os/acceptance-report.md#nth-ev-101--first-real-member-admission-on-the-pilot-site) 此后经益明授权，正式站发布父仓、TASE-006、Thoth 和 FOFRelay，从 7 份 Git 原件读取 84 条记录（1 条工作、42 张决定卡、37 条工程里程碑及事项、4 条工作），缺件为 0。每仓抽查一项均能回到原提交；匿名无权读取目录。[工程现场 EV-102](https://gitee.com/jewel-lu/thoth-dev/blob/fa97b3e9f8b8692e7c5b7844e64c852badb836e0/source/thoth/.agent-os/acceptance-report.md#nth-ev-102--td-083-four-read-only-projects-published) 一名成员已确认目录可见四项。正式主机将工程源从 `bd9391e` 更新到 `fa97b3e` 后，NTH-TD-083 的“下一步”旧选点保留原值与原提交，新值可回到新提交，字段比较为 `value_changed`。[工程现场刷新回执](https://gitee.com/jewel-lu/thoth-dev/blob/25b23291f8f4c2b6b952f20edbff0f36f8d1015b/source/thoth/.agent-os/acceptance-report.md#deployed-engineering-source-refresh) TD-084 在新加坡主机备份了四个试验仓和六个 SQLite 数据库。Mac 从坚果云项目归档两次还原旧选点和新值，已撤销的凭据均被拒。坚果云客户端回报上传完成。[工程跨机演练 EV-105](https://gitee.com/jewel-lu/thoth-dev/blob/20fbcd10989f990999063cd8353f5131fc4b982c/source/thoth/.agent-os/acceptance-report.md#nth-ev-105--td-084-cross-host-backup-drill)
 next_action: 益明协调 NTH-TD-082／083 的成员验收。益明确认目前只有一位成员可参与，可沿用现有登录打开 GOV-START-01 等原项。待第二位成员可参与，再核对两人的获准目录，在各自浏览器刷新同一事项、比对新旧出处，随后观察撤权。当前试点网页提供查询，四仓工作继续按 Gitee 开发者权限写入原记录。26 号的正式接入目标由 Thoth 保存任务、有效决定和验收，权威切换须单独对账。TD-084 保留演练归档和单独保管的恢复材料。正式数据恢复排期后，益明确认其独立保管与恢复截止点，在替代主机核对当时有效的权限。TD-085 汇总双人试用，MS-026 已过 1/5。 [26 号权威切换](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#rollout) · [19 号现场记录](../docs/design/references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td083-site-sources)
 blocked_by: 已参与的一名成员确认看见四个项目，打开具体事项仍待回报。双人网页验收顺延至第二位成员可参与时，届时再核对其实际权限范围、双方刷新同一选点及撤权效果。正式数据的可恢复截止点、替代主机恢复及真人权限仍待现场验证。
 
+
+## 本轮：需求审计方法试行
+
+用户要求审计FOFRelay汇报稿，并将可复用方法放在父仓持续迭代。本轮由zgq456及其AI整理[方法导航](../docs/methods/README.md)和[需求审计试行规范](../docs/methods/需求审计_试行规范.md)，原案例与处理状态留在FOFRelay。规范区分方向汇报、试跑方案、开发需求，按用途、目标、证据、情境及处理时点审查，不以文档更长或意见更多衡量质量。
+
+本父仓原账`GOV-REVIEW-01`保存本轮交付。已有发布源与0.3.0采用不变，十项Skill不变；父仓README提供显式试用入口，尚无客户端自动发现或全员采用证据。文档与发布依赖经独立只读复核；这是内容检查，不是陌生任务或真实团队行为试验。
+
+下一步：本轮维护者zgq456或后续实际指定的接续者，先观察FOFRelay作者如何处理意见，再以一个陌生开发需求和一个不适用情境验证方法，回填同一正文。候选治理与现有Skill关系已写在方法导航；TB-35的强制门禁、维护者名单和发布权责未擅自定案。下方Thoth上线和带教事项仍由原责任人推进，本方法任务不接管工程。
 
 ## 主动带教设计的阅读入口
 
