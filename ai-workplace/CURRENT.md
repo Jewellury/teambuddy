@@ -2,7 +2,7 @@
 
 project_id: team-governance
 status: methods_ready_client_activation_pending
-baseline_commit: a43046ce4651747892f649f616ab4578494f8fbb
+baseline_commit: 69f1590e15c5e43c125e9d3269990dc72be4b488
 active_task: 首版阶段收口：共同方法0.4.1提供独立子仓监测、开工／收尾入口与客户端hooks安装；Thoth沿原TD-079消费同一运行时。用户已将TD-091团队CLI后续交益明，主会话不再继续扩展其实现。
 last_completed: 方法包、独立子仓接入及原生Thoth入口已验证。父工具157项中155通过、2项因链接能力跳过；后续接入／回退测试6/6通过；Thoth监测回归12/12通过。安装、采用与客户端信任分开，详见[验证记录](../docs/adoption/coordination-0.4.0.md)。26阅读副本仍对应研究源9a990b3。新加坡正式服务已上线配对版本 `231b4bd`。成员可见四个项目；Thoth 已读取 `df04fc6`，显示已登记的核心目标与四条主干。[上线验收 EV-119](https://gitee.com/jewel-lu/thoth-dev/blob/265b4ec765dd25e105b6ed1ebc48a12c72a36bb9/source/thoth/.agent-os/acceptance-report.md#nth-ev-119--singapore-field-release-and-member-lookup) · [工程原账](https://gitee.com/jewel-lu/thoth-dev/commit/df04fc6b3b72d63a0117b6b4f7273a3fb3586550)
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
@@ -10,15 +10,11 @@ next_action: 参与者按team-onboard在自己的checkout采用0.4.1并验证真
 blocked_by: 未声称全员客户端已启用或实际AI已理解提醒。CLI候选存在待闭合隔离问题，未启用到正式问答；目标Linux、团队模型账号与真实回答由益明后续验证。异机 WorkBuddy、第二位成员的可见范围与真实数据机外恢复仍由工程原账跟踪。
 
 
-## 张国旗接续 FOFRelay 作战图登记（NTH-TD-086）
+## FOFRelay 作战图已入原仓，待正式站核对（NTH-TD-086／083）
 
-益明指定张国旗（zgq456）合入[FOFRelay 登记补丁](../docs/adoption/fofrelay-map-focus.patch)。依据[项目背景](https://gitee.com/jiwaiji/fofrelay/blob/2bb253ef1759e2667744419cb7667445d1fa73e1/ai-workplace/背景/项目背景.md)和[原工作账](https://gitee.com/jiwaiji/fofrelay/blob/2bb253ef1759e2667744419cb7667445d1fa73e1/ai-workplace/work.json)，补丁登记项目目标、W-2 投前和 W-4 投中两条主干，以及 W-3 评审对 W-2 的贡献。FOFRelay 业务由金英杰负责，当前阶段仍是方案与试跑准备。
+张国旗（zgq456）已将目标、W-2 投前与 W-4 投中两条主干、W-3 评审对 W-2 的贡献合入 FOFRelay。金英杰（jiwaiji）继续负责 FOFRelay 业务。[原仓合入提交](https://gitee.com/jiwaiji/fofrelay/commit/83389a68a437186c50777159bc94d3ef554b4c4d) · [作战图登记](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/map-structure.json)
 
-在任意机器更新父仓后，张国旗可在 FOFRelay 整合分支用 `git am --3way` 读取这份补丁。基线是 `2bb253ef1759e2667744419cb7667445d1fa73e1`，候选是 `863452bd3dfd299725e39b1876d8b8245614fc81`，补丁 SHA-256 是 `1cedd7974447fbea36874157334fca872e6d234de0707ccda19a43280a26e511`。全新检出已经回放成功。若原仓前进，按最新 CURRENT 合并导航。配套的 [Thoth 读取改动](https://gitee.com/jewel-lu/thoth-dev/commit/4ee12148547c188701d5930b590bb990aa7fac62) 已在 `codex/td-086-team-work-current-focus` 待审，可在 Thoth 仓正常取回并合入。
-
-用正式 Web 构建和本机只读测试身份核对，项目目标、W-2、W-4 和评审关系四个选点都指回子仓候选同一提交。[成员页截图](evidence/fofrelay-map-review/fofrelay-member-map.png) · [点击与版本证据](evidence/fofrelay-map-review/member-map-review.json)。W-2 的原“下一步”仍写交 jewel-lu 审计，[后续决定](https://gitee.com/jiwaiji/fofrelay/blob/2bb253ef1759e2667744419cb7667445d1fa73e1/ai-workplace/DECISIONS.md#L25)已记载 jiwaiji 接回评审。保留差异供其核对当前下一步。Thoth 的协作、成员页和类型专项通过，全仓检查仍有基线已有的英文和格式问题。
-
-张国旗回报两仓实际共享提交后，益明接续 TD-083，在新加坡站给 FOFRelay 原绑定增加 `ai-workplace/map-structure.json` 这一份来源，并用已授权成员页面核对项目目标、W-2/W-4 和同版本出处。
+益明接续已有的 [Thoth 读取器改动](https://gitee.com/jewel-lu/thoth-dev/commit/4ee12148547c188701d5930b590bb990aa7fac62)，合入当前工程并验证。随后沿 TD-083 更新正式站的 FOFRelay 来源和 `ai-workplace/map-structure.json` 绑定，用获准成员页面核对目标、两条主干及同版本原文。W-2 的下一步仍写交 jewel-lu 审计，后续决定已记载 jiwaiji 接回审计；由 FOFRelay 负责人核对后在原记录更新。[W-2 下一步](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/work.json#L41) · [后续决定](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/DECISIONS.md#L25)
 
 ## 原记录与共同判断的蓝图校准
 
