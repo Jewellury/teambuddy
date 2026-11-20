@@ -2,7 +2,7 @@
 
 project_id: team-governance
 status: methods_ready_client_activation_pending
-baseline_commit: 69f1590e15c5e43c125e9d3269990dc72be4b488
+baseline_commit: 80ab5d8c4c0dbbdf6db0b4446942cc04f5424487
 active_task: 首版阶段收口：共同方法0.4.1提供独立子仓监测、开工／收尾入口与客户端hooks安装；Thoth沿原TD-079消费同一运行时。用户已将TD-091团队CLI后续交益明，主会话不再继续扩展其实现。
 last_completed: 方法包、独立子仓接入及原生Thoth入口已验证。父工具157项中155通过、2项因链接能力跳过；后续接入／回退测试6/6通过；Thoth监测回归12/12通过。安装、采用与客户端信任分开，详见[验证记录](../docs/adoption/coordination-0.4.0.md)。26阅读副本仍对应研究源9a990b3。新加坡正式服务已上线配对版本 `231b4bd`。成员可见四个项目；Thoth 已读取 `df04fc6`，显示已登记的核心目标与四条主干。[上线验收 EV-119](https://gitee.com/jewel-lu/thoth-dev/blob/265b4ec765dd25e105b6ed1ebc48a12c72a36bb9/source/thoth/.agent-os/acceptance-report.md#nth-ev-119--singapore-field-release-and-member-lookup) · [工程原账](https://gitee.com/jewel-lu/thoth-dev/commit/df04fc6b3b72d63a0117b6b4f7273a3fb3586550)
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
@@ -10,11 +10,11 @@ next_action: 参与者按team-onboard在自己的checkout采用0.4.1并验证真
 blocked_by: 未声称全员客户端已启用或实际AI已理解提醒。CLI候选存在待闭合隔离问题，未启用到正式问答；目标Linux、团队模型账号与真实回答由益明后续验证。异机 WorkBuddy、第二位成员的可见范围与真实数据机外恢复仍由工程原账跟踪。
 
 
-## FOFRelay 作战图已入原仓，待正式站核对（NTH-TD-086／083）
+## FOFRelay 目标和主干已在正式站核对（NTH-TD-086／083）
 
-张国旗（zgq456）已将目标、W-2 投前与 W-4 投中两条主干、W-3 评审对 W-2 的贡献合入 FOFRelay。金英杰（jiwaiji）继续负责 FOFRelay 业务。[原仓合入提交](https://gitee.com/jiwaiji/fofrelay/commit/83389a68a437186c50777159bc94d3ef554b4c4d) · [作战图登记](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/map-structure.json)
+张国旗（zgq456）已将作战图登记合入 FOFRelay。正式站采用 `c2ef5e2` 的读取器，投影包含 4 个事项、W-2 投前与 W-4 投中两条主干，以及 W-3 评审对 W-2 的一条贡献关系。已登录成员打开项目目标，看到了两条主干，目标出处显示 `map-structure.json · 83389a6`。对应快照为 `1a821c98ecff86aebd4bb24c6780cf6f46bacca5b9e76fbddeed063f7acf5874`。[FOFRelay 原仓登记](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/map-structure.json) · [正式站验收 EV-122](https://gitee.com/jewel-lu/thoth-dev/blob/cddbd84307fcf5d5f87968e1630f37bdc20ac9a0/source/thoth/.agent-os/acceptance-report.md#nth-ev-122--singapore-layered-reads-release-command-and-fofrelay)
 
-益明接续已有的 [Thoth 读取器改动](https://gitee.com/jewel-lu/thoth-dev/commit/4ee12148547c188701d5930b590bb990aa7fac62)，合入当前工程并验证。随后沿 TD-083 更新正式站的 FOFRelay 来源和 `ai-workplace/map-structure.json` 绑定，用获准成员页面核对目标、两条主干及同版本原文。W-2 的下一步仍写交 jewel-lu 审计，后续决定已记载 jiwaiji 接回审计；由 FOFRelay 负责人核对后在原记录更新。[W-2 下一步](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/work.json#L41) · [后续决定](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/DECISIONS.md#L25)
+FOFRelay 业务负责人金英杰（jiwaiji）仍需更正原仓 W-2 的下一步。工作账仍写交 jewel-lu 审计，后续决定已记载 jiwaiji 接回评审；由金英杰核对当前安排并写回同一条 W-2。[W-2 下一步](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/work.json#L41) · [后续决定](https://gitee.com/jiwaiji/fofrelay/blob/83389a68a437186c50777159bc94d3ef554b4c4d/ai-workplace/DECISIONS.md#L25)
 
 ## 原记录与共同判断的蓝图校准
 
