@@ -1,0 +1,119 @@
+{
+  "scope": "loopback candidate daemon, real pinned Git sources, shipped Web assets, local read-only identity provider",
+  "sourceCommit": "863452bd3dfd299725e39b1876d8b8245614fc81",
+  "readerCommit": "4ee12148547c188701d5930b590bb990aa7fac62",
+  "gitProject": "fofrelay",
+  "webCommit": "d1a73eb8dd61233aae7b88a238aabaee1bd45485",
+  "webIndexSha256": "fced29aa98b0671e6dc11d2c765f361a078f35d95f3f57d84d35b21498bf2463",
+  "webScripts": {
+    "/_expo/static/js/web/__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js": "05f8ad2270b1fcf20739f7f5bb9d66f1d158ac32923ceae243df78864e47b745",
+    "/_expo/static/js/web/__common-7d5edfc482afceb713d0db122bd31472.js": "68acecd6800404085f032402a310a6b4c3a4011025ccb6b47de9a82dffafb7e6",
+    "/_expo/static/js/web/index-fb7adfb81b77f2a6e2e5562d359ce0d4.js": "65c6495bf04e8090893e47a7b6c11530304ed4677ceb0b8d4873308f6cb962a3"
+  },
+  "browser": "157.0.8103.80",
+  "externalRequests": 0,
+  "snapshotId": "fcf9a10db3ba2fc1e026660520996a7d90ac64ccc8e29290dd7cf6f443b69458",
+  "projectGoal": "让 AI 承担投前管理人跟踪、白名单引入和投中配置计划的记录与整理，减少人工补录和传话，投资决策由人负责。",
+  "backbone": [
+    "W-2",
+    "W-4"
+  ],
+  "items": [
+    {
+      "id": "W-1",
+      "title": "FOFRelay 项目初始化与成员入场",
+      "status": "ready"
+    },
+    {
+      "id": "W-2",
+      "title": "Relay 投前 AI 原生试点方案",
+      "status": "ready"
+    },
+    {
+      "id": "W-3",
+      "title": "W-2 方案审计（zgq 接续）",
+      "status": "submitted"
+    },
+    {
+      "id": "W-4",
+      "title": "投中配置计划 AI 辅助方案",
+      "status": "ready"
+    }
+  ],
+  "lanes": [
+    {
+      "lane": "collaboration-lane-W-2",
+      "visibleItems": [
+        "W-2"
+      ]
+    },
+    {
+      "lane": "collaboration-lane-W-4",
+      "visibleItems": [
+        "W-4"
+      ]
+    },
+    {
+      "lane": "collaboration-lane-unassigned",
+      "visibleItems": [
+        "W-1",
+        "W-3"
+      ]
+    }
+  ],
+  "contribution": {
+    "from": "W-3",
+    "to": "W-2",
+    "statement": "W-3 提交的阶段评审意见已在 W-2 投前方案 v2 中逐条回应。"
+  },
+  "clicks": {
+    "goal": {
+      "selection": {
+        "kind": "project",
+        "field": "currentFocus"
+      },
+      "commit": "863452bd3dfd299725e39b1876d8b8245614fc81",
+      "path": "ai-workplace/map-structure.json",
+      "jsonPointer": "/currentFocus",
+      "line": 4,
+      "snapshotId": "fcf9a10db3ba2fc1e026660520996a7d90ac64ccc8e29290dd7cf6f443b69458"
+    },
+    "W-2": {
+      "selection": {
+        "kind": "item",
+        "itemId": "W-2",
+        "field": "title"
+      },
+      "commit": "863452bd3dfd299725e39b1876d8b8245614fc81",
+      "path": "ai-workplace/work.json",
+      "jsonPointer": "/works/W-2/title",
+      "line": 38,
+      "snapshotId": "fcf9a10db3ba2fc1e026660520996a7d90ac64ccc8e29290dd7cf6f443b69458"
+    },
+    "W-4": {
+      "selection": {
+        "kind": "item",
+        "itemId": "W-4",
+        "field": "title"
+      },
+      "commit": "863452bd3dfd299725e39b1876d8b8245614fc81",
+      "path": "ai-workplace/work.json",
+      "jsonPointer": "/works/W-4/title",
+      "line": 382,
+      "snapshotId": "fcf9a10db3ba2fc1e026660520996a7d90ac64ccc8e29290dd7cf6f443b69458"
+    },
+    "review": {
+      "selection": {
+        "kind": "structure_relation",
+        "relationId": "w3-review-feeds-w2"
+      },
+      "commit": "863452bd3dfd299725e39b1876d8b8245614fc81",
+      "path": "ai-workplace/map-structure.json",
+      "jsonPointer": "/relations/0",
+      "line": 10,
+      "snapshotId": "fcf9a10db3ba2fc1e026660520996a7d90ac64ccc8e29290dd7cf6f443b69458"
+    }
+  },
+  "screenshot": "fofrelay-member-map.png",
+  "screenshotSha256": "a1df0ab7590f19292187c4d7c8b5dd5cf5e54b8b546b69aa741254f36e981b91"
+}

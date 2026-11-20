@@ -1,0 +1,69 @@
+From 863452bd3dfd299725e39b1876d8b8245614fc81 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=E7=9B=8A=E6=98=8E?= <>
+Date: Sat, 21 Nov 2026 00:38:24 +0800
+Subject: [PATCH] =?UTF-8?q?FOFRelay=20=E7=99=BB=E8=AE=B0=E6=8A=95=E5=89=8D?=
+ =?UTF-8?q?=E3=80=81=E6=8A=95=E4=B8=AD=E4=B8=A4=E6=9D=A1=E4=B8=BB=E5=B9=B2?=
+ =?UTF-8?q?=E5=92=8C=E9=A1=B9=E7=9B=AE=E7=9B=AE=E6=A0=87?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ ai-workplace/CURRENT.md         |  5 ++++-
+ ai-workplace/map-structure.json | 19 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 ai-workplace/map-structure.json
+
+diff --git a/ai-workplace/CURRENT.md b/ai-workplace/CURRENT.md
+index 844ac5d40ccb7ec79e28be04e31fe1b584dd0b8b..c5411744972397be0ea513c74617be7c72d9a871 100644
+--- a/ai-workplace/CURRENT.md
++++ b/ai-workplace/CURRENT.md
+@@ -11,6 +11,7 @@
+     "AGENTS.md",
+     "ai-workplace/DECISIONS.md",
+     "ai-workplace/work.json",
++    "ai-workplace/map-structure.json",
+     "ai-workplace/审计/W-2_W-4_汇报稿需求审计.md",
+     "ai-workplace/方案/投前AI原生试点方案.md",
+     "ai-workplace/方案/投中配置计划AI辅助方案.md",
+@@ -19,10 +20,12 @@
+     "ai-workplace/审计/W-2_审计接续.md",
+     "ai-workplace/背景/项目背景.md"
+   ],
+-  "baseline_commit": "7b6367d6dc767224da9e635bc4d87f934e82dc06"
++  "baseline_commit": "2bb253ef1759e2667744419cb7667445d1fa73e1"
+ }
+ ```
+
++[作战图登记](map-structure.json)按[项目背景](背景/项目背景.md)和[已定的业务范围](DECISIONS.md)归入两条主干。**W-2 投前**覆盖管理人跟踪和白名单引入的材料环节，正式审批由人在内网办理。**W-4 投中**覆盖配置计划，审核与执行留在内网。W-3 的阶段评审意见回到 W-2 方案，事项进展和接手人见[原工作记录](work.json)。
++
+ ## 本轮：汇报稿需求审计
+
+ [审计正文](审计/W-2_W-4_汇报稿需求审计.md)以7b6367d为固定输入，核对汇报两图、两份方案和有效决定，并整合独立只读流程复核。方向成立；R-01—03为汇报前的表达和决定建议，T-01—03为试跑前的衔接与可信性验证。原稿未代改，作者处理和实际效果待观察，未运行内网、模型或真实业务数据。
+diff --git a/ai-workplace/map-structure.json b/ai-workplace/map-structure.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..5e1b9c6024b06692744685a3cfccc435a4831863
+--- /dev/null
++++ b/ai-workplace/map-structure.json
+@@ -0,0 +1,19 @@
++{
++  "schema": "thoth-collaboration-structure/v1",
++  "projectId": "fofrelay",
++  "currentFocus": "让 AI 承担投前管理人跟踪、白名单引入和投中配置计划的记录与整理，减少人工补录和传话，投资决策由人负责。",
++  "backbone": {
++    "mode": "defined",
++    "itemIds": ["W-2", "W-4"]
++  },
++  "relations": [
++    {
++      "id": "w3-review-feeds-w2",
++      "from": { "projectId": "fofrelay", "itemId": "W-3" },
++      "to": { "projectId": "fofrelay", "itemId": "W-2" },
++      "kind": "contributes_to",
++      "status": "recorded",
++      "statement": "W-3 提交的阶段评审意见已在 W-2 投前方案 v2 中逐条回应。"
++    }
++  ]
++}
+
+base-commit: 2bb253ef1759e2667744419cb7667445d1fa73e1
