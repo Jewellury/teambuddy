@@ -2,11 +2,11 @@
 
 project_id: team-governance
 status: coordination_methods_0_4_adopted_local_checks_pending
-baseline_commit: a01022cf35b61f7c9cc430f23195256122f0119b
-active_task: TD-079监测工具已形成0.4.0自包含方法包，父仓本机已安装采用；继续核对真实远端观察和发布。TD-091运行层由独立Agent实现，前端／连接器联合发布由益明负责。
+baseline_commit: 3277dd571018faddf4c26768506b26b1a1b7c753
+active_task: TD-079监测工具已形成0.4.1自包含方法包，父仓本机已安装采用；继续核对真实远端观察和发布。TD-091运行层由独立Agent实现，前端／连接器联合发布由益明负责。
 last_completed: 26七命题研究源9a990b3及阅读副本不变，SOURCE保持9a990b38947a533ece62c2c47c582022f103af5d。前端候选20960ff的四仓真实Daemon／Client／构建Web宽窄屏验收已通过，见[EV-115](https://gitee.com/jewel-lu/thoth-dev/blob/345e9bf71d2412c0e91f644045af47215290bff7/source/thoth/.agent-os/acceptance-report.md#nth-ev-115--dense-work-view-and-bounded-web-question-service)；工程交付[345e9bf](https://gitee.com/jewel-lu/thoth-dev/commit/345e9bf71d2412c0e91f644045af47215290bff7)。问答仅验真实未配置回执，未调用模型；身份边界、额外Native项目与三项排序任务为合成情境。[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate) 的配套读取器、协议与 Web 已按原 TD-083 发布到新加坡正式站，沿用原四个 Workspace 并更新来源绑定，四仓共读取 98 条记录。一位真实成员在同一标签页刷新后保持登录，看到 4/4 个授权项目，核对了父仓关系与工程主干的原文。同机独立恢复核验了 6 个 SQLite 数据库和 4 个 Git 仓库。[上线版本 136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5) · [EV-114 正式站回执](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-114--td-083-singapore-release-of-ev-112)
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 核对并发布0.4.0父仓采用与Thoth原生运行时副本；随后按实际客户端验证触发、远端观察和原账写回。CLI运行层沿原TD-091验收，不扩大自动执行权限。
+next_action: 核对并发布0.4.1父仓采用与Thoth原生运行时副本；随后按实际客户端验证触发、远端观察和原账写回。CLI运行层沿原TD-091验收，不扩大自动执行权限。
 blocked_by: 尚未验证真实客户端信任与自动事件投递，不等于所有同事已启用。团队CLI账号稍后配置，目标Linux隔离与真实回答待验。正式站、WorkBuddy及多人权限门槛继续沿原工程台账。
 
 

@@ -20,7 +20,7 @@ python TOOL_ROOT/tools/coordination.py --repo PROJECT_ROOT run check
 python TOOL_ROOT/tools/coordination.py --repo PROJECT_ROOT hooks
 ```
 
-`hooks` 预演 Codex 定义；在已有本机接入授权内加 `--apply`，保留其他 handlers，仅增改登记属于本工具的项。机器路径只留本机，安装器将 `/.codex/hooks.json` 加入本仓 `.git/info/exclude`；已被跟踪的文件、改动过的本工具项、linked worktree 不强覆盖。安装后仍须在实际客户端审阅并信任定义，再实测一次会话事件。**文件存在不等于客户端启用，事件返回不等于 AI 读懂。** 方法升级后重新 `status`／`hooks` 预演；新路径需客户端重新审阅，旧方法版本保留用于回退。安装中断若文件已写但回执未写，工具拒绝接管无归属的相同项；人工核对文件与预演后处理，不能删除整个 hooks 文件。
+`hooks` 预演 Codex 定义；在已有本机接入授权内加 `--apply`，保留其他 handlers，仅增改登记属于本工具的项。机器路径只留本机，安装器将 `/.codex/hooks.json` 加入本仓 `.git/info/exclude`；已被跟踪的文件、改动过的本工具项、linked worktree 不强覆盖。安装后仍须在实际客户端审阅并信任定义，再实测一次会话事件。**文件存在不等于客户端启用，事件返回不等于 AI 读懂。** 0.4.1的客户端入口每次先核验当前采用包，再选择运行时；回退到不含监测的旧包时返回不可用，不继续运行残留的旧脚本。方法升级后重新 `status`／`hooks` 预演；新路径需客户端重新审阅，旧方法版本保留用于回退。安装中断若文件已写但回执未写，工具拒绝接管无归属的相同项；人工核对文件与预演后处理，不能删除整个 hooks 文件。
 
 已验证的适配事件为 `SessionStart`、`UserPromptSubmit`、`PostToolUse`、`Stop` 的程序输入输出；真实客户端加载／投递另验。WorkBuddy 或其他客户端可调用同一 `run check`，尚无已验证触发器时由开工／阶段收尾 Skill 调用，明确这是工作流程约定，不能宣称有后台自动监控。客户端停止时不会被此工具唤醒。
 

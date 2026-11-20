@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Per-checkout setup for the pinned team monitor. Never pulls or enables client trust."""
 import argparse
+import base64
 import json
 from pathlib import Path
 import subprocess
 import sys
+import shlex
 
 sys.dont_write_bytecode = True  # Installed releases remain immutable during CLI startup.
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # Exact sibling under isolated Python (-I).
 import methods
 
 
@@ -108,6 +111,19 @@ def hooks(repo, apply=False):
     if result.returncode:
         raise CoordinationError('Cannot generate hooks')
     generated = json.loads(result.stdout)['hooks']
+    # The client calls the installed verifier, not an old Node file left behind after rollback.
+    # It checks the current adoption before selecting the active runtime on every event.
+    command_args = [sys.executable, '-I', '-B', str(package / 'tools/coordination.py'),
+                    '--repo', str(root), 'run', 'hook']
+    command = shlex.join(command_args)
+    windows = '& ' + ' '.join("'" + arg.replace("'", "''") + "'" for arg in command_args)
+    encoded = base64.b64encode(windows.encode('utf-16le')).decode('ascii')
+    for groups in generated.values():
+        for group in groups:
+            for handler in group['hooks']:
+                handler['command'] = command
+                if sys.platform == 'win32':
+                    handler['commandWindows'] = 'powershell.exe -NoProfile -NonInteractive -EncodedCommand ' + encoded
     target = methods.safe_path(root, '.codex/hooks.json')
     if git(root, 'ls-files', '--', '.codex/hooks.json'):
         raise CoordinationError('Machine-specific hooks file is tracked; preserve it and reconcile explicitly')
@@ -189,6 +205,9 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2)); return 0
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError,
             methods.ReleaseError, CoordinationError) as error:
+        if args.command == 'run' and args.args == ['hook']:
+            print(json.dumps({'systemMessage': 'Team coordination unavailable: method adoption or local setup requires review. No freshness or completion is established.'}))
+            return 0
         print(json.dumps({'status': 'unavailable', 'error': str(error)}, ensure_ascii=False)); return 1
 
 

@@ -1,5 +1,6 @@
 import json
 import os
+import shlex
 from pathlib import Path
 import subprocess
 import sys
@@ -103,6 +104,26 @@ class ChildCoordinationTests(unittest.TestCase):
         runtime = self.child / '.team-governance/versions' / (ROOT / 'VERSION').read_text().strip() / 'tools/coordination/work-coordination.mjs'
         runtime.write_text('tampered')
         with self.assertRaises(methods.ReleaseError): c.context(self.child)
+
+    def test_installed_client_hook_stops_when_adoption_rolls_back(self):
+        self.setup()
+        c.hooks(self.child, True)
+        handler = json.loads((self.child / '.codex/hooks.json').read_bytes())['hooks']['SessionStart'][0]['hooks'][0]
+        if sys.platform == 'win32':
+            command = handler['commandWindows'].split(' ')
+        else:
+            command = shlex.split(handler['command'])
+        def event():
+            result = subprocess.run(command, input=json.dumps({'hook_event_name': 'SessionStart', 'session_id': 'test-session'}),
+                                    capture_output=True, encoding='utf-8', timeout=100)
+            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            return json.loads(result.stdout)
+        before = event()
+        self.assertNotIn('systemMessage', before)
+        methods.install(ROOT / '.team-governance/versions/0.3.0', self.child, 'rollback')
+        after = event()
+        self.assertIn('unavailable', after['systemMessage'])
+        self.assertNotIn('hookSpecificOutput', after)
 
     def test_missing_runtime_and_unignored_state_do_not_claim_installation(self):
         with self.assertRaises(c.CoordinationError):
