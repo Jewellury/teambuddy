@@ -1,13 +1,13 @@
 # CURRENT
 
 project_id: team-governance
-status: frontend_candidate_locally_verified_awaiting_yiming_deployment
-baseline_commit: 35039c405d72910c80e4972ab94fa051a7aedb70
-active_task: 本会话专心前端关系表达与剩余适用进展排序；益明负责候选部署及原TD-083云端取源／主机绑定，按用户最新分工继续。TD-079仍由本会话直接实施。父仓维护登记、共同方法与设计阅读副本；各子项目维持独立原账。
-last_completed: 唯一父级关系登记检查10项、设计同步工具20项及研究d6b1e17的3份阅读镜像核验通过。工程候选[136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5)已通过本机构建后的四真实仓源码快照、真实Daemon／Client浏览器验收，涵盖关系出处、宽窄屏及撤权／恢复；原先加载失败与重复取数已修复复验，证据见[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate)。外部Gitee认证边界为受控替身，未据此宣称云端或真实成员采用。
+status: charter_argument_reorganized_frontend_ordering_in_progress
+baseline_commit: 72a61ac5d323183b2759d197251a55ce1ae266ed
+active_task: 按用户反馈将26从技术规则汇总重组为贯通的设计论述，并同步父仓阅读副本。TD-087适用进展排序在隔离分支并行实施，尚待主会话整合；益明继续部署及原TD-083取源／主机绑定。
+last_completed: 26七命题恢复认知流动与能力培养的主线，以情境、取舍和迁移检验解释既有设计；阅读镜像已同步研究9a990b38947a533ece62c2c47c582022f103af5d并通过source/hash检查，17研究正文本轮未改，18冻结。原工程候选[136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5)本机四仓浏览器证据继续见[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate)；这不包含后续TD-087整合或云端采用。
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 益明沿原TD-083部署配套读取器／Web，在既有Workspace和主机上采用子仓结构及唯一父级关系绑定并记录实际服务版本；本会话继续TD-087适用进展排序及前端反馈。共同方法仍为0.3.0，26／17阅读镜像固定研究d6b1e17，本次仅收口动态入口；18草图冻结。
-blocked_by: TD-087有效进展适用性排序、真实桌面客户端调用、CLI路径选择、两位成员权限与生产恢复仍有待完成或现场验证；未授权Thoth托管执行。本机撤权／恢复通过不替代这些边界，候选可按既有部署SOP交由益明接续。
+next_action: 主会话继续整合、验证TD-087适用进展排序及前端反馈；益明沿原TD-083部署配套读取器／Web，在既有Workspace和主机上采用来源与关系绑定，并记录实际服务版本。共同方法保持0.3.0，本轮26修订不改变既有责任、权限或首版范围，方法发布与设计阅读同步分别处理。
+blocked_by: TD-087隔离实现尚未整合验收；真实桌面客户端调用、CLI路径选择、两位成员权限与生产恢复仍待完成或现场验证，未授权Thoth托管执行。26论述与页面检查不代替真实团队采用；工程现状沿原工作账接续。
 
 
 ## 原记录与共同判断的蓝图校准
