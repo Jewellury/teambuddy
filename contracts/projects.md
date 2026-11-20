@@ -4,7 +4,7 @@
 
 ## 统一入口与命令
 
-父仓是同事首先 clone 的入口。新子项目默认位于父仓 `projects/<project_id>/`，各自独立 Git；父仓忽略其源码。既有外部项目通过 `.local/checkouts.json` 映射保留原址。父仓必须已是 Git 仓，忽略 `.local/` 和 `projects/*`，且没有跟踪这些本机状态或子源码。需要当前调用包内的 `tools/work.py` 和 `VERSION` 才可创建新项目，工作记录格式由工作工具独立维护；不会退回父仓维护源或其他checkout寻找替代版本。
+父仓是同事首先 clone 的入口。新子项目优先外置并用 `register --path` 登记；现有 `init`／`obtain` 工具仍采用父内 `projects/<project_id>/` 默认，尚无外置目标参数，只有明确采用该布局时使用。各子仓保持独立 Git，父仓忽略其源码。既有外部项目通过 `.local/checkouts.json` 映射保留原址。父仓必须已是 Git 仓，忽略 `.local/` 和 `projects/*`，且没有跟踪这些本机状态或子源码。需要当前调用包内的 `tools/work.py` 和 `VERSION` 才可创建新项目，工作记录格式由工作工具独立维护；不会退回父仓维护源或其他checkout寻找替代版本。
 
 以下 `PARENT`、`CHILD` 是业务目录占位符，`TOOL_ROOT` 是实际调用的锁定发布包根，例如子仓的 `.team-governance/versions/<version>`；维护源也可作为明确选择的工具版本。工具包与业务父仓不是同一概念，`--parent` 只指定登记和本机映射的数据目标。`project_id` 使用字母、数字和短横线，既有ID保留原大小写；新建项目仍只接受小写。登记和本机映射拒绝仅大小写不同的重复身份，查询须使用原登记拼写，拼写不一致返回规范ID而不创建别名；负责人 `owner` 是可核对的成员声明，不等于认证。
 
