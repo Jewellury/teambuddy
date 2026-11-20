@@ -1,8 +1,45 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-050"></a>
+
+## DEC-050
+
+```json
+{
+  "id": "DEC-050",
+  "subject": "teambuddy/emergent-relations-authority",
+  "question": "关系怎样逐步形成、由谁贡献、唯一记录放在哪里？",
+  "context": "用户指出关系不是初始化即完备，除更新进展外需要主动跳出来建关系；子仓知道跨项目关系也可补充，但须登记到父仓。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "父仓唯一维护跨项目关系，子仓可发现并贡献；各子仓维护内部事项任务关系，阶段性复看并保留修正依据。",
+      "assessment": "发现可以分散，维护来源明确，避免多处可编辑副本。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用上述归属与渐进认识原则。子仓只引用父仓关系ID及出处，自身业务记录继续作为需求、成果与承诺的依据。具体登记文件、自动检查与发布流程仍按最小闭环验证，不把助手建议的字段和触发细节视为用户已定。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T08:29:50Z",
+  "rationale": "同时支持主动创造和共同认识，进展记录与关系复看互相补足。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26与17明确渐进关系及唯一来源，工程样例和验收不把子仓单方记录冒充父级权威图。",
+      "check_when": "地图验收及规范采用"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#emergent-relations",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#emergent-relations"
+  ]
+}
+```
 
 <a id="dec-049"></a>
 

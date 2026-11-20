@@ -1,4 +1,4 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/20_Thoth%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88%E5%AE%A1%E8%AE%A1.md)；不在此副本独立修订。
 
 # Thoth 开发方案审计
 
@@ -6,11 +6,11 @@
 
 ## 首批已有记录与替换主机的本机核对
 
-**TD-083 的源记录和权限分组。** 四个首批项目按两组呈现。teambuddy 父项目自身的工作账在 `de9a1e2d74f2ceb16df7ab6b8cb97567cc18ac68` 已有 GOV-START-01 和 10 个操作。TASE-006 在 `25d2ef23e19c7d06bdc3f9088670d4491397fb6d` 的读取器实际返回 CURRENT 三个字段、41 张决定卡和两个文件的固定来源，事项数仍未知。thoth-dev 与单列的 FOFRelay 已有两份事项快照。前述来源核对与离线显现各有范围，成员现场必须再验。[四个试点及其固定入口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#registered-pilot)
+**TD-083 的源记录和权限分组。** 四个首批项目按两组呈现。teambuddy 父项目自身的工作账在 `de9a1e2d74f2ceb16df7ab6b8cb97567cc18ac68` 已有 GOV-START-01 和 10 个操作。TASE-006 在 `25d2ef23e19c7d06bdc3f9088670d4491397fb6d` 的读取器实际返回 CURRENT 三个字段、41 张决定卡和两个文件的固定来源，事项数仍未知。thoth-dev 与单列的 FOFRelay 已有两份事项快照。前述来源核对与离线显现各有范围，成员现场必须再验。[四个试点及其固定入口](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#registered-pilot)
 
 **正式 Web 的本机权限试验。** 独立验证在 `ea8adf4df67e0b6e7ed788fe695d2954214a3ae5` 使用真实浏览器和团队 daemon，Gitee 为合成提供方。首屏显示平台建设组三个获准项目和单列的 FOFRelay，点开原记录后，浏览器与 Client 取得了相同来源提交。固定读回分别覆盖父项目 1 项、TASE-006 三个当前字段和 41 项决定、Thoth 试验基线 `2393d83c808a221a212d4323bb3b6c26fcd330b4` 的 37 项、FOFRelay 的 3 项。撤去研究项目权限后，研究数据和旧选点同时消失，其余三项保留。使组内绑定不可读后，页面收起该组，FOFRelay 仍可使用。研究草图仍只嵌两份工作快照，另外两个项目只给固定入口。交付版脱敏回执字节的 SHA-256 为 `bf492e2518d82eb632f190bd3f1acd98a50715f5005032b6100b74b95c5711e2`。[EV-095 复验记录](https://gitee.com/jewel-lu/thoth-dev/blob/e44316df8f366e37494e51cc32c21d4900bd7c38/source/thoth/.agent-os/acceptance-report.md#nth-ev-095--first-cohort-records-and-scoped-project-sets) · [交付版回执](https://gitee.com/jewel-lu/thoth-dev/blob/e44316df8f366e37494e51cc32c21d4900bd7c38/source/thoth/.agent-os/evidence/td-083-first-cohort-browser.json)
 
-**旧记录、观测和待验证项。** 正式 Web 的本机走查中，父仓 GOV-START-01 的状态从 `ddc935501b7c128edaa031caad6afff339b6a2c1` 到 `de9a1e2d74f2ceb16df7ab6b8cb97567cc18ac68` 仍为 `submitted`。Thoth TD-076 则从 `93c2220d458a77e9b94bddad2ec4efcee55ec255` 的 `doing` 变成 `2393d83c808a221a212d4323bb3b6c26fcd330b4` 的 `verified`。当前选点保留旧值，比较值及新来源行另列，缺乏可靠证据时显示无法核对。两次读数证明所选字段是否变化。业务事实仍需按其验收条件核查。18 号也对照了 W-3 原动作和仍待接受的阅读提议，以及本机 Gitee 确认页与团队现场的 0/5。19 号建议从一条已有输入的故意漏写验证回执检查；程序可查数据和版本关联，语义正确性与真实团队采用另验。[原记录与其他证据对照](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#source-fact-check) · [zgq 的原方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#td079-programmatic-monitor)
+**旧记录、观测和待验证项。** 正式 Web 的本机走查中，父仓 GOV-START-01 的状态从 `ddc935501b7c128edaa031caad6afff339b6a2c1` 到 `de9a1e2d74f2ceb16df7ab6b8cb97567cc18ac68` 仍为 `submitted`。Thoth TD-076 则从 `93c2220d458a77e9b94bddad2ec4efcee55ec255` 的 `doing` 变成 `2393d83c808a221a212d4323bb3b6c26fcd330b4` 的 `verified`。当前选点保留旧值，比较值及新来源行另列，缺乏可靠证据时显示无法核对。两次读数证明所选字段是否变化。业务事实仍需按其验收条件核查。18 号也对照了 W-3 原动作和仍待接受的阅读提议，以及本机 Gitee 确认页与团队现场的 0/5。19 号建议从一条已有输入的故意漏写验证回执检查；程序可查数据和版本关联，语义正确性与真实团队采用另验。[原记录与其他证据对照](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#source-fact-check) · [zgq 的原方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#td079-programmatic-monitor)
 
 **TD-084 的迁机演练。** 本机以合成身份、隔离进程和不同的数据目录模拟旧机停用与新机接续。整合者独立复跑含迁机情境的身份端到端测试，4 项均通过。恢复完整停服备份、对应密钥、项目目录和 Git 提交后，有效成员能读回同一事项及原 SHA，已撤销的连接被拒。针对早于撤权的备份，先在隔离环境使恢复出的旧凭据失效，再重新登录，保留稳定成员身份。负例中，启动时缺少原登记的仓库目录会使工作区被归档，网页可能显示空目录。恢复应先挂好仓库，再从原备份启动，验过旧记录与撤权才开放。[迁机用例与恢复步骤](https://gitee.com/jewel-lu/thoth-dev/commit/d69a32c86aeb21bb46badb842711dd71aac1f1ce)
 
@@ -22,7 +22,7 @@
 
 - TD-076 的旧提交与退修意见仍各自保留。修正后的主线 `ba46dc38723e12b43ad197f6b76c864e66ba09d3` 对应 NTH-EV-090／AC-038：最终项目授权的检查时点已修正，历史登记者与当前查看者分开展示。真实 OAuth 联调仍属于 TD-063。
 - TD-079 研究先检验了失效决定和并行报告，随后在 `bf9b044444f9a057a21ad9b86bbbb67a6c71c8a3` 补充真实指令／审阅／变更记录与独立接续。可读出处、局部复现与真实成员采用分别作证。
-- TD-080 以研究 `05ad0ce76546aac76141c15cb83cfe1b420586a2` 和 `3f5ada45bf25efae0f4080ed01fb3e1acad7fd86` 验证默认聚焦、跨项目查证、折叠历史及多轮回报；当前团队视图对齐 Thoth 固定提交 `595f5c27aa13f25b87e7274aa587cef3ef3203e2`，其中该事项仍在推进。相关工作包、模板、源码输入与正式组件映射见[18号说明](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#portfolio-rounds)。两份真实快照在1440和390像素宽屏幕均保留原责任、拟接手者和同一来源范围。单独的合成用例验证进行中为空、部分来源缺失、无效快照、65事项和16回报；没有把模拟工作写进团队记录。
+- TD-080 以研究 `05ad0ce76546aac76141c15cb83cfe1b420586a2` 和 `3f5ada45bf25efae0f4080ed01fb3e1acad7fd86` 验证默认聚焦、跨项目查证、折叠历史及多轮回报；当前团队视图对齐 Thoth 固定提交 `595f5c27aa13f25b87e7274aa587cef3ef3203e2`，其中该事项仍在推进。相关工作包、模板、源码输入与正式组件映射见[18号说明](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/18_Thoth%E5%89%8D%E7%AB%AF%E5%8D%8F%E4%BD%9C%E8%8D%89%E5%9B%BE.md#portfolio-rounds)。两份真实快照在1440和390像素宽屏幕均保留原责任、拟接手者和同一来源范围。单独的合成用例验证进行中为空、部分来源缺失、无效快照、65事项和16回报；没有把模拟工作写进团队记录。
 
 <a id="fofrelay-map"></a>
 
@@ -118,7 +118,7 @@
 
 真实Gitee、厂商连接器、真实Relay网络、来源正文核验、完整接续／合同生效、native完整作战图、真实项目迁移及云部署仍未验。多项目最终同步检查经过代码复核，尚无独立多项目时序测试；当前验收仍是单项目增量。远端核权与本机提交不是跨系统原子事务。
 
-下一切片回[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)与26／17确认范围，正式状态继续只在原NTH账维护。
+下一切片回[19号](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md#identity-checkpoint)与26／17确认范围，正式状态继续只在原NTH账维护。
 
 ---
 
@@ -173,7 +173,7 @@
 ## 历史：最初方案审查
 
 
-审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/8d029411c23d41deecd84614e4c91f9679c392da/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
+审计对象：[19号开发台账与分派方案](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/docs/topics/%E9%A1%B9%E7%9B%AE%E8%A7%84%E8%8C%83%E4%B8%8EPMP%E7%AE%A1%E5%AE%B6/19_Thoth%E5%BC%80%E5%8F%91%E5%8F%B0%E8%B4%A6%E4%B8%8E%E5%88%86%E6%B4%BE%E6%96%B9%E6%A1%88.md)。本轮是方案审查，不是Thoth代码、运行或共享部署验收。用户已认可18号前端基本方向，具体实现和分派尚待讨论。
 
 ## 审查分工与依据
 
