@@ -1,13 +1,13 @@
 # CURRENT
 
 project_id: team-governance
-status: dense_frontend_and_grounded_qa_implementation
-baseline_commit: 8420cce5a93700f268124970a8fc510a1ca1cb5d
-active_task: 用户已批准CD-135紧凑树表、行下就近详情／关系／出处及问AI／教练。主会话承担TD-087／091及整合，A负责前端、B负责问答、C独立审查功能保持；独立团队CLI已选定，账号稍后配置。26已获用户肯定并共享；益明接续TD-063个人Codex／WorkBuddy连接器实调与原TD-083现场验收。
-last_completed: 26七命题研究源9a990b3及父仓阅读副本已共享，SOURCE保持9a990b38947a533ece62c2c47c582022f103af5d。工程排序增量已整合共享到[c193309](https://gitee.com/jewel-lu/thoth-dev/commit/c193309030a1fb124510c3b235a6de58ae05fd4c)，局部工程验收见[EV-113](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-113--applicable-progress-task-ordering)；这不表示TD-087整体体验或云端采用完成。[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate) 的配套读取器、协议与 Web 已按原 TD-083 发布到新加坡正式站，沿用原四个 Workspace 并更新来源绑定，四仓共读取 98 条记录。一位真实成员在同一标签页刷新后保持登录，看到 4/4 个授权项目，核对了父仓关系与工程主干的原文。同机独立恢复核验了 6 个 SQLite 数据库和 4 个 Git 仓库。[上线版本 136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5) · [EV-114 正式站回执](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-114--td-083-singapore-release-of-ev-112)
+status: dense_frontend_verified_joint_release_pending
+baseline_commit: 177e07be90957e3e2e4b32bf1a9c9041ccb32ca5
+active_task: CD-135紧凑树表、就近详情／关系／出处及受限问答服务已完成本机整合验收。主会话交付TD-087／091候选；益明负责与TD-063批注配套、联合发布及原TD-083现场验收。26已获用户肯定并共享，独立团队CLI账号仍待配置。
+last_completed: 26七命题研究源9a990b3及阅读副本不变，SOURCE保持9a990b38947a533ece62c2c47c582022f103af5d。前端候选20960ff的四仓真实Daemon／Client／构建Web宽窄屏验收已通过，见[EV-115](https://gitee.com/jewel-lu/thoth-dev/blob/345e9bf71d2412c0e91f644045af47215290bff7/source/thoth/.agent-os/acceptance-report.md#nth-ev-115--dense-work-view-and-bounded-web-question-service)；工程交付[345e9bf](https://gitee.com/jewel-lu/thoth-dev/commit/345e9bf71d2412c0e91f644045af47215290bff7)。问答仅验真实未配置回执，未调用模型；身份边界、额外Native项目与三项排序任务为合成情境。[EV-112](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-112--parent-owned-visual-map-candidate) 的配套读取器、协议与 Web 已按原 TD-083 发布到新加坡正式站，沿用原四个 Workspace 并更新来源绑定，四仓共读取 98 条记录。一位真实成员在同一标签页刷新后保持登录，看到 4/4 个授权项目，核对了父仓关系与工程主干的原文。同机独立恢复核验了 6 个 SQLite 数据库和 4 个 Git 仓库。[上线版本 136a7ed](https://gitee.com/jewel-lu/thoth-dev/commit/136a7ed4f5ada77456b05083770e2f0317526be5) · [EV-114 正式站回执](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-114--td-083-singapore-release-of-ev-112)
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 按工程注册[b35fd01](https://gitee.com/jewel-lu/thoth-dev/commit/b35fd01ff8fc27b3f29c9b4c9fab51070b2eaf81)推进CD-135分工，核对现有能力保持及真实页面效果；接续回[工程入口](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/project-index.md)。益明沿原TD-083补第二位成员、可见范围与正式站撤权的现场验收；17／18及设计镜像本轮不改。
-blocked_by: CD-135在实施，尚未整合验收；团队CLI尚无账号配置或模型实调证据，不宣称问答可用。TD-087仍doing，排序依据尚未在真实项目采用，配套升级与现场验证回原事项。真实桌面客户端调用、第二位成员权限、正式站撤权／恢复及机外恢复分别待验。共同方法维持0.3.0。
+next_action: 益明将前端候选20960ff与TD-063批注候选配套后联合发布，并沿原TD-083保存现场验收；zgq随后做WorkBuddy试用。版本、分工及后续回[工程入口](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/project-index.md)，不从本入口另建执行账。17／18及设计镜像本轮不改。
+blocked_by: TD-087仍doing，真人试读及联合发布待验；TD-091仍doing，团队CLI账号、生产runner、强制上下文隔离与真实模型回答未验，也未实现全仓／26总纲检索。本轮未调用Provider，未把合成Gitee／成员边界当真实团队验收。桌面连接器现场结果沿TD-063，第二位成员权限、正式站撤权／恢复及机外恢复仍各回原事项。共同方法维持0.3.0。
 
 
 ## 原记录与共同判断的蓝图校准
