@@ -54,6 +54,14 @@ class RelationsTest(unittest.TestCase):
         self.record["relations"][1]["claimantProjectId"] = "fofrelay"
         self.invalid(self.record)
 
+    def test_null_claim_fields_are_not_omitted_fields(self):
+        for claim in ("need", None):
+            with self.subTest(claim=claim):
+                changed = copy.deepcopy(self.record)
+                changed["relations"][0]["claimantProjectId"] = None
+                changed["relations"][0]["claim"] = claim
+                self.invalid(changed)
+
     def test_internal_edges_and_unknown_fields_rejected(self):
         changed = copy.deepcopy(self.record)
         changed["relations"][0]["to"]["projectId"] = changed["relations"][0]["from"]["projectId"]
@@ -63,8 +71,10 @@ class RelationsTest(unittest.TestCase):
         self.invalid(changed)
 
     def test_unsafe_paths_and_moving_refs_rejected(self):
+        self.assertEqual(TOOL.safe_path("/".join(["a"] * 20)), "/".join(["a"] * 20))
         for path in ["../outside", "/absolute", "a/../b", ".git/config", "a\\b",
-                     "https://host/path", "C:/file", "a//b"]:
+                     "https://host/path", "C:/file", "a//b", "docs/a\nb.md", "docs/a\tb.md",
+                     "/".join(["a"] * 21)]:
             with self.subTest(path=path):
                 changed = copy.deepcopy(self.record)
                 changed["relations"][0]["evidenceRefs"][0]["path"] = path

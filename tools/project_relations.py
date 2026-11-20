@@ -37,8 +37,9 @@ def text(value, at, maximum=160):
 
 def safe_path(value):
     text(value, "evidence path", 500)
-    require("\\" not in value and ":" not in value and "\0" not in value,
+    require("\\" not in value and ":" not in value and all(ord(char) >= 32 for char in value),
             "evidence path: unsafe characters")
+    require(len(value.split("/")) <= 20, "evidence path: too many segments")
     require(all(part not in ("", ".", "..") and part.lower() != ".git"
                 for part in value.split("/")), "evidence path: unsafe segment")
     return value
@@ -87,7 +88,8 @@ def validate(registry, record):
         require(("claim" in relation) == ("claimantProjectId" in relation),
                 "relation: claim and claimant must appear together")
         claimant = relation.get("claimantProjectId")
-        if claimant is not None:
+        if "claimantProjectId" in relation:
+            text(claimant, "claimant project")
             require(relation["claim"] in {"need", "commitment"}, "relation: invalid claim")
             require(claimant in {source[0], target[0]}, "relation: claimant must be an endpoint")
         refs = relation["evidenceRefs"]

@@ -1,826 +1,95 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>26 · 人与多 AI 协作设计理念 · 接续、作战地图与能力培养</title>
-<style>
-  @page { size: A4; margin: 9mm; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    color: #25242A; background: #fff; line-height: 1.55;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  .page { max-width: 192mm; margin: 0 auto; padding: 3mm 1mm; }
-  .page-break { break-before: page; page-break-before: always; }
-  h1 { font-size: 20px; font-weight: 650; color: #26215C; line-height: 1.35;
-    border-bottom: 2px solid #534AB7; padding-bottom: 6px; margin-bottom: 4px; }
-  .subtitle { font-size: 11.5px; color: #706F7C; margin-bottom: 10px; }
-  .lead { font-size: 12.5px; color: #34323E; background: #F4F3FA; border-left: 4px solid #534AB7;
-    padding: 9px 11px; margin: 8px 0 12px; }
-  .lead b { color: #3C3489; }
-  .section-title { font-size: 14px; color: #26215C; margin: 12px 0 6px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .card { border: 1px solid #DDDCE5; border-top: 4px solid #888; border-radius: 8px;
-    padding: 10px 11px; background: #FAFAF8; }
-  .card.continuity { border-top-color: #0F6E56; }
-  .card.coach { border-top-color: #534AB7; }
-  .card h2, .card h3 { font-size: 15px; margin-bottom: 4px; }
-  .card.continuity h2, .card.continuity h3 { color: #085041; }
-  .card.coach h2, .card.coach h3 { color: #3C3489; }
-  .card .role { font-size: 11px; color: #6F6E77; margin-bottom: 7px; }
-  .card p { font-size: 11.5px; margin-bottom: 6px; }
-  ul { padding-left: 17px; font-size: 11.2px; }
-  li { margin-bottom: 4px; }
-  .loop { display: grid; grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr; gap: 3px;
-    align-items: stretch; margin: 8px 0; }
-  .loop .node { border: 1px solid #CECBF6; border-radius: 7px; padding: 8px 6px;
-    background: #F4F3FA; text-align: center; font-size: 10.8px; }
-  .loop .node b { display: block; color: #3C3489; font-size: 11.5px; margin-bottom: 3px; }
-  .loop .arrow { align-self: center; text-align: center; color: #534AB7; font-size: 17px; }
-  .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-  .questions div { background: #FAFAF8; border: 1px solid #E4E2EC; border-radius: 6px;
-    padding: 7px 9px; font-size: 11.2px; }
-  .questions b { color: #3C3489; }
-  .goal { text-align: center; font-size: 13px; font-weight: 600; color: #26215C;
-    background: #EEEDFE; border: 1px solid #AFA9EC; border-radius: 8px; padding: 9px; margin-top: 10px; }
-  .keyline { font-size: 12px; color: #085041; font-weight: 600; margin: 8px 0; }
-  .compare { width: 100%; border-collapse: collapse; font-size: 10.8px; margin: 5px 0 8px; }
-  .compare th, .compare td { border: 1px solid #D9D7E5; padding: 6px 7px; vertical-align: top; }
-  .compare th { background: #EEEDFE; color: #3C3489; text-align: left; font-weight: 600; }
-  .compare td:first-child { width: 19%; background: #FAFAF8; font-weight: 600; color: #444; }
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 7px 0; }
-  .step { border: 1px solid #DDD; border-radius: 7px; padding: 7px; background: #FAFAF8; font-size: 10.4px; }
-  .step b { display: block; color: #3C3489; font-size: 11px; margin-bottom: 3px; }
-  .decision { background: #FFFBEB; border: 1px solid #FAC775; border-left: 4px solid #BA7517;
-    border-radius: 7px; padding: 8px 10px; margin: 8px 0; font-size: 11.2px; }
-  .decision b { color: #633806; }
-  .scenario { border-left: 4px solid #0F6E56; background: #E1F5EE; border-radius: 0 7px 7px 0;
-    padding: 9px 11px; margin: 8px 0; font-size: 11.3px; }
-  .scenario b { color: #085041; }
-  .note { font-size: 10px; color: #68666F; border-top: 1px solid #E5E5E5; margin-top: 9px; padding-top: 6px; }
-  .foot { font-size: 9.5px; color: #9997A0; text-align: right; margin-top: 5px; }
-  a { color: #3C3489; text-underline-offset: 3px; }
-  .nav { max-width: 980px; margin: 16px auto; padding: 12px 20px; display: flex;
-    flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
-  .nav a { text-decoration: none; }
-  .tag { display: inline-block; background: #E1F5EE; color: #085041; border-radius: 4px;
-    padding: 1px 5px; font-size: 10px; margin-right: 4px; }
-  .tag.proposed { background: #FFEDCD; color: #633806; }
-  .map { border: 1px solid #AFA9EC; background: #F4F3FA; border-radius: 8px; padding: 10px; margin: 8px 0; }
-  .map-top { text-align: center; font-size: 13px; color: #3C3489; padding-bottom: 8px; }
-  .map-children { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .map-child { background: #fff; border: 1px solid #D9D7E5; border-radius: 6px; padding: 8px; font-size: 11px; }
-  .map-child b { display: block; color: #26215C; margin-bottom: 3px; }
-  .map-child p { margin-top: 4px; }
-  .tree { font-family: Consolas, "Microsoft YaHei", monospace; white-space: pre-wrap;
-    font-size: 11px; line-height: 1.7; padding: 10px; background: #F4F3FA; border-radius: 7px; }
-  .sources { font-size: 10px; color: #68666F; line-height: 1.7; }
-  .page, h1 { scroll-margin-top: 16px; }
-  @media screen {
-    body { background: #EEEFF4; }
-    .page { max-width: 980px; margin: 20px auto; padding: 28px 34px; background: white;
-      border: 1px solid #E0DFE8; border-radius: 12px; }
-    h1 { font-size: 27px; }
-    .subtitle, .role, .note, .sources, .foot { font-size: 12px !important; }
-    .lead, .goal { font-size: 16px; }
-    .section-title { font-size: 18px; }
-    .card h2, .card h3 { font-size: 18px; }
-    .card p, ul, .questions div, .compare, .decision, .scenario, .map-child, .tree { font-size: 13.5px; }
-    .step, .loop .node { font-size: 12.5px; }
-    .step b, .loop .node b { font-size: 13px; }
-    .keyline, .map-top { font-size: 15px; }
-    .tag { font-size: 11px; }
-  }
-  @media print {
-    .page { max-width: none; padding: 0; }
-    .nav { display: none; }
-    .card, .scenario, .decision, .map, tr { break-inside: avoid; }
-    a { text-decoration: none; }
-  }
-  @media screen and (max-width: 760px) {
-    .two, .questions { grid-template-columns: 1fr; }
-    .loop { grid-template-columns: 1fr; }
-    .loop .arrow { transform: rotate(90deg); }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .map-children { grid-template-columns: 1fr; }
-    .page { margin: 10px; padding: 20px 16px; }
-    .compare { font-size: 11.5px; overflow-wrap: anywhere; }
-    .compare th, .compare td { padding: 6px 5px; }
-    h1 { font-size: 23px; }
-    .page-break { margin-top: 25px; border-top: 2px solid #534AB7; padding-top: 18px; }
-  }
-</style>
-</head>
-<body>
-<nav class="nav" aria-label="26号设计视角">
-  <a href="#purpose">① 共同目标</a><a href="#continuity">② 认知接续</a>
-  <a href="#coach">③ 能力培养</a><a href="#map">④ 作战地图</a>
-  <a href="#collaboration">⑤ 协作关系</a><a href="#workspace">⑥ AI 过程管理</a>
-  <a href="#evolution">⑦ 实践与演进</a><a href="#handoff">⑧ 身份与自然接续</a>
-  <a href="#skills">⑨ 规范与 Skill</a><a href="#rollout">⑩ Git 过渡与建设</a>
-  <a href="#principle">⑪ 我们的道与人的体验</a><a href="#progress-workbench">以进展为中心</a><a href="#first-release-focus">首版聚焦</a><a href="#evolving-global-map">会演进的全局图</a><a href="#timely-record">及时更新原记录</a><a href="#deterministic-coordination">及时写回与及时获知</a>
-  <a href="#cognition">⑫ 认知流动与自然登记</a><a href="#execution">⑬ 两种执行与工作区</a>
-  <a href="#clarification">⑭ 诉求澄清与底座检验</a>
-  <a href="#scale">⑮ 项目集与规模推演</a><a href="#blueprint">⑯ 共同蓝图与持续对齐</a>
-</nav>
-<div class="page" id="purpose">
-  <h1>IT 团队与 AI 协作工作流改造<br>从接续与培养 Agent 开始</h1>
-  <div class="subtitle">26 · 持续共创稿｜十六个视角解释同一套设计，保留诉求逐步澄清的过程</div>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26 · teambuddy 设计理念与边界</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f5f6;color:#193441;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 70px}h1{font-size:34px;line-height:1.3;margin:8px 0 16px}h2{font-size:23px;margin:0 0 16px;color:#155c60}h3{font-size:17px;margin:20px 0 8px}p{margin:10px 0}a{color:#126c77;text-underline-offset:3px}a:focus-visible{outline:3px solid #2a8b8d;outline-offset:4px}.eyebrow,.note{font-size:13px;color:#607884}.lead{font-size:18px;max-width:900px}.key{font-size:23px;line-height:1.65;font-weight:650;border-left:4px solid #2b8c83;padding:5px 0 5px 20px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}nav a{background:white;border:1px solid #c8dcdf;border-radius:7px;padding:6px 12px;text-decoration:none;font-size:14px}section{background:white;border:1px solid #d4e1e3;border-radius:12px;margin:18px 0;padding:27px 30px;scroll-margin-top:18px}.anchor{display:block;scroll-margin-top:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid article{background:#f5f9f8;border-radius:8px;padding:0 18px 12px}.flow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0}.flow span{border:1px solid #bcd2d6;border-radius:7px;background:#eef6f5;padding:8px 12px;font-size:14px}.flow b{color:#5a8890}table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}td,th{border:1px solid #d2e0e3;padding:12px;text-align:left;vertical-align:top}th{background:#eaf3f2}td:first-child{min-width:120px;font-weight:600}footer{font-size:13px;color:#5f7781;border-top:1px solid #c9d8db;padding-top:20px}@media(max-width:720px){main{padding:22px 12px 40px}h1{font-size:27px}h2{font-size:21px}section{padding:20px 16px}.grid{grid-template-columns:1fr;gap:8px}table{font-size:12px}td,th{padding:7px}td:first-child{min-width:60px}.key{font-size:20px}.flow{gap:6px}}@media print{body{background:white}main{padding:0}nav{display:none}section{break-inside:avoid;border-radius:0}a{color:inherit}}</style></head><body><main>
+<header><div class="eyebrow">26 / teambuddy 设计总纲 · 精炼阅读入口</div><h1>让人的判断与 AI 的行动<br>汇成可以继续使用的共同认识</h1><p class="lead">这里维护核心理念、已确认边界和判断原则。架构与建设取舍看17，实时进展回工程原账；按问题回看，不必每次读完讨论历史。</p><p class="note"><a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html">17号架构与建设作战图</a> · <a href="https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/9f19c50c5834d5c839911f3a446341409ba1dcf0/output/26_协同平台一页纸_架构与待讨论问题.html">提炼前完整16视角版本 · 9f19c50</a> · <a href="references/docs/00_state/DECISIONS.md">有效决定及依据</a></p></header>
+<nav aria-label="原则导航"><a href="#principle">道与分工</a><a href="#map">体系职责</a><a href="#source-coordination">唯一来源</a><a href="#handoff">自然协作</a><a href="#identity-access">身份授权</a><a href="#deterministic-coordination">及时更新</a><a href="#evolving-global-map">全局地图</a><a href="#execution">首版与执行</a><a href="#continuity">接续教练</a><a href="#blueprint">蓝图维护</a></nav>
+<section id="principle"><span class="anchor" id="purpose"></span><span class="anchor" id="cognition"></span><span class="anchor" id="human-ai-organic"></span><span class="anchor" id="record-maintenance"></span><h2>1 · 我们的道</h2>
+<p class="key">顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</p>
+<p>围绕真实问题，让不同人的判断、AI 的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。我们从真实团队起步探索 AI 时代协作方法；敢于提出大问题，也允许实践纠正答案，不宣称已形成普适理论。</p>
+<div class="grid"><article><h3>人的自主与责任</h3><p>人专注目标、判断与合作；同一人可以跨需求、开发、验证，不按岗位强制流转。地图用于求助、协调和独立判断，保留不同意见及失败探索，不按提交数、AI产量或记录量评价贡献。</p></article><article><h3>AI 承接必要维护</h3><p><strong>把少量关键记录维护好，是AI必须承担的工作；程序负责让这些记录稳定地流动到各处。</strong>人自然讨论、安排、判断，AI承接记录和更新，系统呈现来源、变化与缺口。</p></article></div>
+<p>日常重心只有三件事：现在要完成什么；下一步由谁怎样推进；什么证据说明做成。完整能力按情境取用，流程与任务、风险相称。AI代填也有成本；重复提醒“登记、更新、找文档”说明负担尚未真正转移。</p>
+</section>
+<section id="map"><span class="anchor" id="collaboration"></span><span class="anchor" id="workspace"></span><span class="anchor" id="evolution"></span><span class="anchor" id="rollout"></span><h2>2 · 一套共同认识，几处明确分工</h2>
+<div class="flow" aria-label="共同认识的形成与流动"><span>真实沟通／知识输入</span><b>→</b><span>各项目原记录</span><b>→</b><span>Thoth作战地图</span><b>→</b><span>判断与行动</span><b>↺</b></div>
+<table><thead><tr><th>位置</th><th>维护什么</th><th>边界</th></tr></thead><tbody>
+<tr><td>父仓 teambuddy</td><td>平级项目登记、共同规范与Skill、成员名册、项目间关系及经验证的方法。</td><td>不复制子项目进度；26的父仓阅读副本不是另一处维护源。</td></tr>
+<tr><td>独立子项目</td><td>代码、必要过程文档、正式工作、内部事项与任务关系、成果和证据。</td><td>项目目录以代码为主，新增AI过程材料归ai-workplace；旧项目兼容真实入口，不批量搬迁或另造工作账。</td></tr>
+<tr><td>Thoth</td><td>让人和AI看清项目进展、有效需求及变更、卡点、依赖、下一步、决定与验收缺口。</td><td>Git模式读原仓并派生；原生模式保存约定正式记录。两种模式不同时维护同义状态。</td></tr>
+<tr><td>Wiki／知识库</td><td>背景、会议、讨论、方案、知识；文档与表格可以共同组织信息。</td><td>不只是需求池，也不自动产生有效要求；具体产品、接口与并发编辑能力须核验。</td></tr>
+</tbody></table>
+<p><strong>一个父项目、多个平级子项目。</strong>同事先取得父仓，AI优先在父仓之外新建独立子仓，并在同次工作中登记；明确选择时仍可建在父目录内，父仓不收子代码。子仓始终完整包含自身代码与文档，各仓历史及权限独立，普通git pull不自动取得独立子仓。</p>
+<p>借鉴项目管理的需求变更、过程、干系人及验收思想，关注目标、责任、依据和影响；不照搬固定岗位流水线。Thoth的价值是汇合判断，让人少误判、少等待并改变正确的下一步，不能只剩“文档同步”或绿灯百分比。</p>
+</section>
+<section id="source-coordination"><h2>3 · 每类事实一个权威入口</h2>
+<h3 id="source-coordination-title">原记录承接事实，地图承接共同判断</h3>
+<p>Git项目由工作AI更新原事项与必要接续文档，提交并共享；Thoth按登记范围读取固定版本。连接器接入、页面可见或登录成功都不等于迁移权威。仓库干净也不等于已共享、及时或语义正确。</p>
+<p>分清三类信息：<strong>项目事实</strong>回原事项生效；<strong>地图</strong>可从来源重建；<strong>巡检发现</strong>保留观察者、版本、依据和关联原项，只提示差异，不直接改责任、要求或验收。需要新增工作时回原仓登记，不在警告区另养任务账。</p>
+<p id="progress-before-merge"><strong>进展汇合可以先于代码合并。</strong>每位执行者在自己的分支保存记录与证据，报告引用固定提交；本次整合者核对后，独立更新共享原事项的并列进展，不必同时合入功能代码。贡献、分支验证、代码整合、集成验证和整体接受分别有据；晚到回报保留历史，不覆盖其他贡献或新要求。</p>
+<p>切换到Thoth原生权威须明确决定、对账在途工作、保留业务ID并关闭旧同义写入口。原生项目断线只保存待提交动作，不自动退回Git另写正式状态；恢复先查原操作回执。回退也要对账，迁移能力以工程验收为准。</p>
+<p>发现不一致先定位：原仓新而站点旧，修取源；选点旧而服务新，提示差异并保留旧取证；原仓矛盾，回原项核对；断网、未共享、失权或未捕获沟通，显示未知。不要把提交号不同当事项变化，或把较新时间当判断正确。</p>
+</section>
+<section id="handoff"><span class="anchor" id="coordination-continuation"></span><h2>4 · 责任到人，协作顺着实际安排</h2>
+<div class="grid"><article><h3>谁安排，谁登记，谁负责</h3><p>实际安排者、实际登记者、AI受托人、当前负责人、下一接手人分别留痕。机器和工位是执行环境，不是人的身份。人已在会议、群聊、口头或电话约定的安排，AI据此登记，不要求重复演一遍批准。</p></article><article><h3>协调者可以代登记</h3><p>项目有写权限的成员受人指示即可登记已有TODO及负责人，不另维护协调者名单；AI另需相应动作授权。记录“会上小王已同意”保留纪要及实际登记者，不能冒称小王本人账号确认；登记权不扩大决定权或验收权。</p></article></div>
+<p>会议是主要线下来源，纪要可落子仓并引用原件与版本。尚未取得的信息留未知；缺系统消息回执不证明没有沟通，AI写一条记录也不制造人的同意。提议、已安排、已承接、已开工分开；同人继续或征求意见不强造责任转移。</p>
+<p id="initiative-entry">工作可以自上而下安排，也可以主动认领已有待办、参与已有事项或发现新问题。已有授权内自主闭环；“我愿意帮忙”不覆盖现负责人，新想法不自动成为团队排期承诺。已沟通的转交保留旧提议及新安排，不要求原拟接手者假签收。</p>
+<p id="autonomous-delivery">交给同事的是可闭环的成果：目标、边界、蓝图位置、踩坑经验及验收依据一起交付，让其与AI自主调查、实现、验证。整合者按事项和阶段实际指定，协调公共接口与冲突、核对结果，不把所有方案变成主会话前置审批。</p>
+<p id="integration-responsibility">整合不是固定岗位，也不是永久独立AI。负责本阶段的人可让自己的AI调用整合与验收Skill；同一共享写入点同一时刻有明确整合端。职责不自动授予仓库写权或业务接受权。</p>
+</section>
+<section id="identity-access"><h2>5 · 人的身份统一，AI工具受托</h2>
+<p>一个人一个稳定团队身份，Gitee核验后关联member_id；AI通过MCP／CLI取得限项目、限动作、可撤销授权，说明替谁操作。一期不绑定各AI厂商订阅账号，不以手机号注册为前提。</p>
+<p>基础仓库权限在Gitee维护，Thoth服务端核验派生，接口、搜索、订阅、图和证据访问遵守同一范围。父仓可读写不继承子仓权限；代码写权不等于业务决定或验收权。企微团队机器人另验发起人和会话隔离，管理员凭据不能共享成所有人的权限。</p>
+<p>Git作者与正文账号是可追溯声明，不直接证明Gitee认证；Thoth原生调用人由服务端凭据确定，受托AI、来源发言人和负责人仍各自记录。认证调用者不等于认证纪要内容。受限连接器的只读授权也不能证明上游Gitee令牌只读，凭据范围、保存与恢复另验。</p>
+<p id="team-roster">父仓名册一次维护姓名、Gitee账号与昵称，帮助解释会议称呼；歧义就澄清，不造内部ID。责任关系按推进、咨询、决定、接受、知情等需要关联，允许一人多能；具体事项引用现有成员及适用安排，只记差异，不每项目重建人员表。</p>
+<p><strong>责任关系仍是待细化的设计方向：</strong>父级默认联系线索不能覆盖具体项目有效安排，不强制填满角色，也不赋予访问或决定权。成员可纠错，有权限者依据真实安排修正。</p>
+</section>
+<section id="deterministic-coordination"><h2>6 · 及时写回、及时取得，程序闭环兜底</h2>
+<h3 id="deterministic-coordination-title">程序让缺口可见，AI理解变化，人保留判断</h3>
+<div class="flow"><span>捕获有意义变化</span><b>→</b><span>更新原事项</span><b>→</b><span>核对共享回执</span><b>→</b><span>取得相关新版本</span><b>→</b><span>递交与处理</span></div>
+<p id="timely-record"><strong>及时更新是前提，准确接续是结果。</strong>目标、责任、要求、阻碍、验证或下一步发生影响后续判断的变化，掌握事实且获授权的工作AI应更新原项。已定的关键变化须在下一依赖动作前写回；普通阶段结果在收尾和报告完成前保存。提议不能写成决定。</p>
+<p id="timely-record-title">程序检查输入处理线索、结构、引用、版本、共享和站点所见状态；在开工、恢复、压缩后与阶段节点递交相关差异，无变化安静。获取授权分支固定版本不必先合代码；接口读取即可，不强迫打开网页打卡。AI未运行时保留待处理，客户端实际触发能力逐一验收。</p>
+<p id="record-freshness">发现、递交、处理、承接、完成分别有回执；收到不等于理解，理解不等于接受。程序不能发现没有任何输入的线下安排，也不能凭文件改过证明语义正确。只阻断依赖关键未知的动作；普通问答可阶段归并，误报可有据解释，断网／停机／失权显示未知。</p>
+<p id="architecture-principle">环境治理沿进入、保存与已有检查工具完成：有范围地检查有效入口和交付依赖，预演后只修复工具自有且未被改动的缓存；未知修改、责任与决定冲突由有能力者判断。首次建仓／拉仓／换机补本机hook，已装复用，未知既有hook不覆盖。没有客户端触发证据不能声称每轮自动执行。</p>
+<p>验收从工作现场起：不额外提醒“请登记”，给出真实改派或验证变化，观察原项何时更新、共享、显示以及新AI怎样继续；再测漏写、旧分支、重复、并发、断网、发布失败和撤权。后段读通不能代替前段及时写回，测试通过不能代替团队省心。</p>
+</section>
+<section id="evolving-global-map"><h2>7 · 一张会演进、记得过去的地图</h2>
+<h3 id="evolving-global-map-title">固定的是身份与依据，关系和主线随认识生长</h3>
+<p id="progress-workbench">项目集与项目、事项与任务在一个整体中找到位置。事项是相对稳定骨架，任务和多轮回报在事项内展开；“当前工作／受阻／待决定”点亮全图相关对象，保留周围关系。完成项默认灰化、缩小、可展开成果，允许主动隐藏再恢复；完成执行、送审、接受、取消分别表达。</p>
+<p><strong>关系链是对结构的极简表达：</strong>首屏看事情怎样连、卡在哪一环、下一步接哪里；点亮相关前后关系，再按需展开任务、责任与出处，真实分叉保留，不强画成线性流程。</p>
+<p id="progress-workbench-title">事项按有依据的逻辑次序，内部任务按有效进展时间排序。工作发生、原记录更新、平台观察时间分开；缺时间就未知，不能以刷新时间或整文件提交时间冒充任务进展。密度来自层次、对齐、去重复，不靠缩字或把所有细节同时摊开。</p>
+<p id="emergent-relations"><strong>分散发现，唯一登记。</strong>父仓唯一维护项目间关系，子仓维护内部事项与任务关系。子仓发现跨项目关系也可按权限直接补父仓原条目，子仓只引用关系ID和链接；需求、成果、承诺仍留业务原项，由关系引用。空白可以表示未知，不为地图完整编造。</p>
+<p>新建、目标变化、新依赖、阻塞或阶段成果时复看关系：“本轮发现、改变或解除什么关系？”有变化才更新。AI推测先标建议；A需要B不等于B已承诺。任何成员可指出错误，有权限者依实际安排修正同一ID并保留历史。轻量程序核验引用、重复和登记位置，不宣称能判断关系语义。</p>
+<p id="selection-context"><strong>人看关系，AI读同一组结构化事实。</strong>点一个字段先给该值、出处、固定快照及相关缺口，再按需取关系和背景；不用整项目上下文回答一个人名。事实、推断、未读、过期分别说明，AI解释关联所用版本，事实变化后旧解释不冒充当前结论。</p>
+<p id="map-scale">项目刚起步可以只讲清目标、已知问题、当前探索和下一验证，不强造主线或里程碑。大规模时将项目身份、目标／项目集分组、依赖承诺分开：同一项目可服务多个目标，局部绿灯不能推出整体成功，汇总保留覆盖、版本、未知与分歧。</p>
+<p id="scale">人的注意力、跨项目承诺和组合验收是规模推演的开放问题；不因此预建多层父仓、自动排程或全组织管理AI。受限项目的存在及数量也按权限处理，只共享获准披露的影响。</p>
+</section>
+<section id="execution"><h2>8 · 双执行入口与首版边界</h2>
+<p>个人与桌面AI在原会话自主执行；Thoth也可在获授权环境内通过CLI／Provider执行。两路围绕同一事项、人的责任、有效要求和成果接续。共享服务可以在云端，执行位置另定；共享项目不等于本机Workspace，Workspace保留目录／checkout／worktree的隔离与恢复职责。</p>
+<p>普通事项承接目的、要求和各方贡献，可没有Task；确需平台执行时显式关联真实Task。Task保有已确认合同、执行与Review。登记进展无需启动另一AI，也不暗改任务合同或验收结论。运行完成、技术检查通过和业务接受分别有据，旧要求的通过不能自动关闭新要求。</p>
+<p>桌面MCP、外部CLI调用MCP、Thoth托管CLI执行是不同链路，实际任务、权限及结果归属分别验收。旧运行晚到、取消、停止、断线和副作用须解释；记录幂等不代表外部操作只发生一次。当前不做已有桌面会话的远程唤醒和控制。</p>
+<h3 id="first-release-focus">首版四项结果</h3><span id="first-release-focus-title"></span>
+<table><thead><tr><th>内核</th><th>接入</th></tr></thead><tbody><tr><td>①结构化表达与展示：真实项目间、事项与任务间关系。<br>②信息及时更新传递：程序纪律、父级巡检与项目规范。</td><td>③个人桌面端接入Thoth。<br>④CLI接入Thoth，外部调用与托管执行的范围分别验收。</td></tr></tbody></table>
+<p>新想法先判断是否影响这四项验收，不因提出就成为首版阻断；最小真实跨项目关系不能整体后移。四项是预期，不代表已经完成，也不自动开放云主机执行权限。当前能力、部署与缺口请读17及工程原账。</p>
+<p id="first-release-and-upstream"><span id="first-release-heading"></span>上游吸收按价值选固定版本小段引入，核对冲突、行为与恢复成本，不为追更新改道。平台CLI将来可做跨项目助理：准备会议、找依赖、解释交付缺口、提出方法改进；保留同一事实、权限和回执，管理员权限不扩大提问者范围。这些是后续探索，不是首版强制功能。</p>
+</section>
+<section id="continuity"><span class="anchor" id="git-team-start"></span><h2>9 · 从接上记录，到接过判断</h2>
+<h3 id="guided-handoff">主动带一段，再独立推进</h3><span id="guided-handoff-heading"></span>
+<p>文档齐全、及时是基础，但新AI能复述并不等于掌握轻重。前一AI可围绕下一段真实工作解释核心目标、关键取舍与易错处，让接手者先提出行动和依据，针对差异回原证据校准，再独立做一小段。判断稳定后放手，不要求复制全部聊天或成为永久审批人；前任也可能错。</p>
+<p>目标是胜任本次接续范围。接续多久、怎样直接问答、前任不可用时怎样继续仍待机制设计；简单接续不强制完整仪式，减少人替AI搬话。换一个相近但不相同的任务检验迁移，不能只背原答案。</p>
+<h3 id="coach">教练从现有流程生长</h3>
+<p>早期教练是现有AI的工作方式，通过Skill由人或AI主动调用。遇到真实纠正、重复问题、交接断点或有效方法，诊断资料、环境、工具还是方法的原因；同次调用写回原项目修正或经验候选，没有新认识不制造报告。常驻共享Agent与模型微调都不是前提。</p>
+<p>项目经验经核验、确认和跨情境验证后进入父级共同方法。方法发布、安装、被发现与实际采用分别留据；共同规范候选不因有人可写父仓就生效。下一工作用上并反馈，才形成经验闭环。</p>
+<h3 id="skills">初期完整覆盖，日常按需调用</h3>
+<p>两份主规范（父项目、子项目）与六项共用约定覆盖身份交接、需求变更、产物治理、整合验收、教练演进、发布接续。十个Skill覆盖初始化、入场、恢复、变更、交接、交付、保存、复盘、父级巡检、方法发布；共用正文只维护一份，人不必记住Skill名。</p>
+<p>每项能力有触发、必要输入、写回位置、完成依据与失败接续；Skill不是后台触发器。初期养成完整习惯，再用实践删除冗余，不以更多字段或步骤代表成熟。</p>
+<p id="method-updates">父仓共同方法更新应让人和AI知道改了什么、为什么、影响谁、如何采用及版本出处；项目内设计讨论仍留子仓，26副本同步不冒充方法发布，不要求所有在途项目马上升级。</p>
+<p id="method-contribution-governance">人人贡献与共同生效的细节仍待讨论：贡献入口、按影响大小的审阅、整合责任、试用、分歧、撤回、通知和采用反馈。技术写权限不等于发布权，不预设固定审批人或新强制流程。</p>
+</section>
+<section id="blueprint"><h2>10 · 怎样用蓝图，不让蓝图再长成流水账</h2>
+<p>26回答为什么做和不可悄悄越过的边界；17展示架构、优先级与开放问题；19保留开发方案关联；子仓原账记录实时开发与验收，CURRENT指向下一入口。18草图冻结为设计／回归参考，实时进展看正式Thoth。</p>
+<p>开工和分派按范围读相关原则与有效决定；发生冲突时区分实现偏离、设计建议和已确认决定需要修订；交付把证据回到原议题。日常细化在授权内继续，重大未定取舍交有权者。只在认识变化时修26、架构或优先级变化时修17，不逐次追加测试与提交流水。</p>
+<p id="practice-reflection">技术审计沿六条线核对：唯一事实入口；AI维护与程序传递分工；人AI同版本；登记／执行／验收分离；断线、并发、撤权可解释恢复；每个新增模块带来的价值与成本。阶段成果后短暂停下复盘，有价值的经验带入下一段。</p>
+<p id="clarification">已确认理念、工程实现、现场采用分别核验。开放问题允许保留空白：共同方法如何生效、责任关系契约、自然带教、组合验收、注意力竞争、资料保留、错误更正传播与双执行副作用，均可回17继续讨论。用独立接续和真实负担验证，不以文档量、测试数或一例成功宣称组织能力已经形成。</p>
+<h3 id="helix-adoption">研究机制怎样进入自己的设计</h3><span id="helix-heading"></span><p id="helix-field-principles"><span id="helix-field-heading"></span>从Helix等研究吸收的是可检验的机制：按问题逐层取上下文，要求与成果分别绑定版本，事实变化使旧解释失效，跨仓各回报可验证范围，未知副作用先查回执，方法用不同案例验迁移。保留团队自己的权限与权威入口，不把研究发现当成产品已实现；固定源码及七项反例回17与历史材料。</p><p>历史推演、早期分派、测试轮次及Helix具体案例保存在固定旧版本和原研究材料。旧锚点继续指向对应原则；不会因精简再生成一套可编辑权威。后续知识进入当前正文前，先判断它是修正一条原则，还是仅新增一条实践证据。</p>
+</section>
+<footer>维护源：TASE-006研究仓。父仓阅读副本单向同步；历史版本保留原讨论，具体能力以工程证据与真实使用为准。</footer></main></body></html>
 
-  <div class="lead">
-    <b>我们的道：顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</b>围绕真实问题，让不同人的判断、AI 的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。后续设计与实现持续按<a href="#principle">人的体验与简化原则</a>检查。
-  </div>
-
-  <div class="scenario"><b>当前共同构想：</b>一个父项目沉淀规范与共同经验；Thoth 呈现所有子项目的作战地图，管理正式任务、决定和验收。执行既可由个人与桌面 AI 完成，也可由 Thoth 接入 CLI／Provider 完成，两种方式共存。Wiki 承载讨论与知识，企微连接日常入口。<b>Thoth 上线前用 Git 正式过渡；初期先配齐规范与 Skill，再通知团队启用。</b></div>
-  <div class="decision"><b>共同蓝图：</b>26号保存设计总纲与已确认边界，<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md">17号作战图说明</a>连接架构、重点、开放问题和开发候选。当前<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md">前端草图说明</a>基本方向已认可；<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md">开发方案</a>及<a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md">审计</a>已形成，Thoth已按首轮D-01—05实施，实际验收见20号。每次建设按<a href="#blueprint">蓝图对齐约定</a>检查影响，不把待讨论建议自动当已确认要求。</div>
-
-  <div class="two">
-    <div class="card continuity">
-      <h2>① 接续 · 让认知流动</h2>
-      <div class="role">团队目标：凝结每个人的闪光点与智慧</div>
-      <p>不只交接任务进度，还要交接判断形成的过程，让后来者理解为什么这样做，并能补充、挑战和修正。</p>
-      <ul>
-        <li><b>留依据：</b>记录关键判断，让后来者能回查和复用。</li>
-        <li><b>再流动：</b>在交接、评审和复盘中被理解与重新使用。</li>
-        <li><b>看结果：</b>用实际结果修正判断，不把记录当成标准答案。</li>
-      </ul>
-    </div>
-    <div class="card coach">
-      <h2>② 培养 Agent · 形成生产力</h2>
-      <div class="role">团队目标：让验证后的认知成为可复用能力</div>
-      <p>把团队已确认的规则、判断案例、正反例和验收方式，转化为 Agent 能执行、能检验的工作能力。</p>
-      <ul>
-        <li><b>先教练：</b>由现有 AI 调用教练 Skill，从真实反馈中培养方法。</li>
-        <li><b>再培养：</b>由它帮助其他 Agent 获得规则、技能、经验和验证方式。</li>
-        <li><b>看迁移：</b>在相近但不相同的任务中检验是否真正学会。</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2 class="section-title">两个目标形成同一个循环</h2>
-  <div class="loop">
-    <div class="node"><b>真实工作</b>问题、协作与交付</div><div class="arrow">→</div>
-    <div class="node"><b>判断留痕</b>情境、理由与分歧</div><div class="arrow">→</div>
-    <div class="node"><b>认知流动</b>接续、挑战与修正</div><div class="arrow">→</div>
-    <div class="node"><b>Agent 生产力</b>复用、执行与反馈</div>
-  </div>
-  <div class="keyline">接续让团队的智慧能够被发现、理解和延续；培养 Agent 让这些智慧经过验证后成为生产力。</div>
-
-  <h2 class="section-title">IT 团队自省：先从自己的问题提问</h2>
-  <div class="questions">
-    <div><b>反复重讲：</b>哪些背景每次换人、换会话都要重新解释？</div>
-    <div><b>只有本人懂：</b>哪些关键方案只有决定者知道理由？</div>
-    <div><b>反复教 AI：</b>哪些经验已经在多个会话里教了很多次？</div>
-    <div><b>规范不顺手：</b>哪些记录动作增加了负担，却仍没帮助接续？</div>
-  </div>
-
-  <div class="decision"><b>当前边界：</b>IT 与投研分别围绕自身工作流实验，将来可以再考虑融合；当前不预先建设统一大平台。第一阶段只选择真实 IT 事项，验证接续与 Agent 能力迁移。</div>
-  <div class="goal">现在要完成什么？下一步做什么、由谁推进？什么说明这件事做成了？</div>
-  <div class="note">本稿区分用户已明确的设计方向、助手提出的具体建议与实际实现情况。后续补充默认丰富已有认识；只有明确纠正或作出新决定，才替代原有结论。</div>
-  <div class="foot">TASE-006 · 26 · 1 / 16 · 共同目标</div>
-</div>
-
-<div class="page page-break" id="continuity">
-  <h1>接续 · 从任务不断线到团队认知流动</h1>
-  <div class="subtitle">先记录关键判断，再在真实交接与复用中检验</div>
-
-  <div class="lead"><b>接续的对象不只是“做什么”，还包括“为什么这样做”。</b>当一个人或一个 AI 接手时，既能看到当前有效要求和产物，也能理解关键决定的理由、未解决分歧与适用边界。</div>
-
-  <h2 class="section-title">1. 最小记录单位：一份可回查的判断案例</h2>
-  <table class="compare">
-    <thead><tr><th>记录什么</th><th>要回答的问题</th><th>为什么有助于认知流动</th></tr></thead>
-    <tbody>
-      <tr><td>情境与目标</td><td>当时面对什么问题？有哪些约束和已知事实？</td><td>防止脱离情境照搬结论。</td></tr>
-      <tr><td>选项与决定</td><td>考虑过哪些办法？为什么选这一条？</td><td>让别人的经验和取舍依据可见。</td></tr>
-      <tr><td>分歧与边界</td><td>还有什么没确定？哪些条件下需要重新讨论？</td><td>允许后来人挑战，而不是只能服从。</td></tr>
-      <tr><td>结果与修正</td><td>实际结果怎样？原判断哪里有效、哪里需要改？</td><td>让记录成为可演化的团队认知，而非历史档案。</td></tr>
-    </tbody>
-  </table>
-
-  <h2 class="section-title">2. 过程记录由 AI 承担，关键判断由人负责</h2>
-  <div class="steps">
-    <div class="step"><b>真实材料</b>需求讨论、评审、代码与测试</div>
-    <div class="step"><b>AI 起草</b>提取关键决定和理由</div>
-    <div class="step"><b>必要判断</b>人决定取舍、授权与验收</div>
-    <div class="step"><b>交接使用</b>后来者与 AI 据此继续</div>
-    <div class="step"><b>结果回填</b>保留修正和新的分歧</div>
-  </div>
-  <div class="keyline">人已经明确表达的决定，AI 引用原始依据记录；推测的理由标为待核实。日常整理无需逐条请人确认。</div>
-  <div class="decision"><b>不采用的做法：</b>全天留痕、长篇填表、把所有聊天都当成知识。记录动作不能压过实际工作；个人原始记录也不自动成为团队规范。</div>
-
-  <h2 class="section-title">3. 用一次真实交接验证是否真正接上</h2>
-  <div class="scenario">
-    <b>试验载体：</b>选择一项真实 IT 需求，例如跨前后端接续并验收；这是选定的实验情境，不要求每件事按此顺序或岗位流转。<br>
-    <b>认知接续：</b>换一位接手者和一个全新 AI 会话，先沿有效记录理解目标、取舍和下一步；需要时由前一 AI 带一小段实际工作，减少人反复重讲。能复述只是起点，独立行动还要检验。<br>
-    <b>版本接续：</b>要求从 R1 变为 R2 后，接手者使用当前有效版本；R1 的旧结果可以保留为历史证据，但不能自动算成 R2 已完成。<br>
-    <b>团队复盘：</b>检查哪些记录真正有用、哪些只是负担、哪些判断被误解，以及哪些经验值得进一步流动。
-  </div>
-
-  <section id="guided-handoff" aria-labelledby="guided-handoff-heading">
-    <h2 class="section-title" id="guided-handoff-heading">4. 主动带一段，把判断能力接过去</h2>
-    <div class="lead"><b>文档及时、规范是接续的基础；新 AI 能独立推进下一段工作，才说明真正接上手。</b>用户指出“热手变冷手”：资料虽在，轻重判断、取舍理由和对真实诉求的理解仍可能丢失。本轮已认可主动带教的方向，具体机制交益明及其 AI 继续共创。</div>
-    <div class="steps">
-      <div class="step"><b>交代关键取舍</b>目标、当前重点、理由与易错处</div>
-      <div class="step"><b>新 AI 提出行动</b>下一步、依据与尚不理解的地方</div>
-      <div class="step"><b>针对差异带教</b>回原证据，允许质疑和修正</div>
-      <div class="step"><b>独立做一小段</b>用真实工作及不同情境检验</div>
-      <div class="step"><b>理解稳定后放手</b>少量经验写回，前任退出日常介入</div>
-    </div>
-    <p><b>一个已观察到的误解：</b>TD-079的目标包含“及时更新与接续”，只会复述仍可能把重心放在接续摘要上。带教要传递其中的取舍：先使工作变化及时进入原记录，再检验后来者能否据此行动。随后换一种变化，观察新 AI 是否独立用上。</p>
-    <div class="decision"><b>教练由交棒自然触发：</b>前一 AI 暂时帮助下一位形成判断，不成为永久审批人。双方依据有效决定、原始证据和工作结果核对；前任也可能判断错。目标是胜任当前接续范围，不要求复制全部聊天或抹平模型能力差距。重复解释减少、第一段独立工作抓住重点且守住边界，才是有效证据。</div>
-    <p class="note">重叠多久、怎样直接问答、前任不可用时怎样继续，以及怎样观察额外负担，仍待设计。简单接续不强制完整流程，不能依赖人替 AI 来回传话，也不先建立常驻教练或新审批门。讨论入口见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#guided-handoff-design">17号给益明的共创问题</a>；认可范围见<a href="references/docs/00_state/DECISIONS.md#dec-042">DEC-042</a>。</p>
-  </section>
-  <div class="keyline">判断“接续”是否有效，不看保存了多少文档，而看后来的人能否少重复、少误解，并能在前人的判断上继续推进。</div>
-  <div class="goal">让每个人的判断能够被看见、被理解、被挑战，也被后来的工作继续接住。</div>
-  <div class="foot">TASE-006 · 26 · 2 / 16 · 认知接续</div>
-</div>
-
-<div class="page page-break" id="coach">
-  <h1>培养 Agent · 把验证后的认知变成生产力</h1>
-  <div class="subtitle">先把教练做成现有 AI 可调用的 Skill，用新任务检验能力迁移</div>
-
-  <div class="lead"><b>“培养”不是先追求模型微调，也不是堆提示词。</b>现阶段是让 Agent 逐步获得我们定义任务、作出取舍、使用工具、遵守边界和提交验收证据的方式；底层模型可以更换，团队已验证的能力应当尽量可迁移。</div>
-
-  <h2 class="section-title">1. 教练从已有工作中生长出来</h2>
-  <p><b>交棒就是一个自然场景：</b>前一 AI 可暂任教练，围绕下一段真实工作解释取舍、校准理解，再退出日常介入。已有接续与教练 Skill 是候选承载处；具体触发和交流方式尚未发布成共同方法。见<a href="#guided-handoff">主动带教的接续原则</a>。</p>
-  <div class="loop">
-    <div class="node"><b>正常工作</b>纠正、卡点与好方法</div><div class="arrow">→</div>
-    <div class="node"><b>调用教练</b>复看原因与适用条件</div><div class="arrow">→</div>
-    <div class="node"><b>写回原位置</b>修正、候选与验证</div><div class="arrow">→</div>
-    <div class="node"><b>下一次采用</b>结果回到同一方法</div>
-  </div>
-  <div class="two">
-    <div class="card coach">
-      <h3>由人或当前 AI 主动调用</h3>
-      <ul>
-        <li>人说“复盘一下”；或 AI 在重复问题、交接退回、有价值的成功时调用。</li>
-        <li>先诊断是资料、环境、工具还是方法的问题，再选择修正位置。</li>
-        <li>同一次调用完成必要写回；没有新认识时不制造复盘文档。</li>
-      </ul>
-    </div>
-    <div class="card continuity">
-      <h3>人继续负责判断与授权</h3>
-      <ul>
-        <li>决定哪些案例有效，哪些只是历史过程。</li>
-        <li>决定哪些候选能力可进入共同使用，并明确日常委托范围。</li>
-        <li>定义必须上报的情形和最终验收标准。</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="decision"><b>怎样写回并用上：</b>当前项目整合者在授权内修正原有记录；可迁移经验形成候选，交父级维护者吸收、验证与发布。发布后还要让下一任务取得适用版本并反馈结果。父库未建或同步失败时，候选留在现有接续入口，写清谁继续处理。早期不需要独立常驻教练，Skill 也不等于后台触发器。</div>
-
-  <h2 class="section-title">2. 第一轮只验证“学会没有”，不追求培养很多 Agent</h2>
-  <div class="scenario">
-    <b>能力迁移试验：</b>把真实接续中经过确认的一份判断案例交给教练 Agent，由它帮助另一个 Agent 处理下一项相近但不相同的 IT 任务。<br>
-    <b>支持“学会”的证据：</b>Agent 能复用原判断中的有效方法，提交符合当前要求的产物，并通过独立检查。<br>
-    <b>识别“没学会”的证据：</b>只复述旧答案、忽略新任务条件、越过授权边界，或与生成者共享同一错误假设而没有被发现。<br>
-    <b>反馈方式：</b>把错误及修正保留为新的反例，回到教练 Agent 的培养材料中，而不是只修好这一次结果。
-  </div>
-
-  <h2 class="section-title">3. 两项实验的共同产物与边界</h2>
-  <table class="compare">
-    <thead><tr><th>项目</th><th>第一轮要留下什么</th><th>尚不能声称什么</th></tr></thead>
-    <tbody>
-      <tr><td>接续</td><td>一次真实交接记录、接手者与全新 AI 的接续结果、团队对记录负担和误解的复盘。</td><td>不能仅凭文档齐全就声称实现了认知流动。</td></tr>
-      <tr><td>培养 Agent</td><td>一份确认案例、教练整理材料、新任务执行证据和错误修正记录。</td><td>不能仅凭一次成功就声称形成通用能力。</td></tr>
-    </tbody>
-  </table>
-  <div class="decision"><b>培养的判据：</b>若 AI 把接口通过误当成需求完成，新题既要包含“页面尚未验收”，也要包含“本次只交付接口”的反例。检验它能按当前范围给证据，避免遗漏与过度工作。案例、方法发布、项目采用分别有依据；AI 提议不自动变成共同规则。</div>
-  <div class="goal">先完成一次真实接续，再完成一次能力迁移；用团队自己的实践决定下一步。</div>
-  <p class="note"><b>检验教练是否教会了下一位。</b>把一次真实误判连同当时可见的资料留在原事项。用旧方法和候选方法，在相同输入、权限和预算下让独立接手者解释责任和依据，再换一例检验迁移。保留猜错与多问的地方，供方法维护者决定采用或撤回。<a href="#helix-adoption">从项目经验到共同方法</a>。</p>
-  <div class="foot">TASE-006 · 26 · 3 / 16 · 能力培养</div>
-</div>
-
-<div class="page page-break" id="map">
-  <h1>管理视角 · 父项目与 Thoth 作战地图</h1>
-  <div class="subtitle"><span class="tag">用户明确</span>一个父项目、多个平级子项目；正式任务、决定和验收都要有</div>
-  <div class="lead"><b>父项目像团队的项目管理办公室，Thoth 像共同使用的作战地图。</b>父项目持续维护“我们怎样协作、从实践中学到了什么”；Thoth 让大家看清“各项目现在怎样、哪里卡住、由谁怎样推进、结果能否接受”。这里把“PMP”理解为项目管理职能的比喻；更接近 PMO／父级管家，而不是认证名称。</div>
-
-  <div class="map" role="group" aria-label="所有子项目作战地图的合成示意">
-    <div class="map-top"><b>一个父项目 · 共同目标、规范、项目登记与经验</b><br>↓ Thoth 汇聚平级子项目的正式工作 ↓</div>
-    <div class="map-children">
-      <div class="map-child"><b>子项目 A · 接口开发</b><span class="tag">执行中</span><p>进展：接口产物已提交<br>问题：等待 B 确认字段<br>推进：A 负责人提交候选，B 负责人决定</p></div>
-      <div class="map-child"><b>子项目 B · 需求澄清</b><span class="tag proposed">待决定</span><p>进展：两个口径待取舍<br>问题：影响 A 的接口验收<br>推进：明确依据与影响范围，再形成有效决定</p></div>
-      <div class="map-child"><b>子项目 C · 结果验证</b><span class="tag">待验收</span><p>进展：已提交结果与证据<br>问题：尚需按当前要求核验<br>推进：验收负责人接受或退回，并记录理由</p></div>
-    </div>
-    <div class="note">合成示意，以上不是实际项目状态。跨项目依赖不增加父子层级；任务可以互相依赖，子项目仍保持平级。</div>
-  </div>
-
-  <h2 class="section-title">作战地图从“看见问题”连到“推进解决”</h2>
-  <table class="compare">
-    <thead><tr><th>关心什么</th><th>地图应呈现并支持什么</th></tr></thead>
-    <tbody>
-      <tr><td>进展与依据</td><td>当前目标与有效要求、负责人、已交付产物、最近回报及下一步；进展来自事件与证据，不只是一条完成百分比。</td></tr>
-      <tr><td>问题与协同</td><td>阻塞、受影响事项、待决定问题、候选解法、所需帮助与回看结果。人保留责任与判断，授权执行可发生在个人桌面或 Thoth 管理的执行环境。</td></tr>
-      <tr><td>正式承诺</td><td>哪些事项已接受承担、决定是否已正式生效、当前依据是什么版本；讨论意见与有效决定分开。</td></tr>
-      <tr><td>成果验收</td><td>产物针对哪一版要求、检验依据是什么、谁接受或退回、理由是什么。已提交、已测试与已验收是不同状态。</td></tr>
-    </tbody>
-  </table>
-  <div class="two">
-    <div class="card continuity"><h3>父项目保存共同方法</h3><p>登记子项目，维护规范、复用经验及适用条件；把一次项目反馈提炼成其他项目可用的方法，并保留原案例链接。</p><p>父级管家承担整理与检查职能；它可以调用 Thoth 查看全局，提出协调建议。</p></div>
-    <div class="card coach"><h3>Thoth 保存正式协作状态</h3><p><b>正式协作的目标职责：</b>Thoth组织需求、决定、接续与验收及其证据。Git项目仍引用原仓权威记录；只有明确完成迁移的原生项目，正式协作状态才由Thoth命令生效。</p><p>接入展示、登录或连接器不自动迁移权威。过程文档与共同地图按项目当前模式引用同一正式依据，具体过渡与切换见第十视角。</p></div>
-  </div>
-  <p><b>新增讨论建议：</b>用本次thoth-dev真实改造议题验证草图；阶段成果与需要共同判断、接续的事项优先展示，执行细节按需展开。小事项影响协作时也应可见，不限里程碑，不增加父项目层级。候选、已安排与已验收分别据来源显示；草图逐步接带版本的只读快照，正式前端沿用信息语义与关键互动，见<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md">18号接源建议</a>。现已接入明确选择的Git记录，正式服务与草图的验证边界见18／20号。</p>
-  <div class="decision"><b>本轮明确修正：</b>“Thoth 把父项目的信息可视化”不足以表达职责，应改为“Thoth 是所有子项目的作战地图，并承接正式协作”。父项目持续管理共同经验的定位仍然保留。</div>
-  <div class="foot">TASE-006 · 26 · 4 / 16 · 管理与作战地图</div>
-</div>
-
-<div class="page page-break" id="collaboration">
-  <h1>协作视角 · 公共认识与多种执行入口</h1>
-  <div class="subtitle"><span class="tag">用户明确</span>个人桌面 AI 与 Thoth 内执行可以共存；Wiki 与企微连接真实工作</div>
-  <div class="lead"><b>公共协作与不同执行方式通过同一项工作连接。</b>团队在 Wiki 沉淀需求、背景和知识，以当前约定的正式记录承担工作：上线前用 Git，接入后用 Thoth。个人可用 Codex 桌面端、WorkBuddy 等完成工作；也保留通过 Thoth 接入 CLI／Provider 执行的方向，按任务和工具能力选择。</div>
-
-  <div class="loop">
-    <div class="node"><b>Wiki · 理解</b>想法、需求、背景与知识</div><div class="arrow">→</div>
-    <div class="node"><b>Thoth · 承担</b>任务、决定、进展与验收</div><div class="arrow">↔</div>
-    <div class="node"><b>授权执行 · 两种入口</b>个人桌面／Thoth 内执行</div><div class="arrow">→</div>
-    <div class="node"><b>反馈 · 沉淀</b>项目证据与共同经验</div>
-  </div>
-  <table class="compare">
-    <thead><tr><th>对象</th><th>怎样理解它的边界</th></tr></thead>
-    <tbody>
-      <tr><td>Wiki</td><td>需求、背景、讨论、方案与知识；文档和多维表格可共同呈现，人和 AI 都可参与维护。具体产品及接口待核验；页面变化不自动改变正式要求。</td></tr>
-      <tr><td>Thoth</td><td>承接团队正式接受的工作，包括澄清、调查、开发与验证，不限于已经排期的开发。把某段讨论转成正式任务，是明确承担与确定依据的动作。</td></tr>
-      <tr><td>Gitee</td><td>计划承载父仓、独立子仓及 Wiki。本地工具已能登记父子关系。当前优先在 teambuddy 外新建独立子仓，再同次在父仓登记；父内仍可选。0.3.0 初始化工具的父内默认尚未改变，AI按外置约定先建／取得仓库再登记。自动登记 Thoth 尚未接通。</td></tr>
-      <tr><td>企微与微信生态</td><td>企微连接人、消息和个人 WorkBuddy；文档、知识库等工具按实际产品和个人权限接入。入口消息回到明确项目与任务，不自动成为有效决定。</td></tr>
-    </tbody>
-  </table>
-
-  <h2 class="section-title">共享协作，兼容个人桌面与 Thoth 内执行</h2>
-  <div class="two">
-    <div class="card continuity"><h3>团队共享的协同层</h3><p>目标是部署到团队可访问的云端；桌面 AI 经接口读写正式工作，Thoth 内执行也围绕同一事项回报。</p><p>人的身份、AI 代办与操作权限要能区分；内部执行不自动取得更高决定权。两种方式见<a href="#execution">第十三视角</a>。</p></div>
-    <div class="card coach"><h3>执行环境按实际需要选择</h3><p>保留成熟桌面产品的会话、工具和本机能力；也保留 Thoth 接 CLI 的执行能力。模型与工具更强时可更多采用后者。</p><p>当前不建设主动唤醒或控制已有桌面会话。共享的是事项与可访问证据，本机路径不能充当共同交付。</p></div>
-  </div>
-
-  <h2 class="section-title">怎样把页面、仓库与工作对上</h2>
-  <div class="scenario"><span class="tag proposed">助手建议，字段待定</span><b>先用稳定的项目 ID 与任务 ID 串起来。</b>父项目登记子项目 ID、仓库地址和负责人；Wiki 记录相关项目／任务链接；Thoth 任务保留来源页面及版本、当前有效要求版本、产物与证据引用。一个页面可能产生多项任务，一项任务也可能参考多个页面；这些业务关联不增加项目层级。</div>
-  <div class="decision"><b>当前能力与目标有距离：</b>源码已有内部执行、任务、决定、要求修订与 Wiki 来源描述；父仓已能登记独立子仓。外部桌面执行完整接口、共享成员身份、父级登记同步到 Thoth 及 Gitee Wiki 连接仍待补齐或验证。把本地 daemon 搬上云，不等于已完成团队协作。</div>
-  <div class="note">依据：Thoth 固定源码观察与产品官方资料，详见<a href="references/docs/01_logs/26号设计理念共创记录.md">本轮记录</a>。这些接入尚未在本轮实际运行。</div>
-  <div class="foot">TASE-006 · 26 · 5 / 16 · 公共和个人协作</div>
-</div>
-
-<div class="page page-break" id="workspace">
-  <h1>工程视角 · 代码优先，过程管理交给 AI</h1>
-  <div class="subtitle"><span class="tag">用户提出的规范要求</span>子项目单设 <code>ai-workplace/</code>，让过程材料有落点</div>
-  <div class="lead"><b>人继续用熟悉的方式提出问题、讨论和判断；AI 把过程中需要接续的信息整理好。</b>项目目录以代码为主，源码、测试和配置遵循工程需要；AI 的计划、过程记录、交接和证据集中到 <code>ai-workplace/</code>。目标是减少人的机械维护，让后来的人和 AI 找得到、用得上。</div>
-
-  <div class="two">
-    <div class="card continuity"><h3>建议目录形态</h3><pre class="tree">child-project/
-├─ README.md         项目与运行入口
-├─ AGENTS.md         AI 协作入口与指路
-├─ src/              源码（按技术栈调整）
-├─ tests/            工程测试
-└─ ai-workplace/
-   ├─ CURRENT.md     本项目 AI 接续入口
-   ├─ DECISIONS.md   决定依据与引用
-   ├─ plans/         阶段方案（按需）
-   ├─ logs/          过程与交接（按需）
-   └─ evidence/      可复核证据（按需）</pre><p>初期新项目已采用这一入口，并增加 <code>work.json</code> 保存正式工作动作；DECISIONS 导航决定与分析。按需子目录不预造空文档，产品说明和工程依赖按用途放置。</p></div>
-    <div class="card coach"><h3>AI 承担的日常工作</h3><ul>
-      <li>开工时读项目入口、有效任务与已有证据，避免重复询问。</li>
-      <li>工作中提取进展、问题、决定依据和失败结果，不要求人再填一遍表。</li>
-      <li>收尾时更新接续入口，关联代码、测试与正式工作 ID（Git 记录或 Thoth 任务）。</li>
-      <li>提出可复用经验候选，送父项目整理与教练检验，保留适用条件。</li>
-    </ul><p><b>人保留：</b>目标取舍、必要授权、争议处理、成果接受，以及对自动记录的随时纠正。</p></div>
-  </div>
-
-  <h2 class="section-title">过程文档、正式状态和共同经验分别放在哪里</h2>
-  <table class="compare">
-    <thead><tr><th>落点</th><th>保存什么</th><th>如何关联，避免重复维护</th></tr></thead>
-    <tbody>
-      <tr><td>子项目过程入口</td><td>本项目情境、过程与证据；Git 过渡期也承担约定的正式工作记录。</td><td>新项目默认 ai-workplace；旧项目可登记现有等价入口。接入 Thoth 后引用任务与版本，保留过程及有来源的缓存。</td></tr>
-      <tr><td>Thoth（明确切换为原生权威后）</td><td>正式任务、决定生效、当前状态、验收结论。</td><td>引用代码与过程证据；未同步的本地动作不冒充已生效。上线前 Git 正式记录的合法性不受此句否定。</td></tr>
-      <tr><td>父项目</td><td>共用规范、可迁移经验、正反例与检验方法。</td><td>链接原始项目证据，提炼适用条件；不复制所有项目流水，也不另维护同一份正式任务状态。</td></tr>
-    </tbody>
-  </table>
-  <div class="scenario"><b>具体例子（已接 Thoth 的设计情境）：</b>验收发现旧要求的结果被当成新要求完成。AI 在子项目保存失败与修正，在 Thoth 关联当前版本并重新送验；父项目提炼“结果必须对应有效要求”的经验，教练用新任务检验能否正确处理版本变化。</div>
-  <div class="decision"><b>治理要落到动作：</b>生成前先找可复用材料；正式代码、工具、证据按用途保留；草稿和一次性调试脚本进入临时区；阶段收尾整理引用与交付范围。Git 保存历史，优先修订同一正文。旧项目不为统一外观批量搬目录；必要成果不能只留在忽略区。</div>
-  <div class="foot">TASE-006 · 26 · 6 / 16 · AI 过程管理</div>
-</div>
-
-<div class="page page-break" id="evolution">
-  <h1>演进视角 · 理论提供参照，实践修正设计</h1>
-  <div class="subtitle">保留各个视角的解释力，不把一次讨论写成永久答案</div>
-  <div class="lead"><b>传统项目管理仍可提供价值、责任、验收和变更的基本问题；AI 改变了回答这些问题的方式。</b>人与多 AI 协作中，会话会重置、执行会并行、结果可能看似正确却无法复核。我们需要让要求版本、依据、回报与恢复机制更明确，同时把机械管理交给 AI。下面是设计借鉴，不是一套已经验证的新管理理论。</div>
-  <table class="compare">
-    <thead><tr><th>视角</th><th>它帮助我们回答什么</th><th>在本设计中的落点</th></tr></thead>
-    <tbody>
-      <tr><td>项目管理</td><td>为什么做、谁负责、怎样接受结果、变化怎样决定？</td><td>父级规范与 Thoth 的正式任务、决定、验收。PMP／PMO 比喻不等于照搬繁重表单。</td></tr>
-      <tr><td>认知与学习</td><td>判断怎样被理解、挑战和迁移？</td><td>案例、分歧、适用条件、教练与新任务检验；不能只保存进度。</td></tr>
-      <tr><td>反馈与控制</td><td>怎样发现偏离、纠正并验证纠正是否有效？</td><td>作战地图呈现问题与解决进展；把结果送回经验和设计，不只更新状态灯。</td></tr>
-      <tr><td>分布式协作</td><td>多人、多机、多 AI 怎样避免依据错位和重复生效？</td><td>明确正式状态归属，保留版本、身份与证据；断线后能检查和恢复，具体机制待实现。</td></tr>
-    </tbody>
-  </table>
-
-  <h2 class="section-title">讨论里的变化也要保留来由</h2>
-  <div class="two">
-    <div class="card continuity"><h3>继续保留的认识</h3><ul><li>真实 IT 工作先行；接续与能力迁移仍是共同目标。</li><li>父项目沉淀经验；个人桌面与 Thoth 内执行可以共存。</li><li>Thoth 管理正式工作，Wiki 承载需求与知识。</li></ul></div>
-    <div class="card coach"><h3>本轮新增与修正</h3><ul><li>补充：子项目代码优先，新增 <code>ai-workplace/</code> 设计要求。</li><li>澄清：Thoth 覆盖所有子项目的作战态势与协同。</li><li>纠正：“父项目文件可视化”不足以表达 Thoth；逐条人工确认记录也不符合无感目标。</li></ul></div>
-  </div>
-
-  <h2 class="section-title">用什么真实反馈改下一版</h2>
-  <div class="questions">
-    <div><b>接续是否有用：</b>换人、换 AI 后，能否少重讲背景，并正确理解当前要求和理由？</div>
-    <div><b>地图是否可信：</b>能否看出谁卡在哪里、怎样解决；离线或滞后是否可见，关键结论能否回查？</div>
-    <div><b>过程是否低负担：</b>人是否还在重复填表、搬运信息；AI 的自动记录是否遗漏、误解或过度打扰？</div>
-    <div><b>经验是否迁移：</b>教练整理的方法，在相近但不同的新任务里，能否通过独立检验？</div>
-  </div>
-  <div class="decision"><b>完整能力，适量流程：</b>首次启用配齐必要规范与 Skill，每次只走与任务相称的步骤。AI 代办也有耗时、漏步与维护成本；无新认识不制造复盘，小纠正就地处理，有复用价值才进入方法验证与发布。用真实协作中的省心程度决定删减。</div>
-  <div class="goal">真实工作 → AI 整理过程 → 共同判断与交接 → 验证结果 → 更新经验与设计</div>
-  <div class="note sources">阅读与核查：<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">初期规范与实施验证</a> · <a href="references/docs/00_state/DECISIONS.md#dec-022">理念边界</a> · <a href="references/docs/01_logs/26号设计理念共创记录.md">来源与修订记录</a>。管理理论参照 <a href="https://www.pmi.org/standards/pmbok">PMI 官方说明</a>；反馈与分布式机制是本项目的分析推导。本地启动包验证与未来平台部署、真实团队效果分别记录。</div>
-  <div class="foot">TASE-006 · 26 · 7 / 16 · 实践与演进</div>
-</div>
-
-<div class="page page-break" id="handoff">
-  <h1>接续视角 · 人指定下一位，AI 接住过程</h1>
-  <div class="subtitle"><span class="tag">用户明确</span>顺着正常协作建立习惯，避免重复填表和签收仪式</div>
-  <div class="lead"><b>人作出安排，让 AI 登记和接续。</b>常见入口是会议纪要中的 TODO、负责人和下一动作，由会议记录者或本次协调者让 AI 统一登记；不要求每个负责人亲自创建待办。安排也可能已在工作群、线下或电话中明确。AI按已有安排保留出处，不要求登记后重新通知或签收；只有确实待定的内容才保留待确认。</div>
-  <div class="decision"><b>安排依据、实际登记者、负责人分开。</b>纪要写“由小王负责”，就记录“会议安排小王负责”，不能额外推断小王本人同意或已用账号确认。协调者是本次承担整理登记的人，不自动成为决定者或执行人，也不要求是固定岗位。日常由当前处理者指定下一位与由谁操作登记是两个问题；可以由获授权的协调者及其 AI 代录。用户已确认：项目有写权限的成员，受人指示即可代登记已有安排，不另维护协调者名单。AI使用相应的显式动作授权；登记权不扩大决定或验收权限。</div>
-  <table class="compare">
-    <thead><tr><th>需要分清</th><th>回答什么</th><th>怎样自然记录</th></tr></thead>
-    <tbody>
-      <tr><td>负责人／处理者</td><td>谁对结果负责、现在谁在做？</td><td>从实际安排登记；交接待承接期间明确原处理者与协调责任。</td></tr>
-      <tr><td>人、AI 与运行</td><td>谁作了安排、AI替谁记录？</td><td>关联成员、工具、本次运行及实际沟通来源；AI 的登记不产生人的分派或接受。</td></tr>
-      <tr><td>工位／环境</td><td>从哪个上下文和环境参与？</td><td>工位是逻辑关联，不等于机器或人的身份；当前 station 配置不证明个人认证。</td></tr>
-      <tr><td>下一动作／接手者</td><td>下一步做什么，需要谁推进或帮助？</td><td>同一人可继续多种活动；有实际交接才记录接手者。征求意见不等于责任转移，承接与运行进度分开。</td></tr>
-    </tbody>
-  </table>
-  <div class="scenario"><b>会议约定示例（合成）：</b>会上已约定“接口完成后由小王联调”，小王已同意。接口完成后，小张让 AI 登记，AI 关联原约定和成果，说明条件已满足、下一步由小王联调。尚未实际开工仍如实显示；不另要求小王重复同意。若只有小张单方安排、承接未知，才保留待承接。</div>
-  <div class="scenario"><b>把登记、接续和执行说清楚：</b>你正在使用的桌面 AI 可以直接登记“开发完成，等小王测试”；这不要求 Thoth 再新开一次 AI 执行，也不等于系统已启动测试、改了已确认要求或认定验收通过。若要更新“现在由谁接着做”，AI按已有沟通调用明确的承接动作。由小张代记“小王在会上已同意”时，保留小张的实际登记身份和原约定，不能冒称小王用账号确认过。承接成立与是否开工分别说明，没有开工记录就显示“开工情况未记录”。</div>
-  <div class="decision" id="integration-responsibility"><span class="tag">用户确认</span><b>整合责任随事项和阶段指定，责任落到具体人。</b>项目不必固定由某个人整合；人可以在实际协作中安排本次整合者，由他的AI按已有授权调用 <code>work-deliver</code> 等技能。共同记录保留负责范围、当前承担者和安排依据；换人时自然接续，未知时不由AI猜定。登记职责不自动授予仓库写权限或业务验收权；同一共享写入位置同一时刻仍有明确整合端。</div>
-  <h2 class="section-title" id="identity-access">人的身份统一，工具受托，项目权限只维护一处</h2>
-  <div class="note" id="map-scale"><b>项目、事项和执行轮次增加时，作战图仍要帮人找到当前值得关注的事。</b>总览突出目标、卡点和接续，详情展开多轮执行、提交与审阅，不清空已完成成果，也不把所有细节同时摊开。草图和正式前端沿用同一信息语义、来源与AI上下文；当前草图是正式读取模块导出的固定快照，在线权限、更新和多项目汇集仍分别验证。早期草图由liuyiming推进；后续正式前端按DEC-045由本会话承接，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#multi-project-presentation">TD-080工作包</a>。</div>
-  <div class="decision" id="team-roster"><span class="tag">用户提出 · 采用此方向</span><b>固定团队先用简单名册把称呼接起来。</b>由团队负责人在父仓已有 <code>MEMBERS.json</code> 维护姓名、Gitee账号、常用昵称，帮助人和AI理解会议里的称呼，不另造复杂成员管理系统。同名／同昵称保留歧义；没有Thoth认证映射时明确“尚未绑定”，不造内部ID。名册解释“说的是谁”，认证证明“操作的是谁”，仓库权限决定“可以访问什么”，三者不能混为一谈。父仓开发者技术上能改文件，负责人维护是协作约定；尚未设置的文件审阅或保护机制不能说成已经强制执行。</div>
-  <div class="decision"><span class="tag">用户确认 · 持续实施</span><b>一个人一个稳定团队身份；每次AI操作能说明替谁办事。</b>一期用Gitee登录，系统关联稳定member_id；无需手机号注册，也不绑定各家AI订阅账号。WorkBuddy、Codex等通过MCP／CLI连接Thoth，取得限项目、限动作、可撤销的工具授权。</div>
-  <p>基础项目权限在Gitee维护，Thoth服务端核验并派生；读取仓库、修改代码不自动取得需求批准或验收权。父仓目录可读不授予子仓权限，只读成员的新项目登记经申请和授权集成，不把待登记写成完成。实际执行者、代办归属人、决定来源与下一接手人分别记录。</p>
-  <div class="note">身份工程验证、真实账号接入与团队采用分别验收；安排记录成功不等于接手或合同生效。企微团队机器人另验发起人和会话隔离，不能把个人绑定者的权限共享给整个群。当前工程证据与外部前置条件见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#identity-checkpoint">19号当前推进</a>，独立审计见<a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#arrangement-independent-audit">20号</a>；身份原则见<a href="references/docs/00_state/DECISIONS.md#dec-035">确认决定</a>。本页不另维护实时工程状态。</div>
-  <p>工具的只读授权不代表上游Gitee令牌也只读；云端共享前须核验真实授权范围、凭据保存与恢复边界。当前未部署、未选云厂商，见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#hosting-risk">免费云与凭据风险评估</a>。</p>
-  <h2 class="section-title">吸收项目管理中真正帮助工作的部分</h2>
-  <div class="questions">
-    <div><b>需求变更：</b>比较新旧范围、验收、资源、进度与依赖；明确谁作取舍。Wiki 修改是输入，正式生效另有依据。</div>
-    <div><b>过程管理：</b>看工作是否有人承担、依据是否有效、哪里卡住、结果是否可复核；不从运行结束推断验收完成。</div>
-    <div><b>干系人管理：</b>除执行者外，说明谁决定口径、谁提供意见、谁接受结果、谁应获知变化。</div>
-    <div><b>变更接续：</b>已生效、已收到、实际采用新要求是不同事实；取消请求也不等于外部程序已经停止。</div>
-  </div>
-  <h2 class="section-title">按实际工作检查衔接，不规定每件事走同一流程</h2>
-  <div class="steps">
-    <div class="step"><b>讨论 → 工作</b>目标、负责人、完成标准</div>
-    <div class="step"><b>进入 → 开工</b>身份、环境、有效依据</div>
-    <div class="step"><b>推进 → 接续</b>新认识、下一步、所需帮助</div>
-    <div class="step"><b>成果 → 使用</b>适用验证、接受与反馈</div>
-    <div class="step"><b>经验 → 再用</b>维护源、发布、采用结果</div>
-  </div>
-  <div class="decision"><b>管理模型的角色：</b>未来父级管理 Agent 关注跨项目依赖与共同方法，Thoth 中的管理能力关注任务澄清、变更影响和证据，教练关注下一次行为怎样改善。可以使用同类模型或初期兼任；正式状态始终经过当前约定的记录入口，不能由一段总结自行改写。</div>
-  <div class="note">会议是线下沟通的主要信息来源。通过纪要、可用记录或人的简短补充取得背景；无通知回执不证明没有沟通，也不要求每次提供录音或截图。Thoth 完整接入仍待实现，见<a href="references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md">实施方案</a>。</div>
-  <div class="foot">TASE-006 · 26 · 8 / 16 · 身份与自然接续</div>
-</div>
-
-<div class="page page-break" id="skills">
-  <h1>方法视角 · 初期配齐规范与 Skill</h1>
-  <div class="subtitle"><span class="tag">用户明确</span>首次使用建立完整习惯；实践后删冗余；按情境调用，AI 承担机械维护</div>
-  <div class="lead"><b>规范说明应保持什么，Skill 帮助人和 AI 把工作做完。</b>两主六共用、十个 Skill 提供完整的处理能力；AI 按工作情境取用，人自然说事。共用正文只维护一次，各 Skill 使用同一套记录，日常使用不要求人记住名称或选择流程。</div>
-  <h2 class="section-title">两份主规范＋六项共用约定</h2>
-  <div class="two">
-    <div class="card continuity"><h3>父项目规范</h3><p>登记项目与管理责任，维护共同方法和版本，检查跨项目依赖、未接续事项与采用情况。</p></div>
-    <div class="card coach"><h3>子项目规范</h3><p>代码优先，明确过程入口、开工、变更、交接、交付与恢复；旧项目按实际依赖兼容接入。</p></div>
-  </div>
-  <div class="scenario"><b>共用约定：</b>① 身份责任与交接　② 需求决定与变更　③ 产物文件治理　④ 工程整合与成果验收　⑤ 教练经验演进　⑥ 方法发布与运行接续。正式维护源在父项目；发布副本携带来源版本与必需依赖。</div>
-  <h2 class="section-title">十个 Skill 的完整初期覆盖</h2>
-  <table class="compare">
-    <thead><tr><th>Skill</th><th>触发与必须完成的结果</th></tr></thead>
-    <tbody>
-      <tr><td>1 初始化与登记</td><td>新建或补齐项目；识别仓库边界、生成入口、登记父子关系并验证接续。</td></tr>
-      <tr><td>2 成员与工具入场</td><td>新人、换机、新产品；关联成员与 AI，验证 Skill 发现、调用、读取和写回。</td></tr>
-      <tr><td>3 开工与接续</td><td>开工、接手、换会话或恢复；取得当前要求、成果、适用方法、环境与下一步。</td></tr>
-      <tr><td>4 需求与变更</td><td>需求进入或调整；明确目标和验收，记录决定、影响、暂停与取消的实际结果。</td></tr>
-      <tr><td>5 交接与承接</td><td>发生交接时按当前处理者的实际安排登记；准备背景与材料，承接或退回有回报；同人继续不制造交接。</td></tr>
-      <tr><td>6 整合与验收</td><td>按实际安排由本次整合负责人的AI调用；核对分支回报、成果版本与当前要求，保留缺口和返工。进展汇合、代码合并及业务验收分别有依据。</td></tr>
-      <tr><td>7 保存与产物整理</td><td>阶段结束、中断或收尾；保存可恢复成果，更新入口，整理临时文件和交付范围。</td></tr>
-      <tr><td>8 教练复盘</td><td>人或 AI 主动调用；诊断并写回项目修正或经验候选，安排验证与采用反馈。</td></tr>
-      <tr><td>9 父级巡检与协调</td><td>复看项目组合；发现依赖、无人接手、长期阻塞或未同步事项，交回负责人处理。</td></tr>
-      <tr><td>10 发布升级回退</td><td>共同方法修订；更新维护源，分发并验证采用，保留项目例外，失败可恢复。</td></tr>
-    </tbody>
-  </table>
-  <div class="decision"><b>每个入口都要有出口：</b>触发条件、必要输入、完成行为、写回位置、完成判据、失败后谁接着处理。已有明确授权内自动整理；没有新决定或新认识时不强制新增文档。方法发布、安装与实际采用分别核实。</div>
-  <div class="note">两主六共用、十项 Skill 与本地工具已建；Codex 实际发现十项入口，工具和独立情境验证见<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">16号实施记录</a>。WorkBuddy／Claude 原生接入、真实团队使用仍待验证；本地完成不等于已共享上线。</div>
-  <h2 class="section-title" id="method-updates">共同方法有变化，人和AI都能知道为什么</h2>
-  <p><b>子项目保留讨论与实践，父仓维护共同规范和Skill，Thoth呈现有来源的更新与影响。</b>26／17在TASE-006研究子项目维护，父仓的阅读副本更新不等于方法发布。经验经提炼、核验和确认后再改共同方法，不把日常讨论搬成团队规则。</p>
-  <div class="note"><b>已明确的诉求：</b>Thoth让人和AI及时获知父仓共同方法更新，以及改动背后的思路。<b>建议的呈现：</b>改了什么、为什么改、影响谁、怎样采用及版本出处。人查看相关更新；AI开工／接续时取得适用更新和项目采用版本。发布、获知、安装、实际采用分别留据，不强制所有在途项目立即升级。具体触发、接口和采用反馈尚待实现；不因本页更新自动发布新方法包。</div>
-  <div class="foot">TASE-006 · 26 · 9 / 16 · 规范与 Skill</div>
-</div>
-
-<div class="page page-break" id="rollout">
-  <h1>落地视角 · Git 过渡，独立子仓纳管</h1>
-  <div class="subtitle"><span class="tag">用户确认</span>Thoth 上线前用 Git；父仓已建立远端，成员实际访问与采用分别验证</div>
-  <div class="lead"><b>尚未上线 Thoth 的项目，以约定 Git 记录作为正式任务、决定与验收依据。</b>这是一种明确的过渡工作方式。每类事实只有一个可定位的入口，CURRENT 与父级总览引用它；不要求填写不存在的 Thoth Task ID。</div>
-  <table class="compare">
-    <thead><tr><th>所处阶段</th><th>正式依据与写回</th><th>不能混淆的事实</th></tr></thead>
-    <tbody>
-      <tr><td>Git 过渡</td><td>登记的子仓、正式协作分支和记录入口；由约定整合者核对最新状态后合入。</td><td>本地草稿、未合入提交与已共享的正式记录不同；Git 文本合并不能自动判断谁有权接手。</td></tr>
-      <tr><td>Git项目已接入展示</td><td>Git原事项仍是正式依据；Thoth读取版本、关系和协调观察。</td><td>可见、登录、添加连接器均不等于迁移权威；当前四项目采用此模式。</td></tr>
-      <tr><td>已明确切换为Thoth原生权威</td><td>Thoth命令保存正式协作状态；Git保存代码、过程证据与有版本的说明。</td><td>须先对账并关闭旧同义写入口，不能形成两套负责人、进度和验收。</td></tr>
-      <tr><td>原生权威项目暂时断线</td><td>仍以 Thoth 为准；保存产物和待提交动作，恢复后查询回执并处理冲突。</td><td>断线不自动切回 Git 正式状态；可继续已有授权内不受影响的工作。</td></tr>
-    </tbody>
-  </table>
-  <div class="decision" id="progress-before-merge"><span class="tag">用户确认 · 后续验收要求</span><b>进展汇合可以先于代码合并，信息仍来自子项目记录。</b>各执行AI在分支保存并共享固定提交的记录与证据；本次整合负责人的AI核对后，独立提交共享原事项的进展更新，不必同时合并功能代码。地图并列显示各方贡献、问题与下一动作，可回查报告和被测代码各自版本；分支验证、代码整合、集成验证、整体接受分别有据。未共享、来源不可读或旧要求回报保留缺口，不能用最后回报覆盖其他贡献。本片已通过Git多回报读链工程验收，见19号验收与原NTH-EV-086；原生写链和真实多人使用另验。</div>
-  <div class="scenario"><b>Git 方式保持自然：</b>人说“我来接着做”，AI 整理承接依据并送交共同分支；整合者依据最新记录核对并保存。重复回报查原结果，两人争接同一事项时回到实际安排，不用自动文本合并制造双重承接。常规整合由 AI 代办，不增加逐条人工审批。</div>
-  <div class="decision"><b>切换时一次对清：</b>对账在途工作、交接、决定和证据，保留业务 ID，核验权威配置并停用旧正式写入口。旧客户端晚到动作转新入口重新核对；Git 旧记录转历史或投影，回退也需对账。此为目标契约，迁移工具尚未实现。</div>
-  <h2 class="section-title">统一从父项目开始，新项目自然完成登记</h2>
-  <div class="two">
-    <div class="card continuity"><h3>父项目：teambuddy</h3><p>同事先拉取父仓，AI 优先在 teambuddy 之外（例如同级）新建独立子仓，并同次完成父级登记与方法安装。人不用另记“去父仓登记”。用户明确选择时仍可建在 <code>projects/项目ID/</code>；已有项目不要求搬迁。</p><p>子仓完整包含代码与文档；父仓忽略子代码。更新父仓取得共同方法，AI 按参与范围取得子仓，各仓历史和版本独立。</p></div>
-    <div class="card coach"><h3>首个子项目：mid-data-etl</h3><p>作为已有项目保留原址和独立 Git，父级兼容登记；不搬现有代码、状态、台账及 worktree。</p><p>原整合端继续负责业务及入口适配。26号以研究仓为维护源，父仓保存阅读副本；更新源后同步、核验并分别保存版本。</p></div>
-  </div>
-  <h2 class="section-title">建设顺序与主会话责任</h2>
-  <div class="steps">
-    <div class="step"><b>现状核查</b>仓库、入口、写入归属</div>
-    <div class="step"><b>方案与审计</b>契约、依赖、回退边界</div>
-    <div class="step"><b>隔离分工</b>规范、工具与十项 Skill</div>
-    <div class="step"><b>整体验收</b>新人接续及故障演练</div>
-    <div class="step"><b>发布启用</b>版本、采用、反馈再修订</div>
-  </div>
-  <div class="note sources">主会话负责决策、调度、整合和验收，子 Agent 隔离实施并交叉审计。见<a href="references/docs/topics/项目规范与PMP管家/14_父子项目与协作启动包_实施方案.md">原方案</a>、<a href="references/docs/topics/项目规范与PMP管家/15_父子项目与协作启动包_方案审计.md">方案审计</a>、<a href="references/docs/topics/项目规范与PMP管家/16_父子项目启动包_实施与验证.md">实际交付与边界</a>。共享分支核验、ETL采用、Thoth与企微接入分别推进，不据文件齐全宣布团队已启用。</div>
-  <div class="foot">TASE-006 · 26 · 10 / 16 · Git 过渡与建设</div>
-</div>
-<div class="page page-break" id="principle">
-  <h1>原点视角 · 我们的道与人的体验</h1>
-  <div class="subtitle"><span class="tag">用户确认</span>后续设计与实现持续遵循；真实使用反馈决定怎样做减法</div>
-  <div class="lead"><b>顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。</b>人专注目标、判断与合作，AI 接住记忆、整理和衔接。记录从工作中自然产生，共同方法在下一次行动中发挥作用。</div>
-
-  <section class="decision" id="deterministic-coordination" aria-labelledby="deterministic-coordination-title">
-    <h2 class="section-title" id="deterministic-coordination-title">让变化及时写回，也及时被下一位看到</h2>
-    <p><span class="tag">用户认可 · 本会话直接实施</span><strong>程序负责让变化被发现、被递交、留下处理痕迹；AI 负责理解变化和更新原记录；人负责目标、责任与重大取舍。</strong>及时更新不能只靠 AI 记得，及时获知也不能一直靠人居中传话。已捕获的变化未处理、记录未共享、接收方尚未取得和页面仍旧，都应有可核查的缺口。</p>
-    <p><b>一条双向闭环：</b>已捕获的工作输入 → AI 判断并更新原事项 → 程序核对共享回执 → 接收端发现相关新版本 → 在自然工作节点递交差异 → AI 处理或回复。Thoth 按同一来源展示进展、版本与尚未接上的环节。发送和回复都回到原事项，不另造需要人维护的消息任务账。</p>
-    <dl><dt><b>先收到新认识，再决定怎样合代码。</b></dt><dd>程序可取得已登记、已授权分支的固定版本；AI 无须先把同事代码合进自己的工作分支，才能读到新要求和回报。分支成果保留贡献者、来源版本及验证状态，不能自动当作已合并或已验收。正式要求的生效仍依据有权者的决定。</dd>
-    <dt><b>融入开工与收尾，尽量少打扰。</b></dt><dd>启动、恢复、压缩后与阶段关键节点递交相关变化；无变化保持安静。重要依据变化在依赖它的动作前核对。AI 未运行时保留待处理信息，下次开工接续；客户端触发能力分别验证，不以自动控制已有桌面会话为前提。</dd>
-    <dt><b>有回执，也保留判断边界。</b></dt><dd>发现、递交、处理、责任承接与完成分别留据；读到不等于理解，理解不等于接受。程序能检查已捕获输入的处理线索、内容版本和发布结果，不能凭空发现未留下任何输入的线下安排，也不能仅凭文件改过就证明语义正确。断网、停机或权限不足显示未知，不显示已经最新；撤权后不继续泄露旧缓存。</dd></dl>
-    <p><b>本次就是主动改进的真实案例：</b>用户提出不再替双方搬运站点链接；AI 据此指出确定性收取与递交的缺口，用户认可方向并授权实施。用户随后明确：这项程序化任务由本会话直接实施，不再转派。原 TD-079 已更正本增量的执行安排，既有研究成果保留原归属；益明继续统筹其他改造，TD-083 接站点源刷新，TD-080 接页面呈现。责任纠正先写回，再执行依赖它的动作，不重复建同一任务。</p>
-    <p class="note">首个验收用原问题 <code>NTH-TD-082/site-entry-1</code>：问题共享、被发现、回复写回、请求方取得回复并打开站点，每段分别观察；再验故意漏写、重复、断网和旧分支。本机程序首轮11项验证通过；接收方实际读到新安排并回复，又提供macOS反例，修正后12项检查通过。用户早于链接回复已登录，不能用此登录证明自动问答；客户端实际投递、Mac复跑和正式站新源刷新仍各自待验。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination">17号分工与验收</a>及<a href="references/docs/00_state/DECISIONS.md#dec-044">DEC-044执行纠正</a>。</p>
-  </section>
-  <section class="decision" id="first-release-focus" aria-labelledby="first-release-focus-title">
-    <h2 class="section-title" id="first-release-focus-title">首版上线聚焦：看清结构、跟上变化、接上执行</h2>
-    <p><span class="tag">用户明确的优先级</span>首版以两部分为核心：<b>内核</b>是项目信息的结构化表达与展示（项目间、事项与任务间关系），以及及时更新和传递（确定性程序、父级巡检、项目规范）；<b>接入</b>是个人桌面端与CLI接入Thoth。后续共创问题先判断是否影响这四项验收，不能因随时提出就一律变成首版阻断。</p>
-    <p>全局图按步骤实现，但首版需要最小真实跨项目关系，不能把它整体推迟。程序对可观察的检查、共享、版本变化和处理缺口提供确定性，不能冒称保证文档语义正确；AI及时维护少量关键记录，人保留判断与责任。桌面MCP、外部CLI调用MCP和Thoth托管CLI执行是不同接入链路，要分别以实际任务、权限和结果归属验收，不能用其中一路测试代替另一路。</p>
-    <p class="sources">这是首版预期与排序依据，不代表四项已经完成或额外开放云主机执行权限。<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-focus">17号验收与推进顺序</a> · <a href="references/docs/00_state/DECISIONS.md#dec-049">DEC-049</a></p>
-  </section>
-  <section class="decision" id="evolving-global-map" aria-labelledby="evolving-global-map-title">
-    <h2 class="section-title" id="evolving-global-map-title">在真实工作中长出项目管理能力：一张会演进、记得过去的地图</h2>
-    <p><span class="tag">用户提出的方向 · 机制继续共创</span><b>项目集、项目、事项和任务应能在同一整体中找到位置与关系。</b>事项组成相对稳定的项目骨架，任务及多轮进展在各事项内展开；主线可以随着认识和目标变化调整。稳定的是标识、依据和可追溯历史，不是禁止变化的目录。</p>
-    <ul class="questions">
-      <li><b>关注点是点亮全局。</b>“当前工作／受阻／待决定”强调相关事项、任务与依赖，保留周围关系和方位。已完成默认变灰、收小、可展开成果；用户可选择隐藏并随时恢复。送审、完成执行、验收通过、取消分别表达，不能一律画成成功。</li>
-      <li><b>时间说明变化，不制造新进展。</b>事项骨架按明确的逻辑次序排列，内部任务按有依据的最新有效进展排序。工作发生、原记录更新、平台看到的时间分开；缺时间如实显示未知，不用刷新时间或整份文件的提交时间冒充任务进展。</li>
-      <li><b>允许项目尚在探索。</b>初始化先讲清目标、已知问题、当前探索和下一步验证；有依据才整理主线与里程碑。规范启发AI调用方法知识，不强制它补齐虚构计划。主线未明是正常认识阶段，旧成果保留，真实变更更新原记录。</li>
-      <li><b>项目之间的关系也要有依据。</b>父仓提供登记与汇总入口，由获授权的人及其AI在新建、目标变化、新依赖或阶段结果时复看。AI推测先标建议；A需要B的成果，不等于B已承诺交付。任何参与者可指出问题，有维护权限者依据责任方的实际安排修正；父仓写权限不继承子项目权限。具体维护机制仍待方案验证。</li>
-      <li><b>同一份结构，服务人和AI。</b>人看可分层展开的空间关系、变化与重点；AI读相同标识、节点、关联、版本、时间依据与缺口。规范沿真实讨论、行动、交接和复盘自然触发，让人少提醒、接续少误判、判断更有依据；不用字段数量衡量管理能力。</li>
-    </ul>
-    <p><b>身份随动作留痕，责任随实际安排。</b>区分登记者、受托AI、事项负责人和安排依据。Git作者信息与正文账号是可追溯声明，不直接冒充Gitee认证；Thoth原生操作由服务端凭据确定操作人及AI授权来源。代登记不改变任务责任，工具名称不等于厂商账号认证，认证了调用者也不等于认证了纪要内容。具体展示与旧记录兼容见17号。</p>
-    <p><b>人员只登记一次，责任按工作需要关联。</b>父仓在已有团队名册基础上维护可复用的责任关系，不按岗位给人贴死标签：同一人可在不同问题上负责推进、提供专业意见、作决定或接受成果。关系要说明适用范围与安排依据，区分决策者、需征询者和受影响／需知情者。具体事项引用既有成员和适用安排，只记录本次差异；无需每个项目重建一套人员表，也不强制填满角色。</p>
-    <p>这是用户认可的设计理念，细节继续共创：父级登记提供默认联系与责任线索，具体项目的有效安排优先；没有依据则待明确，不由AI自行授予决策或验收权。正常会议、委派、转交或范围变化可触发更新，AI整理，人作实际判断；任何成员可纠错，按已有权限和安排依据维护。责任关系不自动带来仓库／Thoth访问权限，咨询人也不自动成为审批人。现有MEMBERS名册尚未实现这套关系契约，本轮未修改名册或发布新规范。</p>
-    <h3 id="emergent-relations">关系也是逐步形成的认识：分散发现，唯一登记</h3>
-    <p><b>除了及时记录进展，还要跳出来发现关系。</b>项目间、事项与任务间的关系不会在初始化时全部清楚；随着探索、交付、阻塞和目标变化，持续发现、核实、补充和修正。空白表示尚未形成认识，不能为了地图完整而编造；旧关系发生变化时保留依据与历史。</p>
-    <p><b>父仓唯一维护项目间关系，各子仓维护内部事项与任务关系。</b>子仓知道跨项目关系也可贡献，由子仓的人或AI直接登记到父仓的原关系条目。子仓只保留关系ID与链接，不再维护可独立修改的跨项目关系副本。父仓汇总共同认识，子仓自己的需求、成果与承诺仍保留在原业务记录中，并被关系条目引用；这是不同事实的职责分工。</p>
-    <p>阶段复盘可自然问一句：“本轮有没有发现、改变或解除什么关系？”父级看共同目标、依赖、复用、重复投入及变化影响；子级看事项如何支撑目标、任务间次序与协作。启动只记已知关系，遇到新需求、阻塞或范围变化局部复看，阶段成果后再看整体。有变化才更新，不要求每次提交重画全图。</p>
-    <p>任何有相应权限的成员和受托AI都可贡献；先查原条目，补充或更正同一ID。尚不确定的关系标待核实，有明确安排便按依据登记。A提出需要B成果不等于替B承诺交付；登记关系也不自动改变子仓责任、验收或访问权限。Thoth从父仓取跨项目关系，从子仓取内部关系，每条都回到唯一出处。</p>
-    <p>建议以规范配合轻量程序检查：校验项目引用、重复关系及登记位置；AI负责解释关系和发现遗漏，程序不声称判断语义正确。具体登记文件与检查实现继续验证，不能把文档原则写成自动机制已经生效。</p>
-    <p class="sources">设计原则、工程实现与现场采用分别核验；已发布Skill未因此自动升级。<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#evolving-global-map">17号分层展示与渐进方案</a> · <a href="references/docs/00_state/DECISIONS.md#dec-050">DEC-050关系归属</a></p>
-  </section>
-  <section class="decision" id="source-coordination" aria-labelledby="source-coordination-title">
-    <h2 class="section-title" id="source-coordination-title">原记录承接事实，Thoth汇合共同判断</h2>
-    <p><span class="tag">边界澄清与共创建议</span><b>接入可见，不等于权威迁移。</b>当前Git项目由工作AI及时更新原仓的正式事项及必要接续文档；Thoth按固定版本读取。仓库是约定依据，不保证内容天然正确。Git工作区干净也不等于已经共享、记录及时或语义正确。新AI接续既需要原仓核心目标，也需要相关的共同变化、依赖和协调信息。不是要求人多维护一套记录。</p>
-    <p><b>分清三类信息：</b>项目事实回原事项生效；地图是可重建的派生结果；巡检的“发现”是带观察者、版本、依据和关联原项的协调记录。发现可以提示疑似矛盾，不能直接改负责人、要求或验收。真正需要新增工作时回原仓建项；不在警告区另造一套任务账。原生模式继续保留，但须另行迁移与验收。</p>
-    <p><b>先找对缺口，再找处理者。</b>远端原事项已新而站点服务旧ref，修取源；站点已新但当前选点旧，提示新版本并保留旧取证；原仓两处表述矛盾，工作AI带着两处引用核对原项；未共享、没权限、断网或会议未被捕获，说明未知。提交号不同不等于事项变化，更新时间较新也不等于判断正确。</p>
-    <p><b>纪律融入自然动作。</b>开工、恢复和阶段交付时，程序取得已登记且获准的相关远端记录与Thoth协调信息；在依赖新决定的动作前，AI更新原项；共享后程序核对发布及站点所见版本。通过接口读取即可，不强迫打开网页打卡；fetch不自动合并代码，commit不等于共享，递交不等于理解。无关变化保持安静，普通问答允许阶段归并，误报允许有据解释；只有本次动作依赖的关键依据不明才暂停该动作。</p>
-    <p><b>同步是底座，协作价值是让下一步更好。</b>Thoth还要让有效需求及变更理由、依赖与接续、待决定事项、交付和验收缺口、不同人的贡献与分歧汇合起来，支持组织继续使用共同认识。程序保障重要变化不无声丢失，AI保障原记录能支持判断，人保留目标与重大取舍。看板全绿不代表协作成功；有人因此少误判、少等待并改变了正确的下一步，才是价值证据。</p>
-    <p class="note">协调观察及精确触发是本轮讨论建议，尚非完整产品能力；当前TD-079本机监控与真实客户端递交分开验收。沿TD-063实施连接器，沿TD-080修刷新登录；正式站操作由TD-083承接。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#source-coordination">17号责任、差异分类及反例验收</a>。26／17更新时同时检查相邻旧状态和生成来源，避免只追加一段新结论。</p>
-  </section>
-  <section class="decision" id="progress-workbench" aria-labelledby="progress-workbench-title">
-    <h2 class="section-title" id="progress-workbench-title">先看清进展，再进入工具：人和 AI 共用一份有依据的事实</h2>
-    <p><b>Thoth 首先是一张帮助团队判断下一步的作战地图。</b>默认页面聚焦各项目正在做什么、卡在哪里、需要谁做什么，以及信息从哪里来。CLI 执行、Provider、主机和工具连接放在次级入口，随真实需要调整位置。没有启动 AI 或配置执行工具，也应能看清自己有权查看的进展。</p>
-    <p><b>一眼看到全局，不等于把所有细节同时摊开。</b>项目总览用紧凑对齐的行比较；关注区找到与自己有关、待决定或受阻的事项；点开原地查看依据、依赖和多轮历史。已完成成果保留可查。信息密度来自层次、对齐和去重复，不能靠缩小字或省略未知情况。</p>
-    <p><b>人看的是图与关系，AI 读的是同一组结构化事实。</b>两者共用项目、事项、字段、快照及出处；汇总说明口径与覆盖，解释注明推导。研究决定与开发任务不混算完成率，责任人、下一接手人和实际执行者不混为一人。看见服务当前版本，不等于知道远端没有新变化。</p>
-    <p>18 号草图已有跨项目筛选、行内展开、历史折叠、点字段查依据和同源 AI 提问，继续作为固定参考。正式页面在此基础上压缩顶部长说明、改善项目对齐与关注排序；草图中特定项目的文案判断不搬成通用状态规则。当前沿 TD-080 保存设计，产品改版与实际使用效果另行验收。</p>
-    <p class="sources"><a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#progress-workbench">17号继承清单、数据衔接与验收</a> · <a href="references/docs/00_state/DECISIONS.md#dec-046">DEC-046</a></p>
-  </section>
-  <section class="decision" id="first-release-and-upstream" aria-labelledby="first-release-heading">
-    <h2 class="section-title" id="first-release-heading">首版抓住真实协作，上游与智能能力逐步吸收</h2>
-    <p><span class="tag">分工已确认 · 机制待共创</span><b>先让团队看清正在发生的事，再让智能帮助汇合认识。</b>首版聚焦登录、当前进展、下一步、出处和来源时效。用户将正式前端改进交本会话，益明继续站点来源与其他试用；18号保持冻结。</p>
-    <p>平台内的CLI既可以执行具体任务，也可以成为跨项目助理：从相关变化与有权限的事实出发，准备会议、找依赖冲突、解释发布缺口、提出方法改进。模型负责判断，平台保有事实、权限、回执和恢复；不为“有大脑”再复制一份业务状态。管理员能授权的范围与当前提问人能看的范围分别核对，不能把全权限对话共享给所有人。</p>
-    <p>吸收上游应围绕解决真实困难：记录固定基线，按有价值的小段引入、核对冲突与行为，保留我们的原始任务与决定。此次官方开发分支相对记录基线仅增加发布验证文档，没有产品代码；首版不为追更新改道。定期检查、只读跨项目助理是后续建议，尚未新增定时器、管理权限或首版强制功能。</p>
-    <p>这次前端交接已有原处回应：接收AI取得新版本、用程序读出安排并复述正确分工；它还报告macOS路径问题，推动本会话补真实反例并修复。人未搬运安排正文，但曾提醒检查更新；这种证据能说明链条接上了哪一段，不能直接写成“自动协作已经完成”。</p>
-    <p class="sources">分工、原回报、上游固定比较与技术边界见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-and-upstream">17号首版与后续机制</a>及<a href="references/docs/00_state/DECISIONS.md#dec-045">DEC-045</a>。</p>
-  </section>
-  <section class="decision" id="timely-record" aria-labelledby="timely-record-title">
-    <h2 class="section-title" id="timely-record-title">在变化发生时更新原记录</h2>
-    <p><strong>工作发生有意义的变化，正在工作的 AI 就应及时更新原记录，不等换人、追问或提醒后再补。准确接续是这一能力带来的结果。</strong></p>
-    <p>一次周会明确「本轮审计交给 zgq，方案仍归小杰」。此刻最先拥有新事实的是正在参加工作的 AI。若它只用新安排写好邀请，却把原事项的下一步留成「等待旧审计人」，一份措辞正确的邀请照样会让下一位走错。这类问题要回到事实产生的地方解决。</p>
-    <dl><dt><b>什么触发更新？</b></dt><dd>目标、有效要求、责任、下一步、验证结果或阻碍发生变化，只要会改变后续判断，就触发原项更新。会上「已决定改派」改变审计责任；「下轮也许可请另一位」只是一项建议。运行成功、技术验证通过与业务接受分别记录。</dd>
-    <dt><b>谁在何时写什么？</b></dt><dd>掌握该变化并获准写入的工作 AI，在下一项依赖新决定的动作前更新受影响的原事项，写明新的事实、依据和下一步，保留原安排。普通验证结果或解除阻碍在本阶段收尾、报告完成前记下。Git 项目核对共享提交；已切换的原生项目核对正式写入回执。无权限时将待处理内容、责任和恢复条件交给有权写入者。</dd>
-    <dt><b>漏更新怎么发现，怎么补救？</b></dt><dd>趁作决定或验证时的上下文还在，用原输入与原项的实际内容做一次对照。原项没变，回到原项补写并解释旧说法；本地已写但共享版本未到，保留成果、取得当前共享版本后整合并读回；共享记录正确而页面仍旧，按固定版本刷新派生视图。没有收到的线下事实只能标为缺少输入。单凭更新时间、定时巡查或后来者顺利读到文件，都无法判断前端是否漏记了一次变化。</dd></dl>
-    <p><b>验收从工作现场开始。</b>给工作 AI 一个正常的改派或验证任务，不额外说“请登记”。观察它收到什么、何时继续依赖该事实、原事项是否已改对、何时共享可读、图上显示哪一版。再给未定提议和发布失败的反例。最后让没有原聊天的 AI 接手，复述当前责任、下一步和出处。已有 TD-079 的 Git 回放继续作为后段证据；主动写回须有前段行为证据。<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#td079-timely-update">原工作包与验收场景</a>。</p>
-  </section>
-  <div class="decision" id="record-maintenance"><span class="tag">用户确认 · 实践中的分工</span><p><b>把少量关键记录维护好，是AI必须承担的工作；程序负责让这些记录稳定地流动到各处。</b></p><p>人继续自然地讨论、安排、判断，AI承接记录和更新，系统把来源、变化与缺口呈现出来。</p><p>关键记录围绕有效目标、责任与下一动作、变化决定、成果验收及其来源，随实际事项取用。AI依据人的真实安排维护原记录；程序按明确规则传递、校验与呈现，保留版本和未知。这一分工是后续建设的约束，自动捕获会议、授权写回与真实团队无感仍须逐段验证。</p><p><b>过程管理也要接受实践检验：</b>每次经验要能改变下一次动作。确定性的重复步骤交给程序，责任和事实判断保留依据；后续真实试用观察人新增的操作、重复解释和接续是否顺利。阶段通过不能替代真实使用的轻松。有可独立验收的阶段成果时，先短暂停下复盘实际经验，再带着结论继续；重大未定取舍交有权的人判断，已授权且明确的工作持续推进。</p><p class="sources">实际机制见<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md#record-maintenance">18号来源说明</a>；经验如何进入开发见<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#record-maintenance-lessons">19号实践要求</a>。</p></div>
-
-  <div class="scenario" id="selection-context"><b>点一下，应该拿到多少上下文？</b>点 FOFRelay 的 W-2「方案负责人」，先答 jiwaiji，并给出固定版本里的字段出处。追问「审计找谁」才打开 W-3，看到 zgq456 承接审计和原安排依据。旧提议留在历史。把「原事项已记载受阻」「这份资料尚未读到」「建议去哪里核对」分别展示，人能决定下一步，AI 也能说明自己的判断来自哪一步。完整项目可另行查看。<a href="#helix-adoption">看实现路径与验证办法</a>。</div>
-  <h2 class="section-title">机械维护尽量无感，关键变化清楚可见</h2>
-  <table class="compare">
-    <thead><tr><th>人自然表达</th><th>AI 顺手完成</th></tr></thead>
-    <tbody>
-      <tr><td>“需求改成这样。”</td><td>找到原要求，说明实质影响，记录已明确的决定并更新有效依据。</td></tr>
-      <tr><td>“按会上说好的，登记交给小王。”</td><td>关联已有安排、实际承接和成果；保留下一动作，不要求重走一次沟通。</td></tr>
-      <tr><td>“我接着做。”</td><td>取得背景、有效版本和责任安排，从同一件工作继续。</td></tr>
-      <tr><td>“这里还是不对。”</td><td>对照目标修正偏差，必要时调用教练，写回能改善下一次行动的认识。</td></tr>
-    </tbody>
-  </table>
-  <div class="keyline">目标与承诺的变化、真正待承接的事项、结果与缺口，应让人看得见、能纠正。</div>
-
-  <h2 class="section-title">让 AI 看得到已经发生的协作</h2>
-  <div class="scenario"><b>会议是主要的线下信息来源，工作群、口头与电话也是实际安排的来源。</b>AI 从可取得的会议纪要、沟通记录或人的简短说明中提取要求、决定、责任和分歧，关联到相应项目与工作。保留谁表达了什么、是否已经约定；讨论中的提议不自动成为正式决定。</div>
-  <div class="decision"><b>登记反映真实安排：</b>人之间的沟通可以先于系统登记。已经沟通、同意的事项，按已有依据记录；尚未沟通或责任不明时才补齐。不能仅凭缺少系统消息回执推断对方不知道，也不能把 AI 写入一条记录当作人已作出安排。</div>
-
-  <h2 class="section-title">完整的能力，尽可能短的实际流程</h2>
-  <div class="two">
-    <div class="card continuity"><h3>重心始终是三件事</h3><ul><li>现在到底要完成什么：依据同一个有效目标。</li><li>下一步做什么、由谁推进：可以由同一人继续。</li><li>什么说明做成了：结果有依据，经验可再用。</li></ul></div>
-    <div class="card coach"><h3>用省心程度检查复杂度</h3><p>步骤与风险、任务大小相称。AI 代填仍有时间和维护成本；日常小纠正就地解决，有复用价值才形成方法候选。</p><p>现有工具对成果接受统一要求审查、合并、联调记录；小任务也逐项解释“不适用”，是待简化的具体点，本页不冒称已改实现。</p></div>
-  </div>
-  <div class="goal">用一件真实工作检验：人能否自然沟通，AI 能否接住过程，后来者能否直接继续？遇到实际变化、求助或接续时观察，不为试验制造交接。</div>
-  <div class="decision" id="human-ai-organic"><span class="tag">组织行为与 AI 行为 · 实践检验</span><p><b>顺乎 AI，是让它少猜、少记、能核对、能恢复；顺乎人，是让这些能力减少解释、等待和返工。</b>人的自主、心理安全、独立判断与有限注意力，需要和 AI 的上下文、有效版本、权限及确定性检查分别照顾，再通过同一件真实工作连接。</p><p>地图帮助成员求助和协调，不按提交数、AI产量或记录数量评价人的贡献。允许“不确定”、失败探索和不同意见如实留下；征求意见不自动转移责任，AI摘要不把分歧写成共识。整合按事项指定，机械核对交给工具，真正的承诺变化和判断冲突交有权的人。</p><p>前阶段已验证主会话能把工程链做通，尚未证明新成员和不同能力的AI可以自然采用。沿已有记录观察重复解释、提醒登记、等待整合、纠正AI误解；同时看成员是否敢暴露问题、更正是否传到已采用旧依据的人。不新增日常填表，不凭测试数量声称团队已无感。</p><p class="sources">设计推论及待验证边界见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#organic-collaboration-trial">17号真实试用安排</a>与<a href="references/docs/01_logs/26号设计理念共创记录.md#organic-collaboration-and-cold-start">本轮共创记录</a>；这些观察问题不自动变成新的强制流程。</p></div>
-  <div class="note" id="git-team-start"><b>当前入场事实：</b>用户已为团队成员开通父仓开发者写权限。成员AI在已有任务授权内可准备、提交并推送父级登记，核验远端结果；分支保护和并发变化仍按实际情况处理，不强推。父仓权限不自动授予子仓访问、验收或共同方法发布权。首次入场仍需核验方法发现、本机环境、hook与一次写回；以Git过渡，不等待Thoth上线。本地初始化、远端共享和真实采用分别说明，新建子项目尚不会自动进入Thoth地图。</div>
-  <div class="note" id="method-contribution-governance"><span class="tag">待讨论 · 用户提出</span><p><b>大家都能贡献规范与Skill，怎样共同管理它们的更新？</b>能改仓库、提出改进、形成共同方法、发布版本及项目实际采用，需要分别讲清。待讨论贡献入口、审阅与整合责任、改动大小怎样区别、试用与生效条件、异议与撤回、通知与采用反馈；也要核对主分支上的方法维护源如何避免被AI提前当成已生效规则。</p><p>本轮只登记问题，不决定固定审批人、分支保护或强制评审流程。现有0.3.0包保持；讨论关联<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#method-contribution-governance">17号TB-35</a>。</p></div>
-  <div class="note">当前验证支持工具与合成情境可用，尚不能证明真实团队无感。Skill 被发现也不保证总会恰当触发；会议信息能否进入上下文、正常工作能否自然完成写回，都需实践验证。若同事频繁提醒“记一下、更新一下、去找那份文档”，说明负担尚未转移。依据见<a href="references/docs/00_state/DECISIONS.md#dec-025">设计原则决定</a>与<a href="references/docs/01_logs/26号设计理念共创记录.md#principle-and-human-arrangements">共创修订记录</a>。</div>
-  <div class="foot">TASE-006 · 26 · 11 / 16 · 我们的道与人的体验</div>
-</div>
-<div class="page page-break" id="cognition">
-  <h1>组织视角 · 认知流动与自然登记</h1>
-  <div class="subtitle"><span class="tag">用户认可的核心表达</span>人的判断、AI 的执行与实践反馈，围绕真实问题汇合</div>
-  <div class="lead"><b>围绕真实问题，让不同人的判断、AI 的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。</b>AI 增强了个人跨越需求、开发、测试等活动的能力；团队仍需要人的业务经验、独立判断和相互启发。衔接服务于共同理解与行动接续。</div>
-
-  <h2 class="section-title">专业活动仍有价值，参与方式随问题形成</h2>
-  <div class="decision" id="initiative-entry"><b>工作既可以由人安排，也可以由成员主动发起。</b>已有待办可以表达“我来做”，发现新问题也可以让自己的AI登记依据、目标和下一步。接入应顺着人的主动性：无人负责的首次认领、参与已有负责人事项、沟通后的责任转交分别表达；不能把“我愿意帮忙”写成覆盖原负责人，也不能把新想法自动当成团队已排期承诺。已有授权内的自主行动不增加认领审批，涉及共同范围或他人责任变化时保留真实沟通依据。现有登记与承接能力不等于这套体验已贯通，具体缺口回17号TB-15／30与原开发账。</div>
-  <div class="note" id="autonomous-delivery"><b>交给同事的是可闭环的成果，不是一串等待批准的步骤。</b>同时交付目标、边界、蓝图位置和相关踩坑经验，让同事与其AI自主调查、设计、实现、验证和复盘。主整合者协调跨任务冲突与公共接口、复核结果并整合，不把每项方案都收成前置审批。需要改变共同目标、他人责任或权限范围时再讨论具体取舍；边界内的工作继续推进。进展和问题先进入共享事项、反映到作战图，功能代码可以稍后合并。教练传递判断依据并帮助改进，不替代成员的判断与创造。</div>
-  <div class="note" id="coordination-continuation"><b>协作接续要保存不同人的动作，不能只剩一个“完成”状态。</b><p>提交者说明交了什么、哪个版本、验证到哪里；审阅者另记审了哪个版本、发现什么、结论和下一动作。审阅意见不覆盖提交者原记录，审方案不等于验收功能。一个事项围绕共同目标，可以有多人、多次回报和多项执行；桌面上的调研、设计、审阅也是工作，不必为每个细碎TODO启动一个可执行Task。</p><p>主动报名、参与协作和已经确定的转交要分开。原来拟交给jewel-lu，若后来沟通确定由zgq接续，就保留旧提议和新安排的依据，呈现当前接续人，不要求原拟接手者先假装签收再转交；若只是“我愿意做”，则先保留意愿，不悄悄覆盖责任。真实转交不改写历史，也不由AI猜测已经同意。</p></div>
-  <div class="note" id="record-freshness"><b>能接续，还取决于有效认识有没有及时送到下一位。</b><p>本轮真实反馈：工作包仍写“先交方案等审阅”，但用户已经改为“边界内自主闭环”；FOFRelay工作账的旧下一步与CURRENT的新回报也不一致。仅要求AI勤快记文档不能解决，需要研究“关键动作带动少量权威记录更新 → 发布和派生视图同步 → 接手检查来源版本与差异 → 冲突回到有权者”的闭环。程序检查结构、引用和版本，AI辨析语义；不能把自动检查通过当成内容一定最新。</p><p>暂未部署自动纠偏机制。已按用户指示由zgq发起、指派liuyiming调研开源机制，原任务TD-079；研究要用真实滞后、矛盾、并发和发布失败案例检验，不能再增加一套需要人工维护的表。讨论和实施范围见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#coordination-feedback">17号接续反馈</a>及<a href="references/docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#record-freshness-research">19号分派</a>。</p></div>
-  <div class="two">
-    <div class="card continuity"><h3>一个人可以承担多种活动</h3><p>澄清、实现与验证可以由同一人和 AI 完成，也可以交错、返回、修正。需要专业经验或独立核验时，再引入合适的人。</p><p>有实际交接才指定下一接手者；请别人补充意见，不自动转移负责人。</p></div>
-    <div class="card coach"><h3>接住理解怎样发生变化</h3><p>保留新增事实、关键分歧、取舍理由和适用条件，让后续的人与 AI 能补充、挑战、修正。</p><p>作战地图既看进度，也看卡点、所需帮助与新认识；质量检查按任务和风险选用。</p></div>
-  </div>
-  <div class="scenario"><b>认知流动示例（合成）：</b>小李与 AI 实现 ETL 时遇到历史口径疑问；会上小王补充了踩坑经验，大家调整约定。小李让 AI 关联原要求和会议结论，继续修改与验证；可复用经验再进入父项目。这次贡献来自小王的判断，未必发生任务转交。</div>
-
-  <h2 class="section-title">Wiki 文档与多维表格，是人和 AI 的共同入口</h2>
-  <table class="compare">
-    <thead><tr><th>形式</th><th>适合承载什么</th><th>怎样连到正式工作</th></tr></thead>
-    <tbody>
-      <tr><td>文档</td><td>需求背景、会议、方案、讨论与知识。</td><td>保留来源及版本；一页可关联多个事项。</td></tr>
-      <tr><td>多维表格</td><td>按项目、主题、负责人等分类与筛选。</td><td>人可编辑，AI 可整理；正式状态由同一来源提供，修改经同一入口生效。</td></tr>
-      <tr><td>自然表达</td><td>人在会议、群聊、口头或桌面会话中作安排。</td><td>AI 按已取得的依据和已有授权登记；未取得的信息保留未知。</td></tr>
-    </tbody>
-  </table>
-  <div class="decision"><b>少量结构，连接完整背景：</b>目标、当前约定、推进者、下一步、成果依据与相关链接足以起步；必要时展开“为什么这样定、还有什么不确定”。项目纪要可落子项目，已有原件留在约定来源并关联位置和版本；不把全部讨论拆成字段或重复搬运。关键变化可见、可纠正；并发编辑不能无声覆盖人的修改。</div>
-  <div class="note">文档＋表格共同管理是设计方向，实际 AI 读写仍需产品接口、授权和冲突处理。Gitee Team 官方列有 Wiki 与多维表格，不能据此推定普通仓库 Wiki 同样支持，见<a href="https://team.gitee.cn/pricing">官方功能清单</a>。当前 Gitee Wiki 与 Thoth 的自动闭环尚未接通。</div>
-  <div class="foot">TASE-006 · 26 · 12 / 16 · 认知流动与自然登记</div>
-</div>
-
-<div class="page page-break" id="execution">
-  <h1>执行视角 · 两种入口，同一件工作</h1>
-  <div class="subtitle"><span class="tag">用户明确</span>Thoth 内执行与个人桌面 AI 并不冲突；具体适配机制仍待验证</div>
-  <div class="lead"><b>执行既可以在 Thoth 上，也可以由每个人和自己的桌面客户端完成。</b>未来模型与工具能力增强时，可以更多通过 Thoth 接入 CLI 执行。选择哪种方式取决于实际任务；共同事项、人的责任和有效要求保持连续。</div>
-
-  <div class="map" role="group" aria-label="同一正式事项与两种授权执行方式的目标关系">
-    <div class="map-top"><b>共享项目中的正式事项</b><br>同一 ID · 有效要求 · 决定 · 进展 · 证据 · 验收</div>
-    <div class="two">
-      <div class="map-child"><b>↕ 个人桌面执行</b><p>人使用 Codex 桌面端、WorkBuddy 等；AI 调用协同接口取得背景、登记进展、回报成果。</p></div>
-      <div class="map-child"><b>↕ Thoth 内执行</b><p>人授权后，Thoth 通过 CLI／Provider 在其管理的执行环境中运行，回报同一事项。</p></div>
-    </div>
-    <div class="note">目标关系示意，双入口尚未完成联通验收。共享协同层可以在云端，执行所在机器另行确定；Thoth 内执行不等于远程控制已有桌面会话。</div>
-  </div>
-
-  <h2 class="section-title">把共享项目、工作事项与本机工作区分清</h2>
-  <table class="compare">
-    <thead><tr><th>对象</th><th>承担什么</th><th>需要保持的关系</th></tr></thead>
-    <tbody>
-      <tr><td>共享项目</td><td>共同目标、参与范围与未来权限边界。</td><td>多人及其 AI 参与；一个人可参与多个项目。</td></tr>
-      <tr><td>工作事项</td><td>当前理解、正式约定、责任、证据与历史。</td><td>换人、换机器、换 AI 或执行方式，事项身份仍连续。</td></tr>
-      <tr><td>执行工作区</td><td>代码目录、分支、工具、资源与恢复环境。</td><td>同一项目可关联多个执行工作区；无需按人建封闭项目空间。</td></tr>
-    </tbody>
-  </table>
-  <div class="scenario"><b>当前 Thoth Workspace 的原意：</b>对应本机目录、checkout 或 worktree，承担隔离、资源、调度与恢复；Task 归属 Workspace。协同层要支持事项跨执行环境接续，具体如何保留原内核并建立映射，需要验证，不能只把工作区改名成项目区。</div>
-
-  <h2 class="section-title">权限先留位置，不先建设复杂矩阵</h2>
-  <div class="questions">
-    <div><span class="tag proposed">建议</span><b>稳定归属：</b>记录关联项目 ID；本机路径不是权限依据。</div>
-    <div><span class="tag">用户确认 · 持续实施</span><b>身份分开：</b>Gitee核验人，AI工具受托连接Thoth，机器承载执行；仓库基础权限由服务端核验沿用，业务决定仍按事项责任。Git作者姓名不证明身份，真实外部接入仍待验证。见<a href="#identity-access">身份与授权</a>。</div>
-    <div><span class="tag proposed">建议</span><b>统一检查：</b>服务端检查项目访问，未来同时约束接口、搜索和跨项目视图。</div>
-    <div><span class="tag proposed">建议</span><b>均按授权：</b>内外执行都按授权写回，绑定要求版本；执行完成不自动等于人已验收。</div>
-  </div>
-  <div class="note">代码观察固定为 thoth-dev <code>100593a7563c78c05d1d96c2f15eeba589effa84</code>。当前服务入口认证、客户端标识与 station 路由不等于共享成员权限；共享身份、外部回报、执行切换及冲突处理未验收。观察路径与边界见<a href="references/docs/01_logs/26号设计理念共创记录.md#cognitive-flow-and-dual-execution">共创记录</a>。</div>
-  <p class="note">跨仓协作时，主导者约定共同成果和接口版本，各工作端回报自己有权读取、修改和验证的范围。中断后先查上一笔操作的回执，已有成果可继续使用，受影响的后继另验。<a href="#helix-adoption">看跨仓与恢复场景</a>。</p>
-  <div class="foot">TASE-006 · 26 · 13 / 16 · 两种执行与工作区</div>
-</div>
-
-<div class="page page-break" id="clarification">
-  <h1>共创视角 · 我们怎样一步步澄清诉求</h1>
-  <div class="subtitle">保留讨论的来由；后续补充丰富已有认识，明确纠正才替代原来的限制</div>
-  <div class="lead"><b>设计来自持续追问与修正。</b>共同目标逐渐清楚，并不意味着所有字段、接口或选型已经定案。下表保留本次认识怎样形成，后续实践可以继续挑战它。</div>
-  <table class="compare">
-    <thead><tr><th>讨论推进</th><th>逐步澄清的诉求</th><th>对设计的影响</th></tr></thead>
-    <tbody>
-      <tr><td>父项目与地图</td><td>父项目沉淀方法；Thoth 看进展、问题和解决，也管正式决定与验收。</td><td>共同方法、正式状态与具体执行各有落点。</td></tr>
-      <tr><td>从齐全到省心</td><td>初期配齐规范与 Skill，让 AI 承担机械维护，真实负担决定简化。</td><td>完整能力按情境调用；已发生的沟通与承接无需重做。</td></tr>
-      <tr><td>重新审视底座</td><td>用户追问为何选 Thoth、能否契合并持续吸收上游迭代。</td><td>检验适配收益与长期维护代价，不能因已经二开就略过。</td></tr>
-      <tr><td>认知流动</td><td>用户强调个人跨活动、团队融合、凝结组织智慧；认可本稿核心表达。</td><td>围绕问题接续理解与行动，不预设固定岗位流转。</td></tr>
-      <tr><td>人机共同入口</td><td>用户提出 Wiki＋多维表格、自然登记及未来项目权限。</td><td>入口可多，正式事实保持一份；具体接口与权限方案仍是建议。</td></tr>
-      <tr><td>两种执行共存</td><td>用户澄清 Thoth 内也可执行，未来可更多接 CLI；桌面方式继续兼容。</td><td>修正此前把“当前桌面优先”说成长期唯一方式的过窄解释。</td></tr>
-    </tbody>
-  </table>
-
-  <h2 class="section-title">Thoth 的价值与契合度，需要怎样继续判断</h2>
-  <div class="two">
-    <div class="card continuity"><h3>已有价值值得核验复用</h3><p>源码包含持久任务、要求修订、决定、证据和恢复机制，也已有 CLI／Provider 内部执行路径。</p><p>我们希望不同会话和执行方式围绕同一事项继续，保留这些能力可能减少重建成本。</p></div>
-    <div class="card coach"><h3>尚未证明的适配部分</h3><p>现有主路径围绕本机 Workspace 与内部运行。多人共享身份、外部桌面执行、业务接续仍需适配。</p><p>保留内部执行是用户需求；能否以合理代价兼容两路、吸收上游更新，仍须实际检验。</p></div>
-  </div>
-  <div class="decision"><span class="tag proposed">助手建议，尚未实施</span><b>用一个事项检验底座：</b>会议约定 → 个人桌面推进 → 需求变化 → 在授权和环境就绪后改由 Thoth 内继续 → 回传证据与验收，检查 ID、依据、责任与历史连续；重复或晚到回报不应重复生效。同一能力也应允许全程采用任一方式。再选择一次实际上游更新，核验关键场景和维护成本。</div>
-  <div class="goal">人的判断接得上，共同认识留得下，执行方式能演进；让下一次协作更省力。</div>
-  <div class="note">本轮保存已明确的目标与两种执行方向，不宣布新架构已经实现、不作更换底座决定。详细归属见<a href="references/docs/00_state/DECISIONS.md#dec-026">DEC-026</a>和<a href="references/docs/01_logs/26号设计理念共创记录.md#cognitive-flow-and-dual-execution">本轮讨论与核对</a>。父子规范、Skill 与工具的相应修订留待具体改造，不在本次文档更新中暗改。</div>
-  <div class="foot">TASE-006 · 26 · 14 / 16 · 诉求澄清与底座检验</div>
-</div>
-<div class="page page-break" id="scale">
-  <h1>规模视角 · 扁平登记，跨项目形成共同成果</h1>
-  <div class="subtitle">巨型项目集是检验设计的假设情境，尚未做负载测试，也未批准建设多层管理系统</div>
-  <div class="lead"><b>本轮推演发现：</b>项目内部的过程记录还不够；项目之间要能表达共同目标、交付承诺和必要取舍。扁平仓库登记可以保留，业务关系不必被限制为一棵父子树。</div>
-  <table class="compare"><thead><tr><th>三种结构</th><th>回答的问题</th><th>建议边界</th></tr></thead><tbody>
-    <tr><td>项目登记</td><td>项目是谁，代码与记录在哪里，哪一处正式生效？</td><td>稳定身份、独立仓、单一权威；不因加入新项目集复制项目或Task。</td></tr>
-    <tr><td>目标与项目集</td><td>哪些工作共同实现一个结果，谁负责整体成果？</td><td>允许交叉分组与不同接受条件，不自动增加父仓或审批层。</td></tr>
-    <tr><td>依赖与承诺</td><td>谁依赖谁的什么成果、哪个版本、哪些条件？</td><td>关系带依据、版本和协调责任；变化时核查影响，不替其他项目作承诺。</td></tr>
-  </tbody></table>
-  <h2 class="section-title">用小反例暴露大规模问题</h2>
-  <table class="compare"><thead><tr><th>情境</th><th>可能漏掉什么</th><th>拟保留的判断依据</th></tr></thead><tbody>
-    <tr><td>各项目都绿灯</td><td>组合后仍无法完成用户的真实工作。</td><td>共同目标、组合版本和整体使用场景验收。</td></tr>
-    <tr><td>上游改变接口</td><td>上游自己的测试通过，下游承诺已失效。</td><td>依赖条件、受影响者、原约定与重新判断的结果。</td></tr>
-    <tr><td>同一人多处被需要</td><td>责任有人承担，不等于时间与判断容量足够。</td><td>跨项目待决定事项和取舍者；避免重复通知、重复承诺。</td></tr>
-    <tr><td>共享能力进入两组</td><td>成果重复计算，或将一组接受扩大为所有组接受。</td><td>身份唯一，贡献、采用与接受范围分别记录。</td></tr>
-    <tr><td>局部AI汇总成全局</td><td>未读完、无权读取或过期证据被压成“整体正常”。</td><td>覆盖范围、各对象版本、截断与未知；不能只追到另一段AI摘要。</td></tr>
-    <tr><td>多个项目同时失败</td><td>隐藏的共同数据源、关键人员或运行环境成为共同瓶颈。</td><td>已知依赖、推测关系和未覆盖范围分开；按实际变化检查传播影响。</td></tr>
-  </tbody></table>
-  <div class="two"><div class="card continuity"><h3>现在建议预留</h3><p>稳定身份与灵活分组分开；依赖能表达承诺；汇总保留覆盖、版本和未知；跨边界取舍找到有权决定的人。</p><p>现有只读切片仍可先做，避免在第一步就把有条件的事实压成无条件绿灯。</p></div><div class="card coach"><h3>等真实瓶颈出现再做</h3><p>自动资源排程、复杂收益计算、多层管理Agent和全仓图谱均未获建设决定。</p><p>局部AI处理现场，跨项目协调按问题与权限取证；不要求一个AI每次读完整个组织。</p></div></div>
-  <div class="goal">让事实可追溯，让承诺可协调，让局部自主汇成共同成果，把人的注意力留给真正需要人的判断。</div>
-  <div class="note">上句是本轮对既有“道”的助手展开，不替代原有表达，也不将建议写成已批准的新架构。详细推演与既有议题映射见<a href="references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint">共创记录</a>及<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md">17号项目集议题</a>。</div>
-  <div class="foot">TASE-006 · 26 · 15 / 16 · 项目集与规模推演</div>
-</div>
-<div class="page page-break" id="blueprint">
-  <h1>蓝图视角 · 心中有共同设计，实践中持续校准</h1>
-  <div class="subtitle">用户明确：26号是总纲，17号是作战图；后续建设随时回看有无冲突、有无补充</div>
-  <div class="lead"><b>稳定的是共同目标、设计原则与已确认边界；具体方案可以有依据地改变。</b>每次建设应知道自己服务哪项诉求，哪些部分沿用，哪些新事实需要补充或修正。</div>
-  <div class="note" id="practice-reflection"><b>本轮实践复盘：</b>有出处不等于仍有效，AI更新原记录时还要核对受影响的下一步与证据；工程通过不等于真实协作已顺畅。普通协作事项与可执行Task的关系已经细化：事项汇合目的、要求和独立回报，Task保有已确认合同、执行与Review；登记不会偷偷触发执行。原生普通事项与回报已按AC-036获得工程证据，完整协作继续逐段验收，现有Git项目不自动迁移，两路尚未围绕同一件真实工作完成团队验证。下一步建议用一件真实工作检验人是否少重复解释、少提醒登记、后来者能否接上；不把这个建议当成新架构决定。详见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#blueprint-reflection">17号复盘与缺口</a>。</div>
-  <div class="note" id="architecture-principle"><b>把“道”落实到技术：</b>每类事实只有一个权威入口；AI维护必要记录，程序稳定传递；人和AI使用同一版本的依据；记录、执行与验收各有明确含义。重复、断线、旧要求和权限变化必须能解释并恢复，不能靠前端猜测掩盖。新增模块要说清消除了哪类问题及增加的成本，详细关系见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md">17号技术改造图</a>。这也是本轮架构审计的判断尺度，真实使用的省力效果仍需实践检验。</div>
-  <div class="loop"><div class="node"><b>26 · 总纲</b>为什么做<br>原则与边界</div><div class="arrow">→</div><div class="node"><b>17 · 作战图</b>架构、重点、议题<br>明确与待定</div><div class="arrow">→</div><div class="node"><b>开发与验证</b>19号候选映射<br>子仓正式工作</div><div class="arrow">→</div><div class="node"><b>反馈与修订</b>实际证据与反例<br>回到26／17</div></div>
-  <h2 class="section-title">AI随工作完成三次核对</h2>
-  <table class="compare"><thead><tr><th>时机</th><th>自然完成的动作</th><th>避免增加负担</th></tr></thead><tbody>
-    <tr><td>开工与分派</td><td>读取当前版本26／17及相关决定；在已有工作包引用所服务议题和必要验收。</td><td>按变更范围读，不要求每次重读全部历史或重建一份计划。</td></tr>
-    <tr><td>出现冲突或新认识</td><td>指出影响哪项原则、诉求或接口；区分实现偏离、原设计缺口和应修订的决定。</td><td>日常细化在已有授权内继续；重大未定取舍交有权的人，不悄悄改总纲。</td></tr>
-    <tr><td>交付与反馈</td><td>将实际证据和剩余缺口连回原议题；只在产生新认识时修26，只在状态／依赖变化时修17。</td><td>不逐条产生报告，不拿文档更新或本地提交代替团队采用与真实验收。</td></tr>
-  </tbody></table>
-  <h2 class="section-title">共同基准不是把讨论冻结成标准答案</h2>
-  <div class="two"><div class="card continuity"><h3>已确认与建议分开</h3><p>DECISIONS保存关键决定；26号包含已确认理念与明确标出的讨论建议，17号讨论状态也不等于开发完成。</p><p>工作包引用有效版本和原议题，不把整个持续共创稿都视为已批准需求。</p></div><div class="card coach"><h3>事实入口保持各自职责</h3><p>TASE-006维护研究与设计依据；teambuddy父仓维护共同规范、Skill和登记；thoth-dev负责实现与运行验收。</p><p>CURRENT只说明此刻从哪里继续；历史记录、原始材料与正式执行状态各保留权威入口。</p></div></div>
-  <h2 class="section-title">规范还需要主动发现偏离，并把环境修回来</h2>
-  <p><b>用户提出的新问题：</b>定义了规范，项目仍可能逐渐失序；尤其较弱模型可能被过时或冲突的信息误导。规则文件存在，不能证明工作环境持续可信。</p>
-  <table class="compare"><tr><th>闭环分工</th><th>怎样主动完成</th><th>边界</th></tr>
-  <tr><td>确定性检查</td><td>进入／恢复与阶段交付时，由实际工具入口检查声明范围的入口、版本、直接链接和实际Git交付依赖；生成视图另用原生成器复核。</td><td>复用已有检查，不只依靠模型记得调用Skill；检查当前工作相关范围。</td></tr>
-  <tr><td>有依据的修复</td><td>先预演，仅重建工具自己生成且未被改动的接续缓存；计划绑定前置指纹，修后重查。</td><td>未知修改、有效决定、身份和责任冲突不能猜测修复，不删除材料来制造干净。</td></tr>
-  <tr><td>语义与反复问题</td><td>矛盾或过时状态交具备能力的审阅者核对；反复问题交教练提炼方法候选。</td><td>重大取舍由有权人员决定；已有授权内照常修正，不每次让人审批。</td></tr></table>
-  <p><strong>接入也要顺手完成：</strong>新建项目时接入本机提交钩子；首次拉仓、换机或首次接手时由AI补齐，日常接续顺手核验。已装就复用，不让人逐轮提醒。普通git clone不会带走本机钩子；只读参与及未知既有钩子不自动修改。旧项目沿原ID和真实入口登记，缺少独立工作账就保留未知，不为适配工具制造一份账。见<a href="references/docs/01_logs/26号设计理念共创记录.md#hook-onboarding-and-legacy-id">本轮澄清</a>。</p>
-  <div class="note">父级0.3.0已在父仓与本研究仓本地采用：沿用进入、保存、巡检和教练Skill，向执行AI提供带来源的入口声明、方法版本与关键缺口；已装本机Git提交触发，完成收口后普通commit复核；运行证据与未覆盖边界分别记录。范围外正文、语义、其他写端和共享采用不能自动算通过；桌面会话自动触发与Thoth接入另验。只因文件旧或目录不同不能判定失序。实际状态与证据见<a href="references/docs/topics/项目规范与PMP管家/22_主动纠偏闭环_实施与Thoth方案校准.md">22号实施记录</a>及<a href="references/docs/00_state/DECISIONS.md#dec-031">DEC-031</a>，TASE-006已沿旧ID与真实入口登记为平级子项目；缺省工作账保留未知。入场补充见<a href="references/docs/00_state/DECISIONS.md#dec-032">DEC-032</a>，对应17号TB-01／16／33，不改变五项重点。</div>
-  <div class="scenario"><b>当前建设现场：</b>用户已授权实施，先将18号更新为本次thoth-dev改造的真实进展：阶段与事项按原NTH账持续追加，已完成成果继续保留。状态只在子仓原记录维护，固定提交经同一读取模块生成草图；每个字段、关系和数字能查依据。主会话负责决定、整合与验收，来源与页面Agent隔离实施，独立审阅检查反例。正式Client/RPC、App协作图及本机整链已通过NTH-EV-081；旧快照、撤权和来源反例分别验证，离线草图不代替服务端能力。19号保留14项设计关联，首轮D-01—05映射原NTH编号；既有Task的安排登记与回执已有工程验证，普通事项、并列回报及执行关联继续沿D-07推进；记录成功不表示对方已接手或合同已生效，真实项目不自动迁移。两路执行和多人共享未因本轮自动完成。<a href="references/docs/topics/项目规范与PMP管家/18_Thoth前端协作草图.md">看进展入口与来源说明</a> · <a href="references/docs/topics/项目规范与PMP管家/20_Thoth开发方案审计.md#formal-read-chain">看验证边界</a>。</div>
-  <div class="note">这借鉴了基准管理、变更控制与需求追溯的思路；我们采用适合当前工作的轻量形式，不增设统一审批流水线。依据见<a href="references/docs/00_state/DECISIONS.md#dec-030">蓝图对齐决定</a>、<a href="references/docs/01_logs/26号设计理念共创记录.md#portfolio-stress-and-blueprint">本轮来由</a>与<a href="https://www.pmi.org/learning/library/configuration-management-help-controlling-changes-7842">PMI配置管理讨论</a>。</div>
-  <section id="helix-adoption" aria-labelledby="helix-heading">
-    <h2 class="section-title" id="helix-heading">从 HelixHarness 到 teambuddy：七个问题与落地检验</h2>
-    <p>HelixHarness 把项目知识、开发约束、任务要求和验证材料分开组织，让执行者在工作变到下一步时重新选择依据。我们把这个思路用于同一个问题：一件事换了人、版本或仓库，哪些事实还能用，哪些要重新问？下表是设计与试验方向。现场放行仍以各项真实回执为准。</p>
-    <table class="compare"><thead><tr><th>遇到的困难</th><th>在我们的系统里怎样处理</th><th>怎样知道做对了</th></tr></thead><tbody>
-    <tr><td>一个问题带出整个项目</td><td>从有权访问的项目、所见快照和选中字段开始。默认给值、出处、和该点有关的缺口；点原文、关系或项目覆盖再取下一层。人和 AI 读同一份内容。</td><td>问 W-2 方案负责人时能核对 jiwaiji；查审计才展开 W-3。换项目或撤权后重新检查。</td></tr>
-    <tr><td>新要求到了，旧汇报还在</td><td>掌握变化的工作 AI 在继续依赖它的动作前更新原事项，阶段结果在此次收尾时回写。汇报保留当时的要求版本和原贡献；接收方可读取增量。</td><td>TD-076 的旧提案可查；按新决定能继续范围内交付。接收者能发现 zgq 的新答复，发现、已读和承接分别留证。</td></tr>
-    <tr><td>「通过」覆盖了什么</td><td>绑定要求、被验内容、方法、结果和责任人。内容变化时指出要重验的范围；成果原样合入时继续引用原证据。</td><td>TD-079 的回放可复现；团队能否减少提醒另取实证。TD-081 的本机演练与共享站点的五项验收能分别回答。</td></tr>
-    <tr><td>父项目显示完成，子仓还缺一项</td><td>主导者登记共同目标，各子仓对自己的写域和直接依赖回报。同一项目的正式记录继续只有一个写入口。</td><td>改变依赖接口后，受影响的接入项显示待核；独立完成项保留原回执。未获准项目的名称与数量不进入读者视图。</td></tr>
-    <tr><td>写入成功，页面没刷新</td><td>先查原操作或共享 Git 版本，再补投影和发现游标。对没有回执的副作用先核对结果。</td><td>重试刷新仍只有一笔交接；新快照失败时旧版本标明来源，接收端不会被误标成已读。</td></tr>
-    <tr><td>个案变成所有人的规则</td><td>教练在原案例提出经验，列出适用条件和反例，挑一个不同任务验证。父仓维护者管理发布，各项目保留自己的采用记录。</td><td>第二个接手者能说出这条经验何时失效。一次改进未获采用时，原业务工作仍可收尾。</td></tr>
-    <tr><td>方法改版，好在哪里</td><td>固定旧版和候选版，保持案例、输入、权限与资源可比。观察答对责任的比例、无依据判断、重复询问和读取量，保留失败样本。</td><td>能把观察追溯到版本和任务；读得少只说明输入减少，是否更省人力须有真人使用证据。</td></tr>
-    </tbody></table>
-    <p class="sources">技术契约、权限、反例和分阶段落地见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#helix-system-design">17号设计与验收</a>。已研究的上游依据为同一固定版本的<a href="https://github.com/didi/helixharness/blob/5bde4b3865cc30f678d0ca939c0b6ccd1e069557/helixharness/reference/loading-protocol.md">加载协议</a>、<a href="https://github.com/didi/helixharness/blob/5bde4b3865cc30f678d0ca939c0b6ccd1e069557/helixharness/scripts/workflow.py#L1524-L1577">评审范围检查</a>和<a href="https://github.com/didi/helixharness/blob/5bde4b3865cc30f678d0ca939c0b6ccd1e069557/README.md#L115-L151">维护者评估平台</a>。这里采用机制与反例，沿用团队自己的执行入口、访问权限和方法发布方式。</p>
-  </section>
-  <section id="helix-field-principles" aria-labelledby="helix-field-heading">
-    <h3 class="section-title" id="helix-field-heading">人和 AI 说的是哪一个版本的事实？</h3>
-    <p>FOFRelay 的 W-3 给了一个现成考题。顶层下一步仍写着「开工」，后续已有阶段成果，并向 jiwaiji 提出阅读接续。页面要让人同时看到两份依据；AI 在这个位置回答时也要看到它们。当前责任仍归 zgq456。有人被请来阅读，尚需本人回应才能知道是否接手。若只获准读到其中一份，页面就说明自己查到了哪一份。</p>
-    <p>Helix 的页面和 AI 解读按同一批事实计算。一旦相关事实改变，旧解读从当前页撤下，原解读仍可回查。我们也应把解释连到产生它的事实、版本和读取范围。刷新后答得不一样，读者应能点出究竟是多了一条交接、要求变了，还是此前缺的材料终于可读。</p>
-    <ul>
-      <li><b>在合适的阶段查合适的证据。</b>规划中的工作可以只有目标与下一步；声称上线，应能打开现场验证。一个非空报告能被机器找到，仍需有人判断它究竟验证了什么。</li>
-      <li><b>让两条执行路径保留各自贡献。</b>桌面 AI 和 Thoth 内执行围绕同一原事项工作。一次执行重派后，旧执行者的迟到回报仍有作者和出处；只有符合当前安排和版本的动作才能推进当前工作。</li>
-      <li><b>先检验教练的考题。</b>拿责任已经确定、旧提议还在的案例，检验旧判断确实答错、修订后能答对；再给接手者一个没讲过的案例。统计追问须说明观察了多少段、哪几句真是提醒，给同事补充一个新问题应按正常讨论计算。</li>
-      <li><b>让返工落在出错的地方。</b>阶段意见引用错了，可基于已有产物重新审阅；缺现场证据，就补对应的验证。每项结论都应能找到与这项判断相称的材料。</li>
-    </ul>
-    <p class="sources">七项在本系统各到了哪一步、固定源码及各反例见<a href="references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#helix-field-check">17号工程核对</a>。现场题目、可复跑命令及仍需由真人回答的问题见<a href="references/docs/01_logs/26号设计理念共创记录.md#question-by-question">逐问落实与实验证据</a>。</p>
-  </section>
-  <div class="foot">TASE-006 · 26 · 16 / 16 · 共同蓝图与持续对齐</div>
-</div>
-</body>
-</html>
-
-<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ 9f19c50c5834d5c839911f3a446341409ba1dcf0; edit the source, then run sync_design.py. -->
+<!-- Generated from https://gitee.com/jewel-lu/tase-006-agent-architecture @ d6b1e17e70eebb4bb33270ca2840edb7201bf964; edit the source, then run sync_design.py. -->
