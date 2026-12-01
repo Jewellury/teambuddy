@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 16,
+  "revision": 17,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -251,7 +251,7 @@
       "id": "GOV-NET-01",
       "title": "补齐团队接入与更新发现方法",
       "owner": "zgq456",
-      "status": "running",
+      "status": "submitted",
       "next_action": "A/C在独立副本实施，主会话整合审计并发布方法包。",
       "requirement_revision": 1,
       "requirements": [
@@ -277,7 +277,25 @@
       ],
       "decisions": [],
       "handoffs": [],
-      "results": [],
+      "results": [
+        {
+          "id": "network-GOV-NET-01-result",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "collaboration-network"
+          },
+          "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+          "requirement_revision": 1,
+          "summary": "方法0.6.0完成源实现、独立代码审计、真实Git/事件命令/Daemon联测及安装升级回退；父仓已本机采用。交付待正常推送及实际成员/客户端/生产验证，不代表真人验收。",
+          "evidence": [
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "0c55545",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure"
+          ]
+        }
+      ],
       "checks": [],
       "acceptances": [],
       "feedback": [],
@@ -772,6 +790,39 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 16,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-result": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-result",
+        "expected_revision": 16,
+        "action": "result",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "collaboration-network"
+        },
+        "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+        "payload": {
+          "requirement_revision": 1,
+          "summary": "方法0.6.0完成源实现、独立代码审计、真实Git/事件命令/Daemon联测及安装升级回退；父仓已本机采用。交付待正常推送及实际成员/客户端/生产验证，不代表真人验收。",
+          "evidence": [
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "0c55545",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure"
+          ]
+        }
+      },
+      "request_sha256": "2cb2f263597b69dbd4776c816ba4c2be30fb841198c1642e04200258bb42b1f2",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-result",
+        "request_sha256": "2cb2f263597b69dbd4776c816ba4c2be30fb841198c1642e04200258bb42b1f2",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 17,
         "status": "local_candidate"
       }
     }
