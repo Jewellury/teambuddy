@@ -434,6 +434,22 @@ class ProjectBehavior(unittest.TestCase):
         self.assertFalse((child / ".git/hooks/pre-commit").exists())
         self.assertIn("首次在本机进入", (child / "AGENTS.md").read_text(encoding="utf-8"))
 
+    def test_initializes_exploration_with_only_explicit_project_goal(self):
+        args = self.init_args()
+        args.goal = "Clarify who uses the report"
+        self.projects.cmd_init(args)
+        child = self.parent / "projects/new-project"
+        profile = self.projects.read_json(child / "ai-workplace/project-check.json")
+        review = profile["backbone_review"]
+        structure = self.projects.read_json(child / review["structure"])
+        self.assertEqual(structure["currentFocus"], args.goal)
+        self.assertEqual(structure["backbone"], {"mode": "exploring", "itemIds": []})
+        self.assertFalse((child / review["record"]).exists())
+        self.assertNotIn("currentFocus", json.loads(self.projects.scaffold({
+            "project_id": "another-project", "display_name": "Another project",
+            "entries": self.projects.ENTRIES, "adoption": {"version": "0.5.0"},
+        })[review["structure"]]))
+
     def test_registration_keeps_other_records_and_rejects_id_mismatch(self):
         a, ra = self.child("project-a")
         b, rb = self.child("project-b")

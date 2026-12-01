@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from functools import lru_cache
 import hashlib
 from html.parser import HTMLParser
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -15,6 +17,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 from urllib.parse import unquote, urlsplit
 
 # Installed method packages are immutable, including their file set.
@@ -22,6 +25,19 @@ sys.dont_write_bytecode = True
 OWNER = "teambuddy-project-check"
 MAX_TEXT = 8 * 1024 * 1024
 MAX_FILES = 100000
+
+
+@lru_cache(maxsize=1)
+def backbone_tool():
+    spec = spec_from_file_location("backbone_review", Path(__file__).with_name("backbone_review.py"))
+    tool = module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    return tool
+
+
+def backbone_api():
+    return SimpleNamespace(need=need, CheckError=CheckError, relative=relative, safe=safe,
+                           read_bytes=read_bytes, blob=blob, digest=digest, encoded=encoded)
 
 
 class CheckError(Exception):
@@ -108,9 +124,13 @@ def repository(value):
 
 def load_profile(root, name):
     name = relative(name)
-    profile = read_json(root, name)
+    return validate_profile(name, read_json(root, name))
+
+
+def validate_profile(name, profile):
+    need(isinstance(profile, dict), "profile_schema", "Expected a project-check profile object")
     need(profile.get("schema") == "team-project-check-profile/v1", "profile_schema", "Unknown profile schema")
-    allowed = {"schema", "project_id", "entries", "related_paths", "methods", "current_history_marker", "writer_checks"}
+    allowed = {"schema", "project_id", "entries", "related_paths", "methods", "current_history_marker", "writer_checks", "backbone_review"}
     need(not set(profile) - allowed, "profile_fields", "Unsupported profile fields; executable configuration is not allowed")
     need(isinstance(profile.get("project_id"), str) and bool(profile["project_id"].strip()),
          "project_id", "Profile requires the existing project_id; uppercase IDs are accepted")
@@ -139,6 +159,10 @@ def load_profile(root, name):
     if "current_history_marker" in profile:
         need(isinstance(profile["current_history_marker"], str) and bool(profile["current_history_marker"].strip()),
              "profile_history", "History marker must be nonempty text")
+    if "backbone_review" in profile:
+        configured = backbone_tool().config(profile, backbone_api())
+        need(configured["record"].casefold() != name.casefold() and configured["structure"].casefold() != name.casefold(),
+             "backbone_profile", "Review paths must not replace their profile")
     return profile
 
 
@@ -514,7 +538,8 @@ def cache_read(root, base, receipt):
 
 
 def binding(root, profile_name, profile):
-    sources = sorted(set([profile_name, *profile["entries"].values(), *profile.get("related_paths", [])]))
+    sources = sorted(set([profile_name, *profile["entries"].values(), *profile.get("related_paths", []),
+                          *backbone_paths(profile)]))
     hashes = {}
     for name in sources:
         try:
@@ -539,15 +564,42 @@ def normalization_still_valid(root, closed):
     return all(text_normalization_allowed(root, name, source) for name in closed.get("normalized_paths", []))
 
 
+def backbone_paths(profile):
+    review = profile.get("backbone_review")
+    return (review["structure"], review["record"]) if review else ()
+
+
+def check_backbone(root, profile, report, tree=None):
+    if not profile.get("backbone_review"):
+        return
+    review = backbone_tool()
+    api = backbone_api()
+    try:
+        result = review.inspect(root, profile, api, tree)
+    except (CheckError, OSError, ValueError, TypeError, KeyError) as exc:
+        result = {"state": "invalid", "findings": [{"code": getattr(exc, "code", "backbone_input"),
+                                                    "message": str(exc)}]}
+    report["backbone_review"] = result
+    report["coverage"]["backbone_review"] = result["state"]
+    # Working-source issues remain visible so enter can establish a repair baseline.
+    # Delivery refuses malformed sources, while valid pending/deferred work stays visible.
+    severity = "error" if result["state"] == "invalid" and tree is not None else "warning"
+    for finding in result["findings"]:
+        issue(report, "backbone_" + finding["code"].removeprefix("backbone_"),
+              profile["backbone_review"]["structure"], finding["message"], severity)
+
+
 def precheck(root, profile_name, profile, command, extra=()):
     report = base_report(command, root, profile_name, profile)
     writer_checks(root, profile, report)
     inspect(root, profile_name, profile, report, extra)
+    if command == "enter":
+        check_backbone(root, profile, report)
     return report
 
 
 def content_scope(profile_name, profile, report, paths=()):
-    names = {profile_name, *profile["entries"].values(), *profile.get("related_paths", []), *paths}
+    names = {profile_name, *profile["entries"].values(), *profile.get("related_paths", []), *backbone_paths(profile), *paths}
     if report["coverage"].get("methods") == "declared_package_and_entries_verified":
         # Only package/entry paths that were actually hash-verified above.
         methods = profile["methods"]
@@ -793,12 +845,16 @@ def save(root, profile_name, paths, delivery="index", commit=None, include_exist
             normalized_paths = set()
             actual = base_report("save", root, profile_name, profile)
             inspect(root, profile_name, profile, actual, paths, tree)
+            check_backbone(root, profile, report, tree)
             report["issues"].extend(i for i in actual["issues"] if i not in report["issues"])
             report["delivery_dependencies"] = actual["dependencies"]
             report["delivery_context"] = actual["context"]
             # An unchanged dirty entry still cannot supply context that is absent
             # from the delivery object. Unrelated dirty business files may remain.
             entry_names = {profile_name, *profile["entries"].values(), *profile.get("related_paths", [])}
+            for name in backbone_paths(profile):
+                if name in tree or os.path.lexists(safe(root, name)):
+                    entry_names.add(name)
             if profile.get("methods"):
                 entry_names.add(profile["methods"]["adoption"])
             for name in sorted(entry_names):
@@ -812,6 +868,9 @@ def save(root, profile_name, paths, delivery="index", commit=None, include_exist
                 except CheckError as exc:
                     issue(report, exc.code, name, str(exc))
             head_tree = commit_tree(root, baseline["head"])[1] if baseline["head"] else {}
+            for name in backbone_paths(profile):
+                if name in head_tree and name not in tree:
+                    issue(report, "backbone_record_removed", name, "Preserve existing review inputs in a configured project")
             changed = [name for name in set(head_tree) | set(tree) if head_tree.get(name) != tree.get(name)]
             for name in sorted(changed):
                 if name not in paths:
@@ -833,6 +892,7 @@ def save(root, profile_name, paths, delivery="index", commit=None, include_exist
             report["coverage"]["delivery"] = {"object": selected, "kind": delivery, "direct_dependencies_checked": True,
                                              "content_comparison": "bytes_or_Git_declared_UTF8_text_EOL_normalization"}
         else:
+            check_backbone(root, profile, report)
             report["coverage"]["delivery"] = "unknown_worktree_only"
         report.update(receipt=base + "/receipt.json", baseline_head=baseline["head"], current_head=current["head"], paths=paths)
         report["coverage"]["content_fingerprints"] = {"paths": scope, "outside_scope": "metadata_only_content_unknown"}
@@ -868,6 +928,8 @@ def gate(root, profile_name):
          "gate_drift", "Profile or context sources changed after save; rerun repair/save")
     need(fingerprint(snapshot(root, closed["content_paths"])) == closed["snapshot_sha256"], "gate_drift", "HEAD/index/scoped content or metadata changed after save; rerun save with explicit scope")
     need(normalization_still_valid(root, closed), "normalization_drift", "Git text normalization policy changed after save; rerun save")
+    if profile.get("backbone_review"):
+        check_backbone(root, profile, report, index_tree(root))
     report["coverage"]["delivery"] = "last_index_save_fingerprint_verified"
     report["coverage"]["structure"] = "reused_from_successful_save"
     report["unknown"].append("This local Git gate can be bypassed; it is not an automatic desktop entry trigger or proof of authorization.")

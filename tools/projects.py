@@ -436,7 +436,7 @@ def validate_identity(root, record):
             fail("PROJECT_ID_CONFLICT", "已有README声明不同project_id，未改写或重复登记。")
 
 
-def scaffold(record):
+def scaffold(record, goal=None):
     pid, name = record["project_id"], record["display_name"]
     current = {"project_id": pid, "status": "ready", "active_task": None,
                "next_action": "从唯一工作记录确定下一项已授权工作；尚无正式任务时由负责人明确。",
@@ -446,8 +446,15 @@ def scaffold(record):
                "entries": dict(record["entries"]), "related_paths": [],
                "methods": {"adoption": ".team-governance/adoption.json", "expected_version": record["adoption"]["version"]},
                "writer_checks": {"locks": ["ai-workplace/work.json.lock"], "journals": []}}
+    structure = {"schema": "thoth-collaboration-structure/v1", "projectId": pid,
+                 "backbone": {"mode": "exploring", "itemIds": []}, "relations": []}
+    if goal is not None:
+        structure["currentFocus"] = goal
+    profile["backbone_review"] = {"structure": "ai-workplace/map-structure.json",
+                                  "record": "ai-workplace/backbone-review.json"}
     return {
-        "README.md": f"# {name}\n\nproject_id: {pid}\n\n先读 [项目规则](AGENTS.md)、[当前接续](ai-workplace/CURRENT.md)、[决定](ai-workplace/DECISIONS.md)及[工作记录](ai-workplace/work.json)。\n\n代码、测试和产品说明按实际技术栈组织。本项目有独立 Git 历史，父级通过 PROJECTS.json 登记；本机路径不作为跨机器依据。\n\n共同规范与 Skill 来自父级 team-governance 的锁定发布版本；安装副本不得独立维护，取得失败明确缺口。尚未声明任何业务功能或部署验收完成。\n",
+        "ai-workplace/map-structure.json": json_bytes(structure).decode("utf-8"),
+        "README.md": f"# {name}\n\nproject_id: {pid}\n\n先读 [项目规则](AGENTS.md)、[当前接续](ai-workplace/CURRENT.md)、[决定](ai-workplace/DECISIONS.md)及[工作记录](ai-workplace/work.json)。从[项目目标与主干](ai-workplace/map-structure.json)查看已明确的方向。\n\n代码、测试和产品说明按实际技术栈组织。本项目有独立 Git 历史，父级通过 PROJECTS.json 登记；本机路径不作为跨机器依据。\n\n共同规范与 Skill 来自父级 team-governance 的锁定发布版本；安装副本不得独立维护，取得失败明确缺口。尚未声明任何业务功能或部署验收完成。\n",
         "AGENTS.md": f"# {name} 协作入口\n\nproject_id: {pid}\n\n本文件补充项目具体规则。先读 README、ai-workplace/CURRENT.md 与有效决定；工作事实只在 ai-workplace/work.json 维护，CURRENT 是接续索引。项目明确要求优先于父级通用默认。\n\n同一 checkout 同时只有一个写入和 Git 整合端；并行使用隔离 worktree，保留未知修改。提交只纳入已核验归属的路径；push、外部发送和生产操作遵守相应授权。\n\n代码、测试和正式运行工具按工程用途保存；AI过程材料在 ai-workplace，临时草稿在忽略的 ai-workplace/scratch。必要证据和依赖进入交付，凭据和业务原始数据不得随治理记录共享。\n\n本仓检查配置为 ai-workplace/project-check.json。初始化后或首次在本机进入，由 team-onboard 核验锁定方法与本机钩子；已有有效安装直接复用，不能把生成配置称作已安装。涉及写入时 work-resume 先检查进入状态，work-save 收口核对实际交付。\n\n保存、接续与复盘由 AI 在已有授权内完成；人保留目标取舍与成果接受。无新认识不制造复盘文档。首次业务任务先补充真实启动方式与验收条件，不执行示例作为授权。\n",
         "ai-workplace/CURRENT.md": "# 当前接续\n\n```json\n" + json.dumps(current, ensure_ascii=False, indent=2) + "\n```\n\n本项目尚未验收业务功能；工作状态以 work.json 为准。父级登记和本机初始化不代表远端已共享。\n",
         "ai-workplace/DECISIONS.md": "# 项目决定导航\n\n正式工作决定保存在 work.json；本页通过 operation_id 引用它，按需补充分析和反馈，不另维护生效状态。只记录实际发生的关键选择；没有决定不预造决定卡。\n",
@@ -487,7 +494,7 @@ def owned_target(target, txid):
     return False
 
 
-def ensure_scaffold(parent, target, record, txid):
+def ensure_scaffold(parent, target, record, txid, goal=None):
     if target.exists():
         if not owned_target(target, txid):
             fail("TARGET_NOT_OWNED", "目标已存在但无本事务创建凭据；保留并交整合者核实。")
@@ -504,7 +511,7 @@ def ensure_scaffold(parent, target, record, txid):
     initial_marker = target / ".project-init-owner"
     if initial_marker.exists() and read_json(initial_marker).get("transaction_id") == txid:
         initial_marker.unlink()
-    for name, body in scaffold(record).items():
+    for name, body in scaffold(record, goal).items():
         destination = checked_path(target / name)
         data = body.encode("utf-8")
         if destination.exists():
@@ -596,7 +603,7 @@ def finish_transaction(parent, journal):
     if operation == "init":
         work_tool()
         journal["stage"] = "initialize_child_and_work"
-        ensure_scaffold(parent, target, record, journal["transaction_id"])
+        ensure_scaffold(parent, target, record, journal["transaction_id"], journal.get("goal"))
     elif operation == "obtain":
         journal["stage"] = "clone_selected"
         clone_selected(parent, target, record, journal["transaction_id"])
@@ -616,11 +623,13 @@ def finish_transaction(parent, journal):
             "observation": observation, "next_action": "审查入口和版本归属；新仓提交必要成果后再验证固定提交快照，远端共享另行核验。"}
 
 
-def start_transaction(parent, operation, record, target):
+def start_transaction(parent, operation, record, target, goal=None):
     with parent_lock(parent):
         merge_registration(parent, record, target, check_only=True)
         journal = {"schema": TX_SCHEMA, "transaction_id": uuid.uuid4().hex, "operation": operation,
                    "status": "pending", "record": record, "target": str(target), "registration_complete": False}
+        if goal is not None:
+            journal["goal"] = goal
         atomic_json(journal_path(parent, journal["transaction_id"]), journal)
         try:
             return finish_transaction(parent, journal)
@@ -654,6 +663,11 @@ def cmd_init(args):
     parent = parent_root(args.parent)
     pid = project_id(args.id, new=True)
     branch = valid_ref("refs/heads/" + args.branch)
+    goal = getattr(args, "goal", None)
+    if goal is not None:
+        goal = nonempty(goal, "goal")
+        if len(goal.encode("utf-16-le")) // 2 > 4000:
+            fail("GOAL_LENGTH", "目标需要符合既有主干结构的4000字符上限。")
     name, owner, url = nonempty(args.name, "name"), nonempty(args.owner, "owner"), remote_url(args.remote)
     version_path = checked_path(Path(__file__).parent.parent / "VERSION")
     if not version_path.is_file():
@@ -673,8 +687,8 @@ def cmd_init(args):
     work_tool()
     if not args.apply:
         return {"ok": True, "status": "preview", "operation": "init", "record": record, "checkout": str(target),
-                "writes": list(scaffold(record)) + [record["entries"]["work"], "<父仓>/PROJECTS.json", "<父仓>/.local/checkouts.json"]}
-    return start_transaction(parent, "init", record, target)
+                "writes": list(scaffold(record, goal)) + [record["entries"]["work"], "<父仓>/PROJECTS.json", "<父仓>/.local/checkouts.json"]}
+    return start_transaction(parent, "init", record, target, goal)
 
 
 def mapped_checkout(parent, record):
@@ -806,6 +820,7 @@ def parser():
         if name == "init":
             sub.add_argument("--name", required=True)
             sub.add_argument("--owner", required=True)
+            sub.add_argument("--goal", help="已明确的新项目目标；若未提供，保留探索状态")
             sub.add_argument("--remote", default="")
             sub.add_argument("--branch", default="main")
         if name == "register":

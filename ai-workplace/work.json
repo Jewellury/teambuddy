@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 13,
+  "revision": 14,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -172,7 +172,25 @@
         }
       ],
       "acceptances": [],
-      "feedback": [],
+      "feedback": [
+        {
+          "id": "feedback-GOV-START-01-backbone-review-0.5.0",
+          "actor": {
+            "member_id": "zgq456",
+            "tool": "Codex",
+            "run_id": "01a22bc2-fcca-79c1-87d1-b5eace9a072e",
+            "kind": "ai"
+          },
+          "authorization_ref": "conversation:用户要求先实现主干复看闭环，再推送由益明部署，并明确共用已有任务接续检查",
+          "text": "0.5.0候选接入原检查入口：原目标和结构维持唯一权威，复看依据与处置同仓留存。共享语义及真实Git检查已通过，独立安装回退、工程集成和云端生效分别验收。",
+          "evidence": [
+            "docs/adoption/backbone-review-0.5.0.md",
+            "contracts/backbone-review.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "完成包采用与前后端集成验证并共享版本；益明沿工程TD-083进行配对部署和现场读回。"
+        }
+      ],
       "cancellation": null
     },
     "GOV-REVIEW-01": {
@@ -627,6 +645,39 @@
         "project_id": "team-governance",
         "work_id": "GOV-REVIEW-01",
         "revision": 13,
+        "status": "local_candidate"
+      }
+    },
+    "feedback-GOV-START-01-backbone-review-0.5.0": {
+      "request": {
+        "work_id": "GOV-START-01",
+        "authorization_ref": "conversation:用户要求先实现主干复看闭环，再推送由益明部署，并明确共用已有任务接续检查",
+        "actor": {
+          "member_id": "zgq456",
+          "tool": "Codex",
+          "run_id": "01a22bc2-fcca-79c1-87d1-b5eace9a072e",
+          "kind": "ai"
+        },
+        "action": "feedback",
+        "payload": {
+          "next_action": "完成包采用与前后端集成验证并共享版本；益明沿工程TD-083进行配对部署和现场读回。",
+          "evidence": [
+            "docs/adoption/backbone-review-0.5.0.md",
+            "contracts/backbone-review.md"
+          ],
+          "next_owner": "zgq456",
+          "text": "0.5.0候选接入原检查入口：原目标和结构维持唯一权威，复看依据与处置同仓留存。共享语义及真实Git检查已通过，独立安装回退、工程集成和云端生效分别验收。"
+        },
+        "expected_revision": 13,
+        "operation_id": "feedback-GOV-START-01-backbone-review-0.5.0"
+      },
+      "request_sha256": "f3f5502e968d13869651405665d439d21351d31c5adc70c09d9af8f7aba3ff8f",
+      "receipt": {
+        "operation_id": "feedback-GOV-START-01-backbone-review-0.5.0",
+        "request_sha256": "f3f5502e968d13869651405665d439d21351d31c5adc70c09d9af8f7aba3ff8f",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 14,
         "status": "local_candidate"
       }
     }
