@@ -5,20 +5,134 @@
 | 需求 | 执行位置与结果 |
 | --- | --- |
 | 原台账已变，网站还显示旧安排 | 新工作机准备 Git 记录包，现有正式机更新对应仓的本地 main，再按下文核对登录页。 |
-| 发布首屏、搜索等新界面 | 在独立构建目录生成 Web，在正式机切换静态入口并核对浏览器实际下载的资源。 |
+| 发布首屏、搜索等新界面 | 走下方[单一发布入口](#用同一条发布命令交接给下一台工作机)，按现场版本生成差异包，再核对成员页面。 |
 | 新建站点，或升级服务端 | 在获准的 Linux 主机构建、配置持久卷、服务、HTTPS 和登录，核对运行版本与业务读链。 |
 | 原主机退出或丢失 | 在隔离的替代主机从经验证的机外备份恢复，再核对记录、身份和撤权。 |
 
+## 用同一条发布命令交接给下一台工作机
+
+这一节用于已运行的正式站。接到前端部署后，从[工程索引](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/project-index.md)进入本批原事项和交付回执，核对获准发布的 Web 完整提交、改动是否依赖新服务端能力或 Git 来源，以及页面要验收的行为。本批实际版本和结果回写 TD-083 及对应前端事项。
+
+常规发布先用已验证的 SSH 入口。已有本批计划和制品时，直接用发布工具核对现场，发送缺失制品并切换。需要现场终端而工作机暂时没有 SSH 时，再用 OrcaTerm。成员验收仍在 Thoth 用自己的 Gitee 身份完成。
+
+### 1. 工作机准备
+
+已有工程仓可直接用，先核对 Git 状态、`origin` 和远端目标分支。可用 `git fetch origin main` 取得已共享的版本，再用 `git log -1 origin/main` 和 `git show <候选SHA>` 核对交付。保留当前工作区，发布工具会另建干净检出构建。首次换机按[新工作机](#新工作机从哪里开始)从官方仓克隆。选取带 `build-web` 的已共享工具版本，分别记录工具提交 `TOOL_SHA` 和回执授权的 Web 源码提交 `WEB_SHA`。两个值可以相同，也可以不同。
+
+以下工作机命令在 Bash 中执行。准备 Python 3.10+ 和项目锁定的 Node 24.14.0、npm 11.9.0，以及 Git 和锁文件依赖的网络访问。先实际运行版本命令。机器已保存锁定工具链时，将其 `bin` 放到 `PATH` 前面。使用绝对路径设置 `REPO` 为含候选提交的工程仓，`TOOLS` 为已选工具提交的干净检出。`BATCH` 按本批单独保存，接手时使用同一个目录和制品。
+
+```bash
+set -euo pipefail
+umask 077
+: "${REPO:?工程仓绝对路径}" "${TOOLS:?工具版本检出的绝对路径}" "${WEB_SHA:?已获准的 Web 完整提交}"
+RELEASE="$TOOLS/source/thoth/deploy/team-pilot/release/release.py"
+TOOL_SHA=$(git -C "$TOOLS" rev-parse HEAD)
+BATCH=$(mktemp -d)
+printf '工具 %s，批次目录 %s\n' "$TOOL_SHA" "$BATCH"
+python3 --version
+node --version
+npm --version
+git -C "$REPO" rev-parse --verify "$WEB_SHA^{commit}"
+cd "$BATCH"
+```
+
+### 2. 从正式机取基线
+
+任选一种已授权的[连接方式](#从另一台机器进入新加坡正式机)。记录切换前 daemon 提交、原始 Web 入口摘要、`pending` 和服务 PID。之前的回执可用来对照。以本次主机读回为切换依据。
+
+- **SSH**。把工作机上已核验的本机别名设为 `THOTH_SSH_ALIAS`。工作机执行 `python3 "$RELEASE" status --ssh "$THOTH_SSH_ALIAS" --json --web-inventory > status.json`。只核对已有计划时可直接运行 `ship … --action check`，它会返回实际版本、挂起状态、剩余步骤和待传制品。
+- **OrcaTerm**。在同一正式实例中开终端。需要登录时，由云账号持有人在浏览器操作并交还终端。部署 AI 要能控制同一个浏览器并访问工作机的制品目录。正式机终端为本批创建一个目录。
+
+```bash
+umask 077
+HOST_BATCH=$(mktemp -d)
+printf '正式机批次目录 %s\n' "$HOST_BATCH"
+cd "$HOST_BATCH"
+```
+
+若主机已有经核验且支持 `--web-inventory` 的发布工具，在此目录用该工具的绝对路径执行 `sudo python3 -I <工具绝对路径> status --json --web-inventory > status.json`。首次使用时，工作机在 `$BATCH` 运行 `python3 "$RELEASE" prepare-status --output status.pyz > status-tool.json`。通过文件管理把 `status.pyz` 上传到主机新目录。正式机把 `EXPECTED_SHA` 设成工作机 `status-tool.json` 中的 `sha256`，运行以下两条。重连后先按已保存路径重新进入 `HOST_BATCH`。
+
+```bash
+printf '%s  status.pyz\n' "${EXPECTED_SHA:?工作机回执的 SHA-256}" | sha256sum -c - &&
+  sudo python3 -I ./status.pyz status --json --web-inventory > status.json
+```
+
+通过文件管理下载完整的 `status.json` 到工作机 `$BATCH/status.json`。`prepare-status` 输出中的默认动作只读基本状态，因此这里显式带 `--web-inventory`。
+
+`state.commit` 是 daemon 的完整提交。`state.web` 是磁盘原始首页的 SHA-256。`webAssets["index.html"]` 应与它一致。若有 `pending`，查明原批次并按下面的恢复步骤处理，再决定是否继续本批。先确认本批为 Web 独立改动且兼容线上 daemon；依赖新服务端的批次用下面的配套计划。
+
+### 3. 工作机构建，正式机切换
+
+**已有本批发布制品时。** 从交付回执取同一批计划、制品和独立摘要。核对 Web 源提交以及现场旧、新版本。SSH 操作者将 `PLAN`、`ARTIFACTS` 分别设为计划文件、制品目录，再运行：
+
+```bash
+python3 "$RELEASE" ship "$PLAN" --artifacts "$ARTIFACTS" \
+  --ssh "$THOTH_SSH_ALIAS" --action check
+```
+
+`pending` 为空且 `wouldApply` 与本批预期一致时，移除 `--action check` 执行发布。若 `alreadyComplete: true`，直接做第四步验收。已有 OrcaTerm 自包含包时，上传到本批私有目录，校验独立 SHA-256，执行 `sudo -n python3 -I ./release.pyz check`，再按工作机回执的 `hostCommand` 应用。两条路径都可复用原制品。
+
+```bash
+cd "$BATCH"
+python3 "$RELEASE" build-web --repo "$REPO" --ref "$WEB_SHA" \
+  --base-status status.json --output candidate > build.json 2> build.log
+cat build.json
+```
+
+工具用锁文件安装，在独立检出以两个 Metro worker 导出，按线上清单打差异包。`unchanged: true` 说明此次导出与现场清单相同，按第四步的「相同版本」路径读回。有变化时，核对 `candidate/plan.json` 的 `base` 等于读回基线、`target.commit` 与基线相同、制品摘要和 `target.web` 匹配本次构建。保留构建日志。
+
+不同机器导出的字节可能有差异。若与交付回执的摘要不同，记录实际工具链、构建 SHA 和新摘要，并在发出前复验实际待发页面。常规 `build-web` 保留差异包。在隔离机上以同一旧版 Web 和此包组装新页面，用 `target.web` 核对新入口后测试。也可在干净检出保留 `packages/app/dist`，使用[工程构建步骤](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/deploy/team-pilot/README.md#build-on-the-target-architecture)，确认浏览器测试使用的导出首页 SHA-256 与计划 `target.web` 一致。需要运行产品的本地浏览器验收时，按项目入口先准备 daemon 依赖，再运行 `npm run test:team-identity-browser:prepared`，可复用原 Web 导出。
+
+- **SSH**。在工作机执行 `python3 "$RELEASE" ship candidate/plan.json --artifacts candidate --ssh "$THOTH_SSH_ALIAS" | tee apply.jsonl`。命令会重查现场，只传缺失制品，在主机上核验、暂存并切换。
+- **OrcaTerm**。在工作机执行 `python3 "$RELEASE" prepare candidate/plan.json --artifacts candidate --have status.json --output release.pyz > prepare.json`。上传 `release.pyz` 到 `HOST_BATCH`，在该目录执行 `prepare.json` 给出的 `hostCommand`。它先校验工作机独立提供的整包摘要，再应用计划。保留此输出。重连后已有同一已校验包时，复用该包。
+
+纯 Web 路径保留已打开页面引用的旧散列资源，发布过程核查后台健康，切换静态目录。此批只涉及 Web 时，初装、服务重启、数据迁移、来源更新及模型配置均无所需步骤。
+
+### 4. 读回结果并交接
+
+**相同版本。** 若构建返回 `unchanged: true`，保留 `build.json`。沿第二步重读现场，核对 `pending` 为空，daemon、PID、原始首页摘要及资产清单仍相符。核对公网入口及成员页后写回结果。本分支不生成计划或归档。
+
+1. **主机**。应用回执的 `state` 应等于计划 `target`，`pending` 为 `null`。SSH 可用原 `ship` 命令加 `--action check`。OrcaTerm 执行 `sudo python3 -I ./release.pyz check`。检查应见 `alreadyComplete: true`、`wouldApply: []` 和 `wouldSend: []`。再按[主机核对命令](#从另一台机器进入新加坡正式机)对照服务状态、PID 和 daemon 版本。纯 Web 批次应保持原 PID。涉及 daemon 切换时核对计划的新版本和回环健康，按步骤记录重启后的 PID。发生过中断时先查现场，按下一节处理。
+2. **公网**。读取[正式站](https://43.160.207.186/)首页和现有作战图网址，核对 HTTP 200、入口 JS/CSS 路径及下载内容的 SHA-256 与本批 Web 归档 `manifest.json` 中的 `resources`、`files` 相符。用现场状态核对原始 HTML 摘要。公网响应 HTML 可能由 daemon 注入连接信息。`/api/health` 的 200 检查在主机回环执行。
+3. **成员页**。获准成员刷新整个页面，再做本批回执里的代表动作。例如密度改版检查四项目、独立展开、历史检索和窄屏切换后保留同一原文选点。沿源选点核对原话与 Git 提交。发布回执和真实成员页结果分别记录，缺成员登录就保留该项待验。
+4. **原事项**。留下本批产品与工具提交、发布前后 Web 入口摘要、后台版本、主机回执、公开资源校验和已验页面动作。`status.json`、`candidate/plan.json`、对应归档、日志、`release.pyz`（如有）及独立摘要保存在允许跨机取回的私有位置，记录取件入口与保管角色。
+
+### 未完成、重试和回退
+
+| 现场 | 下一步 |
+| --- | --- |
+| 缺 SSH，且 OrcaTerm 登录未完成 | 先在干净检出构建并保留导出，核对源提交和首页摘要。请云账号持有人在当前 AI 可操作的浏览器完成登录，拿到主机状态后继续制包，或确认已准备的计划 `base` 完全相符。按原事项标明等谁、等什么。 |
+| 状态工具或包的 SHA-256 不符 | 核对批次和文件，重传同一制品；用原工作机回执核对。 |
+| 状态为原 `base`，`pending` 为空 | 可重用原计划及包，只有制品丢失才需重建。 |
+| 状态为 `target`，`pending` 为空 | 运行 `check` 和公网、成员页读回，沿用本批计划。 |
+| 有属于本批的 `pending` | SSH 用原 `ship` 命令加 `--action recover`。OrcaTerm 用 `sudo python3 -I ./release.pyz recover`。重查后再决定是否重试。 |
+| 另一个批次持有 `pending`，或现场出现计划外的版本 | 找该批次保管人取得原回执。先核对现场新版本与本批兼容性，再用更新后的状态决定是否重制。 |
+| 本批已切换但需恢复旧 Web | SSH 用原 `ship` 命令加 `--action rollback`。OrcaTerm 用 `sudo python3 -I ./release.pyz rollback`。核对旧入口和资源恢复、原 daemon 健康、`pending` 为空。 |
+
+**服务升级或配套发布。** 使用[发布工具手册](https://gitee.com/jewel-lu/thoth-dev/tree/main/source/thoth/deploy/team-pilot/release)和本批独立批准的配套计划。从指定提交取得同一批 `plan.json`、`artifacts/` 和恢复依据。跳过第三步的 `build-web`，把其中 `candidate/plan.json` 和 `--artifacts candidate` 分别替换为本批计划和制品目录。若本批计划尚未交付，先沿原事项补齐。计划逐步固定旧、新 daemon 与 Web 摘要。恢复沿用同一计划，有 `--through` 时使用相同范围。每次回退一个已完成步骤。参见[历史配套发布 EV-122](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-122--singapore-layered-reads-release-command-and-fofrelay)和下文的首次部署及服务端升级。实际启用模型或迁移数据按对应批次的授权和恢复条件执行。
+
+**涉及登记来源的配套发布。** 以人类视角主干复看（CD-143）为例，先保留原绑定，部署并检查配套的 daemon 和 Web。再用新版读取器预检本批来源包，以拟启用的绑定核对项目、目标 Git 提交、路径覆盖和复核状态。预检通过后按本批来源工具的预期旧值保护更新 Git 来源和绑定，在成员页打开复核依据核对原文及版本。CD-143 验证了 Thoth 读取五份登记文件、复核状态为 `current`，回退顺序是恢复原来源绑定 → 回退 Web → 回退 daemon。Git 来源提交可按本批恢复说明保留。制品和原绑定恢复回执一起保存。[主干复看接入说明](https://gitee.com/jewel-lu/thoth-dev/blob/29d96d07ea50dfc713fd5634252d60f990525e1b/source/thoth/docs/backbone-review.md#activate-a-source-on-the-site)
+
+**验证依据。** 同一路径从空依赖缓存重建过 `8773ce8`，断网 Linux 以真实发布工具执行过发布、重跑和回退。新加坡正式站 [EV-123](https://gitee.com/jewel-lu/thoth-dev/blob/ade7114573d9e588bd730a7a7cd19cfea9d6aed5/source/thoth/.agent-os/acceptance-report.md#nth-ev-123--first-two-project-goals-and-independent-expansion) 验证了静态发布、正式 HTTPS 资源与一位成员的页面。本轮的 `d41e127` 正式发布另验证了在已登录的 OrcaTerm 中复用完整发布包，从私有目录上传、校验并执行，上线后原 daemon PID 保持一致。每批按自己的授权和现场证据判定。
+
 ## 从另一台机器进入新加坡正式机
 
-正式站由益明协调运维（NTH-TD-083）。换机后可以从浏览器新标签页开始。云账号须有这台实例的访问权限，项目成员查看 Thoth 时使用自己的 Gitee 账号。
+正式站由益明协调运维（NTH-TD-083）。优先检查本机 SSH 配置。项目成员查看 Thoth 时使用自己的 Gitee 账号。
 
-**用浏览器打开 OrcaTerm**
+**已有 SSH 别名的工作机。** 益明的部署 Mac 已实测别名 `thoth-singapore`。其他工作机使用本机已获准的别名，先核对目标和主机指纹。检查非交互登录和现有发布权限：
+
+```bash
+ssh -G "$THOTH_SSH_ALIAS" | awk '$1 == "hostname" || $1 == "user" || $1 == "port"'
+ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes "$THOTH_SSH_ALIAS" \
+  'id -un; test "$(id -u)" = 0 || sudo -n true'
+```
+
+**首次配置 SSH。** 运维提供部署账号、端口和可信的主机指纹。可通过已验证的云终端独立读取主机指纹，再和工作机看到的指纹核对。本机生成专用密钥，由运维只登记本机公钥，使用该账号已有的发布权限。此次 Mac 使用加密的私钥和本机钥匙串，已验证无预载 SSH agent 也能连接。换机按同样方法配置自己的密钥。若主机指纹不符，先让运维核对实例。
+
+**备用入口 OrcaTerm**
 
 1. 在**实际操作部署的机器**打开实例详情，用有权访问该实例的腾讯云账号登录。核对地域 **新加坡**、实例名 **Ubuntu-FMGI**、实例 ID `lhins-rnwn9jv1`、公网 IPv4 `43.160.207.186`。也可从轻量应用服务器列表选「新加坡」，按实例 ID 定位。若账号看不到该实例，请益明核对账号和地域。[打开 Thoth 实例详情](https://console.cloud.tencent.com/lighthouse/instance/detail?searchParams=rid%3D9&rid=9&id=lhins-rnwn9jv1) · [打开腾讯云轻量应用服务器列表](https://console.cloud.tencent.com/lighthouse/instance/)
-2. 在实例详情右上角点 **登录**，或在 **服务器登录** 中选 **免密登录**，打开 OrcaTerm。遇到身份验证时，由云账号持有人在腾讯云页面完成，再返回终端。若接手的 AI 看不到浏览器，操作者可把该标签页交给**同一台机器**上的 AI，或亲自在终端执行后续命令。交接时回报实例 ID 和「已进入终端」即可。密码、密钥、验证码及带会话的链接留在各自的登录或保管渠道。[腾讯云网页登录说明](https://cloud.tencent.com/document/product/1207/44642)
-
-**已有 SSH 别名的工作机。** 把实际获准的别名赋给 `THOTH_SSH_ALIAS`，用 `ssh -G "$THOTH_SSH_ALIAS" | awk '$1 == "hostname" || $1 == "user" || $1 == "port"'` 核对连接目标，再用 `ssh "$THOTH_SSH_ALIAS"` 登录。别名由各工作机配置，缺少别名时直接走上面的控制台入口。
+2. 在实例详情右上角点 **登录**，或在 **服务器登录** 中选 **免密登录**，打开 OrcaTerm。若出现连接对话框，核对实例 ID 和公网地址，使用已开放的「免密连接（TAT）」与该实例原有运维用户（当前 Ubuntu 实例为 `ubuntu`）。看到 Linux 提示符后再运行主机命令。遇到身份验证时，由云账号持有人在腾讯云页面完成，再返回终端。若接手的 AI 看不到浏览器，操作者可把该标签页交给**同一台机器**上的 AI，或亲自在终端执行后续命令。交接时回报实例 ID 和「已进入终端」即可。密码、密钥、验证码及带会话的链接留在各自的登录或保管渠道。[腾讯云网页登录说明](https://cloud.tencent.com/document/product/1207/44642)
 
 **进入远程 Linux 终端后先核对现场。** 下列命令只读。保存服务状态、当前 daemon 的完整提交和健康响应。正常运行的试点应见 `ActiveState=active`、非零 `MainPID` 和 HTTP 200。若结果异常，先把实值交给运维负责人排查。Web 有独立版本，发布前的入口摘要用于后文的回退核对。
 
@@ -176,138 +290,9 @@ PY
 
 本次登录页实见的工程提交为 `abe89c73648fc0eb4957d536fb96ba694fb92f78`。TD-080 第 1037 行的负责人为 `zgq456`，第 1040 行安排益明沿 TD-083 核对候选、四项目页面和实读来源。下一批以其实际提交与行号复核。[现场对应的原始行](https://gitee.com/jewel-lu/thoth-dev/blob/abe89c73648fc0eb4957d536fb96ba694fb92f78/source/thoth/.agent-os/todo.md#L1037) · [交接上下文](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/run-log.md#td080-frontend-takeover-1)
 
-## 用同一条发布命令交接给下一台工作机
-
-日常发布从工程仓的 [release.py](https://gitee.com/jewel-lu/thoth-dev/tree/main/source/thoth/deploy/team-pilot/release) 进入。益明协调新加坡实例，操作者在自己的机器取得团队授权的 Git 版本和云主机角色。团队成员的 Gitee 登录用于页面验收。个人 SSH 私钥、云账号二次验证和服务凭据各自由保管人使用。
-
-**准备工作机。** 从 NTH-TD-083 本批发布回执取得工具完整提交，在获准的 Gitee 仓检出该版本，装 Git、Python 3。构建新 Web 时另外需要 Node 24.14.0、npm 11.9.0 和访问锁定 npm 包的网络。准备目录由当前操作者保管，换机时可重新克隆。
-
-```bash
-set -eu
-umask 077
-git clone https://gitee.com/jewel-lu/thoth-dev.git thoth-release
-cd thoth-release
-git switch --detach "${TOOL_SHA:?填本次交付的部署工具完整提交}"
-REPO=$(pwd -P)
-RELEASE="$REPO/source/thoth/deploy/team-pilot/release/release.py"
-WORK=$(mktemp -d)
-cd "$WORK"
-```
-
-**仅更新网页，有已授权 SSH。** 先在本机核实 SSH 主机指纹、别名和实例身份。脚本使用严格的已知主机校验，远端以已有的 root 或可非交互 sudo 的运维身份运行。把本批批准的网页源码完整提交设为 `WEB_SHA`，已有 SSH 别名设为 `THOTH_SSH_ALIAS`。
-
-```bash
-python3 "$RELEASE" status --ssh "$THOTH_SSH_ALIAS" --json --web-inventory > status.json
-python3 "$RELEASE" build-web --repo "$REPO" --ref "$WEB_SHA" --base-status status.json --output candidate
-if test -f candidate/plan.json; then
-  python3 "$RELEASE" ship candidate/plan.json --artifacts candidate --ssh "$THOTH_SSH_ALIAS"
-fi
-```
-
-`build-web` 在一次性检出中按锁文件安装依赖，固定两个 Metro worker，从目标提交导出网页。它按线上静态文件的 SHA-256 复用相同资产。首页和资产全部相同会返回 `unchanged: true`。有变化时只携带所缺的新文件和清单。主机先检查当前后台版本和旧首页，再准备静态目录及 Brotli、gzip 副本，原子切换静态目录。后台进程继续运行，已打开的旧标签页仍能加载原先的散列文件。多端功能如果要求新增服务能力，请选用包含后端步骤的计划。
-
-**仅有 OrcaTerm。** 沿上文进入同一实例。若主机已保留一份经过校验的含 Web 工具的发布包，直接用它执行 `status --json --web-inventory`。首次从准备机生成只读状态工具。
-
-```bash
-python3 "$RELEASE" prepare-status --output status.pyz
-```
-
-把 `status.pyz` 经 OrcaTerm 文件管理上传到本批私有目录，在该目录核对构建机单独给出的 SHA-256，随后执行 `sudo python3 -I ./status.pyz status --json --web-inventory > status.json`。将 `status.json` 取回准备机，执行上面的 `build-web`。仅在产生计划时制包。
-
-```bash
-python3 "$RELEASE" prepare candidate/plan.json --artifacts candidate --have status.json --output release.pyz
-```
-
-上传 `release.pyz`，在远端同一目录执行输出中的 `hostCommand`。该命令先核验整个包的独立摘要，再运行安装。回看当前结果用 `sudo python3 -I ./release.pyz status --json`。若云账号要求本人扫码，在腾讯云页面完成；另一工作机用自己的运维入口。
-
-**服务升级、回退和中断。** 已验的分层读取及 TD-091 程序有[固定计划、真实制品和重建入口](https://gitee.com/jewel-lu/thoth-dev/tree/main/source/thoth/deploy/team-pilot/release/recipes/td083-td091)。从同一个已核实的工程提交取得 `plan.json` 和 `artifacts/`，替换上例的两个输入即可。计划逐项固定旧／新后台版本与网页入口 SHA、制品 SHA；下一批有新提交时要生成相应计划和制品。已有 SSH 的 `ship` 先读取主机状态，只发送缺少的步骤；OrcaTerm 的 `prepare --have status.json` 使用同样的判断。机密运行环境、成员数据与恢复口令留在既有私有渠道。
-
-- 部署后先核对 `status`、公网 HTTPS 与实际页面字段，再沿原 NTH 事项记录实际版本和结果。
-- 有 SSH 时对同一计划使用 `ship … --action rollback`；网页单步计划会回到原入口，多步计划每次回退一个已完成步骤。OrcaTerm 可在原上传目录执行 `sudo python3 -I ./release.pyz rollback`。两代页面的资源都保留。
-- 中断时先查 `status`。若有 `pending`，有 SSH 时对原计划执行 `ship … --action recover`，OrcaTerm 执行 `sudo python3 -I ./release.pyz recover`。看到其他版本时先核对当前发布者。保留原计划、制品和校验摘要；换机后可从对应工程 Git 版本或本批获准的私有制品保管处重新取得。
-
-这套入口用两处隔离环境实测过。准备机从空依赖缓存重建 `8773ce8` 的 Web，52 个文件的入口摘要复现为 `2b73762c…7574b4`。对照上一版 `d1a73eb` 的资产目录，制品包含 10 份新内容，共 2,877,967 字节。断网 Linux 接手端从原 Web 和原服务的静态中间件出发，真实执行发布、重复发布和回退，后台进程一直存活，旧入口恢复到 `fced29aa…bf2463`。真实团队登录和公网入口仍按本批现场验收核对。
-
 ## 发布 Web、服务端或新站
 
-**只更新 Web。** 在独立于在线目录的 Linux 构建目录切到指定产品提交。安装依赖前核对跟踪文件与该提交一致，记录 SHA。源码归档直接从该提交导出。用 Node 24.14.0、npm 11.9.0，按工程手册执行 `npm ci --ignore-scripts` 和 `npm run build:web`。4 GiB 主机按手册把 Metro 限到两个 worker。确认导出目录 `packages/app/dist` 和它引用的脚本、样式齐全。在授权成员身份或隔离测试环境核对与当前 daemon 的协议兼容性。[正式构建步骤](https://gitee.com/jewel-lu/thoth-dev/blob/abe89c73648fc0eb4957d536fb96ba694fb92f78/source/thoth/deploy/team-pilot/README.md#build-on-the-target-architecture)
-
-1. 正式机确认 `systemctl show thoth-team.service -p MainPID -p ActiveState` 和 `/opt/thoth/release.commit`。为现有的 `/opt/thoth/source/thoth/packages/app/dist` 输出全树 SHA-256 清单（含旧散列资源及入口），在独立私有位置保留完整旧导出、版本和清单。新导出同样制包并独立校验摘要，在站外目录解开。
-2. 对于仅新增内容寻址资产、替换 `index.html` 的更新，先安装并核验新资产，保留旧资产供已打开的标签页使用。同名非入口文件要逐字节一致。再将验证过的新入口放在目标目录同一文件系统内，通过原子改名替换 `index.html`。若同名固定资源也发生变化，使用完整、已验证的新 Web 目录和维护窗口统一切换，预留整目录回退。同一时间只有一个发布者写静态目录。
-3. 在正式 HTTPS 首页和作战图检查 HTML 返回 200，浏览器按新入口下载相应 JS/CSS。对照静态文件 SHA-256、打开实际项目、核对上述字段。daemon 可能向响应 HTML 注入站点地址，应以磁盘原始 HTML 和公网资产分别校验。切换失败时恢复上一步保留的入口或完整目录，确认旧引用可访问、服务 PID 与回环健康正常。从干净仓可取得构建流程和以下清单做法，历史工作机缓存不属于交接物。[Web 制品清单](https://gitee.com/jewel-lu/thoth-dev/blob/abe89c73648fc0eb4957d536fb96ba694fb92f78/source/thoth/deploy/team-pilot/backup/README.md#preserve-the-web-release-served-at-this-cutoff) · [正式站切换实例 EV-103](https://gitee.com/jewel-lu/thoth-dev/blob/abe89c73648fc0eb4957d536fb96ba694fb92f78/source/thoth/.agent-os/acceptance-report.md#nth-ev-103--td-083-web-loading-feedback)
-
-**单入口发布命令。** 前两段用于发布，在目标 Linux 同一 Bash 会话执行。第三段供需要回退的运维人使用，可从新会话执行。使用获准发布者的账号，先指定经核实的绝对路径。试点的 `WEB_LIVE` 是 `/opt/thoth/source/thoth/packages/app/dist`，`WEB_STAGE` 是本次已校验解包的全新静态目录。`PRIVATE_RELEASE_STORE` 是获准且可持久取回的私有制品目录。这三个目录应彼此独立。`WEB_MANIFEST` 是发布方在构建端用下方 `inventory` 规则生成的完整资产清单，单独核对其 SHA-256。`EXPECTED_OLD_INDEX` 取自切换前已确认的旧入口摘要。
-
-```bash
-set -euo pipefail
-: "${WEB_LIVE:?}" "${WEB_STAGE:?}" "${WEB_MANIFEST:?}" "${PRIVATE_RELEASE_STORE:?}" "${EXPECTED_OLD_INDEX:?}"
-umask 077
-python3 - "$WEB_LIVE" "$WEB_STAGE" "$PRIVATE_RELEASE_STORE" <<'PY'
-import sys
-from itertools import combinations
-from pathlib import Path
-roots = [Path(p).resolve(strict=True) for p in sys.argv[1:]]
-assert all(p.is_dir() for p in roots)
-assert all(a != b and a not in b.parents and b not in a.parents for a, b in combinations(roots, 2))
-PY
-WEB_RECEIPT=$(mktemp -d "$PRIVATE_RELEASE_STORE/web.XXXXXX")
-inventory() { (cd "$1"; find . -type f -exec sha256sum -- {} + | LC_ALL=C sort); }
-hash_file() { sha256sum < "$1" | cut -d' ' -f1; }
-test -z "$(find "$WEB_STAGE" "$WEB_LIVE" ! -type d ! -type f -print -quit)"
-inventory "$WEB_STAGE" > "$WEB_RECEIPT/received.sha256"
-cmp -- "$WEB_MANIFEST" "$WEB_RECEIPT/received.sha256"
-test "$(hash_file "$WEB_LIVE/index.html")" = "$EXPECTED_OLD_INDEX"
-NEW_INDEX=$(hash_file "$WEB_STAGE/index.html")
-printf '%s\n' "$EXPECTED_OLD_INDEX" > "$WEB_RECEIPT/old-index.sha256"
-printf '%s\n' "$NEW_INDEX" > "$WEB_RECEIPT/new-index.sha256"
-inventory "$WEB_LIVE" > "$WEB_RECEIPT/previous.sha256"
-tar -czf "$WEB_RECEIPT/previous-dist.tar.gz" -C "$WEB_LIVE" .
-cp -- "$WEB_LIVE/index.html" "$WEB_RECEIPT/index.before"
-printf '切换回执 %s\n' "$WEB_RECEIPT"
-```
-
-切换时保留已有文件。新资源先在目标目录生成完整临时文件，校验后通过硬链接发布。同名固定文件内容有变化，命令会在替换入口前停止，沿上文的完整目录发布处理。
-
-```bash
-(
-  set -eu
-  umask 022
-  cd "$WEB_STAGE"
-  while IFS= read -r -d '' f; do
-    dst="$WEB_LIVE/${f#./}"
-    if test -e "$dst"; then cmp -- "$f" "$dst"; continue; fi
-    [[ "${f##*/}" =~ [0-9a-f]{32,64} ]]
-    mkdir -p -- "$(dirname "$dst")"
-    tmp=$(mktemp "$(dirname "$dst")/.thoth-asset.XXXXXX")
-    install -m 0644 -- "$f" "$tmp"
-    cmp -- "$f" "$tmp"
-    ln -- "$tmp" "$dst"
-    rm -- "$tmp"
-  done < <(find . -type f ! -path './index.html' -print0)
-)
-test "$(hash_file "$WEB_LIVE/index.html")" = "$EXPECTED_OLD_INDEX"
-tmp=$(mktemp "$WEB_LIVE/.thoth-index.XXXXXX")
-install -m 0644 -- "$WEB_STAGE/index.html" "$tmp"
-test "$(hash_file "$tmp")" = "$NEW_INDEX"
-mv -T -- "$tmp" "$WEB_LIVE/index.html"
-test "$(hash_file "$WEB_LIVE/index.html")" = "$NEW_INDEX"
-```
-
-从正式 HTTPS 入口按上文第 3 步核对。若操作途中换人，先从私有回执取两份入口摘要。线上仍是旧值时，可重新检查候选并续传剩余资产。线上已是新值时，直接做页面验收。遇到第三个值时，找当前发布者核对。若本批需要回退，将原私有回执目录设为 `WEB_RECEIPT` 并设置静态根 `WEB_LIVE`。以下命令核对新旧摘要，再原子恢复。已发布的散列资产继续保留给正在访问的标签页。
-
-```bash
-set -euo pipefail
-: "${WEB_LIVE:?}" "${WEB_RECEIPT:?}"
-hash_file() { sha256sum < "$1" | cut -d' ' -f1; }
-NEW_INDEX=$(cat "$WEB_RECEIPT/new-index.sha256")
-EXPECTED_OLD_INDEX=$(cat "$WEB_RECEIPT/old-index.sha256")
-test "$(hash_file "$WEB_LIVE/index.html")" = "$NEW_INDEX"
-test "$(hash_file "$WEB_RECEIPT/index.before")" = "$EXPECTED_OLD_INDEX"
-tmp=$(mktemp "$WEB_LIVE/.thoth-revert.XXXXXX")
-install -m 0644 -- "$WEB_RECEIPT/index.before" "$tmp"
-mv -T -- "$tmp" "$WEB_LIVE/index.html"
-(cd "$WEB_LIVE"; sha256sum --check --strict --quiet "$WEB_RECEIPT/previous.sha256")
-```
+现有站点的 Web 更新沿[单一发布入口](#用同一条发布命令交接给下一台工作机)。曾使用手工流程的旧批次沿[原回执格式及回退命令](https://gitee.com/zhixian-laboratory/teambuddy/blob/69f1590e15c5e43c125e9d3269990dc72be4b488/docs/adoption/Thoth跨机部署SOP.md#发布-web服务端或新站)核对。
 
 **首次部署或服务端升级。** 初装从工程手册的完整命令逐项执行。确认受控 Linux 实例和持久盘、正确架构的 Node，固定目标 SHA。无 Gitee 访问的主机使用从该提交制作的私有源码包，核对独立 SHA-256、Git PAX 提交以及归档内允许的文件。构建 daemon/Web，设置 `/var/lib/thoth`、`/srv/thoth/repos` 和各自卷标，服务用户只读获准仓、可写自己的状态。安装并验证 systemd 单元及 Caddy 配置，使公网 HTTPS/WSS、同源 Gitee 回调到达回环 daemon。测本机 `curl -fsS http://127.0.0.1:6688/api/health`、公网证书与真实浏览器。已有主机先核对挂载与原卷标，隔离构建，保留旧版本、Web 制品和经恢复验证的备份。发布窗口停写，依目标版本升级，健康、成员权限和原始字段验证通过后恢复使用。若有数据迁移，按已验证恢复点回退并对账其后写入。[Linux 建站及升级依据](https://gitee.com/jewel-lu/thoth-dev/blob/abe89c73648fc0eb4957d536fb96ba694fb92f78/source/thoth/deploy/team-pilot/README.md)
 
