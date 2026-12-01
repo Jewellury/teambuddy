@@ -1,18 +1,18 @@
 {
   "schema": "team-method-adoption/v1",
-  "version": "0.4.1",
-  "source_package_sha256": "0c292d2e379fc1a89340da966e4fd1a516adc4591b1ac2b66a2edae0130a655a",
+  "version": "0.5.0",
+  "source_package_sha256": "ed4a94e6eec6deb10750332791d82202fd23213e0e5a9ff08253d2ed85e0265a",
   "entry_hashes": {
-    ".agents/skills/coach-review/SKILL.md": "97d0eb90a40bf25018e345736ce88338fec3333b126fd13ddf13dcf1c9d4234b",
-    ".agents/skills/method-release/SKILL.md": "51c4fe46e6e1160960b1d062d574b65c519e65958da7d15d1afcb599ce33f090",
-    ".agents/skills/portfolio-review/SKILL.md": "f63297dd299900993c04a28143857a55df4cfff7532b73bd5a3327aebb306634",
-    ".agents/skills/project-init/SKILL.md": "ff6c9f084dfb6d7a7788c481e7d96194e5768c05bd594b86938a31ea3c78c99d",
-    ".agents/skills/team-onboard/SKILL.md": "ac0924c312af1350596b856fd7acc67281540e6b23cafedf5da54b1534e6524f",
-    ".agents/skills/work-change/SKILL.md": "165bca6c6daf08b31aa3a22e9862906780548ccc416940495f1ed35c3c5f59f7",
-    ".agents/skills/work-deliver/SKILL.md": "ba1ebeaef0b5d2d55e180879e251c4cfc400ba20e8a3042905bda1a8ad040e56",
-    ".agents/skills/work-handoff/SKILL.md": "86bb8b6fa8a7fdd150188c2a8101f25f9623358bf1877c412a9a9e0b62dc9e8a",
-    ".agents/skills/work-resume/SKILL.md": "1880c3685b78b33b782466628aeaa36c60e65d8b70fbf13fa741a87ba0f85822",
-    ".agents/skills/work-save/SKILL.md": "66c3f746e5f19bcba65687cf9bf3e8e5c8691a63e171043f82261c8a5fcf3a70"
+    ".agents/skills/coach-review/SKILL.md": "7dbd988f5dfd818ec27b28b1b35304e5f390037d79fc91244cef30c3c9a5d6b4",
+    ".agents/skills/method-release/SKILL.md": "728584cb9c73a944395abbe3d80acafed708c8b73f4aa4915b0bf634edb53088",
+    ".agents/skills/portfolio-review/SKILL.md": "b779465bfec82cd277ea718fb6f2de435e73502a11af6a72f02846413dfd281e",
+    ".agents/skills/project-init/SKILL.md": "0edc6412ecbd95e412181b56a6290e03e100e58c117bba7c99364b97c7470f9d",
+    ".agents/skills/team-onboard/SKILL.md": "90d252899e3086bbf9074b09960b6028fe2f511a4730f80d4036bfc361f8f2d9",
+    ".agents/skills/work-change/SKILL.md": "2ffb4f4c977b81a7586bed0e2a8607333851ebf08358d62bb3e389415529b96d",
+    ".agents/skills/work-deliver/SKILL.md": "cc05ba9fe12be913f4dc9008c6989b6e069fc83ec9d086424b0a17b611d797da",
+    ".agents/skills/work-handoff/SKILL.md": "b9e4df414af33a0840ccbdddca31513e093dabe506ae2771d72baa7204513091",
+    ".agents/skills/work-resume/SKILL.md": "8b9c66a60499856182d6c7fb46a5683c1d9767adc1501452a6f0f66c8495f097",
+    ".agents/skills/work-save/SKILL.md": "324253c47dd0239eea18399cd91c5fffa666fcb4e81cffbd055c69fcc373b224"
   },
   "client_discovery": "codex_repo_entries_installed_runtime_verification_required",
   "exceptions": [],
@@ -46,6 +46,11 @@
       "action": "install",
       "from_version": "0.4.0",
       "version": "0.4.1"
+    },
+    {
+      "action": "install",
+      "from_version": "0.4.1",
+      "version": "0.5.0"
     }
   ]
 }

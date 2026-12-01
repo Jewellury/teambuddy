@@ -26,3 +26,11 @@
 本轮父仓维护起点为 `441522da3e44d81541ad204680212e564372efea`。子 Agent 在隔离工作区产出的明确文件由整合者承接，入场已存在的改动如实记录；未声称检查器保存了这些文件修改之前的正文指纹。原 0.4.1 采用先完成本轮源码交付，再切换 0.5.0 及配置；旧版本保留，另一工作区的旧在途修改不纳入本轮。
 
 本隔离 linked worktree 继承的旧钩子只支持独立 checkout，因此源码提交以旧采用包显式执行 save(index) 与 gate，核验通过后仅该次 Git 命令切换到空 hooksPath；不改共享 hook 或全局配置。后续采用使用独立 checkout，保留旧轮收据。
+
+## 父仓本机采用
+
+源码提交 `fdfe52a937f898239848a556818cc377db77d10c` 已按 0.4.1 完成暂存收口、显式门禁及实际提交收口。原工作区保留已关闭的收据。随后基于此提交建立独立 clone，安装最终 0.5.0、校验发布摘要和十个 Skill 入口，在原 [profile](../../ai-workplace/project-check.json) 中切换预期版本并配置原结构和复看记录。独立 clone 首次进入生成本轮收据，原 0.4.1 包仍供回退。
+
+父仓以[原结构](../../ai-workplace/map-structure.json)和[原工作账](../../ai-workplace/work.json)建立采用基线，再用稳定 ID `team-governance-backbone-review-0.5.0-adoption` 登记本次实现阶段，实测触发 `phase_changed`。复看确认能力服务 `GOV-START-01` 的共同入口与协作启动包，`GOV-REVIEW-01` 继续承载 FOFRelay 实践与需求审计试行，两项待各自原流程验收。[复看记录](../../ai-workplace/backbone-review.json)处置为 `unchanged`，再次检查返回 `current`。工作账、项目结构、根项目登记和跨项目关系均经字节核对。
+
+本机采用证据来自显式 CLI。独立 clone 的 Git hook 预演成功；客户端事件和远端记录监测需各自配置并实测，版本共享及云端采用另行核对。

@@ -1,0 +1,46 @@
+{
+  "basis": {
+    "activeItemIds": [
+      "GOV-REVIEW-01",
+      "GOV-START-01"
+    ],
+    "fingerprint": "2495f3b56c3dad774bfe59fa9204f1926f5dbf01b660e8fa199b1b5004b764ea",
+    "goalDigest": "7cbbf694f2a0e86bb827ec1d3d5763e13b7c5677ca96870aed3e1962b490a0e0",
+    "itemIds": [
+      "GOV-REVIEW-01",
+      "GOV-START-01"
+    ],
+    "phaseDigest": "7f47ba4e5b72e94f4448ad18ba927c6182c0f5e2f7361ab2809dd136c4dab99e",
+    "phaseEventIds": [
+      "team-governance-backbone-review-0.5.0-adoption",
+      "team-governance-backbone-review-integration"
+    ],
+    "projectId": "team-governance",
+    "structureDigest": "fb7dda781043d546e180b860509223e9c5ecda8f8687a75ef1b8c77237779a4c",
+    "version": 1
+  },
+  "evidence": [
+    "docs/adoption/backbone-review-0.5.0.md",
+    "ai-workplace/map-structure.json",
+    "ai-workplace/work.json"
+  ],
+  "priorRequests": [
+    {
+      "evidence": "docs/adoption/backbone-review-0.5.0.md",
+      "id": "team-governance-backbone-review-0.5.0-adoption",
+      "kind": "stage"
+    }
+  ],
+  "projectId": "team-governance",
+  "reason": "主干复看 0.5.0 把现有项目目标和原工作账接入开工、阶段收尾及下一次接续，服务 GOV-START-01 的共同入口和协作启动包。GOV-REVIEW-01 仍沿自己的工作账推进 FOFRelay 需求审计试行与后续效果观察。两项目前均为 submitted，保留原主干和关系，后续验收沿原事项继续。",
+  "recordedAt": "2026-12-01T06:19:14.685Z",
+  "recordedBy": "zgq456/Codex",
+  "request": {
+    "evidence": "docs/adoption/backbone-review-0.5.0.md",
+    "id": "team-governance-backbone-review-integration",
+    "kind": "stage"
+  },
+  "resolution": "unchanged",
+  "responsibleHuman": "zgq456",
+  "schema": "team-backbone-review/v1"
+}
