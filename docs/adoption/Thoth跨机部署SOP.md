@@ -70,7 +70,7 @@ python3 "$RELEASE" ship "$PLAN" --artifacts "$ARTIFACTS" \
   --ssh "$THOTH_SSH_ALIAS" --action check
 ```
 
-`pending` 为空且 `wouldApply` 与本批预期一致时，移除 `--action check` 执行发布。若 `alreadyComplete: true`，直接做第四步验收。已有 OrcaTerm 自包含包时，上传到本批私有目录，校验独立 SHA-256，执行 `sudo -n python3 -I ./release.pyz check`，再按工作机回执的 `hostCommand` 应用。两条路径都可复用原制品。
+`pending` 为空且 `wouldApply` 与本批预期一致时，仅剩 Web 切换时可直接移除 `--action check` 执行发布。若 `wouldApply` 中仍有 daemon 切换步骤，先做[运行文件权限预检](#daemon-运行文件权限预检)再应用。若 `alreadyComplete: true`，直接做第四步验收。已有 OrcaTerm 自包含包时，上传到本批私有目录，校验独立 SHA-256，执行 `sudo -n python3 -I ./release.pyz check`，满足同样的预检条件后再按工作机回执的 `hostCommand` 应用。两条路径都可复用原制品。
 
 ```bash
 cd "$BATCH"
@@ -103,13 +103,43 @@ cat build.json
 | --- | --- |
 | 缺 SSH，且 OrcaTerm 登录未完成 | 先在干净检出构建并保留导出，核对源提交和首页摘要。请云账号持有人在当前 AI 可操作的浏览器完成登录，拿到主机状态后继续制包，或确认已准备的计划 `base` 完全相符。按原事项标明等谁、等什么。 |
 | 状态工具或包的 SHA-256 不符 | 核对批次和文件，重传同一制品；用原工作机回执核对。 |
-| 状态为原 `base`，`pending` 为空 | 可重用原计划及包，只有制品丢失才需重建。 |
+| 状态为原 `base`，`pending` 为空 | 原计划、制品和预检依据仍有效时可重用。 |
 | 状态为 `target`，`pending` 为空 | 运行 `check` 和公网、成员页读回，沿用本批计划。 |
 | 有属于本批的 `pending` | SSH 用原 `ship` 命令加 `--action recover`。OrcaTerm 用 `sudo python3 -I ./release.pyz recover`。重查后再决定是否重试。 |
+| daemon 切换后健康检查失败，日志显示运行文件 `EACCES` | 查 `sudo -n journalctl -u thoth-team.service -n 80 --no-pager`，确认报错路径、现场版本、回环健康和 `pending`。如果发布器已自动还原，核对旧版本健康；仍有本批 `pending` 时，沿原计划执行 `recover`。修正制品的安装权限并重跑权限预检后，再以现场读回的旧版为基线发修正版。 |
 | 另一个批次持有 `pending`，或现场出现计划外的版本 | 找该批次保管人取得原回执。先核对现场新版本与本批兼容性，再用更新后的状态决定是否重制。 |
 | 本批已切换但需恢复旧 Web | SSH 用原 `ship` 命令加 `--action rollback`。OrcaTerm 用 `sudo python3 -I ./release.pyz rollback`。核对旧入口和资源恢复、原 daemon 健康、`pending` 为空。 |
 
 **服务升级或配套发布。** 使用[发布工具手册](https://gitee.com/jewel-lu/thoth-dev/tree/main/source/thoth/deploy/team-pilot/release)和本批独立批准的配套计划。从指定提交取得同一批 `plan.json`、`artifacts/` 和恢复依据。跳过第三步的 `build-web`，把其中 `candidate/plan.json` 和 `--artifacts candidate` 分别替换为本批计划和制品目录。若本批计划尚未交付，先沿原事项补齐。计划逐步固定旧、新 daemon 与 Web 摘要。恢复沿用同一计划，有 `--through` 时使用相同范围。每次回退一个已完成步骤。参见[历史配套发布 EV-122](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-122--singapore-layered-reads-release-command-and-fofrelay)和下文的首次部署及服务端升级。实际启用模型或迁移数据按对应批次的授权和恢复条件执行。
+
+#### daemon 运行文件权限预检
+
+EV-129 中，Mac 构建产物的 `0600` 被原样用于替换正式机运行文件。文件摘要匹配，服务账号仍无法打开 `packages/protocol/dist/team-identity.js`。发布器在 Web 切换前还原了旧 daemon。修正版沿用正式机上被替换文件的属主、属组和权限位，并在隔离 Linux 用非 root 身份打开了全部 50 个变更文件。现场回执在工程本地提交 `c270565` 的 EV-129。原回执和私有制品由 TD-083 发布协调人提供。
+
+在正式机停服务前，检查**本批制品实际安装后的文件**。配套计划的 `check` 只确认基线、健康和剩余发布步骤，权限证据来自以下检查。纯 Web 批次沿第三、四步核对静态制品，纯 Git 来源更新沿来源核对步骤。两者均可跳过本节。
+
+1. 在正式机执行 `systemctl show thoth-team.service -p User -p Group -p SupplementaryGroups -p WorkingDirectory`，确认服务身份和安装位置。在隔离 Linux 用同一批制品和计划，从匹配的旧版运行目录演练安装，复现服务账号、组及目录访问权限。只验证权限也可以使用隔离暂存树，前提是按发布器的同一套安装规则生成最终路径、属主、属组和权限。既有文件沿用目标机元数据；新增文件按发布计划明确安装权限，核对服务账号可以穿过父目录并读取文件，需要执行的文件还应可执行。
+2. 从本批程序制品清单取全部新增和替换的运行文件，去掉已删除项。将隔离环境中**安装后的绝对路径**逐行写入 `RUNTIME_FILES` 指向的文本文件。用与正式单元一致的非 root 身份实际打开它们。下列命令在隔离 Linux 的 Bash 执行，适用于单元沿用账号默认组的情形。若单元另设组或文件系统限制，在隔离环境按同样的单元配置执行检查。
+
+```bash
+set -euo pipefail
+: "${SERVICE_USER:?正式单元的服务账号}" "${RUNTIME_FILES:?安装后绝对路径清单}"
+test "$(id -u "$SERVICE_USER")" -ne 0
+mapfile -t thoth_runtime_files < "$RUNTIME_FILES"
+test "${#thoth_runtime_files[@]}" -gt 0
+sudo -n -u "$SERVICE_USER" -- bash -euc '
+  for path do
+    if [[ "$path" != /* || ! -f "$path" ]] || ! head -c 1 -- "$path" >/dev/null; then
+      printf "服务账号无法打开 %s\n" "$path" >&2
+      exit 1
+    fi
+  done
+' _ "${thoth_runtime_files[@]}"
+```
+
+对直接执行的文件，将 `EXECUTABLE` 设为隔离环境中的安装路径，再用 `sudo -n -u "$SERVICE_USER" -- test -x "$EXECUTABLE"` 检查执行权限。
+
+3. 随发布回执保存制品摘要、服务身份、已检查文件数和结果。任一文件打不开，先在制品安装规则中修正并重制、复检。检查全部通过后，再跑正式机 `check` 并应用同一包。
 
 **涉及登记来源的配套发布。** 以人类视角主干复看（CD-143）为例，先保留原绑定，部署并检查配套的 daemon 和 Web。再用新版读取器预检本批来源包，以拟启用的绑定核对项目、目标 Git 提交、路径覆盖和复核状态。预检通过后按本批来源工具的预期旧值保护更新 Git 来源和绑定，在成员页打开复核依据核对原文及版本。CD-143 验证了 Thoth 读取五份登记文件、复核状态为 `current`，回退顺序是恢复原来源绑定 → 回退 Web → 回退 daemon。Git 来源提交可按本批恢复说明保留。制品和原绑定恢复回执一起保存。[主干复看接入说明](https://gitee.com/jewel-lu/thoth-dev/blob/29d96d07ea50dfc713fd5634252d60f990525e1b/source/thoth/docs/backbone-review.md#activate-a-source-on-the-site)
 
