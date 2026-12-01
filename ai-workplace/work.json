@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 14,
+  "revision": 16,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -242,6 +242,42 @@
           ]
         }
       ],
+      "checks": [],
+      "acceptances": [],
+      "feedback": [],
+      "cancellation": null
+    },
+    "GOV-NET-01": {
+      "id": "GOV-NET-01",
+      "title": "补齐团队接入与更新发现方法",
+      "owner": "zgq456",
+      "status": "running",
+      "next_action": "A/C在独立副本实施，主会话整合审计并发布方法包。",
+      "requirement_revision": 1,
+      "requirements": [
+        {
+          "revision": 1,
+          "text": "复用父仓工具补齐外置建项与恢复、双远端共享核验、普通工作入口的检查与Thoth回应发现；独立审计、本地完整场景和版本发布，真实成员/部署分别验。关联工程TD-094。",
+          "operation_id": "network-GOV-NET-01-create"
+        }
+      ],
+      "executions": [
+        {
+          "id": "network-GOV-NET-01-start",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "collaboration-network"
+          },
+          "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+          "requirement_revision": 1,
+          "context_ref": "ai-workplace/CURRENT.md"
+        }
+      ],
+      "decisions": [],
+      "handoffs": [],
+      "results": [],
       "checks": [],
       "acceptances": [],
       "feedback": [],
@@ -678,6 +714,64 @@
         "project_id": "team-governance",
         "work_id": "GOV-START-01",
         "revision": 14,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-create": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-create",
+        "expected_revision": 14,
+        "action": "create",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "collaboration-network"
+        },
+        "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+        "payload": {
+          "title": "补齐团队接入与更新发现方法",
+          "owner": "zgq456",
+          "requirement": "复用父仓工具补齐外置建项与恢复、双远端共享核验、普通工作入口的检查与Thoth回应发现；独立审计、本地完整场景和版本发布，真实成员/部署分别验。关联工程TD-094。",
+          "next_action": "A/C在独立副本实施，主会话整合审计并发布方法包。"
+        }
+      },
+      "request_sha256": "ac991d3e89e3f675be610368092be617cec4e8e1f1d964375c7e21804ff0af77",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-create",
+        "request_sha256": "ac991d3e89e3f675be610368092be617cec4e8e1f1d964375c7e21804ff0af77",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 15,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-start": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-start",
+        "expected_revision": 15,
+        "action": "start",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "collaboration-network"
+        },
+        "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+        "payload": {
+          "requirement_revision": 1,
+          "context_ref": "ai-workplace/CURRENT.md"
+        }
+      },
+      "request_sha256": "a9beeb08d547e9ad9d05065f388ad370c5549993b32bc129ea336de83bd08057",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-start",
+        "request_sha256": "a9beeb08d547e9ad9d05065f388ad370c5549993b32bc129ea336de83bd08057",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 16,
         "status": "local_candidate"
       }
     }

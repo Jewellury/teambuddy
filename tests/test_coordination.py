@@ -73,6 +73,40 @@ class ChildCoordinationTests(unittest.TestCase):
         self.assertEqual('Uncommitted personal work\n', (self.child / 'current.md').read_text())
         self.assertFalse((self.child / 'source/thoth').exists())
 
+    def test_project_entry_checks_configured_git_remote_without_claiming_client_trigger(self):
+        self.setup()
+        self.git(self.child, 'switch', '-qc', 'codex/personal')
+        (self.child / 'README.md').write_text('Fixture readme.\n', encoding='utf-8')
+        (self.child / 'AGENTS.md').write_text('Fixture rules.\n', encoding='utf-8')
+        version = (ROOT / 'VERSION').read_text().strip()
+        profile = {'schema': 'team-project-check-profile/v1', 'project_id': 'child',
+                   'entries': {'rules': 'AGENTS.md', 'readme': 'README.md', 'current': 'current.md'},
+                   'methods': {'adoption': '.team-governance/adoption.json', 'expected_version': version}}
+        (self.child / 'project-check.json').write_text(json.dumps(profile), encoding='utf-8')
+        head = self.git(self.child, 'rev-parse', 'HEAD')
+        (self.peer / 'current.md').write_text('Published update.\n', encoding='utf-8')
+        self.git(self.peer, 'commit', '-qam', 'Change source')
+        self.git(self.peer, 'push', 'origin', 'main')
+        tool = self.child / '.team-governance/versions' / version / 'tools/project_check.py'
+
+        def enter(*flags):
+            args = [sys.executable, '-I', '-B', str(tool), 'enter', '--repo', str(self.child),
+                    '--profile', 'project-check.json', *flags]
+            run = subprocess.run(args, capture_output=True, encoding='utf-8', timeout=100)
+            self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+            return json.loads(run.stdout)['collaboration']['git_monitor']
+
+        self.assertEqual('unknown', enter()['freshness'])
+        observed = enter('--observe-remote')
+        self.assertEqual('observed', observed['freshness'])
+        self.assertEqual('unverified', observed['client_trigger'])
+        self.assertIn('shared_change', json.dumps(observed))
+        self.remote.rename(self.base / 'remote-offline.git')
+        unavailable = enter('--observe-remote')
+        self.assertEqual('unavailable', unavailable['freshness'])
+        self.assertNotIn('observation', unavailable)
+        self.assertEqual(head, self.git(self.child, 'rev-parse', 'HEAD'))
+
     def test_hooks_preserve_other_handlers_and_remain_local_and_unverified(self):
         self.setup()
         target = self.child / '.codex/hooks.json'; target.parent.mkdir()
@@ -92,6 +126,61 @@ class ChildCoordinationTests(unittest.TestCase):
         output['hooks']['Stop'].pop()
         target.write_text(json.dumps(output))
         with self.assertRaises(c.CoordinationError): c.hooks(self.child, True)
+
+    def test_generated_session_hook_reads_independent_thoth_receipts_after_git(self):
+        from test_thoth_updates import CONTEXT, PROJECT, TOKEN, WORKSPACE, credential, inbox, note, response, serve
+
+        self.setup()
+        allowed = True
+
+        def reply(params):
+            if not allowed:
+                return 401, {}, {'error': 'fixture unauthorized'}
+            cursor = params['arguments'].get('cursor')
+            return 200, {}, response(cursor=cursor) if cursor else response(note('seen-1'), cursor='seen-1')
+
+        with credential(TOKEN), serve(reply) as (origin, requests):
+            inbox.configure(self.child, PROJECT, CONTEXT, origin, WORKSPACE, fixture=True)
+            preview = c.hooks(self.child, project_id=PROJECT, context_id=CONTEXT)
+            self.assertEqual(preview['thoth_binding'], 'session_scoped')
+            self.assertEqual(requests, [])
+            c.hooks(self.child, True, PROJECT, CONTEXT)
+            definition = json.loads((self.child / '.codex/hooks.json').read_bytes())
+            handler = definition['hooks']['SessionStart'][0]['hooks'][0]
+            command = handler['commandWindows'].split(' ') if sys.platform == 'win32' else shlex.split(handler['command'])
+            self.assertNotIn(TOKEN, json.dumps(definition))
+
+            def event(session=None, cwd=None, event_name='SessionStart'):
+                body = {'hook_event_name': event_name, 'cwd': str(cwd or self.child)}
+                if session:
+                    body['session_id'] = session
+                run = subprocess.run(command, input=json.dumps(body), capture_output=True, encoding='utf-8', timeout=60)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                return json.loads(run.stdout)
+
+            invalid = event()
+            self.assertIn('no verified checkout session', json.dumps(invalid))
+            wrong_root = event('session-1', self.peer)
+            self.assertIn('no verified checkout session', json.dumps(wrong_root))
+            nested = self.child / 'nested'
+            nested.mkdir()
+            self.git(nested, 'init', '-q')
+            self.assertIn('no verified checkout session', json.dumps(event('session-1', nested)))
+            self.assertEqual(requests, [])
+            one = event('session-1')['hookSpecificOutput']['additionalContext']
+            repeated = event('session-1', event_name='UserPromptSubmit')['hookSpecificOutput']['additionalContext']
+            two = event('session-2')['hookSpecificOutput']['additionalContext']
+            self.assertEqual(one, repeated)
+            self.assertIn('seen-1', one)
+            self.assertNotEqual(one, two)
+            page_calls = [record[2] for record in requests if record[2]['method'] == 'tools/call']
+            self.assertEqual([x['params']['arguments'].get('cursor') for x in page_calls], [None, 'seen-1', None])
+            allowed = False
+            revoked = json.dumps(event('session-1'))
+            self.assertIn('freshness is unknown', revoked)
+            self.assertNotIn('seen-1', revoked)
+            disabled = c.hooks(self.child, True, disable_thoth=True)
+            self.assertEqual(disabled['thoth_binding'], 'not_configured')
 
     def test_tampering_or_copied_local_config_is_not_a_ready_checkout(self):
         self.setup()

@@ -4,7 +4,25 @@
   "currentFocus": "让成员和 AI 找到各项目的工作入口、看清项目间的依赖，把实践中验证有效的做法沉淀为团队可以复用的协作方法。",
   "backbone": {
     "mode": "defined",
-    "itemIds": ["GOV-START-01", "GOV-REVIEW-01"]
+    "itemIds": [
+      "GOV-START-01",
+      "GOV-REVIEW-01"
+    ]
   },
-  "relations": []
+  "relations": [
+    {
+      "id": "startup-network-closure",
+      "from": {
+        "projectId": "team-governance",
+        "itemId": "GOV-START-01"
+      },
+      "to": {
+        "projectId": "team-governance",
+        "itemId": "GOV-NET-01"
+      },
+      "kind": "contains",
+      "status": "recorded",
+      "statement": "协作启动包继续补齐新人入场、共享核验与正常开工的更新发现，保留原方法工作主干。"
+    }
+  ]
 }

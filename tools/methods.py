@@ -176,9 +176,11 @@ def wrappers(package, version):
     return result
 
 
-def install(package, target, action='install'):
+def install(package, target, action='install', expected_digest=None):
     package, target = Path(package).resolve(), Path(target).resolve()
     manifest = verify(package)
+    if expected_digest is not None and sha((package / 'release.json').read_bytes()) != expected_digest:
+        raise ReleaseError('Release manifest differs from the pinned package')
     version = manifest['version']
     meta = safe_path(target, '.team-governance')
     adoption = meta / 'adoption.json'
@@ -215,11 +217,15 @@ def install(package, target, action='install'):
             try:
                 for name in [*manifest['files'], 'release.json']:
                     atomic(safe_path(temp, name), (package / name).read_bytes())
-                verify(temp)
+                if verify(temp) != manifest or (expected_digest is not None and
+                        sha((temp / 'release.json').read_bytes()) != expected_digest):
+                    raise ReleaseError('Release changed while copying to staging')
                 os.replace(temp, destination)
             finally:
                 if temp.exists():
                     shutil.rmtree(temp)
+        if expected_digest is not None and sha((destination / 'release.json').read_bytes()) != expected_digest:
+            raise ReleaseError('Installed release manifest differs from the pinned package')
         history = list(previous.get('history', [])) if previous else []
         history.append({'action': action, 'from_version': previous['version'] if previous else None, 'version': version})
         new = {'schema': 'team-method-adoption/v1', 'version': version,
@@ -280,13 +286,14 @@ def main(argv=None):
     b = sub.add_parser('build'); b.add_argument('--root', required=True); b.add_argument('--output', required=True)
     v = sub.add_parser('verify'); v.add_argument('--package', required=True)
     i = sub.add_parser('install'); i.add_argument('--package', required=True); i.add_argument('--target', required=True)
+    i.add_argument('--expect-package-sha256')
     r = sub.add_parser('rollback'); r.add_argument('--target', required=True); r.add_argument('--version', required=True)
     r = sub.add_parser('recover'); r.add_argument('--target', required=True)
     a = p.parse_args(argv)
     try:
         if a.command == 'build': result = build(a.root, a.output)
         elif a.command == 'verify': result = {'status': 'verified', **verify(a.package)}
-        elif a.command == 'install': result = install(a.package, a.target)
+        elif a.command == 'install': result = install(a.package, a.target, expected_digest=a.expect_package_sha256)
         elif a.command == 'recover': result = recover(a.target)
         else:
             path = safe_path(Path(a.target), '.team-governance/versions/' + a.version)

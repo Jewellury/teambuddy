@@ -105,10 +105,16 @@ def read_json(root, name):
     return value
 
 
+def subprocess_environment():
+    env = {key: value for key, value in os.environ.items() if key.upper() != "THOTH_MCP_TOKEN"}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1")
+    return env
+
+
 def git(root, *args, allow_failure=False):
     # No project-provided commands, filters, hooks, shell, fetch or remote operations.
     result = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), *args],
-                            capture_output=True, check=False)
+                            capture_output=True, check=False, env=subprocess_environment())
     if result.returncode and not allow_failure:
         raise CheckError("git_error", result.stderr.decode("utf-8", "replace").strip())
     return result
@@ -384,6 +390,7 @@ def methods_check(root, profile, report, reader, tree=None):
             dependencies.append(target)
             need(digest(reader(target)) == sha, "method_entry", "Discovery entry differs: " + target)
         report["method_version"] = version
+        report["method_manifest_sha256"] = digest(manifest_bytes)
         report["coverage"]["methods"] = "declared_package_and_entries_verified"
         report["unknown"].append("Package hashes establish integrity against adoption metadata, not publisher authenticity or client discovery.")
     except (CheckError, ValueError, KeyError, TypeError) as exc:
@@ -683,7 +690,8 @@ def object_hashes(root, tree):
     """Read trusted object IDs in one Git process; never invoke conversion filters."""
     result = {}
     process = subprocess.Popen(["git", "-C", str(root), "cat-file", "--batch"],
-                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               env=subprocess_environment())
     try:
         for name, item in tree.items():
             if item["mode"] not in ("100644", "100755"):
@@ -938,6 +946,128 @@ def gate(root, profile_name):
     return finish(report)
 
 
+def collaboration_tool(name, args, deadline):
+    tool = Path(__file__).with_name(name + ".py")
+    if not tool.is_file():
+        return {"status": "unavailable", "reason": "tool_not_in_method_package"}
+    try:
+        proc = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(tool), *map(str, args)],
+                              stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8",
+                              timeout=deadline, env=subprocess_environment())
+        value = json.loads(proc.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {"status": "unavailable", "reason": "local_tool_failed_or_timed_out"}
+    if not isinstance(value, dict):
+        return {"status": "unavailable", "reason": "invalid_tool_result"}
+    if proc.returncode and value.get("availability") != "unavailable":
+        return {"status": "unavailable", "reason": "local_tool_rejected_configuration"}
+    return value
+
+
+def git_hook_status(root, profile_name, verified):
+    if not verified:
+        return {"status": "unverified", "next_action": "Verify the adopted package before checking the Git gate."}
+    config = git(root, "config", "--local", "--get", "teamGovernance.python", allow_failure=True)
+    args = ["install", "--repo", root, "--profile", profile_name]
+    if not config.returncode:
+        args += ["--python", config.stdout.decode("utf-8", "replace").strip()]
+    preview = collaboration_tool("project_hook", args, 40)
+    if preview.get("status") == "already_installed":
+        return {"status": "installed", "version": preview.get("version")}
+    if preview.get("status") == "preview":
+        return {"status": "setup_pending", "next_action": "Use team-onboard to preview and install this checkout's gate."}
+    return {"status": "unavailable", "next_action": "Run project_hook install preview to inspect the local conflict."}
+
+
+def monitor_status(root, observe):
+    try:
+        configured = safe(root, ".local/work-coordination/config.json").is_file()
+    except (CheckError, OSError):
+        return {"status": "unavailable", "freshness": "unknown", "client_trigger": "unverified",
+                "next_action": "Reconcile the boundary of this checkout's local monitoring configuration."}
+    if not configured:
+        return {"status": "not_configured", "freshness": "unknown", "client_trigger": "unverified",
+                "next_action": "Use team-onboard to configure a shared source after the first commit and remote setup."}
+    args = ["--repo", root]
+    status = collaboration_tool("coordination", args + ["status"], 25)
+    info = {"status": status.get("status", "unavailable"),
+            "hook_definition": status.get("hook_file", "unknown"),
+            "thoth_hook_binding": status.get("thoth_hook_binding", "unknown"), "client_trigger": "unverified",
+            "freshness": "unknown"}
+    if info["status"] != "configured":
+        info["next_action"] = "Inspect coordination.py status and reconcile the pinned local monitoring configuration."
+    elif observe:
+        observed = collaboration_tool("coordination", args + ["--timeout", "20", "run", "check"], 25)
+        if observed.get("availability") == "available":
+            info.update(freshness="observed", observation=observed)
+        else:
+            info.update(freshness="unavailable", failure_stage=observed.get("failureStage", observed.get("reason")),
+                        next_action="Restore remote access or configuration and retry; dependent source freshness is unknown.")
+    else:
+        info["next_action"] = "Use --observe-remote with authorization for a fresh check of this configured source."
+    return info
+
+
+def available_method_info(path, adopted, adopted_hash):
+    if path is None:
+        return {"status": "not_supplied"}
+    release = collaboration_tool("methods", ["verify", "--package", path], 25)
+    if release.get("status") != "verified":
+        return {"status": "unverified", "next_action": "Obtain and verify the complete release package."}
+    version = release.get("version")
+    if version == adopted:
+        try:
+            observed_hash = digest(read_bytes(checked_absolute(path), "release.json"))
+        except (CheckError, OSError):
+            return {"status": "unverified", "next_action": "Obtain and verify the complete release package."}
+        if observed_hash != adopted_hash:
+            return {"status": "same_version_conflict", "version": version,
+                    "next_action": "Ask the method maintainer to reconcile the differing release manifests."}
+        return {"status": "same_version", "version": version}
+    status = "other_verified_version"
+    if isinstance(adopted, str) and isinstance(version, str):
+        def release_order(value):
+            core, _, suffix = value.partition("-")
+            return tuple(map(int, core.split("."))), not bool(suffix)
+        if release_order(version) > release_order(adopted):
+            status = "update_available"
+    return {"status": status, "version": version,
+            "next_action": "Review the available version with the project maintainer. Adoption is an explicit action."}
+
+
+def thoth_status(root, project_id, context_id):
+    if context_id is None:
+        return {"status": "not_requested", "next_action": "Use the explicitly configured, authorized --thoth-context for this work."}
+    try:
+        spec = spec_from_file_location("team_thoth_updates", Path(__file__).with_name("thoth_updates.py"))
+        tool = module_from_spec(spec)
+        sys.modules[spec.name] = tool
+        spec.loader.exec_module(tool)
+        result = tool.collect(root, project_id, context_id)
+        if not isinstance(result, dict) or not isinstance(result.get("status"), str):
+            raise ValueError("Invalid inbox result")
+        return result
+    except Exception:
+        # Never emit transport errors or replay local cache if access could not be confirmed.
+        return {"status": "unavailable", "next_action": "Check the local Thoth context, approved origin and private connection, then retry."}
+
+
+def add_collaboration_checks(result, args):
+    if result["status"] == "blocked":
+        return
+    root = Path(result["repo"])
+    coverage = result["coverage"]
+    version = result.get("method_version")
+    result["collaboration"] = {
+        "methods": {"status": coverage.get("methods", "unknown"), "version": version,
+                    "available_release": available_method_info(args.available_method_package, version, result.get("method_manifest_sha256"))},
+        "git_hook": git_hook_status(root, result["profile"], bool(version)),
+        "git_monitor": monitor_status(root, args.observe_remote),
+        "thoth_updates": thoth_status(root, result["project_id"], args.thoth_context),
+        "backbone_review": {"status": coverage.get("backbone_review", "not_configured")},
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -946,6 +1076,10 @@ def main(argv=None):
         p.add_argument("--repo", required=True)
         p.add_argument("--profile", required=True)
         p.add_argument("--format", choices=("json", "text"), default="json")
+        if name in ("enter", "save"):
+            p.add_argument("--observe-remote", action="store_true", help="Check the authorized, locally configured Git source")
+            p.add_argument("--thoth-context", help="Explicit locally approved Thoth work-context ID")
+            p.add_argument("--available-method-package", help="Verified release to compare with this checkout's adoption")
         if name == "enter":
             p.add_argument("--renew", action="store_true")
             p.add_argument("--paths", nargs="+", default=[])
@@ -968,6 +1102,8 @@ def main(argv=None):
         else:
             need((args.delivery == "commit") == bool(args.commit), "commit_argument", "--commit is required only with --delivery commit")
             result = save(args.repo, args.profile, args.paths, args.delivery, args.commit, args.include_existing)
+        if args.command in ("enter", "save"):
+            add_collaboration_checks(result, args)
     except (CheckError, OSError, ValueError, KeyError, TypeError) as exc:
         result = {"schema": "team-project-check-result/v1", "status": "blocked", "code": getattr(exc, "code", "invalid_input"),
                   "message": str(exc), "coverage": {"remaining_checks": "unknown_not_completed"}}
@@ -984,6 +1120,8 @@ def main(argv=None):
         if "plan_id" in result:
             print("plan_id: " + result["plan_id"])
         print("coverage: " + json.dumps(result.get("coverage", {}), ensure_ascii=False))
+        if "collaboration" in result:
+            print("collaboration: " + json.dumps(result["collaboration"], ensure_ascii=False))
         for unknown in result.get("unknown", []):
             print("unknown: " + unknown)
     return 2 if result["status"] == "blocked" else 0

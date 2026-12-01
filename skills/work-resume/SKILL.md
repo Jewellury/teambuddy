@@ -7,15 +7,15 @@ description: 在开工、接手、换会话或中断恢复时取得有效要求�
 
 依[运行接续](../../norms/08_方法发布与运行接续.md)区分工具根与实际项目，并从父登记确认工作入口、模式、读取 ref 和采用方法。缺少参与子仓时按[项目契约](../../contracts/projects.md)取得该仓，不能拿父仓或另一个 checkout 代替。
 
-涉及写入的新工作或恢复，先按[检查契约](../../contracts/project-check.md)取得本项目显式profile，调用 `python TOOL_ROOT/tools/project_check.py enter --repo PROJECT_ROOT --profile PROFILE --format text`；旧项目未正式登记也可按已确认入口检查，不为使用工具改ID或创建work.json。未取得profile时按原入口只读调查并明确未接入，不自行猜测通过。
+涉及写入的新工作或恢复，先按[检查契约](../../contracts/project-check.md)取得本项目显式 profile，调用 `python TOOL_ROOT/tools/project_check.py enter --repo PROJECT_ROOT --profile PROFILE --format text`。已有获准的 Git 监测配置时，在同一命令加 `--observe-remote`。已有获准、本机显式配置的 Thoth 工作上下文时，在同一命令加 `--thoth-context ID`。已从父仓取得可验证发布包时加 `--available-method-package PATH` 比较采用版本。旧项目按已确认入口检查，缺 profile 时按原入口只读核对并说明接入缺口。
 
-对本次可写项目，用[本地触发安装器](../../contracts/project-hook.md)的默认预演核验hook。`already_installed`直接继续；缺失时沿[入场流程](../team-onboard/SKILL.md)在既有接入授权内补装。首次clone／换机容易漏装，由这一步兜底，不让人每轮手动提醒。未知既有hook和只读项目不改；无法安装就如实保留缺口，按已授权范围继续手工enter/save。
+看到 `collaboration.git_hook` 为 `installed` 就直接继续。缺失时沿[入场流程](../team-onboard/SKILL.md)在已有接入授权内补装；冲突沿[本地触发安装器](../../contracts/project-hook.md)的预演定位。只读项目和未知 hook 保持原样，安装缺口用本次显式 enter/save 接续。
 
 已知本轮写域时用`enter --paths PATH...`声明需记录正文指纹的路径；入口、相关文件和已验证方法包之外只观察Git及文件元数据，外域正文一致性保持未知。不要为“检查全仓”扫描未授权材料。
 
 已接入[主干复看](../../contracts/backbone-review.md)时，从原结构和工作账看清当前目标与已有主干，读取 enter 返回的待复看依据。先判断影响当前工作的变化。已有明确的复看结论继续使用；未接入或阶段语义未知按实际说明。
 
-采用包含监测工具的方法版本后，按[远端记录发现契约](../../contracts/coordination.md)执行本仓 `coordination.py status` 和 `run check`；未配置沿入场流程补齐或保留具体缺口。读登记源的新变化再开始依赖它的工作，不以本地分支旧入口推断最新安排；程序不自动 pull 或合并。客户端触发未验证时，这次显式检查不能写成“自动监控已生效”。
+从同一份 `collaboration` 读取方法采用、Git 监测、Thoth 回应及主干复看。先沿[远端记录发现契约](../../contracts/coordination.md)读取相关变更的固定版本，再做依赖它的工作。Thoth 未处理回应回原出处阅读，处置写回原任务或原批注。访问失败时保留待核对的依赖，继续其余已授权工作。显式调用只证明该次检查，客户端实际触发与理解另取证。
 
 enter输出是有版本的入口声明与检查范围，不代替下面的任务理解。重复进入沿原receipt接续，只有上轮已通过实际交付检查才用`--renew`开新轮次。不能通过重建receipt掩盖未归属变化。检查失败只影响相关写入，未覆盖、未知写端和语义未验仍明确保留。
 

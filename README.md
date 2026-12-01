@@ -1,5 +1,7 @@
 # teambuddy · IT团队协作父项目
 
+[协作网接入与验证](docs/adoption/collaboration-network-0.6.0.md)：外置建项、双远端读回、主干与任务检查、Thoth 回应补收共用正常工作入口；安装、共享、站点读到和成员理解分别验收。
+
 [主干复看接入与验证](docs/adoption/backbone-review-0.5.0.md)：进展检查关注及时写回与接续，主干复看关注当前工作是否仍服务目标；两者复用同一工作闭环。
 
 **共同原则：顺着真实工作完成管理，让人的意图被接住，让每一次经验使下一次协作更省力。** 围绕真实问题，让不同人的判断、AI的执行和实践反馈不断汇合，形成组织可以继续使用的共同认识。个人桌面AI与Thoth内CLI／Provider执行是可共存的方向；父项目提供共同方法，AI承担过程维护，人保留关键判断与责任。
@@ -57,7 +59,7 @@
 
 各子项目继续完整保存自己的代码与文档，Git历史独立。父仓只维护[登记](PROJECTS.json)和共同方法；若选择父内布局，父仓仍忽略`projects/`内的子源码。更新父仓不会自动改变所有业务代码；AI按参与范围取得/检查子仓，不把所有项目都拉到每个人电脑。已登记项目以PROJECTS为准，包括`mid-data-etl`（增量导出）、`thoth-dev`（Thoth二次开发）、`TASE-006-agent-architecture`（研究与设计共创）和成员新增的`fofrelay`。各自保留位置及独立历史，取得方式与共享状态按登记和CURRENT核对。ETL与Thoth仍为旧仓只读登记，研究仓已本机采用0.3.0；分别见[ETL](docs/adoption/mid-data-etl.md)、[Thoth](docs/adoption/thoth-dev.md)和[TASE-006](docs/adoption/TASE-006.md)。
 
-**给执行AI的目录约定：** 本父项目当前优先外置，优先于旧方法中的父内默认布局。当前工具的`init`和`obtain`仍默认写入父仓`projects/`，尚无自定义外置目标参数；不要为套用该默认把项目放到父仓内。按外置约定时，先在目标位置新建独立仓并补齐必要入口，或克隆／保留已有仓，再用现有`register --path`登记并读回；同时完成方法与hook入场。外部绝对路径只保存于本机`.local/checkouts.json`，不写入共享登记；登记中的`checkout_rel`是旧工具的默认取得位置，不代表项目必须位于那里。该说明更新目录偏好，没有宣称工具已新增外置初始化能力。
+**给执行 AI 的目录约定。** 优先把新项目和首次取得的 checkout 放在 teambuddy 同级或用户明确授权的外置目录。用 `init --path` 或 `obtain --path` 指定绝对目标，用户选父内布局时可省略该参数。通常新建用 `--package` 和 `--baseline-backbone`，将同版本方法、真实初始结构与复看采用起点和本机 Git hook 同次接入。缺发布包时可保存结构候选，由原整合者在复看实际入库后审查更新同一条父登记。既有仓保留原址，用 `register --path` 核对原登记。共享的 `checkout_rel` 保留跨机兼容值，实际路径存在忽略区。获准发布后，用 `projects.py verify-shared` 分别读回父登记与子仓入口。详见[项目工具契约](contracts/projects.md)。
 
 共同规范与Skill怎样由大家贡献、审阅、试用并形成新版本，已按用户要求列为待讨论事项（26号“共同方法更新”、17号TB-35）。本次入场授权不要求成员顺手改发规范；旧0.3.0采用记录继续有效；0.4.1承接本轮已授权的监测接入与既有外置约定，不决定其他贡献治理机制。共同方法的贡献管理仍另行共创。
 
@@ -93,7 +95,7 @@
 
 ## 进入／收口闭环
 
-本仓采用0.3.0方法时，写入工作由work-resume先读取`ai-workplace/project-check.json`运行进入检查，work-save在阶段交付时核对实际版本；检查、有限修复和复验见[工具契约](contracts/project-check.md)。它保留旧项目布局和未知修改，输出覆盖与版本；语义审阅、共享验收和客户端自动触发另行验证。
+写入工作由 work-resume 读取本仓 `ai-workplace/project-check.json`，work-save 在阶段交付时核对实际版本。`project_check enter/save` 同时报告方法版本、Git 门禁、已配置的监测与主干复看。获准观测本机登记的 Git 源时加 `--observe-remote`；已配置具体 Thoth 工作上下文时加 `--thoth-context ID`。WorkBuddy 可从当前版本 Skill 显式调用，Codex 定义是否被实际信任和执行还需客户端验证。检查、有限修复及结果解释见[工具契约](contracts/project-check.md)。
 
 ## 维护者入口
 

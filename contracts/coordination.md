@@ -24,6 +24,14 @@ python TOOL_ROOT/tools/coordination.py --repo PROJECT_ROOT hooks
 
 已验证的适配事件为 `SessionStart`、`UserPromptSubmit`、`PostToolUse`、`Stop` 的程序输入输出；真实客户端加载／投递另验。WorkBuddy 或其他客户端可调用同一 `run check`，尚无已验证触发器时由开工／阶段收尾 Skill 调用，明确这是工作流程约定，不能宣称有后台自动监控。客户端停止时不会被此工具唤醒。
 
+需要 Codex 同时发现 Thoth 未处理回应时，在本机批准并创建[连接配置](thoth-updates.md)，用该配置作为会话模板。先预演，在已有接入授权内使用下列命令应用。
+
+```text
+python TOOL_ROOT/tools/coordination.py --repo PROJECT_ROOT hooks --project-id PROJECT_ID --thoth-context CONTEXT_ID --apply
+```
+
+Git 事件沿原检查。`SessionStart` 和 `UserPromptSubmit` 通过实际 checkout 和会话 ID 核验后，在有限预算内追加同一收件程序核实的待处理定位。每个会话有自己的游标，可沿返回的上下文继续处理。需要把某项工作跨会话接续时，在开工／收尾明确使用它原先的工作上下文。缺少可信会话或鉴权失败时显示恢复入口。仅启用 Git 的 checkout 沿原事件行为；用 `hooks --disable-thoth --apply` 可移除本机 Thoth 事件绑定并保留已经接收的定位。定义读回后仍需实际客户端审阅信任并实测。
+
 ## 工作时怎么用
 
 开工、接手和阶段收尾运行 `run check`。程序查询登记远端，取得固定 Git 对象，比较登记文件；**不切分支、不 pull、不 merge，也不动工作区、暂存区和 tracking ref**。分支进展可以在代码合并前读取。返回 `unavailable` 就是新鲜度未知，不能说“没有更新”。网络或权限恢复后沿同一本机状态重试。

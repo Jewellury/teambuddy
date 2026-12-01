@@ -9,7 +9,7 @@ description: 在阶段成果、挂起、中断或收尾时保存可恢复状态�
 
 修订已有正文并保存当前目标、有效依据、已完成／未完成、下一动作与阻塞责任；CURRENT 用链接接续事实，不抄一份完整工作账。成果按用途保存，必要失败证据提炼留存；只清理本轮归属明确且无用途的临时材料。
 
-已配置[远端记录发现](../../contracts/coordination.md)的 checkout 在阶段收尾执行 `coordination.py run check`，核对捕获输入与原记录的处置。有共享变更先读固定版本，已写回用候选提交核验共享结果；无变更说明理由，暂不能处理留 `deferred`，不清空未决回执来过检查。该程序不判断语义完整、不替代云端视图读回。
+阶段收尾把已授权的源检查加到同一个 `project_check save`。已配置[远端记录发现](../../contracts/coordination.md)时用 `--observe-remote`；使用已配置的 Thoth 工作上下文时用 `--thoth-context ID`。结合 `collaboration` 核对相关输入和回应的原处置；先读固定版本，已写回用实际提交核验。暂不能处理的事保留原处入口和延期条件，本机收件留待处理。
 
 已接入检查profile时，按[检查契约](../../contracts/project-check.md)运行save并列出本轮明确`--paths`。`--delivery worktree`仅预检；对已暂存内容使用index，对已保存版本使用commit及实际SHA，不能用工作区存在补实际版本缺件。进入前已有且本轮承接的修改，核对后用`--include-existing`逐项声明；进入时未纳入正文指纹的既有路径也须明确承接并保留起点内容未知，不能宣称全仓未变。未知修改仍保留，不为通过检查清场。
 

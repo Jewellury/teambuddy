@@ -4,7 +4,7 @@
 
 ## 统一入口与命令
 
-父仓是同事首先 clone 的入口。新子项目优先外置并用 `register --path` 登记；现有 `init`／`obtain` 工具仍采用父内 `projects/<project_id>/` 默认，尚无外置目标参数，只有明确采用该布局时使用。各子仓保持独立 Git，父仓忽略其源码。既有外部项目通过 `.local/checkouts.json` 映射保留原址。父仓必须已是 Git 仓，忽略 `.local/` 和 `projects/*`，且没有跟踪这些本机状态或子源码。需要当前调用包内的 `tools/work.py` 和 `VERSION` 才可创建新项目，工作记录格式由工作工具独立维护；不会退回父仓维护源或其他checkout寻找替代版本。
+父仓是同事首先 clone 的入口。新建与首次取得优先用 `init --path` 或 `obtain --path` 显式指定外置绝对路径。省略该参数保留 `projects/<project_id>/` 的兼容默认。外置目标的直接父目录须存在，目标须位于父仓及其他 Git 仓外；过程拒绝符号链接和 junction。已存在的仓用 `register --path` 保留原址。父仓忽略 `.local/`，采用父内布局时也忽略该子仓。创建使用同一调用包内的 `tools/work.py` 和 `VERSION` 维护工作格式。
 
 以下 `PARENT`、`CHILD` 是业务目录占位符，`TOOL_ROOT` 是实际调用的锁定发布包根，例如子仓的 `.team-governance/versions/<version>`；维护源也可作为明确选择的工具版本。工具包与业务父仓不是同一概念，`--parent` 只指定登记和本机映射的数据目标。`project_id` 使用字母、数字和短横线，既有ID保留原大小写；新建项目仍只接受小写。登记和本机映射拒绝仅大小写不同的重复身份，查询须使用原登记拼写，拼写不一致返回规范ID而不创建别名；负责人 `owner` 是可核对的成员声明，不等于认证。
 
@@ -12,19 +12,34 @@
 python TOOL_ROOT/tools/projects.py inspect --path CHILD
 python TOOL_ROOT/tools/projects.py init --parent PARENT --id example-app --name 示例项目 --owner member-a
 python TOOL_ROOT/tools/projects.py init --parent PARENT --id example-app --name 示例项目 --owner member-a --apply
+python TOOL_ROOT/tools/projects.py init --parent PARENT --id example-app --name 示例项目 --owner member-a --path CHILD --package PACKAGE --baseline-backbone --apply
 python TOOL_ROOT/tools/projects.py register --parent PARENT --record existing-project.json --path CHILD --apply
 python TOOL_ROOT/tools/projects.py snapshot --parent PARENT
 python TOOL_ROOT/tools/projects.py snapshot --parent PARENT --id example-app --include-content
 python TOOL_ROOT/tools/projects.py obtain --parent PARENT --id example-app --apply
+python TOOL_ROOT/tools/projects.py obtain --parent PARENT --id example-app --path CHILD --apply
 python TOOL_ROOT/tools/projects.py recover --parent PARENT --transaction TRANSACTION_ID --apply
+python TOOL_ROOT/tools/projects.py verify-shared --parent PARENT --id example-app --parent-remote PARENT_URL --parent-ref refs/heads/main
 ```
 
 - `inspect --path`：只读确认子仓根、HEAD、分支、状态摘要、同仓合法内部 linked worktree、未跟随链接及扫描范围。可用 `--max-entries N` 调整目录枚举上限，默认250000；超限返回失败，不把未检查部分说成已通过。只枚举目录元数据，不读业务文件。
-- `init`：可额外指定 `--remote URL`、`--branch main`；默认分支main。只允许不存在的新目标，生成独立 Git、README、AGENTS、`.gitignore`、`.gitattributes`、`ai-workplace/README.md`、CURRENT、DECISIONS及`ai-workplace/project-check.json`，并调用同包工作工具生成唯一 `ai-workplace/work.json`，最后完成父登记和本机映射。检查profile引用同包版本；`.gitattributes`保留安装版本包的原始字节。生成配置不代表方法已安装或钩子已启用，入场Skill负责本机核验与接续。remote可留空；有URL仅配置origin，不连接或新建远端。目标已存在时拒绝，不按新项目覆盖；旧项目用register，未完事务用recover。
+- `init` 可指定 `--remote URL`、`--branch main`、已明确的 `--goal` 和 `--path CHILD`。它为新目标生成独立 Git、项目入口和主干结构，并调用同包工具生成唯一工作账。标准接入使用 `--package` 和 `--baseline-backbone`，用锁定包记录真实初始结构的采用基线，在同一事务完成登记、方法和本机 Git hook 接入。初始基线只证明采用时的结构和工作范围。省略包或基线时只登记实际生成的结构。监测及客户端触发按现场条件核验。
 - `register`：读取一个完整项目记录与既有 Git 根；只写父登记、父级本机映射和恢复记录，绝不修改子仓。`--record` 是单项对象，不是整个PROJECTS文件。相同登记和路径可重复；同ID不同登记、不同本机路径或同目录重复ID均拒绝，交整合者审查差异。旧ID以README中的规范 `project_id:` 声明辅助核对；无声明不擅自补写。可用 `--max-entries N` 调整边界检查限额。
 - `snapshot`：无 `--id` 时观察全部登记，有ID只看所选项目。每子仓只解析一次登记 `read_ref` 到自己的提交SHA，随后所有入口从该提交读取，输出blob、SHA256、大小和发现。默认不输出正文；`--include-content` 才输出已登记入口的UTF-8正文。不是远端新鲜度核验，不fetch，不以脏工作区补足提交中缺失的文件。不递归复制全部文档和历史，不以结构齐全替代内容正确或用户验收。legacy省略work时，快照在`entries.work`返回`{"path":null,"status":"not_registered"}`，在`unknowns`记录`WORK_ENTRY_NOT_REGISTERED`，汇总状态为`observed_with_unknowns`；已登记入口读取完整可退出0，但这不代表正式工作状态已知。
-- `obtain`：只有显式调用并带 `--apply` 才联网clone所选项目；不会连带获取其他项目。按登记地址和ref在父级本机暂存区clone、核对、落到 `projects/id` 并写映射。没有远端地址时明确失败。已有映射则只读检查并返回 `already_mapped`，不pull或覆盖；存在未映射目标时拒绝，须先显式register核对归属。新clone不递归获取submodule。
+- `obtain` 只有带 `--apply` 才联网取得所选项目。按登记地址及 ref 取得子仓并写本机映射；外置直接保留目标位置用于本次事务。已有映射时回读原址，指定不同路径时明确拒绝。目标已有未映射工作区时由 `register` 核实身份。Git clone 不递归取得 submodule，不随普通拉仓执行方法、Git hooks 或项目代码。
 - `recover`：无apply展示指定事务；带apply继续同一事务，不换ID重新创建。完成事务仅核对登记/映射，没有重建模板或覆盖后续成果。缺失依赖、未知改动或归属冲突仍失败并保留现场。
+- `verify-shared` 按已核实的无凭据父仓 URL 和完整共享分支分别读取父侧登记、子侧登记入口。仅当两侧都为 `verified` 时报告 `shared_verified`；已冻结的 SHA 缺少远端明确 ref 时保留未知。空工作账只需本身已入共享提交。远端不存在目标 ref、权限不可用和同仓不同项目 ID 分别报告 `not_shared`、`unknown` 或 `conflict`。命令可能添加 Git 对象缓存，保留工作区、index 与 tracking refs。发布拒绝时，读最新父登记再沿正常非强制集成流程合并，保留其他成员的登记。只要任一侧未核实就返回非零。
+
+<a id="remote-later"></a>
+
+## 离线新建后补齐远端
+
+日常需要共享时，先在已获权的托管入口取得子仓 URL，建项时传 `--remote`。先离线新建的项目由原整合者在已有授权内接续同一身份。
+
+1. 核对两个 checkout 的 HEAD、暂存和写端。若子仓没有 origin，用 `git remote add origin URL` 配置无凭据地址；已配置时核对实际 URL 和完整分支 ref，遇到差异先查明归属。
+2. 在父仓修改 `PROJECTS.json` 中同一项目的 `remote_url` 和 `authority.remote`，后者为 `origin`；核对 `authority.branch` 及 `read_ref` 均指向预期共享分支。保留项目 ID、原入口和其他成员登记。
+3. 在子仓工作账仅修改 `authority.remote`、`authority.ref`，分别使用完整无凭据 URL 与分支 ref。保留工作项、修订、操作回执和现有权威模式。预演和收口沿两个仓的现有检查。
+4. 分别保存父登记与子唯一工作账。只有获准时才非强制发布，再用 `verify-shared` 核对两侧。任一步未完成时保留具体缺口，用相同身份续做。
 
 ## 共享登记与本机映射
 
@@ -50,7 +65,7 @@ python TOOL_ROOT/tools/projects.py recover --parent PARENT --transaction TRANSAC
 }
 ```
 
-`read_ref` 必须为完整 `refs/heads/...`、`refs/tags/...` 或40位提交SHA，不接受含糊HEAD。`checkout_rel` 固定为 `projects/<project_id>`；ETL等本机原址例外放 `.local/checkouts.json`，不把某人的绝对目录共享给其他电脑。entries可指定既有项目入口，但必须在子仓内，不能指向Git元数据或越界。`git`／`thoth`模式必须保留五个入口；`legacy`没有独立工作正文时允许省略`work`键（不用空字符串或null），其余四个入口仍须真实登记。CURRENT及设计导航不能为凑齐字段冒充工作正文。注册不重写已有入口、旧ID、ITBUG、DEC或历史任务格式。
+`read_ref` 必须为完整 `refs/heads/...`、`refs/tags/...` 或40位提交 SHA。`checkout_rel` 固定为 `projects/<project_id>`，本机映射保存在 `.local/checkouts.json`。entries 只允许仓内相对路径。`git`／`thoth` 保留五个入口，`legacy` 没有独立工作正文时可省略 `work`。可选 `structure` 和 `backbone_review` 分别指向实际结构与复看记录，给出复看时必须同时登记结构。旧项目沿原登记读取。原整合者可在实际 sidecar 入库后审查更新同一条父仓记录并核验共享版本，接源允许路径的变化沿原接源授权办理。
 
 本机映射为 `{"schema":"checkout-map/v1","paths":{"example-app":"本机绝对路径"}}`。`remote_url` 支持不含连接凭据的HTTP(S)、SSH及用于明确本机Git测试的file地址；无地址用空字符串。已有origin与登记URL不一致时拒绝，不擅自换remote。共享登记不包含token/密码。
 
@@ -59,6 +74,8 @@ ETL登记采用 `authority.mode=legacy`，`status=local_candidate`，entries指�
 ## 事务、失败与归属
 
 创建之前先检查父仓忽略边界、登记冲突和所需工作工具。真正写入时取得父级 `.local/projects.lock`，先保存 `.local/project-operations/<transaction_id>.json`，再执行新建/clone、工作记录初始化、父登记和本机映射；最后回读两者一致才返回 `registration_complete=true`。跨文件没有声称操作系统原子事务：任何中断都保留待恢复记录，命令返回非零及 `TRANSACTION_INCOMPLETE`、原因和recover入口。注册和映射分步写入发生失败时，恢复保留其他项目已完成的登记。
+
+选用方法包的新建事务同时锁定发布清单 SHA，并分别保存模板、登记、采用及 Git hook 阶段。方法与发现入口匹配时直接复用原本机采用记录。方法／hook 已有中断或未知写入时按各自契约核对，再沿原事务恢复。已完成模板阶段的合法后续编辑保留原样。
 
 新项目目标和clone暂存使用本事务归属标记；恢复不认领无标记的意外目录。文件已经被改成非模板内容时报告冲突，不覆盖。clone的暂存放 `.local/project-clones/`，限制Windows Git自身的仓根长度；本工具文件系统读写使用Windows扩展路径，原子写临时文件和pack文件超过传统260字符限制也可处理，不修改系统长路径策略。Git、共享登记和可读输出仍使用普通路径。未完成clone或Git元数据损坏无法继续时，保留明确位置，由整合者先核对归属和修复，不通过自动删除未知目录重来。
 

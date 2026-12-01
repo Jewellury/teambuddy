@@ -1,12 +1,14 @@
 {
   "basis": {
     "activeItemIds": [
+      "GOV-NET-01",
       "GOV-REVIEW-01",
       "GOV-START-01"
     ],
-    "fingerprint": "2495f3b56c3dad774bfe59fa9204f1926f5dbf01b660e8fa199b1b5004b764ea",
+    "fingerprint": "c1b500993b3a9deaf482300966a3442fa4246595f6ccc60304b2abbfd28764d4",
     "goalDigest": "7cbbf694f2a0e86bb827ec1d3d5763e13b7c5677ca96870aed3e1962b490a0e0",
     "itemIds": [
+      "GOV-NET-01",
       "GOV-REVIEW-01",
       "GOV-START-01"
     ],
@@ -16,14 +18,13 @@
       "team-governance-backbone-review-integration"
     ],
     "projectId": "team-governance",
-    "structureDigest": "fb7dda781043d546e180b860509223e9c5ecda8f8687a75ef1b8c77237779a4c",
+    "structureDigest": "42139621420c1b3d106b8c60aeb8509c848ec0249f486b0ccd0dd2540454ae86",
     "version": 1
   },
   "evidence": [
-    "docs/adoption/backbone-review-0.5.0.md",
-    "ai-workplace/map-structure.json",
-    "ai-workplace/work.json"
+    "ai-workplace/work.json#GOV-NET-01"
   ],
+  "previousStructureDigest": "fb7dda781043d546e180b860509223e9c5ecda8f8687a75ef1b8c77237779a4c",
   "priorRequests": [
     {
       "evidence": "docs/adoption/backbone-review-0.5.0.md",
@@ -32,15 +33,15 @@
     }
   ],
   "projectId": "team-governance",
-  "reason": "主干复看 0.5.0 把现有项目目标和原工作账接入开工、阶段收尾及下一次接续，服务 GOV-START-01 的共同入口和协作启动包。GOV-REVIEW-01 仍沿自己的工作账推进 FOFRelay 需求审计试行与后续效果观察。两项目前均为 submitted，保留原主干和关系，后续验收沿原事项继续。",
-  "recordedAt": "2026-12-01T06:19:14.685Z",
+  "reason": "协作网补齐属于原启动包方法迭代，保留两条主干，新增从GOV-START-01到GOV-NET-01的包含关系；进展仍在原工作账，未把实现或现场验证写成完成。",
+  "recordedAt": "2026-12-01T07:56:53.264Z",
   "recordedBy": "zgq456/Codex",
   "request": {
     "evidence": "docs/adoption/backbone-review-0.5.0.md",
     "id": "team-governance-backbone-review-integration",
     "kind": "stage"
   },
-  "resolution": "unchanged",
+  "resolution": "updated",
   "responsibleHuman": "zgq456",
   "schema": "team-backbone-review/v1"
 }
