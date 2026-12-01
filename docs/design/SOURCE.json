@@ -1,18 +1,18 @@
 {
   "schema": "design-mirror/v1",
   "source_repository": "https://gitee.com/jewel-lu/tase-006-agent-architecture",
-  "source_commit": "28b9a492d3cd1fcadbbd88e1a63bafd2e4bff9d6",
+  "source_commit": "6156a7d1d4ae9362366de018fa2aedee5cb26c77",
   "source_entry": "output/26_协同平台一页纸_架构与待讨论问题.html",
   "target_entry": "docs/design/26_协同平台一页纸_架构与待讨论问题.html",
   "source_files": {
     "docs/00_state/DECISIONS.md": "21ceecd5d400fd0e843139ffaa4baa5594f7139174227722e0a1edbf5daf7d83",
-    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html": "84a8614a54f4ba2aa0f5a1bc3e59717c68bd53aebb180beba8840895623a2669",
-    "output/26_协同平台一页纸_架构与待讨论问题.html": "c5500bde1786f5685498c9f4064d3cd530602ea44a8feb0b959746eb7252a81c"
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html": "bb65c920ac444a63b0665a06203e6e51f96f02ee6dcba4b96e57a4a02076dc31",
+    "output/26_协同平台一页纸_架构与待讨论问题.html": "1c05f492e89f8d9935ded0b2a3c3c1194be0c7b0d1ca95f267797b53a2524e17"
   },
   "generated_files": {
-    "docs/design/26_协同平台一页纸_架构与待讨论问题.html": "d5821f74dcd583782e4a2dcc0d7f759417684aa590c739e39af689f1ba5a95a0",
-    "docs/design/references/docs/00_state/DECISIONS.md": "a57846f5e40333ea190d0caa39cbdc66fc136b71bda5417925e5bb7f4543b7ff",
-    "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html": "cf126fc1f07f63ed2f2ab276af93062cc29ed3286cc8129daf5131c347c1e373"
+    "docs/design/26_协同平台一页纸_架构与待讨论问题.html": "8633079dfdae6668b326b2d4e362b28d0d4e115eaba82666168c86da4312fb98",
+    "docs/design/references/docs/00_state/DECISIONS.md": "194d3e0f1f0e62b7184b2eb592a1715a0b7b26cb8a5cda2784e6160316d77d00",
+    "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html": "30c8074b8327da8d3bc23adbcc4be638e773ec34b14fdb7b7cab9b2ee5dd890b"
   },
   "policy": "source_only; direct references offline, deeper history pinned to source Git; no background sync"
 }

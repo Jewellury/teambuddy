@@ -1,14 +1,14 @@
 # CURRENT
 
 project_id: team-governance
-status: methods_adopted_locally_delivery_pending
-baseline_commit: fdfe52a937f898239848a556818cc377db77d10c
-active_task: 收口父仓主干复看 0.5.0 本机采用及其版本交付。人视图与 Thoth 投影沿 TD-079／080／087，部署沿 TD-083 由益明负责。
-last_completed: 方法包、独立子仓接入及原生Thoth入口已验证。父工具157项中155通过、2项因链接能力跳过；后续接入／回退测试6/6通过；Thoth监测回归12/12通过。安装、采用与客户端信任分开，详见[验证记录](../docs/adoption/coordination-0.4.0.md)。26／17阅读副本已单向同步至研究5590a6b；26正文未改。新加坡正式服务已上线配对版本 `231b4bd`。成员可见四个项目；Thoth 已读取 `df04fc6`，显示已登记的核心目标与四条主干。[上线验收 EV-119](https://gitee.com/jewel-lu/thoth-dev/blob/265b4ec765dd25e105b6ed1ebc48a12c72a36bb9/source/thoth/.agent-os/acceptance-report.md#nth-ev-119--singapore-field-release-and-member-lookup) · [工程原账](https://gitee.com/jewel-lu/thoth-dev/commit/df04fc6b3b72d63a0117b6b4f7273a3fb3586550)
-backbone_review_delivery: 0.4.1 源码轮已按实际提交收口并保留原回执。独立 clone 安装最终 0.5.0、配套变更 profile 并建立本轮进入回执。父仓已登记采用基线与本次实现阶段，复看处置为 `unchanged`，显式检查返回 `current`。[接入与验证](../docs/adoption/backbone-review-0.5.0.md) · [复看记录](backbone-review.json)
+status: methods_adopted_locally_site_validation_pending
+baseline_commit: f32482b5799d7a6b5223b7822ea0f9971c5dd266
+active_task: 验证主干复看方法在下一次真实协作中的使用；Thoth 人视图与投影沿 TD-079／080／087，配对部署由益明沿 TD-083 继续。
+last_completed: 方法包、独立子仓接入及原生Thoth入口已验证。父工具157项中155通过、2项因链接能力跳过；后续接入／回退测试6/6通过；Thoth监测回归12/12通过。安装、采用与客户端信任分开，详见[验证记录](../docs/adoption/coordination-0.4.0.md)。26／17已单向同步至研究 `6156a7d` 并通过镜像检查，保留26的AI自主协作设计及17的职责边界、开放问题和人视图主干复看闭环。[来源清单](../docs/design/SOURCE.json)。按用户要求移除父仓临时共创邀请及回应段落，具体工作回thoth-dev原事项TD-093，父仓只保留通用发现方法与阅读副本。新加坡正式服务已上线配对版本 `231b4bd`。成员可见四个项目；Thoth 已读取 `df04fc6`，显示已登记的核心目标与四条主干。[上线验收 EV-119](https://gitee.com/jewel-lu/thoth-dev/blob/265b4ec765dd25e105b6ed1ebc48a12c72a36bb9/source/thoth/.agent-os/acceptance-report.md#nth-ev-119--singapore-field-release-and-member-lookup) · [工程原账](https://gitee.com/jewel-lu/thoth-dev/commit/df04fc6b3b72d63a0117b6b4f7273a3fb3586550)
+backbone_review_delivery: 0.4.1 源码轮已按实际提交收口并保留原回执。父仓在独立 clone 实际采用最终 0.5.0，配套 profile 与复看记录随 `f32482b` 完成本机提交检查，复看处置为 `unchanged`，显式检查返回 `current`。Thoth 工程 `fbab750` 已共享，固定实际提交回读的主干复看结果为 `current`，Markdown 阶段覆盖仍为 `unknown`。益明沿 TD-083 核验 Web、Daemon 与来源更新的配对部署。[接入与验证](../docs/adoption/backbone-review-0.5.0.md) · [复看记录](backbone-review.json) · [工程 EV-126](https://gitee.com/jewel-lu/thoth-dev/blob/fbab7502aed2d5400edf9e36903dec254c60d57c/source/thoth/.agent-os/acceptance-report.md#nth-ev-126--backbone-review-and-human-project-structure)
 reply_discovery: 成员使用父仓＋Thoth，无需研究仓；新增[接入说明](../docs/adoption/Thoth回应发现.md)。工程TD-092在617ada8完成本地实现、EV-125验证并共享，服务部署与客户端触发另验；已发布0.4.1包保持原样。
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
-next_action: 父仓整合者按 0.5.0 核对采用变更的暂存与实际交付。成员在各自 checkout 沿已共享版本入场并验证真实客户端事件，项目记录仍回原仓。益明从 Thoth 原 TD-091 及 project-index 接手团队 CLI 候选、隔离审计问题和目标 Linux 验收，部署继续沿原 TD-083。网页与本机 Codex 已在 TD-063 同一段原文互读批注，撤销测试连接后再读返回 401。张国旗在另一台机器用 WorkBuddy 核对同一选点。[跨机核对规程](../docs/adoption/Thoth跨机部署SOP.md#td-063-与-td-087-配对发布)
+next_action: 成员在各自 checkout 沿已共享版本入场并验证真实客户端事件，项目记录仍回原仓。益明从 Thoth 原 TD-091 及 project-index 接手团队 CLI 候选、隔离审计问题和目标 Linux 验收，部署继续沿原 TD-083。网页与本机 Codex 已在 TD-063 同一段原文互读批注，撤销测试连接后再读返回 401。张国旗在另一台机器用 WorkBuddy 核对同一选点。[跨机核对规程](../docs/adoption/Thoth跨机部署SOP.md#td-063-与-td-087-配对发布)
 blocked_by: 未声称全员客户端已启用或实际AI已理解提醒。CLI候选存在待闭合隔离问题，未启用到正式问答；目标Linux、团队模型账号与真实回答由益明后续验证。异机 WorkBuddy、第二位成员的可见范围与真实数据机外恢复仍由工程原账跟踪。
 
 
