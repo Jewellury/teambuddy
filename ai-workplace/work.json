@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 21,
+  "revision": 22,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -370,6 +370,23 @@
           ],
           "next_owner": "zgq456",
           "next_action": "zgq456 沿 17 号与 TD-094 接续工作入口事件和回应补收证据，核对独立可观察的预期、获准最小回执及原处处置。持续触发和两成员真实接续继续现场取证。"
+        },
+        {
+          "id": "network-GOV-NET-01-backbone-growth-skill-candidate",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "human-backbone-growth-candidate"
+          },
+          "authorization_ref": "conversation:用户要求继续主干演进共创，结合传感神经网络思考唤起和处理机制，并沉淀动态更新Skill",
+          "text": "已形成主干动态复看Skill和信号接续试行候选，保留探索态、正向生长信号、原处演进理由及已有检查。独立子Agent四组合成情境只读试用，发现invalid结构与阶段提示混合输入问题后补充处置边界；格式校验通过。候选在发布范围外，未发布安装、未启用调度，未修改产品或26/17。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "沿当前人视图共创核对信号与主干语义，再按原TD094接一个真实工作入口验证到达、AI处理、原处写回及读回；演进阅读沿TD080/087。正式方法迁入skills唯一源并发布兼容新旧入口的版本，验证安装和回退；在此之前显式调用候选，不宣称后台自动唤起。"
         }
       ],
       "cancellation": null
@@ -1030,6 +1047,39 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 21,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-backbone-growth-skill-candidate": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-backbone-growth-skill-candidate",
+        "expected_revision": 21,
+        "action": "feedback",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "human-backbone-growth-candidate"
+        },
+        "authorization_ref": "conversation:用户要求继续主干演进共创，结合传感神经网络思考唤起和处理机制，并沉淀动态更新Skill",
+        "payload": {
+          "text": "已形成主干动态复看Skill和信号接续试行候选，保留探索态、正向生长信号、原处演进理由及已有检查。独立子Agent四组合成情境只读试用，发现invalid结构与阶段提示混合输入问题后补充处置边界；格式校验通过。候选在发布范围外，未发布安装、未启用调度，未修改产品或26/17。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "沿当前人视图共创核对信号与主干语义，再按原TD094接一个真实工作入口验证到达、AI处理、原处写回及读回；演进阅读沿TD080/087。正式方法迁入skills唯一源并发布兼容新旧入口的版本，验证安装和回退；在此之前显式调用候选，不宣称后台自动唤起。"
+        }
+      },
+      "request_sha256": "619b1cae0581b51241a3740286659415c3d764766ec6b0ef990400a43eac5a35",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-backbone-growth-skill-candidate",
+        "request_sha256": "619b1cae0581b51241a3740286659415c3d764766ec6b0ef990400a43eac5a35",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 22,
         "status": "local_candidate"
       }
     }
