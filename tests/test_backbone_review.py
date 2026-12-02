@@ -67,14 +67,49 @@ class BackboneReviewIntegration(unittest.TestCase):
                           "--recorded-by", "alice/ai", "--responsible-human", "alice",
                           "--evidence", WORK, *args, code=code)
 
-    def create(self):
+    def create(self, work_id="W-1"):
+        revision = json.loads((self.repo / WORK).read_text(encoding="utf-8"))["revision"]
         self.write("op.json", {
-            "operation_id": "create-W-1", "action": "create", "work_id": "W-1",
-            "authorization_ref": "fixture", "expected_revision": 0,
+            "operation_id": "create-" + work_id, "action": "create", "work_id": work_id,
+            "authorization_ref": "fixture", "expected_revision": revision,
             "actor": {"member_id": "alice", "kind": "human", "tool": "testing", "run_id": "fixture"},
             "payload": {"title": "First task", "owner": "alice", "requirement": "Explore value"},
         })
         self.run_tool("work", "apply", "--file", str(self.repo / WORK), "--operation", "op.json", "--apply")
+
+    def test_advisory_disposition_uses_the_original_sidecar_and_survives_shared_commit(self):
+        ids = [f"W-{number}" for number in range(1, 7)]
+        for work_id in ids:
+            self.create(work_id)
+        self.structure["backbone"] = {"mode": "defined", "itemIds": ids}
+        self.write(STRUCTURE, self.structure)
+        initial = self.check("check")
+        self.record("baseline", initial["fingerprint"])
+        old = json.loads((self.repo / SIDECAR).read_text(encoding="utf-8"))
+        self.assertNotIn("reviewedAdvisoryIds", old)
+        pending = self.check("check")
+        self.assertEqual(pending["state"], "needs_review")
+        finding = pending["findings"][0]
+        self.assertEqual(finding["code"], "backbone_granularity")
+        self.assertEqual(self.check("check")["findings"], pending["findings"])
+        originals = {name: (self.repo / name).read_bytes() for name in (WORK, STRUCTURE)}
+        self.record("record", pending["fingerprint"], "--resolution", "unchanged")
+        saved = json.loads((self.repo / SIDECAR).read_text(encoding="utf-8"))
+        self.assertEqual(saved["reviewedAdvisoryIds"], [finding["id"]])
+        for name, data in originals.items():
+            self.assertEqual((self.repo / name).read_bytes(), data)
+        self.git("add", WORK, STRUCTURE, SIDECAR)
+        self.git("commit", "-m", "Keep the explained six paths")
+        version = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.check("check", "--commit", version)["state"], "current")
+        self.create("W-7")
+        self.structure["backbone"]["itemIds"].append("W-7")
+        self.write(STRUCTURE, self.structure)
+        changed = self.check("check")
+        renewed = next(item for item in changed["findings"] if item["code"] == "backbone_granularity")
+        self.assertNotEqual(renewed["id"], finding["id"])
+        self.record("record", changed["fingerprint"], "--resolution", "deferred", "--follow-up", "Review the additional path together")
+        self.assertEqual(self.check("check")["state"], "deferred")
 
     def test_workflow_leaves_missed_review_visible_across_commits_and_requires_staged_receipt(self):
         initial = self.check("check")

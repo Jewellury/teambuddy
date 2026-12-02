@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 const HEX = /^[a-f0-9]{64}$/;
 const PHASES = new Set(["goal", "change", "acceptance", "blocked", "handoff", "stage"]);
 const INACTIVE = new Set(["unknown", "accepted", "archived", "cancelled", "canceled", "closed", "completed", "done", "resolved", "stopped"]);
+const CLOSED = new Set([...INACTIVE].filter((status) => status !== "unknown").concat(["verified", "abandoned", "superseded", "withdrawn"]));
 const RELATION_KINDS = new Set(["contains", "contributes_to", "depends_on", "needs_decision"]);
 const RESOLUTIONS = new Set(["baseline", "unchanged", "updated", "deferred"]);
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -103,7 +104,9 @@ function inputDetails(input) {
       (item.active === undefined || typeof item.active === "boolean"), "Invalid source item.");
     // Native adapters provide their established lifecycle semantics without
     // rewriting the original status or equating technical completion with acceptance.
-    return { id: item.id, active: item.active ?? !INACTIVE.has(item.status.toLowerCase().trim()) };
+    const status = item.status.toLowerCase().trim();
+    const active = item.active ?? !INACTIVE.has(status);
+    return { id: item.id, status, active, closed: !active && CLOSED.has(status) };
   }), "item");
   return {
     goal: text(input.goal) ? normalized(input.goal) : null,
@@ -166,6 +169,12 @@ function validateRecord(record, projectId) {
     distinct(record.priorRequests.map(phaseOf), "prior review request");
   }
   if (record.request !== undefined) phaseOf(record.request);
+  if (record.reviewedAdvisoryIds !== undefined) {
+    demand(strings(record.reviewedAdvisoryIds) && record.reviewedAdvisoryIds.length <= 201,
+      "Invalid reviewed advisory IDs.");
+    demand(record.resolution !== "baseline" || record.reviewedAdvisoryIds.length === 0,
+      "An adoption baseline cannot acknowledge a review advisory.");
+  }
 }
 
 function finding(code, message, itemIds = [], cause = "") {
@@ -218,7 +227,44 @@ function graphFindings(projectId, structure, itemIds) {
   }
   const affected = itemIds.filter((id) => indegree.get(id) > 0);
   if (affected.length) findings.push(finding("containment_cycle", "Recorded containment forms a cycle affecting these items.", affected));
-  return { findings, assigned: reachable(roots.filter((id) => available.has(id)), edges) };
+  return { findings, assigned: reachable(roots.filter((id) => available.has(id)), edges), edges };
+}
+
+function reviewAdvisories(projectId, details, graph) {
+  const roots = [...(details.structure.backbone?.itemIds ?? [])].sort();
+  const advisories = [];
+  if (roots.length > 5)
+    advisories.push(finding("backbone_granularity",
+      "More than five recorded backbone paths may need a granularity review; keep or adjust them with a reason.", roots));
+  const items = new Map(details.items.map((item) => [item.id, item]));
+  for (const id of roots) {
+    const root = items.get(id);
+    const descendants = [...reachable(graph.edges.get(id) ?? [], graph.edges)].sort();
+    if (!root || !descendants.length) continue;
+    let code;
+    let message;
+    let affected;
+    if (root.closed) {
+      const active = descendants.filter((child) => items.get(child)?.active);
+      if (!active.length) continue;
+      code = "closed_backbone_active_descendants";
+      message = "A backbone records a closed stage while recorded descendants remain active; review the relationship and current stages without changing them automatically.";
+      affected = [id, ...active];
+    } else if (root.active && descendants.every((child) => items.get(child)?.closed)) {
+      code = "backbone_descendants_closed";
+      message = "All recorded descendants have closed stages while their backbone remains active; review remaining acceptance or coordination. This does not establish backbone completion.";
+      affected = [id, ...descendants];
+    } else continue;
+    // Only the rule's actual evidence determines its identity, not a source commit
+    // or unrelated work. Native done-awaiting-verification remains active.
+    affected.sort();
+    const stages = affected.map((itemId) => {
+      const item = items.get(itemId);
+      return [itemId, item.status, item.active];
+    });
+    advisories.push(finding(code, message, affected, [projectId, id, stages]));
+  }
+  return advisories;
 }
 
 export function evaluateBackboneReview(input, record, options = {}) {
@@ -246,6 +292,11 @@ export function evaluateBackboneReview(input, record, options = {}) {
     const graph = graphFindings(projectId, details.structure, basis.itemIds);
     if (record) result.resolution = record.resolution;
     if (graph.findings.length) return { ...result, state: "invalid", findings: graph.findings };
+    const advisories = reviewAdvisories(projectId, details, graph);
+    // Stage evidence can change without changing the older active-item basis.
+    // Bind it to the write token so a stale disposition cannot acknowledge it.
+    if (advisories.length)
+      result.fingerprint = sha([result.fingerprint, advisories.map(({ id }) => id)]);
     if (!record) return { ...result, state: "needs_review",
       findings: [finding("baseline_required", "Establish the first explicit adoption baseline.")] };
 
@@ -263,6 +314,8 @@ export function evaluateBackboneReview(input, record, options = {}) {
     const unassigned = basis.activeItemIds.filter((id) => !previousItems.has(id) && !graph.assigned.has(id));
     if (unassigned.length)
       result.findings.push(finding("unassigned_active_items", "New or reactivated items lack a recorded backbone path.", unassigned));
+    const reviewed = new Set(record.reviewedAdvisoryIds ?? []);
+    result.findings.push(...advisories.filter(({ id }) => !reviewed.has(id)));
     if (record.resolution === "deferred") {
       const now = options.now ?? new Date().toISOString();
       demand(isoTime(now), "Invalid evaluation time.");
@@ -353,6 +406,11 @@ export function applyBackboneReviewCommand(input, record, command, options = {})
     const { reason, evidence, recordedBy, responsibleHuman } = command;
     candidate = { schema: "team-backbone-review/v1", projectId: input.projectId,
       basis: result.basis, resolution, reason, evidence, recordedBy, responsibleHuman, recordedAt: now };
+    if (!adopting) {
+      const details = inputDetails(input);
+      const graph = graphFindings(input.projectId, details.structure, result.basis.itemIds);
+      candidate.reviewedAdvisoryIds = reviewAdvisories(input.projectId, details, graph).map(({ id }) => id);
+    }
     if (record?.request) candidate.request = record.request;
     if (record?.priorRequests) candidate.priorRequests = record.priorRequests;
     const previous = record?.resolution === "deferred"

@@ -51,6 +51,8 @@ export interface BackboneReviewRecord {
   revisitAfter?: string;
   request?: PhaseEvent;
   priorRequests?: PhaseEvent[];
+  /** Optional disposition of these exact semantic advisories; old records acknowledge none. */
+  reviewedAdvisoryIds?: string[];
 }
 export interface BackboneReviewOptions {
   configured?: boolean;
