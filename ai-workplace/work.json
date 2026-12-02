@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 19,
+  "revision": 20,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -333,6 +333,25 @@
           ],
           "next_owner": "zgq456",
           "next_action": "zgq456 先沿17号原有八断点逐项核对可复查证据，区分本机验证、单次线上读回、持续触发和真实成员采用，再决定是否扩展脚本运行台。共同方法和采用更新回父仓，技术验证回工程 TD-094，设计回研究26／17。"
+        },
+        {
+          "id": "network-GOV-NET-01-observable-silence-follow-up",
+          "actor": {
+            "tool": "Codex",
+            "kind": "ai",
+            "member_id": "zgq456",
+            "run_id": "sensory-network-architecture-parent-follow-up"
+          },
+          "authorization_ref": "conversation:用户认可网络感知自身沉默，要求落盘并推进 TeamBuddy 技术架构",
+          "text": "用户认可网络应能辨认自身的沉默。判断漏触发要有独立可观察的触发预期，再与实际回执对照。正式运行台拟放在 Thoth 的机制运行入口，复用身份与项目范围。检查与恢复在成员本机或获准来源环境执行，父仓维护共同定义、版本与采用，项目事实仍回原仓。工程 TD-094 首片用 EV-132 固定来源回执做本机只读诊断，目前范围限诊断内核与 CLI。正式 UI、查询 API 和定时执行尚未开放。 EV-132 原回执在声明的固定范围内匹配，当前绑定、时效和成员处置仍未知。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-051",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/254ef2a6a606f0bf49126be8edc4bdb374b996ce/source/thoth/.agent-os/evidence/td-094-sensory-source/receipt.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿 TD-094 复核固定来源诊断的范围与未知项，按17号蓝图接续共同方法中的触发预期和最小回执边界。工程接续显式授权查询与同源展示。持续触发、工作入口事件与两成员真实接续继续取证。"
         }
       ],
       "cancellation": null
@@ -924,6 +943,41 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 19,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-observable-silence-follow-up": {
+      "request": {
+        "authorization_ref": "conversation:用户认可网络感知自身沉默，要求落盘并推进 TeamBuddy 技术架构",
+        "expected_revision": 19,
+        "actor": {
+          "tool": "Codex",
+          "kind": "ai",
+          "member_id": "zgq456",
+          "run_id": "sensory-network-architecture-parent-follow-up"
+        },
+        "action": "feedback",
+        "work_id": "GOV-NET-01",
+        "operation_id": "network-GOV-NET-01-observable-silence-follow-up",
+        "payload": {
+          "next_action": "zgq456 沿 TD-094 复核固定来源诊断的范围与未知项，按17号蓝图接续共同方法中的触发预期和最小回执边界。工程接续显式授权查询与同源展示。持续触发、工作入口事件与两成员真实接续继续取证。",
+          "next_owner": "zgq456",
+          "text": "用户认可网络应能辨认自身的沉默。判断漏触发要有独立可观察的触发预期，再与实际回执对照。正式运行台拟放在 Thoth 的机制运行入口，复用身份与项目范围。检查与恢复在成员本机或获准来源环境执行，父仓维护共同定义、版本与采用，项目事实仍回原仓。工程 TD-094 首片用 EV-132 固定来源回执做本机只读诊断，目前范围限诊断内核与 CLI。正式 UI、查询 API 和定时执行尚未开放。 EV-132 原回执在声明的固定范围内匹配，当前绑定、时效和成员处置仍未知。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-051",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/254ef2a6a606f0bf49126be8edc4bdb374b996ce/source/thoth/.agent-os/evidence/td-094-sensory-source/receipt.json"
+          ]
+        }
+      },
+      "request_sha256": "b77949dbb8d27d295db9d4b7babc2eb87d627e187481c5b1d689508baab8a17d",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-observable-silence-follow-up",
+        "request_sha256": "b77949dbb8d27d295db9d4b7babc2eb87d627e187481c5b1d689508baab8a17d",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 20,
         "status": "local_candidate"
       }
     }
