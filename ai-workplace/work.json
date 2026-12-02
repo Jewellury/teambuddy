@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 22,
+  "revision": 23,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -387,6 +387,25 @@
           ],
           "next_owner": "zgq456",
           "next_action": "沿当前人视图共创核对信号与主干语义，再按原TD094接一个真实工作入口验证到达、AI处理、原处写回及读回；演进阅读沿TD080/087。正式方法迁入skills唯一源并发布兼容新旧入口的版本，验证安装和回退；在此之前显式调用候选，不宣称后台自动唤起。"
+        },
+        {
+          "id": "network-GOV-NET-01-project-growth-loop-follow-up",
+          "actor": {
+            "member_id": "zgq456",
+            "run_id": "growth-loop-parent-ledger",
+            "kind": "ai",
+            "tool": "Codex"
+          },
+          "authorization_ref": "conversation:用户要求把项目自身生长及机制分工写回原任务并复看三仓主干",
+          "text": "生长环方案沿自然工作入口连接正向成果与问题信号、工作 AI 和人的授权判断、原目标／主干／决定写回及获准共享读回。显式三仓复看维持父仓两条、工程四条主干，研究节点组织建议保留为建议；父工作账已有反馈在 Core 仍只投影顶层旧 next_action，阅读反馈沿原 TD-080／087 接续。采用0.6.0及源码0.6.1的合成延期反例均复验：延期后下一请求可登记，后续项目级处置会替换旧延期字段，先把未结事项的条件和责任留在原处。EV-135 已记录正式产品 7f112ac、工程来源 e252ded 和成员读回五条工作路径；工作入口及回应运行证据、回执接入、定时器和自动唤起尚待验。复看 Skill 仍为候选。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#project-growth-loop",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/4cd338e4bbd66f6ee944121d4fda8cc7f1374bf5/source/thoth/.agent-os/acceptance-report.md#production-paired-release-and-member-readback",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/d01cabfb6278f083aa9a4954a1c4ac76c032dead/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿一个真实项目的自然工作入口验证正向生长环，并以普通进展作对照。原处保留未结延期；验证共享与获准参与者读回后，再接工作事件和回应补收的最小回执。父 Core 最新反馈阅读问题沿 TD-080／087。"
         }
       ],
       "cancellation": null
@@ -1080,6 +1099,41 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 22,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-project-growth-loop-follow-up": {
+      "request": {
+        "action": "feedback",
+        "expected_revision": 22,
+        "authorization_ref": "conversation:用户要求把项目自身生长及机制分工写回原任务并复看三仓主干",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "text": "生长环方案沿自然工作入口连接正向成果与问题信号、工作 AI 和人的授权判断、原目标／主干／决定写回及获准共享读回。显式三仓复看维持父仓两条、工程四条主干，研究节点组织建议保留为建议；父工作账已有反馈在 Core 仍只投影顶层旧 next_action，阅读反馈沿原 TD-080／087 接续。采用0.6.0及源码0.6.1的合成延期反例均复验：延期后下一请求可登记，后续项目级处置会替换旧延期字段，先把未结事项的条件和责任留在原处。EV-135 已记录正式产品 7f112ac、工程来源 e252ded 和成员读回五条工作路径；工作入口及回应运行证据、回执接入、定时器和自动唤起尚待验。复看 Skill 仍为候选。",
+          "next_action": "zgq456 沿一个真实项目的自然工作入口验证正向生长环，并以普通进展作对照。原处保留未结延期；验证共享与获准参与者读回后，再接工作事件和回应补收的最小回执。父 Core 最新反馈阅读问题沿 TD-080／087。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#project-growth-loop",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/4cd338e4bbd66f6ee944121d4fda8cc7f1374bf5/source/thoth/.agent-os/acceptance-report.md#production-paired-release-and-member-readback",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/d01cabfb6278f083aa9a4954a1c4ac76c032dead/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md"
+          ],
+          "next_owner": "zgq456"
+        },
+        "actor": {
+          "member_id": "zgq456",
+          "run_id": "growth-loop-parent-ledger",
+          "kind": "ai",
+          "tool": "Codex"
+        },
+        "operation_id": "network-GOV-NET-01-project-growth-loop-follow-up"
+      },
+      "request_sha256": "0b37885536e3cda6a3d744b7e7a2e30d2dc1d7b1540a86356f88f379812f1c39",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-project-growth-loop-follow-up",
+        "request_sha256": "0b37885536e3cda6a3d744b7e7a2e30d2dc1d7b1540a86356f88f379812f1c39",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 23,
         "status": "local_candidate"
       }
     }
