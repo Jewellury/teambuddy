@@ -19,7 +19,7 @@
 
 已有工程仓可直接用，先核对 Git 状态、`origin` 和远端目标分支。可用 `git fetch origin main` 取得已共享的版本，再用 `git log -1 origin/main` 和 `git show <候选SHA>` 核对交付。保留当前工作区，发布工具会另建干净检出构建。首次换机按[新工作机](#新工作机从哪里开始)从官方仓克隆。选取带 `build-web` 的已共享工具版本，分别记录工具提交 `TOOL_SHA` 和回执授权的 Web 源码提交 `WEB_SHA`。两个值可以相同，也可以不同。
 
-以下工作机命令在 Bash 中执行。准备 Python 3.10+ 和项目锁定的 Node 24.14.0、npm 11.9.0，以及 Git 和锁文件依赖的网络访问。先实际运行版本命令。机器已保存锁定工具链时，将其 `bin` 放到 `PATH` 前面。使用绝对路径设置 `REPO` 为含候选提交的工程仓，`TOOLS` 为已选工具提交的干净检出。`BATCH` 按本批单独保存，接手时使用同一个目录和制品。
+以下工作机命令在 Linux／macOS 的 Bash 中执行；Windows 原生 Python 不能直接运行依赖 `fcntl` 的发布器，已有验收导出按下方“复用已验导出”路径在 Linux 私有暂存区制包，不删除或替换锁实现。准备 Python 3.10+ 和项目锁定的 Node 24.14.0、npm 11.9.0，以及 Git 和锁文件依赖的网络访问。先实际运行版本命令。机器已保存锁定工具链时，将其 `bin` 放到 `PATH` 前面。使用绝对路径设置 `REPO` 为含候选提交的工程仓，`TOOLS` 为已选工具提交的干净检出。`BATCH` 按本批单独保存，接手时使用同一个目录和制品。
 
 ```bash
 set -euo pipefail
@@ -50,7 +50,7 @@ printf '正式机批次目录 %s\n' "$HOST_BATCH"
 cd "$HOST_BATCH"
 ```
 
-若主机已有经核验且支持 `--web-inventory` 的发布工具，在此目录用该工具的绝对路径执行 `sudo python3 -I <工具绝对路径> status --json --web-inventory > status.json`。首次使用时，工作机在 `$BATCH` 运行 `python3 "$RELEASE" prepare-status --output status.pyz > status-tool.json`。通过文件管理把 `status.pyz` 上传到主机新目录。正式机把 `EXPECTED_SHA` 设成工作机 `status-tool.json` 中的 `sha256`，运行以下两条。重连后先按已保存路径重新进入 `HOST_BATCH`。
+若主机已有经核验且支持 `--web-inventory` 的自包含 `status.pyz`，在此目录用其绝对路径执行 `sudo python3 -I <status.pyz绝对路径> status --json --web-inventory > status.json`。不要直接用 `-I release.py`：隔离模式会移除相邻模块的导入路径。首次使用时，在 Linux／macOS 的本批工具目录运行 `python3 "$RELEASE" prepare-status --output status.pyz > status-tool.json`；Windows 操作者可先传经摘要核验的固定版本 `release.py` 和 `web_only.py` 到正式机私有暂存区，以普通运维账号制成这个包。若包在工作机生成，通过 SCP 或文件管理把 `status.pyz` 上传到主机新目录；若已在主机暂存区生成，直接核对该包。正式机把 `EXPECTED_SHA` 设成工作机 `status-tool.json` 中的 `sha256`，运行以下两条。重连后先按已保存路径重新进入 `HOST_BATCH`。
 
 ```bash
 printf '%s  status.pyz\n' "${EXPECTED_SHA:?工作机回执的 SHA-256}" | sha256sum -c - &&
@@ -87,6 +87,33 @@ cat build.json
 - **OrcaTerm**。在工作机执行 `python3 "$RELEASE" prepare candidate/plan.json --artifacts candidate --have status.json --output release.pyz > prepare.json`。上传 `release.pyz` 到 `HOST_BATCH`，在该目录执行 `prepare.json` 给出的 `hostCommand`。它先校验工作机独立提供的整包摘要，再应用计划。保留此输出。重连后已有同一已校验包时，复用该包。
 
 纯 Web 路径保留已打开页面引用的旧散列资源，发布过程核查后台健康，切换静态目录。此批只涉及 Web 时，初装、服务重启、数据迁移、来源更新及模型配置均无所需步骤。
+
+#### 复用已验导出：Windows SSH 实测路径
+
+已有浏览器验收通过的静态导出时，不必仅为换部署机器重新构建。先固定 Web 源码完整提交、对应验收回执和导出目录；校对主入口资源与验收回执，再为**整个导出目录**生成文件路径及 SHA-256 清单（可另附大小）。新增清单只证明本次冻结、传输与制包一致，不能倒称历史测试已校验所有文件。只传普通文件，拒绝符号链接、重复和越界路径。
+
+把导出目录、独立清单，以及固定工具提交的 `release.py`／`web_only.py` 通过 SCP 传到正式机新建的私有目录。逐项核对接收文件摘要，再按第二步取得现场 `status.json`。这里的 Linux 制包是读取已验导出，不在正式运行目录安装依赖或重建产品。以普通运维账号在暂存区运行原 `web_only.package(dist, WEB_SHA, status, output)`，与 `build-web` 共用制包逻辑；没有改变锁、权限或健康检查。示例在 Linux 中执行，变量是本批已核验的绝对路径和完整提交：
+
+```bash
+export THOTH_RELEASE_BATCH="$HOST_BATCH" THOTH_WEB_SOURCE="$WEB_SHA"
+python3 -I - <<'PY'
+import json, os, sys
+from pathlib import Path
+batch = Path(os.environ["THOTH_RELEASE_BATCH"]).resolve()
+sys.path.insert(0, str(batch / "tools"))
+import web_only
+result = web_only.package(
+    batch / "dist", os.environ["THOTH_WEB_SOURCE"],
+    json.loads((batch / "status.json").read_text()), batch / "candidate")
+print(json.dumps(result))
+PY
+```
+
+仅在结果 `unchanged: false` 且计划符合本批目标后，使用同一工具生成自包含包：
+`python3 "$HOST_BATCH/tools/release.py" prepare "$HOST_BATCH/candidate/plan.json" --artifacts "$HOST_BATCH/candidate" --have "$HOST_BATCH/status.json" --output "$HOST_BATCH/release.pyz"`。
+独立核对包摘要，再执行原 `sudo -n python3 -I "$HOST_BATCH/release.pyz" check`、`apply`、`check`。若结果为 `unchanged: true`，按下一节相同版本路径核对，不执行不存在的计划。保留本批状态、清单、计划、制品与回执，权限限制在获准运维范围。
+
+[工程 EV-132](https://gitee.com/jewel-lu/thoth-dev/blob/fcfa47d2e6bea4fb8523d4f305a7b7d1c68ba2c0/source/thoth/.agent-os/acceptance-report.md#nth-ev-132---dedicated-workstation-ssh-web-release)记录了这条路径的首次 SSH 发布：保持既有 daemon 和 PID，公网四个入口资源与制品完全一致。它不代表任意未来导出已通过验收。
 
 ### 4. 读回结果并交接
 
@@ -175,6 +202,16 @@ ssh -G "$THOTH_SSH_ALIAS" | awk '$1 == "hostname" || $1 == "user" || $1 == "port
 ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes "$THOTH_SSH_ALIAS" \
   'id -un; test "$(id -u)" = 0 || sudo -n true'
 ```
+
+**本 Windows 工作机已验证的专用入口。** 此入口由用户明确授权建立；别名没有写入全局 SSH 配置。使用 Git for Windows 自带客户端和显式配置文件：
+
+```powershell
+& 'C:/Program Files/Git/usr/bin/ssh.exe' -F 'C:/Users/metareco/.ssh/thoth_config' thoth-singapore 'id -un && sudo -n true'
+```
+
+本机 `thoth_config` 固定 `ubuntu@43.160.207.186:22`、专用 IdentityFile、独立 known_hosts、严格指纹校验、批处理和禁用转发。私钥留在本机 `.ssh`，受当前操作者和 SYSTEM 的文件权限保护；不复制进项目、制品或聊天。公钥在原账号 `authorized_keys` 以 `restrict` 登记，保留益明 Mac 原公钥；不支持交互 PTY，因此以非交互 SSH/SCP 部署。主机 ed25519 指纹已通过云终端与本机独立核对：`SHA256:/WAcl48LdBgEmGEK1RAleZsCHqA07wd+/et69Rvb3qM`。将来指纹变化仍须核实，不自动接受。
+
+以上绝对路径只定位这台已授权工作机。其他同事配置各自密钥与可信主机条目；项目写权限不自动授予 SSH 运维。原 Mac 入口继续有效。Windows 不把此别名直接传给无法接收 `-F` 的工具包装器；先用显式 SSH/SCP 传包，再在 Linux 执行已校验的自包含发布器。
 
 **首次配置 SSH。** 运维提供部署账号、端口和可信的主机指纹。可通过已验证的云终端独立读取主机指纹，再和工作机看到的指纹核对。本机生成专用密钥，由运维只登记本机公钥，使用该账号已有的发布权限。此次 Mac 使用加密的私钥和本机钥匙串，已验证无预载 SSH agent 也能连接。换机按同样方法配置自己的密钥。若主机指纹不符，先让运维核对实例。
 
