@@ -1,8 +1,45 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/5a0b156d65bea5239dd9c2c6f4b7a969559b5ac6/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/5633be935e4a517305a871a7521201d8fcacadcb/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-051"></a>
+
+## DEC-051
+
+```json
+{
+  "id": "DEC-051",
+  "subject": "teambuddy/sensory-network-boundary",
+  "question": "传感神经网络、脚本运行台与 Thoth 人／AI 两个视角怎样分工？",
+  "context": "用户将协作网改称传感神经网络，要求先复核原推演卡点；确认职责区分并指出网络与脚本运行台是一体，要求三仓台账更新并回看主干。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "传感神经网络保障触发、发现、传递、版本核对与恢复，脚本运行台可视化同一网络的运行；Thoth 两视角继续承载项目判断与 AI 协作。",
+      "assessment": "保留唯一业务事实源，避免运行管理与项目协作重复建设。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用上述一体定位与职责边界。父仓维护共同方法，子仓拥有工作事实，Thoth 投影与回应。网络运行证据不替代业务处置；沿原主干和 TD-094 核对旧断点再扩展，不新建重复任务账。具体运行台布局、脚本调度与回执汇集仍为待设计，不由此次记录授权推定已实施。",
+  "decided_by": "用户",
+  "decided_at": "2026-12-02T06:37:03.715072+00:00",
+  "rationale": "让人和 AI 能检查协作保障机制，又不把网络运行台变成第三套项目协作平台。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17及三仓原台账区分协作与保障职责，主干不因界面命名新增平行方向；保留未验现场缺口。",
+      "check_when": "本次文档交付及后续运行台方案审查"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network"
+  ]
+}
+```
 
 <a id="dec-050"></a>
 

@@ -10,7 +10,7 @@
 
 26只在理念变化时修订，17只在架构、优先级或问题边界变化时修订；执行与验收回[Thoth工程原账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)，实时进展看正式Thoth，18号草图冻结为设计参考。父仓保存单向生成的阅读副本，不另维护研究正文或子项目进度。
 
-[来源清单](docs/design/SOURCE.json)记录固定研究提交与全部摘要。本次阅读源为研究`5590a6b`；26／17均可在父仓离线阅读，进一步原文链接固定到研究版本。精炼前的逐轮讨论、分派与证据保存在[9f19c50历史版本](https://gitee.com/jewel-lu/tase-006-agent-architecture/tree/9f19c50c5834d5c839911f3a446341409ba1dcf0)，旧锚点继续可查。启动、遇到冲突和交付时按影响范围对照蓝图，把新认识回到原议题；文档精炼不表示全部能力已上线或被团队采用。
+[来源清单](docs/design/SOURCE.json)记录本版固定研究提交与全部摘要。26／17均可在父仓离线阅读，进一步原文链接固定到研究版本。精炼前的逐轮讨论、分派与证据保存在[9f19c50历史版本](https://gitee.com/jewel-lu/tase-006-agent-architecture/tree/9f19c50c5834d5c839911f3a446341409ba1dcf0)，旧锚点继续可查。启动、遇到冲突和交付时按影响范围对照蓝图，把新认识回到原议题；文档精炼不表示全部能力已上线或被团队采用。
 
 跨项目关系见[唯一登记](PROJECT_RELATIONS.json)与[维护方法](contracts/project-relations.md)：谁发现谁补充，先查原ID；子仓保留引用与自己的业务依据，Thoth据父记录展示。关系是在实践中逐步找出来的，不要求初始化时画完整。
 

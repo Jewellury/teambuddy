@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 17,
+  "revision": 19,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -275,7 +275,21 @@
           "context_ref": "ai-workplace/CURRENT.md"
         }
       ],
-      "decisions": [],
+      "decisions": [
+        {
+          "id": "network-GOV-NET-01-sensory-platform-position",
+          "actor": {
+            "run_id": "sensory-network-parent-ledger",
+            "kind": "ai",
+            "tool": "Codex",
+            "member_id": "zgq456"
+          },
+          "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点",
+          "kind": "decision",
+          "text": "用户确认，传感神经网络（原协作网）与脚本运行台是一体，运行台是网络运行的可视化管理界面。网络保障检查触发、发现、传递、版本定位和失败恢复，支撑 Thoth 人视角查看项目主干、进展、待判断事项，支撑 AI 视角取证、共创和行动。各项目继续在自己的原仓维护事实，检查及脚本运行结果只证明其覆盖范围内的机制证据，语义判断仍由协作者承担。父仓维护共同方法与采用，工程 TD-094 验证技术，研究26／17维护设计。先复看原有八断点，再决定扩展。脚本运行台实现尚未启动，本次决定沿用现有权限及部署边界。",
+          "requirement_revision": 1
+        }
+      ],
       "handoffs": [],
       "results": [
         {
@@ -298,7 +312,29 @@
       ],
       "checks": [],
       "acceptances": [],
-      "feedback": [],
+      "feedback": [
+        {
+          "id": "network-GOV-NET-01-eight-breakpoint-follow-up",
+          "actor": {
+            "run_id": "sensory-network-parent-ledger",
+            "kind": "ai",
+            "tool": "Codex",
+            "member_id": "zgq456"
+          },
+          "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点",
+          "text": "方法0.6.0已有本机 A／B／C 验证及父仓采用证据。EV-132 有一次正式站固定工程源 matched 和成员原文回读，范围限该次样本，持续触发、跨客户端恢复和团队采用仍待验。原 R1 成果继续处于 submitted，此处登记当前续办。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network",
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/source-closeout.json",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/live-frontend-followup.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 先沿17号原有八断点逐项核对可复查证据，区分本机验证、单次线上读回、持续触发和真实成员采用，再决定是否扩展脚本运行台。共同方法和采用更新回父仓，技术验证回工程 TD-094，设计回研究26／17。"
+        }
+      ],
       "cancellation": null
     }
   },
@@ -823,6 +859,71 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 17,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-sensory-platform-position": {
+      "request": {
+        "work_id": "GOV-NET-01",
+        "expected_revision": 17,
+        "action": "decision",
+        "operation_id": "network-GOV-NET-01-sensory-platform-position",
+        "actor": {
+          "run_id": "sensory-network-parent-ledger",
+          "kind": "ai",
+          "tool": "Codex",
+          "member_id": "zgq456"
+        },
+        "payload": {
+          "text": "用户确认，传感神经网络（原协作网）与脚本运行台是一体，运行台是网络运行的可视化管理界面。网络保障检查触发、发现、传递、版本定位和失败恢复，支撑 Thoth 人视角查看项目主干、进展、待判断事项，支撑 AI 视角取证、共创和行动。各项目继续在自己的原仓维护事实，检查及脚本运行结果只证明其覆盖范围内的机制证据，语义判断仍由协作者承担。父仓维护共同方法与采用，工程 TD-094 验证技术，研究26／17维护设计。先复看原有八断点，再决定扩展。脚本运行台实现尚未启动，本次决定沿用现有权限及部署边界。",
+          "kind": "decision"
+        },
+        "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点"
+      },
+      "request_sha256": "1ce2fae52a4751faef96ab4733ee3196f73dd48f791f768cef8756b049c572b6",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-sensory-platform-position",
+        "request_sha256": "1ce2fae52a4751faef96ab4733ee3196f73dd48f791f768cef8756b049c572b6",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 18,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-eight-breakpoint-follow-up": {
+      "request": {
+        "work_id": "GOV-NET-01",
+        "expected_revision": 18,
+        "action": "feedback",
+        "operation_id": "network-GOV-NET-01-eight-breakpoint-follow-up",
+        "actor": {
+          "run_id": "sensory-network-parent-ledger",
+          "kind": "ai",
+          "tool": "Codex",
+          "member_id": "zgq456"
+        },
+        "payload": {
+          "next_action": "zgq456 先沿17号原有八断点逐项核对可复查证据，区分本机验证、单次线上读回、持续触发和真实成员采用，再决定是否扩展脚本运行台。共同方法和采用更新回父仓，技术验证回工程 TD-094，设计回研究26／17。",
+          "next_owner": "zgq456",
+          "text": "方法0.6.0已有本机 A／B／C 验证及父仓采用证据。EV-132 有一次正式站固定工程源 matched 和成员原文回读，范围限该次样本，持续触发、跨客户端恢复和团队采用仍待验。原 R1 成果继续处于 submitted，此处登记当前续办。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network",
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/source-closeout.json",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/live-frontend-followup.json"
+          ]
+        },
+        "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点"
+      },
+      "request_sha256": "c2648fe096dd7d2924b7a07ac3cb7f9bc34a3bad93c66ad12dff3e33e3dff402",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-eight-breakpoint-follow-up",
+        "request_sha256": "c2648fe096dd7d2924b7a07ac3cb7f9bc34a3bad93c66ad12dff3e33e3dff402",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 19,
         "status": "local_candidate"
       }
     }
