@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 20,
+  "revision": 21,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -352,6 +352,24 @@
           ],
           "next_owner": "zgq456",
           "next_action": "zgq456 沿 TD-094 复核固定来源诊断的范围与未知项，按17号蓝图接续共同方法中的触发预期和最小回执边界。工程接续显式授权查询与同源展示。持续触发、工作入口事件与两成员真实接续继续取证。"
+        },
+        {
+          "id": "network-GOV-NET-01-authorized-source-observation",
+          "actor": {
+            "run_id": "sensory-authorized-observation-parent",
+            "kind": "ai",
+            "member_id": "zgq456",
+            "tool": "Codex"
+          },
+          "authorization_ref": "conversation:沿原 TD-094 推进授权来源观察和机制运行入口，完成后回父原任务与研究阅读副本",
+          "text": "工程 TD-094 已共享授权来源观察候选。collaboration.source.observe 沿现有协作读权限观察调用者的当前项目绑定，并在读取后复核授权。Thoth 人／AI 两视角按项目进入机制运行，本机真实 Chrome、Daemon 与四个固定仓以合成外部身份完成1440／390验收，七次来源观察、零模型调用。最新共享引用、时效、成员读回及处置仍未知。工作入口事件和回应补收的运行证据、回执接收、持续调度与现场部署尚待推进。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/acceptance-report.md#current-bound-source-observation",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/evidence/td-094-sensory-source/current-bound/receipt.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿 17 号与 TD-094 接续工作入口事件和回应补收证据，核对独立可观察的预期、获准最小回执及原处处置。持续触发和两成员真实接续继续现场取证。"
         }
       ],
       "cancellation": null
@@ -978,6 +996,40 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 20,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-authorized-source-observation": {
+      "request": {
+        "actor": {
+          "run_id": "sensory-authorized-observation-parent",
+          "kind": "ai",
+          "member_id": "zgq456",
+          "tool": "Codex"
+        },
+        "action": "feedback",
+        "authorization_ref": "conversation:沿原 TD-094 推进授权来源观察和机制运行入口，完成后回父原任务与研究阅读副本",
+        "expected_revision": 20,
+        "operation_id": "network-GOV-NET-01-authorized-source-observation",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "text": "工程 TD-094 已共享授权来源观察候选。collaboration.source.observe 沿现有协作读权限观察调用者的当前项目绑定，并在读取后复核授权。Thoth 人／AI 两视角按项目进入机制运行，本机真实 Chrome、Daemon 与四个固定仓以合成外部身份完成1440／390验收，七次来源观察、零模型调用。最新共享引用、时效、成员读回及处置仍未知。工作入口事件和回应补收的运行证据、回执接收、持续调度与现场部署尚待推进。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/acceptance-report.md#current-bound-source-observation",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/evidence/td-094-sensory-source/current-bound/receipt.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿 17 号与 TD-094 接续工作入口事件和回应补收证据，核对独立可观察的预期、获准最小回执及原处处置。持续触发和两成员真实接续继续现场取证。"
+        }
+      },
+      "request_sha256": "9b2d4e25dfabd7214a3517de552e6dcb8779b76323778391cf7b040a2af06020",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-authorized-source-observation",
+        "request_sha256": "9b2d4e25dfabd7214a3517de552e6dcb8779b76323778391cf7b040a2af06020",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 21,
         "status": "local_candidate"
       }
     }
