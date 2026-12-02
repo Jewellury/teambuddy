@@ -2,8 +2,9 @@
 
 project_id: team-governance
 status: methods_adopted_locally_site_validation_pending
-baseline_commit: ee3c52b753e3726358e2e9c12f8e3e3f1d5eb9f1
+baseline_commit: de9916a9478923bc503b11da1b1a18214af6be02
 active_task: GOV-NET-01 与工程 TD-094 的本机协作网实现及独立审计完成，父仓已采用方法0.6.0；当前是版本交付与真实成员/客户端/生产接续，不把本机通过当全网运行。[接入与验证](../docs/adoption/collaboration-network-0.6.0.md)。
+source_closeout_sop: 本轮按用户批准的部署后修复补齐[来源收尾](../docs/adoption/Thoth跨机部署SOP.md#source-closeout)：先共享原事项的发布结果，再更新固定记录目标，程序检查后由成员回读。工具与执行证据回工程 TD-079／083；父仓只维护通用操作入口，不复制子项目进度、不修改方法0.6.0，也不宣称本站已更新或已启用定时任务。
 last_completed: 方法包、独立子仓接入及原生Thoth入口已验证。父工具157项中155通过、2项因链接能力跳过；后续接入／回退测试6/6通过；Thoth监测回归12/12通过。安装、采用与客户端信任分开，详见[验证记录](../docs/adoption/coordination-0.4.0.md)。26／17已单向同步至研究 `6156a7d` 并通过镜像检查，保留26的AI自主协作设计及17的职责边界、开放问题和人视图主干复看闭环。[来源清单](../docs/design/SOURCE.json)。按用户要求移除父仓临时共创邀请及回应段落，具体工作回thoth-dev原事项TD-093，父仓只保留通用发现方法与阅读副本。新加坡正式服务已上线配对版本 `231b4bd`。成员可见四个项目；Thoth 已读取 `df04fc6`，显示已登记的核心目标与四条主干。[上线验收 EV-119](https://gitee.com/jewel-lu/thoth-dev/blob/265b4ec765dd25e105b6ed1ebc48a12c72a36bb9/source/thoth/.agent-os/acceptance-report.md#nth-ev-119--singapore-field-release-and-member-lookup) · [工程原账](https://gitee.com/jewel-lu/thoth-dev/commit/df04fc6b3b72d63a0117b6b4f7273a3fb3586550)
 backbone_review_delivery: 0.4.1 源码轮已按实际提交收口并保留原回执。父仓在独立 clone 实际采用最终 0.5.0，配套 profile 与复看记录随 `f32482b` 完成本机提交检查，复看处置为 `unchanged`，显式检查返回 `current`。Thoth 工程 `fbab750` 已共享，固定实际提交回读的主干复看结果为 `current`，Markdown 阶段覆盖仍为 `unknown`。益明沿 TD-083 核验 Web、Daemon 与来源更新的配对部署。[接入与验证](../docs/adoption/backbone-review-0.5.0.md) · [复看记录](backbone-review.json) · [工程 EV-126](https://gitee.com/jewel-lu/thoth-dev/blob/fbab7502aed2d5400edf9e36903dec254c60d57c/source/thoth/.agent-os/acceptance-report.md#nth-ev-126--backbone-review-and-human-project-structure)
 reply_discovery: 成员使用父仓＋Thoth，无需研究仓；新增[接入说明](../docs/adoption/Thoth回应发现.md)。工程TD-092在617ada8完成本地实现、EV-125验证并共享，服务部署与客户端触发另验；已发布0.4.1包保持原样。

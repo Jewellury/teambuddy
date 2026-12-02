@@ -94,8 +94,27 @@ cat build.json
 
 1. **主机**。应用回执的 `state` 应等于计划 `target`，`pending` 为 `null`。SSH 可用原 `ship` 命令加 `--action check`。OrcaTerm 执行 `sudo python3 -I ./release.pyz check`。检查应见 `alreadyComplete: true`、`wouldApply: []` 和 `wouldSend: []`。再按[主机核对命令](#从另一台机器进入新加坡正式机)对照服务状态、PID 和 daemon 版本。纯 Web 批次应保持原 PID。涉及 daemon 切换时核对计划的新版本和回环健康，按步骤记录重启后的 PID。发生过中断时先查现场，按下一节处理。
 2. **公网**。读取[正式站](https://43.160.207.186/)首页和现有作战图网址，核对 HTTP 200、入口 JS/CSS 路径及下载内容的 SHA-256 与本批 Web 归档 `manifest.json` 中的 `resources`、`files` 相符。用现场状态核对原始 HTML 摘要。公网响应 HTML 可能由 daemon 注入连接信息。`/api/health` 的 200 检查在主机回环执行。
-3. **成员页**。获准成员刷新整个页面，再做本批回执里的代表动作。例如密度改版检查四项目、独立展开、历史检索和窄屏切换后保留同一原文选点。沿源选点核对原话与 Git 提交。发布回执和真实成员页结果分别记录，缺成员登录就保留该项待验。
-4. **原事项**。留下本批产品与工具提交、发布前后 Web 入口摘要、后台版本、主机回执、公开资源校验和已验页面动作。`status.json`、`candidate/plan.json`、对应归档、日志、`release.pyz`（如有）及独立摘要保存在允许跨机取回的私有位置，记录取件入口与保管角色。
+3. **先写原事项**。将已经发生的发布结果写回原项目，区分程序已发布、记录已共享和成员尚待验证。留下本批产品与工具提交、发布前后 Web 入口摘要、后台版本、主机回执、公开资源校验及确已完成的页面动作，正常提交并推送读回。把承载本次业务记录的完整提交设为 `SOURCE_TARGET`；它可以晚于 Web 构建提交。`status.json`、`candidate/plan.json`、对应归档、日志、`release.pyz`（如有）及独立摘要保存在允许跨机取回的私有位置，记录取件入口与保管角色。
+4. **再更新记录源**。沿下文 TD-083 来源更新流程，以现场旧 ref 与 `SOURCE_TARGET` 准备、核验、应用原 Git 包；保持原绑定和获准文件范围。然后运行下方只读收尾检查。程序发布成功、来源包传输完成或页面刷新，都不能代替这一步。
+5. **成员页回读**。获准成员刷新页面，核对本批指定事项的原文、下一步和来源版本，再做本批回执里的代表动作。例如密度改版检查四项目、独立展开、历史检索和窄屏切换后保留同一原文选点。程序收尾检查与真实成员观察分别记录；缺成员登录就保留该项待验。
+
+<a id="source-closeout"></a>
+
+#### 用程序核对本批记录源
+
+从本批已验证工程版本取得配对的 `source_update.py` 与 `check_snapshot.mjs`，在正式机使用服务实际运行的已构建产品、原绑定文件和对应项目。[首个已共享检查版本](https://gitee.com/jewel-lu/thoth-dev/tree/be19403114dfeb1ec210a354235f3be30bd4fe57/source/thoth/deploy/team-pilot/git-sources)包含中文路径修正及真实 Reader 测试；本机测试不代替 Linux 现场的执行结果。以下参数中的绝对路径及事项号按本批填写；需要多条记录就重复 `--require-item`。`SOURCE_TARGET` 是上一步已共享且明确选择的完整提交，不拿产品版本代替。
+
+```bash
+python3 "$SOURCE_TOOLS/source_update.py" check \
+  --bindings "$BINDINGS" --project "$PROJECT_ID" \
+  --expected-source "$SOURCE_TARGET" \
+  --require-item NTH-TD-080 --require-item NTH-TD-087 \
+  --product "$LIVE_PRODUCT" --node "$LIVE_NODE" > source-closeout.json
+```
+
+只有退出码为 0 且 `state` 为 `matched` 才表示本机绑定的来源、获准文件覆盖和指定事项符合本批目标。版本或内容不符、缺事项、读取失败或期间来源变化都不能当成功；保留现有可用来源并沿原发布步骤核对。检查逐文件区分相同、不同和未知，不把“提交不同”一律说成“所有内容过期”。它是操作员触发的确定性检查，不负责拉取、更新、定时运行或证明成员已经读到。
+
+收尾不无限追随审计回执自身的提交：本批核对选定的业务记录版本。后续若责任、状态或下一步再次变化，以新的明确目标完成下一次来源更新；仅追加验收证据不能倒推先前成员读到了那个后来版本。
 
 ### 未完成、重试和回退
 
