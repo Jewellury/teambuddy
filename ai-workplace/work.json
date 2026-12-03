@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 10,
+  "revision": 11,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -171,6 +171,29 @@
           "reason": "74项检查及独立Skill工作流通过，实际父仓10项Codex发现，26同步检查与ETL固定入口快照通过。"
         }
       ],
+      "acceptances": [],
+      "feedback": [],
+      "cancellation": null
+    },
+    "GOV-REVIEW-01": {
+      "id": "GOV-REVIEW-01",
+      "title": "父仓规范与Skill总体盘查：已建成部分的一致性打磨",
+      "owner": "project-initiator",
+      "status": "ready",
+      "next_action": "逐份核对上述文件对同一事实的表述，产出带文件与行号出处的差异清单和修订候选，先交用户裁决，不直接改规范正文。",
+      "requirement_revision": 1,
+      "requirements": [
+        {
+          "revision": 1,
+          "text": "对已建成的父仓规范、Skill、登记字段做一次总体盘查，找出仍需打磨的歧义、矛盾与缺口，逐项形成带出处的修订候选，交用户裁决后再改。首轮已确认三处：1) 新子项目放置方式，README与AGENTS写“优先建在父仓外”，norms/01_父项目规范.md与norms/02_子项目规范.md仍写“默认位于父仓 projects/<project_id>/”；2) PROJECTS.json 四个项目的 checkout_rel 全为 projects/<id>，没有字段表达“仓内／仓外”，本机 .local/checkouts.json 不存在；3) 用户本轮明确的判据（与全团队公共规范相关、供公共调用的子项目才建在父项目内）尚未进入任何一处文档。盘查范围：README、AGENTS、norms/*、contracts/*、PROJECTS.json、skills/*、VERSION 与 docs/使用与发布.md。",
+          "operation_id": "create-GOV-REVIEW-01"
+        }
+      ],
+      "executions": [],
+      "decisions": [],
+      "handoffs": [],
+      "results": [],
+      "checks": [],
       "acceptances": [],
       "feedback": [],
       "cancellation": null
@@ -482,6 +505,36 @@
         "project_id": "team-governance",
         "work_id": "GOV-START-01",
         "revision": 10,
+        "status": "local_candidate"
+      }
+    },
+    "create-GOV-REVIEW-01": {
+      "request": {
+        "operation_id": "create-GOV-REVIEW-01",
+        "expected_revision": 10,
+        "action": "create",
+        "work_id": "GOV-REVIEW-01",
+        "actor": {
+          "member_id": "project-initiator",
+          "kind": "ai",
+          "tool": "WorkBuddy",
+          "run_id": "tase006-review-20261122"
+        },
+        "authorization_ref": "conversation:2026-11-22 用户要求把发现的问题记成 To Do，并对已建成的父项目规范与Skill做总体盘查",
+        "payload": {
+          "title": "父仓规范与Skill总体盘查：已建成部分的一致性打磨",
+          "owner": "project-initiator",
+          "requirement": "对已建成的父仓规范、Skill、登记字段做一次总体盘查，找出仍需打磨的歧义、矛盾与缺口，逐项形成带出处的修订候选，交用户裁决后再改。首轮已确认三处：1) 新子项目放置方式，README与AGENTS写“优先建在父仓外”，norms/01_父项目规范.md与norms/02_子项目规范.md仍写“默认位于父仓 projects/<project_id>/”；2) PROJECTS.json 四个项目的 checkout_rel 全为 projects/<id>，没有字段表达“仓内／仓外”，本机 .local/checkouts.json 不存在；3) 用户本轮明确的判据（与全团队公共规范相关、供公共调用的子项目才建在父项目内）尚未进入任何一处文档。盘查范围：README、AGENTS、norms/*、contracts/*、PROJECTS.json、skills/*、VERSION 与 docs/使用与发布.md。",
+          "next_action": "逐份核对上述文件对同一事实的表述，产出带文件与行号出处的差异清单和修订候选，先交用户裁决，不直接改规范正文。"
+        }
+      },
+      "request_sha256": "42475fb8f4376edae4dedcf4460497c7d3dbabd720d118e3b7a1ef0d000e0ade",
+      "receipt": {
+        "operation_id": "create-GOV-REVIEW-01",
+        "request_sha256": "42475fb8f4376edae4dedcf4460497c7d3dbabd720d118e3b7a1ef0d000e0ade",
+        "project_id": "team-governance",
+        "work_id": "GOV-REVIEW-01",
+        "revision": 11,
         "status": "local_candidate"
       }
     }
