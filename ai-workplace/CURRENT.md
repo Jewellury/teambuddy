@@ -2,7 +2,7 @@
 
 project_id: team-governance
 status: methods_adopted_locally_site_validation_pending
-baseline_commit: cfebed681851bb3f49c77ab175a5cebea25dd9be
+baseline_commit: b8f95e0a8a603d387f343278c9f2338f24e50909
 active_task: GOV-NET-01 承接传感神经网络的共同方法和采用。父仓实际采用0.6.0，原成果仍为 submitted。本轮已保存项目生长环与三仓复看反馈，主干复看 Skill 仍为候选。[父仓原账](work.json) · [接入与验证](../docs/adoption/collaboration-network-0.6.0.md)
 backbone_growth_candidate: GOV-NET-01 沿用户的人视图试读反馈形成[主干动态复看 Skill 候选](method-candidates/work-backbone-review/SKILL.md)及[信号接续](method-candidates/work-backbone-review/references/signal-routing.md)。复用现有检查、原处判断和版本写回，纳入支线成功／新能力／方向汇合，区分未聚焦、合理探索及证据不足。本轮仅候选，验证与下一动作回原 work.json 反馈；尚未发布安装、启用调度或修改产品。正式发布迁入唯一 skills/ 源并验证旧十项包兼容、升级／回退，接入实际入口的工作回 TD-094、人视图演进回 TD-080／087。该候选形成时沿用原父方法采用版本及当时的26／17阅读副本。
 source_closeout_sop: [跨机部署 SOP](../docs/adoption/Thoth跨机部署SOP.md)已补充本机获准的 Windows SSH 入口、已验导出在 Linux 私有暂存区复用制包，以及自包含状态工具的正确调用。继续按“先共享原事项→更新固定记录源→程序核对→成员回读”收口；实际发布和现场证据回工程 EV-132／TD-083，不在父仓复制子项目台账，不修改方法0.6.0。
@@ -11,8 +11,8 @@ backbone_review_delivery: 0.4.1 源码轮已按实际提交收口并保留原回
 reply_discovery: 成员使用父仓＋Thoth，无需研究仓；新增[接入说明](../docs/adoption/Thoth回应发现.md)。工程TD-092在617ada8完成本地实现、EV-125验证并共享，服务部署与客户端触发另验；已发布0.4.1包保持原样。
 network_delivery: 方法0.6.0包括外置初始化及恢复、父子共享回读、主干/复看显式登记、enter/save统一检查及独立会话批注补收。源码0c55545按旧0.5.0完成真实提交检查，旧回执归档后实际安装0.6.0并更新profile；19份产物字节核对、48文件包校验及安装/升级/回退通过。成果原账操作network-GOV-NET-01-result为submitted，尚未冒充真人接受。当前复看current；现场Linux/真实Gitee/客户端事件和成员使用由工程TD-094/083继续。
 network_blueprint: 用户确认传感神经网络（原协作网）与脚本运行台是一体，运行台是网络运行的可视化管理界面。网络把原记录的检查触发、发现、传递、版本定位与恢复做好，并支撑 Thoth 人视角看主干、进展和待判断事项，以及 AI 视角取证、共创与行动。项目事实回原仓，语义判断由协作者承担。[26号总纲](../docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network) · [17号蓝图](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network)
-network_architecture: EV-135 已记录来源观察和项目机制入口成对上线，正式产品 7f112ac、工程固定来源 e252ded，成员回读五条工作路径。项目生长环沿自然工作入口接住成果或问题，工作 AI 与人复看目标和主干，把依据与处置留在原记录，经共享后由获准参与者读回。三仓检查与阅读继续走原入口。[17号生长环](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#project-growth-loop) · [EV-135 正式回执](https://gitee.com/jewel-lu/thoth-dev/blob/4cd338e4bbd66f6ee944121d4fda8cc7f1374bf5/source/thoth/.agent-os/acceptance-report.md#production-paired-release-and-member-readback)
-network_next_action: zgq456 先沿真实项目的自然工作入口验证正向生长及普通进展反例，未结延期留原事项；再接工作事件和回应补收的最小回执。回执尚未接入，定时调度和关闭客户端后的自动唤起尚未启用。GOV-NET-01 顶层 `next_action` 保留开工历史，当前续办以最新反馈为准；Core 投影和成员阅读缺口沿工程 TD-080／087。[当前接续](work.json#L408) · [主干复看](backbone-review.json)
+network_architecture: 用户确认模型正交原则，已保存研究DEC-052并同步26／17固定阅读副本。确定性的事实、授权、承诺与原处恢复保持连续，认知辅助和管家模型可替换退场；贡献送达不自动产生责任，跨仓部分落实逐处核验。原GOV-NET-01继续接续，不改采用版本或发布方法。[17技术边界](../docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#model-independent-network) · [DEC-052](../docs/design/references/docs/00_state/DECISIONS.md#dec-052)
+network_next_action: zgq456 沿原TD094先验真实S1生长环和普通变更对照，允许无需新行动；后续S2验证同源消费者替换、跨仓部分落实与延期接续。工作事件／回应回执仍未汇集，定时器、自动唤起及网络管家未启用。本次只保存方案与原反馈，成果状态继续submitted；当前续办沿原GOV-NET-01最新反馈，四条工程主干保持。
 first_release_focus: 首版四结果仍是结构化关系展示、信息及时更新传递、桌面端接入和CLI接入。研发状态及验收回[Thoth原工作账](https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/todo.md)；本父仓入口不另建开发账。
 next_action: 成员在各自 checkout 沿已共享版本入场并验证真实客户端事件，项目记录仍回原仓。益明从 Thoth 原 TD-091 及 project-index 接手团队 CLI 候选、隔离审计问题和目标 Linux 验收，部署继续沿原 TD-083。网页与本机 Codex 已在 TD-063 同一段原文互读批注，撤销测试连接后再读返回 401。张国旗在另一台机器用 WorkBuddy 核对同一选点。[跨机核对规程](../docs/adoption/Thoth跨机部署SOP.md#td-063-与-td-087-配对发布)
 blocked_by: 未声称全员客户端已启用或实际AI已理解提醒。CLI候选存在待闭合隔离问题，未启用到正式问答；目标Linux、团队模型账号与真实回答由益明后续验证。异机 WorkBuddy、第二位成员的可见范围与真实数据机外恢复仍由工程原账跟踪。
