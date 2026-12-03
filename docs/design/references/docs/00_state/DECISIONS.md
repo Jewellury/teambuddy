@@ -1,8 +1,45 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/fbb6440e75f7d337a36cdf8638039ba767930bd2/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a98f28af4a1e0827116be97d269c7d86afe07d21/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-052"></a>
+
+## DEC-052
+
+```json
+{
+  "id": "DEC-052",
+  "subject": "teambuddy/model-independent-sensory-network",
+  "question": "传感神经网络如何随模型能力成长，并避免被当前模型的短板和实现绑住？",
+  "context": "用户在讨论网络会否被模型能力替代后明确确认：希望传感神经网络与模型能力正交，要求落盘并复审技术架构。总设计另从Thoth原贡献链给出责任与跨仓恢复建议。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "共同事实、权限、承诺与恢复依据保持连续，模型与认知辅助可以替换、简化或退场。",
+      "assessment": "保留真实协作的依靠，允许更强模型和成熟平台承担更多判断与执行。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用模型正交原则：更换模型不自动改变事实权威、授权、责任和未完成承诺；判断路径与辅助机制可随能力和证据改进。正交不表示协作效果与模型能力无关，也不保证当前脚本或Thoth实现永久保留。具体机制退场、模型管家及技术调整仍须按原权限和验证推进；本次只保存原则与方案，不授权推定产品、方法采用、生产或事实权威已经改变。",
+  "decided_by": "用户",
+  "decided_at": "2026-12-03T01:00:26.434723+00:00",
+  "rationale": "让能力增长减少协作遗漏和维护负担，不把当前模型的不足固化为永久流程。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17与原网络设计区分稳定边界和可替换认知；新模型可以改变建议，但不能把消息读取当承接或部分写回当整体完成。",
+      "check_when": "本次架构审查及后续原TD-094切片验收"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#model-orthogonality",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#model-independent-network"
+  ]
+}
+```
 
 <a id="dec-051"></a>
 

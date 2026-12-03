@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 23,
+  "revision": 25,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -406,6 +406,44 @@
           ],
           "next_owner": "zgq456",
           "next_action": "zgq456 沿一个真实项目的自然工作入口验证正向生长环，并以普通进展作对照。原处保留未结延期；验证共享与获准参与者读回后，再接工作事件和回应补收的最小回执。父 Core 最新反馈阅读问题沿 TD-080／087。"
+        },
+        {
+          "id": "network-GOV-NET-01-model-independent-architecture",
+          "actor": {
+            "member_id": "zgq456",
+            "run_id": "model-independent-network-review",
+            "kind": "ai",
+            "tool": "Codex"
+          },
+          "authorization_ref": "conversation:用户确认希望传感神经网络与模型能力正交，要求将思考落盘并复审技术架构；沿原GOV-NET-01记录方法接续",
+          "text": "已将模型正交原则保存为研究DEC-052并同步26／17阅读副本：事实、授权、承诺及原处恢复保持连续，判断方法和认知辅助可替换或退场。工程原TD094设计补充同一授权消费者、贡献与承接分离、跨仓逐处核验和按原结果恢复；独立审阅无阻断。总设计的正式Thoth审阅已由本会话原处读回；不把显式提醒、读回与文档吸收当自动递交或生产回应。父方法采用0.6.0、规则源0.6.1和主干Skill候选保持原状态。本次仅文档和原反馈，不改产品、运行调度或事实权威。",
+          "evidence": [
+            "https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a98f28af4a1e0827116be97d269c7d86afe07d21/docs/00_state/DECISIONS.md#dec-052",
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#model-orthogonality",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#model-independent-network",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/df26c930423610ef07b5c036eac47a291e3c5bbc/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md#model-independent-responsibilities-and-replaceable-judgment"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿原TD094先验一条真实S1项目生长环和普通变更对照，允许已有覆盖无需行动的结论；随后在S2验证同源消费者替换、跨仓结果未知及延期接续，不为新框架阻塞首切片。"
+        },
+        {
+          "id": "network-GOV-NET-01-backbone-skill-learning",
+          "actor": {
+            "tool": "Codex",
+            "run_id": "human-backbone-skill-learning",
+            "member_id": "zgq456",
+            "kind": "ai"
+          },
+          "authorization_ref": "conversation:用户要求将三仓冷读经验补入主干梳理Skill，独立试用后沉淀经验，并对齐传感网络架构、区分长期原则与可替换方法",
+          "text": "原主干复看候选已补节点作用、包含与依赖区别、目标/主干/近期聚焦、演进依据和存量缺口判断；原则与经验明确Skill是传感网络可替换认知辅助，事实/权限/承诺/未结问题连续，认知步骤可简化或退场。网络架构独立终审无阻断；另一Agent未读旧结论，对固定三仓原文和Reader投影作前向试用，并处理普通拼写、合并建议两组合成输入。独立发现TD093原文已依赖TD092但含说明语导致关系未投影，主会话以固定6018bf0原文和Core适配确认；TD078责任表述已精修。正文及报告本地版本33046d5，随后正常整合已共享4f97c12的网络架构更新。未做无Skill/跨模型对照，不宣称正式网页改善、真实团队采用或自动触发。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/principles-and-learning.md",
+            "ai-workplace/evidence/主干梳理Skill_三仓试用.md",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-052"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "沿原TD080/087接续关系读取与演进/聚焦呈现缺口；真实工作中用同一Skill候选复看并回填误判、负担与无需行动的结果。沿TD094验证原处生长闭环，评估精简或无Skill时使用可比新任务；方法仍在候选范围，正式发布/安装沿原版本流程，不改变采用0.6.0。"
         }
       ],
       "cancellation": null
@@ -1134,6 +1172,76 @@
         "project_id": "team-governance",
         "work_id": "GOV-NET-01",
         "revision": 23,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-model-independent-architecture": {
+      "request": {
+        "action": "feedback",
+        "expected_revision": 23,
+        "authorization_ref": "conversation:用户确认希望传感神经网络与模型能力正交，要求将思考落盘并复审技术架构；沿原GOV-NET-01记录方法接续",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "text": "已将模型正交原则保存为研究DEC-052并同步26／17阅读副本：事实、授权、承诺及原处恢复保持连续，判断方法和认知辅助可替换或退场。工程原TD094设计补充同一授权消费者、贡献与承接分离、跨仓逐处核验和按原结果恢复；独立审阅无阻断。总设计的正式Thoth审阅已由本会话原处读回；不把显式提醒、读回与文档吸收当自动递交或生产回应。父方法采用0.6.0、规则源0.6.1和主干Skill候选保持原状态。本次仅文档和原反馈，不改产品、运行调度或事实权威。",
+          "next_action": "zgq456 沿原TD094先验一条真实S1项目生长环和普通变更对照，允许已有覆盖无需行动的结论；随后在S2验证同源消费者替换、跨仓结果未知及延期接续，不为新框架阻塞首切片。",
+          "evidence": [
+            "https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a98f28af4a1e0827116be97d269c7d86afe07d21/docs/00_state/DECISIONS.md#dec-052",
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#model-orthogonality",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#model-independent-network",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/df26c930423610ef07b5c036eac47a291e3c5bbc/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md#model-independent-responsibilities-and-replaceable-judgment"
+          ],
+          "next_owner": "zgq456"
+        },
+        "actor": {
+          "member_id": "zgq456",
+          "run_id": "model-independent-network-review",
+          "kind": "ai",
+          "tool": "Codex"
+        },
+        "operation_id": "network-GOV-NET-01-model-independent-architecture"
+      },
+      "request_sha256": "6ea88306851aeccd7fb92d10b5b1f703c4ac76d47778031e5c20e69a22a9700e",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-model-independent-architecture",
+        "request_sha256": "6ea88306851aeccd7fb92d10b5b1f703c4ac76d47778031e5c20e69a22a9700e",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 24,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-backbone-skill-learning": {
+      "request": {
+        "action": "feedback",
+        "actor": {
+          "tool": "Codex",
+          "run_id": "human-backbone-skill-learning",
+          "member_id": "zgq456",
+          "kind": "ai"
+        },
+        "operation_id": "network-GOV-NET-01-backbone-skill-learning",
+        "expected_revision": 24,
+        "authorization_ref": "conversation:用户要求将三仓冷读经验补入主干梳理Skill，独立试用后沉淀经验，并对齐传感网络架构、区分长期原则与可替换方法",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "next_owner": "zgq456",
+          "text": "原主干复看候选已补节点作用、包含与依赖区别、目标/主干/近期聚焦、演进依据和存量缺口判断；原则与经验明确Skill是传感网络可替换认知辅助，事实/权限/承诺/未结问题连续，认知步骤可简化或退场。网络架构独立终审无阻断；另一Agent未读旧结论，对固定三仓原文和Reader投影作前向试用，并处理普通拼写、合并建议两组合成输入。独立发现TD093原文已依赖TD092但含说明语导致关系未投影，主会话以固定6018bf0原文和Core适配确认；TD078责任表述已精修。正文及报告本地版本33046d5，随后正常整合已共享4f97c12的网络架构更新。未做无Skill/跨模型对照，不宣称正式网页改善、真实团队采用或自动触发。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/principles-and-learning.md",
+            "ai-workplace/evidence/主干梳理Skill_三仓试用.md",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-052"
+          ],
+          "next_action": "沿原TD080/087接续关系读取与演进/聚焦呈现缺口；真实工作中用同一Skill候选复看并回填误判、负担与无需行动的结果。沿TD094验证原处生长闭环，评估精简或无Skill时使用可比新任务；方法仍在候选范围，正式发布/安装沿原版本流程，不改变采用0.6.0。"
+        }
+      },
+      "request_sha256": "3a7d5d87f2dafb345c2d72989a060d09286c483c323a3913b775ad4273a370d9",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-backbone-skill-learning",
+        "request_sha256": "3a7d5d87f2dafb345c2d72989a060d09286c483c323a3913b775ad4273a370d9",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 25,
         "status": "local_candidate"
       }
     }
