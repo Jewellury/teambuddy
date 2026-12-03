@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from functools import lru_cache
 import hashlib
 from html.parser import HTMLParser
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -15,6 +17,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 from urllib.parse import unquote, urlsplit
 
 # Installed method packages are immutable, including their file set.
@@ -22,6 +25,19 @@ sys.dont_write_bytecode = True
 OWNER = "teambuddy-project-check"
 MAX_TEXT = 8 * 1024 * 1024
 MAX_FILES = 100000
+
+
+@lru_cache(maxsize=1)
+def backbone_tool():
+    spec = spec_from_file_location("backbone_review", Path(__file__).with_name("backbone_review.py"))
+    tool = module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    return tool
+
+
+def backbone_api():
+    return SimpleNamespace(need=need, CheckError=CheckError, relative=relative, safe=safe,
+                           read_bytes=read_bytes, blob=blob, digest=digest, encoded=encoded)
 
 
 class CheckError(Exception):
@@ -89,10 +105,16 @@ def read_json(root, name):
     return value
 
 
+def subprocess_environment():
+    env = {key: value for key, value in os.environ.items() if key.upper() != "THOTH_MCP_TOKEN"}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1")
+    return env
+
+
 def git(root, *args, allow_failure=False):
     # No project-provided commands, filters, hooks, shell, fetch or remote operations.
     result = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), *args],
-                            capture_output=True, check=False)
+                            capture_output=True, check=False, env=subprocess_environment())
     if result.returncode and not allow_failure:
         raise CheckError("git_error", result.stderr.decode("utf-8", "replace").strip())
     return result
@@ -108,9 +130,13 @@ def repository(value):
 
 def load_profile(root, name):
     name = relative(name)
-    profile = read_json(root, name)
+    return validate_profile(name, read_json(root, name))
+
+
+def validate_profile(name, profile):
+    need(isinstance(profile, dict), "profile_schema", "Expected a project-check profile object")
     need(profile.get("schema") == "team-project-check-profile/v1", "profile_schema", "Unknown profile schema")
-    allowed = {"schema", "project_id", "entries", "related_paths", "methods", "current_history_marker", "writer_checks"}
+    allowed = {"schema", "project_id", "entries", "related_paths", "methods", "current_history_marker", "writer_checks", "backbone_review"}
     need(not set(profile) - allowed, "profile_fields", "Unsupported profile fields; executable configuration is not allowed")
     need(isinstance(profile.get("project_id"), str) and bool(profile["project_id"].strip()),
          "project_id", "Profile requires the existing project_id; uppercase IDs are accepted")
@@ -139,6 +165,10 @@ def load_profile(root, name):
     if "current_history_marker" in profile:
         need(isinstance(profile["current_history_marker"], str) and bool(profile["current_history_marker"].strip()),
              "profile_history", "History marker must be nonempty text")
+    if "backbone_review" in profile:
+        configured = backbone_tool().config(profile, backbone_api())
+        need(configured["record"].casefold() != name.casefold() and configured["structure"].casefold() != name.casefold(),
+             "backbone_profile", "Review paths must not replace their profile")
     return profile
 
 
@@ -360,6 +390,7 @@ def methods_check(root, profile, report, reader, tree=None):
             dependencies.append(target)
             need(digest(reader(target)) == sha, "method_entry", "Discovery entry differs: " + target)
         report["method_version"] = version
+        report["method_manifest_sha256"] = digest(manifest_bytes)
         report["coverage"]["methods"] = "declared_package_and_entries_verified"
         report["unknown"].append("Package hashes establish integrity against adoption metadata, not publisher authenticity or client discovery.")
     except (CheckError, ValueError, KeyError, TypeError) as exc:
@@ -514,7 +545,8 @@ def cache_read(root, base, receipt):
 
 
 def binding(root, profile_name, profile):
-    sources = sorted(set([profile_name, *profile["entries"].values(), *profile.get("related_paths", [])]))
+    sources = sorted(set([profile_name, *profile["entries"].values(), *profile.get("related_paths", []),
+                          *backbone_paths(profile)]))
     hashes = {}
     for name in sources:
         try:
@@ -539,15 +571,42 @@ def normalization_still_valid(root, closed):
     return all(text_normalization_allowed(root, name, source) for name in closed.get("normalized_paths", []))
 
 
+def backbone_paths(profile):
+    review = profile.get("backbone_review")
+    return (review["structure"], review["record"]) if review else ()
+
+
+def check_backbone(root, profile, report, tree=None):
+    if not profile.get("backbone_review"):
+        return
+    review = backbone_tool()
+    api = backbone_api()
+    try:
+        result = review.inspect(root, profile, api, tree)
+    except (CheckError, OSError, ValueError, TypeError, KeyError) as exc:
+        result = {"state": "invalid", "findings": [{"code": getattr(exc, "code", "backbone_input"),
+                                                    "message": str(exc)}]}
+    report["backbone_review"] = result
+    report["coverage"]["backbone_review"] = result["state"]
+    # Working-source issues remain visible so enter can establish a repair baseline.
+    # Delivery refuses malformed sources, while valid pending/deferred work stays visible.
+    severity = "error" if result["state"] == "invalid" and tree is not None else "warning"
+    for finding in result["findings"]:
+        issue(report, "backbone_" + finding["code"].removeprefix("backbone_"),
+              profile["backbone_review"]["structure"], finding["message"], severity)
+
+
 def precheck(root, profile_name, profile, command, extra=()):
     report = base_report(command, root, profile_name, profile)
     writer_checks(root, profile, report)
     inspect(root, profile_name, profile, report, extra)
+    if command == "enter":
+        check_backbone(root, profile, report)
     return report
 
 
 def content_scope(profile_name, profile, report, paths=()):
-    names = {profile_name, *profile["entries"].values(), *profile.get("related_paths", []), *paths}
+    names = {profile_name, *profile["entries"].values(), *profile.get("related_paths", []), *backbone_paths(profile), *paths}
     if report["coverage"].get("methods") == "declared_package_and_entries_verified":
         # Only package/entry paths that were actually hash-verified above.
         methods = profile["methods"]
@@ -631,7 +690,8 @@ def object_hashes(root, tree):
     """Read trusted object IDs in one Git process; never invoke conversion filters."""
     result = {}
     process = subprocess.Popen(["git", "-C", str(root), "cat-file", "--batch"],
-                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               env=subprocess_environment())
     try:
         for name, item in tree.items():
             if item["mode"] not in ("100644", "100755"):
@@ -793,12 +853,16 @@ def save(root, profile_name, paths, delivery="index", commit=None, include_exist
             normalized_paths = set()
             actual = base_report("save", root, profile_name, profile)
             inspect(root, profile_name, profile, actual, paths, tree)
+            check_backbone(root, profile, report, tree)
             report["issues"].extend(i for i in actual["issues"] if i not in report["issues"])
             report["delivery_dependencies"] = actual["dependencies"]
             report["delivery_context"] = actual["context"]
             # An unchanged dirty entry still cannot supply context that is absent
             # from the delivery object. Unrelated dirty business files may remain.
             entry_names = {profile_name, *profile["entries"].values(), *profile.get("related_paths", [])}
+            for name in backbone_paths(profile):
+                if name in tree or os.path.lexists(safe(root, name)):
+                    entry_names.add(name)
             if profile.get("methods"):
                 entry_names.add(profile["methods"]["adoption"])
             for name in sorted(entry_names):
@@ -812,6 +876,9 @@ def save(root, profile_name, paths, delivery="index", commit=None, include_exist
                 except CheckError as exc:
                     issue(report, exc.code, name, str(exc))
             head_tree = commit_tree(root, baseline["head"])[1] if baseline["head"] else {}
+            for name in backbone_paths(profile):
+                if name in head_tree and name not in tree:
+                    issue(report, "backbone_record_removed", name, "Preserve existing review inputs in a configured project")
             changed = [name for name in set(head_tree) | set(tree) if head_tree.get(name) != tree.get(name)]
             for name in sorted(changed):
                 if name not in paths:
@@ -833,6 +900,7 @@ def save(root, profile_name, paths, delivery="index", commit=None, include_exist
             report["coverage"]["delivery"] = {"object": selected, "kind": delivery, "direct_dependencies_checked": True,
                                              "content_comparison": "bytes_or_Git_declared_UTF8_text_EOL_normalization"}
         else:
+            check_backbone(root, profile, report)
             report["coverage"]["delivery"] = "unknown_worktree_only"
         report.update(receipt=base + "/receipt.json", baseline_head=baseline["head"], current_head=current["head"], paths=paths)
         report["coverage"]["content_fingerprints"] = {"paths": scope, "outside_scope": "metadata_only_content_unknown"}
@@ -868,12 +936,136 @@ def gate(root, profile_name):
          "gate_drift", "Profile or context sources changed after save; rerun repair/save")
     need(fingerprint(snapshot(root, closed["content_paths"])) == closed["snapshot_sha256"], "gate_drift", "HEAD/index/scoped content or metadata changed after save; rerun save with explicit scope")
     need(normalization_still_valid(root, closed), "normalization_drift", "Git text normalization policy changed after save; rerun save")
+    if profile.get("backbone_review"):
+        check_backbone(root, profile, report, index_tree(root))
     report["coverage"]["delivery"] = "last_index_save_fingerprint_verified"
     report["coverage"]["structure"] = "reused_from_successful_save"
     report["unknown"].append("This local Git gate can be bypassed; it is not an automatic desktop entry trigger or proof of authorization.")
     report["paths"] = closed["paths"]
     report["coverage"]["content_fingerprints"] = {"paths": closed["content_paths"], "outside_scope": "metadata_only_content_unknown"}
     return finish(report)
+
+
+def collaboration_tool(name, args, deadline):
+    tool = Path(__file__).with_name(name + ".py")
+    if not tool.is_file():
+        return {"status": "unavailable", "reason": "tool_not_in_method_package"}
+    try:
+        proc = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(tool), *map(str, args)],
+                              stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8",
+                              timeout=deadline, env=subprocess_environment())
+        value = json.loads(proc.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {"status": "unavailable", "reason": "local_tool_failed_or_timed_out"}
+    if not isinstance(value, dict):
+        return {"status": "unavailable", "reason": "invalid_tool_result"}
+    if proc.returncode and value.get("availability") != "unavailable":
+        return {"status": "unavailable", "reason": "local_tool_rejected_configuration"}
+    return value
+
+
+def git_hook_status(root, profile_name, verified):
+    if not verified:
+        return {"status": "unverified", "next_action": "Verify the adopted package before checking the Git gate."}
+    config = git(root, "config", "--local", "--get", "teamGovernance.python", allow_failure=True)
+    args = ["install", "--repo", root, "--profile", profile_name]
+    if not config.returncode:
+        args += ["--python", config.stdout.decode("utf-8", "replace").strip()]
+    preview = collaboration_tool("project_hook", args, 40)
+    if preview.get("status") == "already_installed":
+        return {"status": "installed", "version": preview.get("version")}
+    if preview.get("status") == "preview":
+        return {"status": "setup_pending", "next_action": "Use team-onboard to preview and install this checkout's gate."}
+    return {"status": "unavailable", "next_action": "Run project_hook install preview to inspect the local conflict."}
+
+
+def monitor_status(root, observe):
+    try:
+        configured = safe(root, ".local/work-coordination/config.json").is_file()
+    except (CheckError, OSError):
+        return {"status": "unavailable", "freshness": "unknown", "client_trigger": "unverified",
+                "next_action": "Reconcile the boundary of this checkout's local monitoring configuration."}
+    if not configured:
+        return {"status": "not_configured", "freshness": "unknown", "client_trigger": "unverified",
+                "next_action": "Use team-onboard to configure a shared source after the first commit and remote setup."}
+    args = ["--repo", root]
+    status = collaboration_tool("coordination", args + ["status"], 25)
+    info = {"status": status.get("status", "unavailable"),
+            "hook_definition": status.get("hook_file", "unknown"),
+            "thoth_hook_binding": status.get("thoth_hook_binding", "unknown"), "client_trigger": "unverified",
+            "freshness": "unknown"}
+    if info["status"] != "configured":
+        info["next_action"] = "Inspect coordination.py status and reconcile the pinned local monitoring configuration."
+    elif observe:
+        observed = collaboration_tool("coordination", args + ["--timeout", "20", "run", "check"], 25)
+        if observed.get("availability") == "available":
+            info.update(freshness="observed", observation=observed)
+        else:
+            info.update(freshness="unavailable", failure_stage=observed.get("failureStage", observed.get("reason")),
+                        next_action="Restore remote access or configuration and retry; dependent source freshness is unknown.")
+    else:
+        info["next_action"] = "Use --observe-remote with authorization for a fresh check of this configured source."
+    return info
+
+
+def available_method_info(path, adopted, adopted_hash):
+    if path is None:
+        return {"status": "not_supplied"}
+    release = collaboration_tool("methods", ["verify", "--package", path], 25)
+    if release.get("status") != "verified":
+        return {"status": "unverified", "next_action": "Obtain and verify the complete release package."}
+    version = release.get("version")
+    if version == adopted:
+        try:
+            observed_hash = digest(read_bytes(checked_absolute(path), "release.json"))
+        except (CheckError, OSError):
+            return {"status": "unverified", "next_action": "Obtain and verify the complete release package."}
+        if observed_hash != adopted_hash:
+            return {"status": "same_version_conflict", "version": version,
+                    "next_action": "Ask the method maintainer to reconcile the differing release manifests."}
+        return {"status": "same_version", "version": version}
+    status = "other_verified_version"
+    if isinstance(adopted, str) and isinstance(version, str):
+        def release_order(value):
+            core, _, suffix = value.partition("-")
+            return tuple(map(int, core.split("."))), not bool(suffix)
+        if release_order(version) > release_order(adopted):
+            status = "update_available"
+    return {"status": status, "version": version,
+            "next_action": "Review the available version with the project maintainer. Adoption is an explicit action."}
+
+
+def thoth_status(root, project_id, context_id):
+    if context_id is None:
+        return {"status": "not_requested", "next_action": "Use the explicitly configured, authorized --thoth-context for this work."}
+    try:
+        spec = spec_from_file_location("team_thoth_updates", Path(__file__).with_name("thoth_updates.py"))
+        tool = module_from_spec(spec)
+        sys.modules[spec.name] = tool
+        spec.loader.exec_module(tool)
+        result = tool.collect(root, project_id, context_id)
+        if not isinstance(result, dict) or not isinstance(result.get("status"), str):
+            raise ValueError("Invalid inbox result")
+        return result
+    except Exception:
+        # Never emit transport errors or replay local cache if access could not be confirmed.
+        return {"status": "unavailable", "next_action": "Check the local Thoth context, approved origin and private connection, then retry."}
+
+
+def add_collaboration_checks(result, args):
+    if result["status"] == "blocked":
+        return
+    root = Path(result["repo"])
+    coverage = result["coverage"]
+    version = result.get("method_version")
+    result["collaboration"] = {
+        "methods": {"status": coverage.get("methods", "unknown"), "version": version,
+                    "available_release": available_method_info(args.available_method_package, version, result.get("method_manifest_sha256"))},
+        "git_hook": git_hook_status(root, result["profile"], bool(version)),
+        "git_monitor": monitor_status(root, args.observe_remote),
+        "thoth_updates": thoth_status(root, result["project_id"], args.thoth_context),
+        "backbone_review": {"status": coverage.get("backbone_review", "not_configured")},
+    }
 
 
 def main(argv=None):
@@ -884,6 +1076,10 @@ def main(argv=None):
         p.add_argument("--repo", required=True)
         p.add_argument("--profile", required=True)
         p.add_argument("--format", choices=("json", "text"), default="json")
+        if name in ("enter", "save"):
+            p.add_argument("--observe-remote", action="store_true", help="Check the authorized, locally configured Git source")
+            p.add_argument("--thoth-context", help="Explicit locally approved Thoth work-context ID")
+            p.add_argument("--available-method-package", help="Verified release to compare with this checkout's adoption")
         if name == "enter":
             p.add_argument("--renew", action="store_true")
             p.add_argument("--paths", nargs="+", default=[])
@@ -906,6 +1102,8 @@ def main(argv=None):
         else:
             need((args.delivery == "commit") == bool(args.commit), "commit_argument", "--commit is required only with --delivery commit")
             result = save(args.repo, args.profile, args.paths, args.delivery, args.commit, args.include_existing)
+        if args.command in ("enter", "save"):
+            add_collaboration_checks(result, args)
     except (CheckError, OSError, ValueError, KeyError, TypeError) as exc:
         result = {"schema": "team-project-check-result/v1", "status": "blocked", "code": getattr(exc, "code", "invalid_input"),
                   "message": str(exc), "coverage": {"remaining_checks": "unknown_not_completed"}}
@@ -922,6 +1120,8 @@ def main(argv=None):
         if "plan_id" in result:
             print("plan_id: " + result["plan_id"])
         print("coverage: " + json.dumps(result.get("coverage", {}), ensure_ascii=False))
+        if "collaboration" in result:
+            print("collaboration: " + json.dumps(result["collaboration"], ensure_ascii=False))
         for unknown in result.get("unknown", []):
             print("unknown: " + unknown)
     return 2 if result["status"] == "blocked" else 0

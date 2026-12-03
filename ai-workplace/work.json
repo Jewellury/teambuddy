@@ -2,7 +2,7 @@
   "schema": "team-work/v1",
   "project_id": "team-governance",
   "owner": "project-initiator",
-  "revision": 11,
+  "revision": 25,
   "authority": {
     "mode": "git",
     "status": "local_candidate",
@@ -172,30 +172,280 @@
         }
       ],
       "acceptances": [],
-      "feedback": [],
+      "feedback": [
+        {
+          "id": "feedback-GOV-START-01-backbone-review-0.5.0",
+          "actor": {
+            "member_id": "zgq456",
+            "tool": "Codex",
+            "run_id": "01a22bc2-fcca-79c1-87d1-b5eace9a072e",
+            "kind": "ai"
+          },
+          "authorization_ref": "conversation:用户要求先实现主干复看闭环，再推送由益明部署，并明确共用已有任务接续检查",
+          "text": "0.5.0候选接入原检查入口：原目标和结构维持唯一权威，复看依据与处置同仓留存。共享语义及真实Git检查已通过，独立安装回退、工程集成和云端生效分别验收。",
+          "evidence": [
+            "docs/adoption/backbone-review-0.5.0.md",
+            "contracts/backbone-review.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "完成包采用与前后端集成验证并共享版本；益明沿工程TD-083进行配对部署和现场读回。"
+        }
+      ],
       "cancellation": null
     },
     "GOV-REVIEW-01": {
       "id": "GOV-REVIEW-01",
-      "title": "父仓规范与Skill总体盘查：已建成部分的一致性打磨",
-      "owner": "project-initiator",
-      "status": "ready",
-      "next_action": "逐份核对上述文件对同一事实的表述，产出带文件与行号出处的差异清单和修订候选，先交用户裁决，不直接改规范正文。",
+      "title": "从FOFRelay实践形成需求审计试行方法",
+      "owner": "zgq456",
+      "status": "submitted",
+      "next_action": "整理试行正文、方法导航及来源，完成独立内容复核并共享；真实跨任务效果后续观察。",
       "requirement_revision": 1,
       "requirements": [
         {
           "revision": 1,
-          "text": "对已建成的父仓规范、Skill、登记字段做一次总体盘查，找出仍需打磨的歧义、矛盾与缺口，逐项形成带出处的修订候选，交用户裁决后再改。首轮已确认三处：1) 新子项目放置方式，README与AGENTS写“优先建在父仓外”，norms/01_父项目规范.md与norms/02_子项目规范.md仍写“默认位于父仓 projects/<project_id>/”；2) PROJECTS.json 四个项目的 checkout_rel 全为 projects/<id>，没有字段表达“仓内／仓外”，本机 .local/checkouts.json 不存在；3) 用户本轮明确的判据（与全团队公共规范相关、供公共调用的子项目才建在父项目内）尚未进入任何一处文档。盘查范围：README、AGENTS、norms/*、contracts/*、PROJECTS.json、skills/*、VERSION 与 docs/使用与发布.md。",
+          "text": "按已认可审计思路完成FOFRelay汇报稿审计，将初步需求审计方法在父仓单源落盘，说明与现有规范、Skill、案例及版本采用的关系；标明实际验证与待验，不擅自发布或全员升级。",
           "operation_id": "create-GOV-REVIEW-01"
         }
       ],
-      "executions": [],
+      "executions": [
+        {
+          "id": "start-GOV-REVIEW-01",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+          },
+          "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+          "requirement_revision": 1,
+          "context_ref": "docs/methods/需求审计_试行规范.md"
+        }
+      ],
       "decisions": [],
       "handoffs": [],
-      "results": [],
+      "results": [
+        {
+          "id": "result-GOV-REVIEW-01",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+          },
+          "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+          "requirement_revision": 1,
+          "summary": "已形成需求审计试行v0.1和方法导航，沿FOFRelay真实文档审计应用并独立复核内容及发布依赖边界；不新增Skill、不修改0.3.0包或子仓采用。作者修订效果、陌生任务、边界反例及真实团队采用待验证。",
+          "evidence": [
+            "docs/methods/需求审计_试行规范.md",
+            "docs/methods/README.md",
+            "https://gitee.com/jiwaiji/fofrelay/blob/main/ai-workplace/审计/W-2_W-4_汇报稿需求审计.md"
+          ]
+        }
+      ],
       "checks": [],
       "acceptances": [],
       "feedback": [],
+      "cancellation": null
+    },
+    "GOV-NET-01": {
+      "id": "GOV-NET-01",
+      "title": "补齐团队接入与更新发现方法",
+      "owner": "zgq456",
+      "status": "submitted",
+      "next_action": "A/C在独立副本实施，主会话整合审计并发布方法包。",
+      "requirement_revision": 1,
+      "requirements": [
+        {
+          "revision": 1,
+          "text": "复用父仓工具补齐外置建项与恢复、双远端共享核验、普通工作入口的检查与Thoth回应发现；独立审计、本地完整场景和版本发布，真实成员/部署分别验。关联工程TD-094。",
+          "operation_id": "network-GOV-NET-01-create"
+        }
+      ],
+      "executions": [
+        {
+          "id": "network-GOV-NET-01-start",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "collaboration-network"
+          },
+          "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+          "requirement_revision": 1,
+          "context_ref": "ai-workplace/CURRENT.md"
+        }
+      ],
+      "decisions": [
+        {
+          "id": "network-GOV-NET-01-sensory-platform-position",
+          "actor": {
+            "run_id": "sensory-network-parent-ledger",
+            "kind": "ai",
+            "tool": "Codex",
+            "member_id": "zgq456"
+          },
+          "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点",
+          "kind": "decision",
+          "text": "用户确认，传感神经网络（原协作网）与脚本运行台是一体，运行台是网络运行的可视化管理界面。网络保障检查触发、发现、传递、版本定位和失败恢复，支撑 Thoth 人视角查看项目主干、进展、待判断事项，支撑 AI 视角取证、共创和行动。各项目继续在自己的原仓维护事实，检查及脚本运行结果只证明其覆盖范围内的机制证据，语义判断仍由协作者承担。父仓维护共同方法与采用，工程 TD-094 验证技术，研究26／17维护设计。先复看原有八断点，再决定扩展。脚本运行台实现尚未启动，本次决定沿用现有权限及部署边界。",
+          "requirement_revision": 1
+        }
+      ],
+      "handoffs": [],
+      "results": [
+        {
+          "id": "network-GOV-NET-01-result",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "collaboration-network"
+          },
+          "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+          "requirement_revision": 1,
+          "summary": "方法0.6.0完成源实现、独立代码审计、真实Git/事件命令/Daemon联测及安装升级回退；父仓已本机采用。交付待正常推送及实际成员/客户端/生产验证，不代表真人验收。",
+          "evidence": [
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "0c55545",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure"
+          ]
+        }
+      ],
+      "checks": [],
+      "acceptances": [],
+      "feedback": [
+        {
+          "id": "network-GOV-NET-01-eight-breakpoint-follow-up",
+          "actor": {
+            "run_id": "sensory-network-parent-ledger",
+            "kind": "ai",
+            "tool": "Codex",
+            "member_id": "zgq456"
+          },
+          "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点",
+          "text": "方法0.6.0已有本机 A／B／C 验证及父仓采用证据。EV-132 有一次正式站固定工程源 matched 和成员原文回读，范围限该次样本，持续触发、跨客户端恢复和团队采用仍待验。原 R1 成果继续处于 submitted，此处登记当前续办。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network",
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/source-closeout.json",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/live-frontend-followup.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 先沿17号原有八断点逐项核对可复查证据，区分本机验证、单次线上读回、持续触发和真实成员采用，再决定是否扩展脚本运行台。共同方法和采用更新回父仓，技术验证回工程 TD-094，设计回研究26／17。"
+        },
+        {
+          "id": "network-GOV-NET-01-observable-silence-follow-up",
+          "actor": {
+            "tool": "Codex",
+            "kind": "ai",
+            "member_id": "zgq456",
+            "run_id": "sensory-network-architecture-parent-follow-up"
+          },
+          "authorization_ref": "conversation:用户认可网络感知自身沉默，要求落盘并推进 TeamBuddy 技术架构",
+          "text": "用户认可网络应能辨认自身的沉默。判断漏触发要有独立可观察的触发预期，再与实际回执对照。正式运行台拟放在 Thoth 的机制运行入口，复用身份与项目范围。检查与恢复在成员本机或获准来源环境执行，父仓维护共同定义、版本与采用，项目事实仍回原仓。工程 TD-094 首片用 EV-132 固定来源回执做本机只读诊断，目前范围限诊断内核与 CLI。正式 UI、查询 API 和定时执行尚未开放。 EV-132 原回执在声明的固定范围内匹配，当前绑定、时效和成员处置仍未知。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-051",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/254ef2a6a606f0bf49126be8edc4bdb374b996ce/source/thoth/.agent-os/evidence/td-094-sensory-source/receipt.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿 TD-094 复核固定来源诊断的范围与未知项，按17号蓝图接续共同方法中的触发预期和最小回执边界。工程接续显式授权查询与同源展示。持续触发、工作入口事件与两成员真实接续继续取证。"
+        },
+        {
+          "id": "network-GOV-NET-01-authorized-source-observation",
+          "actor": {
+            "run_id": "sensory-authorized-observation-parent",
+            "kind": "ai",
+            "member_id": "zgq456",
+            "tool": "Codex"
+          },
+          "authorization_ref": "conversation:沿原 TD-094 推进授权来源观察和机制运行入口，完成后回父原任务与研究阅读副本",
+          "text": "工程 TD-094 已共享授权来源观察候选。collaboration.source.observe 沿现有协作读权限观察调用者的当前项目绑定，并在读取后复核授权。Thoth 人／AI 两视角按项目进入机制运行，本机真实 Chrome、Daemon 与四个固定仓以合成外部身份完成1440／390验收，七次来源观察、零模型调用。最新共享引用、时效、成员读回及处置仍未知。工作入口事件和回应补收的运行证据、回执接收、持续调度与现场部署尚待推进。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/acceptance-report.md#current-bound-source-observation",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/evidence/td-094-sensory-source/current-bound/receipt.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿 17 号与 TD-094 接续工作入口事件和回应补收证据，核对独立可观察的预期、获准最小回执及原处处置。持续触发和两成员真实接续继续现场取证。"
+        },
+        {
+          "id": "network-GOV-NET-01-backbone-growth-skill-candidate",
+          "actor": {
+            "member_id": "zgq456",
+            "kind": "ai",
+            "tool": "Codex",
+            "run_id": "human-backbone-growth-candidate"
+          },
+          "authorization_ref": "conversation:用户要求继续主干演进共创，结合传感神经网络思考唤起和处理机制，并沉淀动态更新Skill",
+          "text": "已形成主干动态复看Skill和信号接续试行候选，保留探索态、正向生长信号、原处演进理由及已有检查。独立子Agent四组合成情境只读试用，发现invalid结构与阶段提示混合输入问题后补充处置边界；格式校验通过。候选在发布范围外，未发布安装、未启用调度，未修改产品或26/17。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "沿当前人视图共创核对信号与主干语义，再按原TD094接一个真实工作入口验证到达、AI处理、原处写回及读回；演进阅读沿TD080/087。正式方法迁入skills唯一源并发布兼容新旧入口的版本，验证安装和回退；在此之前显式调用候选，不宣称后台自动唤起。"
+        },
+        {
+          "id": "network-GOV-NET-01-project-growth-loop-follow-up",
+          "actor": {
+            "member_id": "zgq456",
+            "run_id": "growth-loop-parent-ledger",
+            "kind": "ai",
+            "tool": "Codex"
+          },
+          "authorization_ref": "conversation:用户要求把项目自身生长及机制分工写回原任务并复看三仓主干",
+          "text": "生长环方案沿自然工作入口连接正向成果与问题信号、工作 AI 和人的授权判断、原目标／主干／决定写回及获准共享读回。显式三仓复看维持父仓两条、工程四条主干，研究节点组织建议保留为建议；父工作账已有反馈在 Core 仍只投影顶层旧 next_action，阅读反馈沿原 TD-080／087 接续。采用0.6.0及源码0.6.1的合成延期反例均复验：延期后下一请求可登记，后续项目级处置会替换旧延期字段，先把未结事项的条件和责任留在原处。EV-135 已记录正式产品 7f112ac、工程来源 e252ded 和成员读回五条工作路径；工作入口及回应运行证据、回执接入、定时器和自动唤起尚待验。复看 Skill 仍为候选。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#project-growth-loop",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/4cd338e4bbd66f6ee944121d4fda8cc7f1374bf5/source/thoth/.agent-os/acceptance-report.md#production-paired-release-and-member-readback",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/d01cabfb6278f083aa9a4954a1c4ac76c032dead/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿一个真实项目的自然工作入口验证正向生长环，并以普通进展作对照。原处保留未结延期；验证共享与获准参与者读回后，再接工作事件和回应补收的最小回执。父 Core 最新反馈阅读问题沿 TD-080／087。"
+        },
+        {
+          "id": "network-GOV-NET-01-model-independent-architecture",
+          "actor": {
+            "member_id": "zgq456",
+            "run_id": "model-independent-network-review",
+            "kind": "ai",
+            "tool": "Codex"
+          },
+          "authorization_ref": "conversation:用户确认希望传感神经网络与模型能力正交，要求将思考落盘并复审技术架构；沿原GOV-NET-01记录方法接续",
+          "text": "已将模型正交原则保存为研究DEC-052并同步26／17阅读副本：事实、授权、承诺及原处恢复保持连续，判断方法和认知辅助可替换或退场。工程原TD094设计补充同一授权消费者、贡献与承接分离、跨仓逐处核验和按原结果恢复；独立审阅无阻断。总设计的正式Thoth审阅已由本会话原处读回；不把显式提醒、读回与文档吸收当自动递交或生产回应。父方法采用0.6.0、规则源0.6.1和主干Skill候选保持原状态。本次仅文档和原反馈，不改产品、运行调度或事实权威。",
+          "evidence": [
+            "https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a98f28af4a1e0827116be97d269c7d86afe07d21/docs/00_state/DECISIONS.md#dec-052",
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#model-orthogonality",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#model-independent-network",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/df26c930423610ef07b5c036eac47a291e3c5bbc/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md#model-independent-responsibilities-and-replaceable-judgment"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿原TD094先验一条真实S1项目生长环和普通变更对照，允许已有覆盖无需行动的结论；随后在S2验证同源消费者替换、跨仓结果未知及延期接续，不为新框架阻塞首切片。"
+        },
+        {
+          "id": "network-GOV-NET-01-backbone-skill-learning",
+          "actor": {
+            "tool": "Codex",
+            "run_id": "human-backbone-skill-learning",
+            "member_id": "zgq456",
+            "kind": "ai"
+          },
+          "authorization_ref": "conversation:用户要求将三仓冷读经验补入主干梳理Skill，独立试用后沉淀经验，并对齐传感网络架构、区分长期原则与可替换方法",
+          "text": "原主干复看候选已补节点作用、包含与依赖区别、目标/主干/近期聚焦、演进依据和存量缺口判断；原则与经验明确Skill是传感网络可替换认知辅助，事实/权限/承诺/未结问题连续，认知步骤可简化或退场。网络架构独立终审无阻断；另一Agent未读旧结论，对固定三仓原文和Reader投影作前向试用，并处理普通拼写、合并建议两组合成输入。独立发现TD093原文已依赖TD092但含说明语导致关系未投影，主会话以固定6018bf0原文和Core适配确认；TD078责任表述已精修。正文及报告本地版本33046d5，随后正常整合已共享4f97c12的网络架构更新。未做无Skill/跨模型对照，不宣称正式网页改善、真实团队采用或自动触发。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/principles-and-learning.md",
+            "ai-workplace/evidence/主干梳理Skill_三仓试用.md",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-052"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "沿原TD080/087接续关系读取与演进/聚焦呈现缺口；真实工作中用同一Skill候选复看并回填误判、负担与无需行动的结果。沿TD094验证原处生长闭环，评估精简或无Skill时使用可比新任务；方法仍在候选范围，正式发布/安装沿原版本流程，不改变采用0.6.0。"
+        }
+      ],
       "cancellation": null
     }
   },
@@ -515,26 +765,483 @@
         "action": "create",
         "work_id": "GOV-REVIEW-01",
         "actor": {
-          "member_id": "project-initiator",
+          "member_id": "zgq456",
           "kind": "ai",
-          "tool": "WorkBuddy",
-          "run_id": "tase006-review-20261122"
+          "tool": "Codex",
+          "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
         },
-        "authorization_ref": "conversation:2026-11-22 用户要求把发现的问题记成 To Do，并对已建成的父项目规范与Skill做总体盘查",
+        "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
         "payload": {
-          "title": "父仓规范与Skill总体盘查：已建成部分的一致性打磨",
-          "owner": "project-initiator",
-          "requirement": "对已建成的父仓规范、Skill、登记字段做一次总体盘查，找出仍需打磨的歧义、矛盾与缺口，逐项形成带出处的修订候选，交用户裁决后再改。首轮已确认三处：1) 新子项目放置方式，README与AGENTS写“优先建在父仓外”，norms/01_父项目规范.md与norms/02_子项目规范.md仍写“默认位于父仓 projects/<project_id>/”；2) PROJECTS.json 四个项目的 checkout_rel 全为 projects/<id>，没有字段表达“仓内／仓外”，本机 .local/checkouts.json 不存在；3) 用户本轮明确的判据（与全团队公共规范相关、供公共调用的子项目才建在父项目内）尚未进入任何一处文档。盘查范围：README、AGENTS、norms/*、contracts/*、PROJECTS.json、skills/*、VERSION 与 docs/使用与发布.md。",
-          "next_action": "逐份核对上述文件对同一事实的表述，产出带文件与行号出处的差异清单和修订候选，先交用户裁决，不直接改规范正文。"
+          "title": "从FOFRelay实践形成需求审计试行方法",
+          "owner": "zgq456",
+          "requirement": "按已认可审计思路完成FOFRelay汇报稿审计，将初步需求审计方法在父仓单源落盘，说明与现有规范、Skill、案例及版本采用的关系；标明实际验证与待验，不擅自发布或全员升级。",
+          "next_action": "整理试行正文、方法导航及来源，完成独立内容复核并共享；真实跨任务效果后续观察。"
         }
       },
-      "request_sha256": "42475fb8f4376edae4dedcf4460497c7d3dbabd720d118e3b7a1ef0d000e0ade",
+      "request_sha256": "6a79de3da0682f7cface7ce672b8d61dce357b5fc656b65666fef6e0470c8392",
       "receipt": {
         "operation_id": "create-GOV-REVIEW-01",
-        "request_sha256": "42475fb8f4376edae4dedcf4460497c7d3dbabd720d118e3b7a1ef0d000e0ade",
+        "request_sha256": "6a79de3da0682f7cface7ce672b8d61dce357b5fc656b65666fef6e0470c8392",
         "project_id": "team-governance",
         "work_id": "GOV-REVIEW-01",
         "revision": 11,
+        "status": "local_candidate"
+      }
+    },
+    "start-GOV-REVIEW-01": {
+      "request": {
+        "operation_id": "start-GOV-REVIEW-01",
+        "expected_revision": 11,
+        "action": "start",
+        "work_id": "GOV-REVIEW-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+        },
+        "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+        "payload": {
+          "requirement_revision": 1,
+          "context_ref": "docs/methods/需求审计_试行规范.md"
+        }
+      },
+      "request_sha256": "9d3fdcd82e69a3b1968b3918ad70bcfcb08c46354027e54ae683110210c619ec",
+      "receipt": {
+        "operation_id": "start-GOV-REVIEW-01",
+        "request_sha256": "9d3fdcd82e69a3b1968b3918ad70bcfcb08c46354027e54ae683110210c619ec",
+        "project_id": "team-governance",
+        "work_id": "GOV-REVIEW-01",
+        "revision": 12,
+        "status": "local_candidate"
+      }
+    },
+    "result-GOV-REVIEW-01": {
+      "request": {
+        "operation_id": "result-GOV-REVIEW-01",
+        "expected_revision": 12,
+        "action": "result",
+        "work_id": "GOV-REVIEW-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "01a1f2da-7a44-7681-b82d-7cafd2098fff"
+        },
+        "authorization_ref": "conversation:用户认可需求审计思路并要求本轮审计及将初步规范落盘父仓持续迭代",
+        "payload": {
+          "requirement_revision": 1,
+          "summary": "已形成需求审计试行v0.1和方法导航，沿FOFRelay真实文档审计应用并独立复核内容及发布依赖边界；不新增Skill、不修改0.3.0包或子仓采用。作者修订效果、陌生任务、边界反例及真实团队采用待验证。",
+          "evidence": [
+            "docs/methods/需求审计_试行规范.md",
+            "docs/methods/README.md",
+            "https://gitee.com/jiwaiji/fofrelay/blob/main/ai-workplace/审计/W-2_W-4_汇报稿需求审计.md"
+          ]
+        }
+      },
+      "request_sha256": "a197a7f7314f467dc131f9b04a56dd519563ae3f61b62d1bad8808c685b4f5ca",
+      "receipt": {
+        "operation_id": "result-GOV-REVIEW-01",
+        "request_sha256": "a197a7f7314f467dc131f9b04a56dd519563ae3f61b62d1bad8808c685b4f5ca",
+        "project_id": "team-governance",
+        "work_id": "GOV-REVIEW-01",
+        "revision": 13,
+        "status": "local_candidate"
+      }
+    },
+    "feedback-GOV-START-01-backbone-review-0.5.0": {
+      "request": {
+        "work_id": "GOV-START-01",
+        "authorization_ref": "conversation:用户要求先实现主干复看闭环，再推送由益明部署，并明确共用已有任务接续检查",
+        "actor": {
+          "member_id": "zgq456",
+          "tool": "Codex",
+          "run_id": "01a22bc2-fcca-79c1-87d1-b5eace9a072e",
+          "kind": "ai"
+        },
+        "action": "feedback",
+        "payload": {
+          "next_action": "完成包采用与前后端集成验证并共享版本；益明沿工程TD-083进行配对部署和现场读回。",
+          "evidence": [
+            "docs/adoption/backbone-review-0.5.0.md",
+            "contracts/backbone-review.md"
+          ],
+          "next_owner": "zgq456",
+          "text": "0.5.0候选接入原检查入口：原目标和结构维持唯一权威，复看依据与处置同仓留存。共享语义及真实Git检查已通过，独立安装回退、工程集成和云端生效分别验收。"
+        },
+        "expected_revision": 13,
+        "operation_id": "feedback-GOV-START-01-backbone-review-0.5.0"
+      },
+      "request_sha256": "f3f5502e968d13869651405665d439d21351d31c5adc70c09d9af8f7aba3ff8f",
+      "receipt": {
+        "operation_id": "feedback-GOV-START-01-backbone-review-0.5.0",
+        "request_sha256": "f3f5502e968d13869651405665d439d21351d31c5adc70c09d9af8f7aba3ff8f",
+        "project_id": "team-governance",
+        "work_id": "GOV-START-01",
+        "revision": 14,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-create": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-create",
+        "expected_revision": 14,
+        "action": "create",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "collaboration-network"
+        },
+        "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+        "payload": {
+          "title": "补齐团队接入与更新发现方法",
+          "owner": "zgq456",
+          "requirement": "复用父仓工具补齐外置建项与恢复、双远端共享核验、普通工作入口的检查与Thoth回应发现；独立审计、本地完整场景和版本发布，真实成员/部署分别验。关联工程TD-094。",
+          "next_action": "A/C在独立副本实施，主会话整合审计并发布方法包。"
+        }
+      },
+      "request_sha256": "ac991d3e89e3f675be610368092be617cec4e8e1f1d964375c7e21804ff0af77",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-create",
+        "request_sha256": "ac991d3e89e3f675be610368092be617cec4e8e1f1d964375c7e21804ff0af77",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 15,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-start": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-start",
+        "expected_revision": 15,
+        "action": "start",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "collaboration-network"
+        },
+        "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+        "payload": {
+          "requirement_revision": 1,
+          "context_ref": "ai-workplace/CURRENT.md"
+        }
+      },
+      "request_sha256": "a9beeb08d547e9ad9d05065f388ad370c5549993b32bc129ea336de83bd08057",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-start",
+        "request_sha256": "a9beeb08d547e9ad9d05065f388ad370c5549993b32bc129ea336de83bd08057",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 16,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-result": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-result",
+        "expected_revision": 16,
+        "action": "result",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "collaboration-network"
+        },
+        "authorization_ref": "conversation:用户要求把协作网思考落盘、设计审计后分派实施",
+        "payload": {
+          "requirement_revision": 1,
+          "summary": "方法0.6.0完成源实现、独立代码审计、真实Git/事件命令/Daemon联测及安装升级回退；父仓已本机采用。交付待正常推送及实际成员/客户端/生产验证，不代表真人验收。",
+          "evidence": [
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "0c55545",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/main/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure"
+          ]
+        }
+      },
+      "request_sha256": "2cb2f263597b69dbd4776c816ba4c2be30fb841198c1642e04200258bb42b1f2",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-result",
+        "request_sha256": "2cb2f263597b69dbd4776c816ba4c2be30fb841198c1642e04200258bb42b1f2",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 17,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-sensory-platform-position": {
+      "request": {
+        "work_id": "GOV-NET-01",
+        "expected_revision": 17,
+        "action": "decision",
+        "operation_id": "network-GOV-NET-01-sensory-platform-position",
+        "actor": {
+          "run_id": "sensory-network-parent-ledger",
+          "kind": "ai",
+          "tool": "Codex",
+          "member_id": "zgq456"
+        },
+        "payload": {
+          "text": "用户确认，传感神经网络（原协作网）与脚本运行台是一体，运行台是网络运行的可视化管理界面。网络保障检查触发、发现、传递、版本定位和失败恢复，支撑 Thoth 人视角查看项目主干、进展、待判断事项，支撑 AI 视角取证、共创和行动。各项目继续在自己的原仓维护事实，检查及脚本运行结果只证明其覆盖范围内的机制证据，语义判断仍由协作者承担。父仓维护共同方法与采用，工程 TD-094 验证技术，研究26／17维护设计。先复看原有八断点，再决定扩展。脚本运行台实现尚未启动，本次决定沿用现有权限及部署边界。",
+          "kind": "decision"
+        },
+        "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点"
+      },
+      "request_sha256": "1ce2fae52a4751faef96ab4733ee3196f73dd48f791f768cef8756b049c572b6",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-sensory-platform-position",
+        "request_sha256": "1ce2fae52a4751faef96ab4733ee3196f73dd48f791f768cef8756b049c572b6",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 18,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-eight-breakpoint-follow-up": {
+      "request": {
+        "work_id": "GOV-NET-01",
+        "expected_revision": 18,
+        "action": "feedback",
+        "operation_id": "network-GOV-NET-01-eight-breakpoint-follow-up",
+        "actor": {
+          "run_id": "sensory-network-parent-ledger",
+          "kind": "ai",
+          "tool": "Codex",
+          "member_id": "zgq456"
+        },
+        "payload": {
+          "next_action": "zgq456 先沿17号原有八断点逐项核对可复查证据，区分本机验证、单次线上读回、持续触发和真实成员采用，再决定是否扩展脚本运行台。共同方法和采用更新回父仓，技术验证回工程 TD-094，设计回研究26／17。",
+          "next_owner": "zgq456",
+          "text": "方法0.6.0已有本机 A／B／C 验证及父仓采用证据。EV-132 有一次正式站固定工程源 matched 和成员原文回读，范围限该次样本，持续触发、跨客户端恢复和团队采用仍待验。原 R1 成果继续处于 submitted，此处登记当前续办。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network",
+            "docs/adoption/collaboration-network-0.6.0.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/acceptance-report.md#nth-ev-127--collaboration-network-local-closure",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/source-closeout.json",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/56d12eda73b9540a5aa3def2dd7c8682a41cbf6a/source/thoth/.agent-os/evidence/td-083-ssh-release/live-frontend-followup.json"
+          ]
+        },
+        "authorization_ref": "conversation:用户确认传感神经网络与脚本运行台是一体，要求父／研究／工程原账和总纲蓝图复看，先查原八断点"
+      },
+      "request_sha256": "c2648fe096dd7d2924b7a07ac3cb7f9bc34a3bad93c66ad12dff3e33e3dff402",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-eight-breakpoint-follow-up",
+        "request_sha256": "c2648fe096dd7d2924b7a07ac3cb7f9bc34a3bad93c66ad12dff3e33e3dff402",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 19,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-observable-silence-follow-up": {
+      "request": {
+        "authorization_ref": "conversation:用户认可网络感知自身沉默，要求落盘并推进 TeamBuddy 技术架构",
+        "expected_revision": 19,
+        "actor": {
+          "tool": "Codex",
+          "kind": "ai",
+          "member_id": "zgq456",
+          "run_id": "sensory-network-architecture-parent-follow-up"
+        },
+        "action": "feedback",
+        "work_id": "GOV-NET-01",
+        "operation_id": "network-GOV-NET-01-observable-silence-follow-up",
+        "payload": {
+          "next_action": "zgq456 沿 TD-094 复核固定来源诊断的范围与未知项，按17号蓝图接续共同方法中的触发预期和最小回执边界。工程接续显式授权查询与同源展示。持续触发、工作入口事件与两成员真实接续继续取证。",
+          "next_owner": "zgq456",
+          "text": "用户认可网络应能辨认自身的沉默。判断漏触发要有独立可观察的触发预期，再与实际回执对照。正式运行台拟放在 Thoth 的机制运行入口，复用身份与项目范围。检查与恢复在成员本机或获准来源环境执行，父仓维护共同定义、版本与采用，项目事实仍回原仓。工程 TD-094 首片用 EV-132 固定来源回执做本机只读诊断，目前范围限诊断内核与 CLI。正式 UI、查询 API 和定时执行尚未开放。 EV-132 原回执在声明的固定范围内匹配，当前绑定、时效和成员处置仍未知。",
+          "evidence": [
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-051",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/254ef2a6a606f0bf49126be8edc4bdb374b996ce/source/thoth/.agent-os/evidence/td-094-sensory-source/receipt.json"
+          ]
+        }
+      },
+      "request_sha256": "b77949dbb8d27d295db9d4b7babc2eb87d627e187481c5b1d689508baab8a17d",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-observable-silence-follow-up",
+        "request_sha256": "b77949dbb8d27d295db9d4b7babc2eb87d627e187481c5b1d689508baab8a17d",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 20,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-authorized-source-observation": {
+      "request": {
+        "actor": {
+          "run_id": "sensory-authorized-observation-parent",
+          "kind": "ai",
+          "member_id": "zgq456",
+          "tool": "Codex"
+        },
+        "action": "feedback",
+        "authorization_ref": "conversation:沿原 TD-094 推进授权来源观察和机制运行入口，完成后回父原任务与研究阅读副本",
+        "expected_revision": 20,
+        "operation_id": "network-GOV-NET-01-authorized-source-observation",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "text": "工程 TD-094 已共享授权来源观察候选。collaboration.source.observe 沿现有协作读权限观察调用者的当前项目绑定，并在读取后复核授权。Thoth 人／AI 两视角按项目进入机制运行，本机真实 Chrome、Daemon 与四个固定仓以合成外部身份完成1440／390验收，七次来源观察、零模型调用。最新共享引用、时效、成员读回及处置仍未知。工作入口事件和回应补收的运行证据、回执接收、持续调度与现场部署尚待推进。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#sensory-network-architecture",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/acceptance-report.md#current-bound-source-observation",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/41083186306574798302c6b19e43bfcc7dbe72b6/source/thoth/.agent-os/evidence/td-094-sensory-source/current-bound/receipt.json"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "zgq456 沿 17 号与 TD-094 接续工作入口事件和回应补收证据，核对独立可观察的预期、获准最小回执及原处处置。持续触发和两成员真实接续继续现场取证。"
+        }
+      },
+      "request_sha256": "9b2d4e25dfabd7214a3517de552e6dcb8779b76323778391cf7b040a2af06020",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-authorized-source-observation",
+        "request_sha256": "9b2d4e25dfabd7214a3517de552e6dcb8779b76323778391cf7b040a2af06020",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 21,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-backbone-growth-skill-candidate": {
+      "request": {
+        "operation_id": "network-GOV-NET-01-backbone-growth-skill-candidate",
+        "expected_revision": 21,
+        "action": "feedback",
+        "work_id": "GOV-NET-01",
+        "actor": {
+          "member_id": "zgq456",
+          "kind": "ai",
+          "tool": "Codex",
+          "run_id": "human-backbone-growth-candidate"
+        },
+        "authorization_ref": "conversation:用户要求继续主干演进共创，结合传感神经网络思考唤起和处理机制，并沉淀动态更新Skill",
+        "payload": {
+          "text": "已形成主干动态复看Skill和信号接续试行候选，保留探索态、正向生长信号、原处演进理由及已有检查。独立子Agent四组合成情境只读试用，发现invalid结构与阶段提示混合输入问题后补充处置边界；格式校验通过。候选在发布范围外，未发布安装、未启用调度，未修改产品或26/17。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md"
+          ],
+          "next_owner": "zgq456",
+          "next_action": "沿当前人视图共创核对信号与主干语义，再按原TD094接一个真实工作入口验证到达、AI处理、原处写回及读回；演进阅读沿TD080/087。正式方法迁入skills唯一源并发布兼容新旧入口的版本，验证安装和回退；在此之前显式调用候选，不宣称后台自动唤起。"
+        }
+      },
+      "request_sha256": "619b1cae0581b51241a3740286659415c3d764766ec6b0ef990400a43eac5a35",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-backbone-growth-skill-candidate",
+        "request_sha256": "619b1cae0581b51241a3740286659415c3d764766ec6b0ef990400a43eac5a35",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 22,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-project-growth-loop-follow-up": {
+      "request": {
+        "action": "feedback",
+        "expected_revision": 22,
+        "authorization_ref": "conversation:用户要求把项目自身生长及机制分工写回原任务并复看三仓主干",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "text": "生长环方案沿自然工作入口连接正向成果与问题信号、工作 AI 和人的授权判断、原目标／主干／决定写回及获准共享读回。显式三仓复看维持父仓两条、工程四条主干，研究节点组织建议保留为建议；父工作账已有反馈在 Core 仍只投影顶层旧 next_action，阅读反馈沿原 TD-080／087 接续。采用0.6.0及源码0.6.1的合成延期反例均复验：延期后下一请求可登记，后续项目级处置会替换旧延期字段，先把未结事项的条件和责任留在原处。EV-135 已记录正式产品 7f112ac、工程来源 e252ded 和成员读回五条工作路径；工作入口及回应运行证据、回执接入、定时器和自动唤起尚待验。复看 Skill 仍为候选。",
+          "next_action": "zgq456 沿一个真实项目的自然工作入口验证正向生长环，并以普通进展作对照。原处保留未结延期；验证共享与获准参与者读回后，再接工作事件和回应补收的最小回执。父 Core 最新反馈阅读问题沿 TD-080／087。",
+          "evidence": [
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#project-growth-loop",
+            "ai-workplace/method-candidates/work-backbone-review/references/signal-routing.md",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/4cd338e4bbd66f6ee944121d4fda8cc7f1374bf5/source/thoth/.agent-os/acceptance-report.md#production-paired-release-and-member-readback",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/d01cabfb6278f083aa9a4954a1c4ac76c032dead/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md"
+          ],
+          "next_owner": "zgq456"
+        },
+        "actor": {
+          "member_id": "zgq456",
+          "run_id": "growth-loop-parent-ledger",
+          "kind": "ai",
+          "tool": "Codex"
+        },
+        "operation_id": "network-GOV-NET-01-project-growth-loop-follow-up"
+      },
+      "request_sha256": "0b37885536e3cda6a3d744b7e7a2e30d2dc1d7b1540a86356f88f379812f1c39",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-project-growth-loop-follow-up",
+        "request_sha256": "0b37885536e3cda6a3d744b7e7a2e30d2dc1d7b1540a86356f88f379812f1c39",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 23,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-model-independent-architecture": {
+      "request": {
+        "action": "feedback",
+        "expected_revision": 23,
+        "authorization_ref": "conversation:用户确认希望传感神经网络与模型能力正交，要求将思考落盘并复审技术架构；沿原GOV-NET-01记录方法接续",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "text": "已将模型正交原则保存为研究DEC-052并同步26／17阅读副本：事实、授权、承诺及原处恢复保持连续，判断方法和认知辅助可替换或退场。工程原TD094设计补充同一授权消费者、贡献与承接分离、跨仓逐处核验和按原结果恢复；独立审阅无阻断。总设计的正式Thoth审阅已由本会话原处读回；不把显式提醒、读回与文档吸收当自动递交或生产回应。父方法采用0.6.0、规则源0.6.1和主干Skill候选保持原状态。本次仅文档和原反馈，不改产品、运行调度或事实权威。",
+          "next_action": "zgq456 沿原TD094先验一条真实S1项目生长环和普通变更对照，允许已有覆盖无需行动的结论；随后在S2验证同源消费者替换、跨仓结果未知及延期接续，不为新框架阻塞首切片。",
+          "evidence": [
+            "https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a98f28af4a1e0827116be97d269c7d86afe07d21/docs/00_state/DECISIONS.md#dec-052",
+            "docs/design/26_协同平台一页纸_架构与待讨论问题.html#model-orthogonality",
+            "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#model-independent-network",
+            "https://gitee.com/jewel-lu/thoth-dev/blob/df26c930423610ef07b5c036eac47a291e3c5bbc/source/thoth/.agent-os/designs/teambuddy-collaboration-network.md#model-independent-responsibilities-and-replaceable-judgment"
+          ],
+          "next_owner": "zgq456"
+        },
+        "actor": {
+          "member_id": "zgq456",
+          "run_id": "model-independent-network-review",
+          "kind": "ai",
+          "tool": "Codex"
+        },
+        "operation_id": "network-GOV-NET-01-model-independent-architecture"
+      },
+      "request_sha256": "6ea88306851aeccd7fb92d10b5b1f703c4ac76d47778031e5c20e69a22a9700e",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-model-independent-architecture",
+        "request_sha256": "6ea88306851aeccd7fb92d10b5b1f703c4ac76d47778031e5c20e69a22a9700e",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 24,
+        "status": "local_candidate"
+      }
+    },
+    "network-GOV-NET-01-backbone-skill-learning": {
+      "request": {
+        "action": "feedback",
+        "actor": {
+          "tool": "Codex",
+          "run_id": "human-backbone-skill-learning",
+          "member_id": "zgq456",
+          "kind": "ai"
+        },
+        "operation_id": "network-GOV-NET-01-backbone-skill-learning",
+        "expected_revision": 24,
+        "authorization_ref": "conversation:用户要求将三仓冷读经验补入主干梳理Skill，独立试用后沉淀经验，并对齐传感网络架构、区分长期原则与可替换方法",
+        "work_id": "GOV-NET-01",
+        "payload": {
+          "next_owner": "zgq456",
+          "text": "原主干复看候选已补节点作用、包含与依赖区别、目标/主干/近期聚焦、演进依据和存量缺口判断；原则与经验明确Skill是传感网络可替换认知辅助，事实/权限/承诺/未结问题连续，认知步骤可简化或退场。网络架构独立终审无阻断；另一Agent未读旧结论，对固定三仓原文和Reader投影作前向试用，并处理普通拼写、合并建议两组合成输入。独立发现TD093原文已依赖TD092但含说明语导致关系未投影，主会话以固定6018bf0原文和Core适配确认；TD078责任表述已精修。正文及报告本地版本33046d5，随后正常整合已共享4f97c12的网络架构更新。未做无Skill/跨模型对照，不宣称正式网页改善、真实团队采用或自动触发。",
+          "evidence": [
+            "ai-workplace/method-candidates/work-backbone-review/SKILL.md",
+            "ai-workplace/method-candidates/work-backbone-review/references/principles-and-learning.md",
+            "ai-workplace/evidence/主干梳理Skill_三仓试用.md",
+            "docs/design/references/docs/00_state/DECISIONS.md#dec-052"
+          ],
+          "next_action": "沿原TD080/087接续关系读取与演进/聚焦呈现缺口；真实工作中用同一Skill候选复看并回填误判、负担与无需行动的结果。沿TD094验证原处生长闭环，评估精简或无Skill时使用可比新任务；方法仍在候选范围，正式发布/安装沿原版本流程，不改变采用0.6.0。"
+        }
+      },
+      "request_sha256": "3a7d5d87f2dafb345c2d72989a060d09286c483c323a3913b775ad4273a370d9",
+      "receipt": {
+        "operation_id": "network-GOV-NET-01-backbone-skill-learning",
+        "request_sha256": "3a7d5d87f2dafb345c2d72989a060d09286c483c323a3913b775ad4273a370d9",
+        "project_id": "team-governance",
+        "work_id": "GOV-NET-01",
+        "revision": 25,
         "status": "local_candidate"
       }
     }

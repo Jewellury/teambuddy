@@ -41,7 +41,15 @@ python TOOL_ROOT/tools/project_check.py save --repo REPO --profile project-check
 python TOOL_ROOT/tools/project_check.py enter --repo REPO --profile project-check.json --renew
 ```
 
-所有命令默认输出一份 JSON；`--format text` 输出简短上下文、出处、问题及覆盖边界。退出码 `0` 是已完成所声明的机械检查且无阻断，`2` 表示阻断或检查未完成；`checked_with_unknowns` 从不表示语义、人员验收或共享发布已通过。工具不执行 Git 暂存、提交、推送或拉取。
+所有命令默认输出一份 JSON。`--format text` 输出简短上下文、出处、问题及覆盖边界。退出码 `0` 表示机械检查无阻断，`2` 表示阻断或检查未完成。`checked_with_unknowns` 仍保留语义、人员验收和共享结果的未知。工具保持 Git 工作区、暂存和分支原样。显式启用远端观察时，Git 监测可以取得已配置来源的固定对象。
+
+正常的 `enter/save` 输出 `collaboration`，包含采用版本、已注册 Git 门禁、本机监测、批注接收及主干复看覆盖。用 `--available-method-package PATH` 核验可用发布包并比较版本，由原维护者选择升级时机。
+
+- `--observe-remote` 显式观测已获准的本机 Git 监测源，复用[监测配置](coordination.md)。未配置、访问失败和实际观测分别报告，检查有时间预算。
+- `--thoth-context ID` 只读取本机显式配置的[Thoth 工作上下文](thoth-updates.md)。进程私密连接失效时，依赖它的事项保留待核对；已获准的独立工作可继续。
+- 检查选项仅用于 `enter/save`。 `gate` 保持原本地门禁，无联网检查。Codex 定义的安装状态与实际触发分别验证。WorkBuddy 可显式调用当前采用版本的 Skill。
+
+可选 `backbone_review` 连接[项目主干复看](backbone-review.md)。旧配置沿原行为运行。启用后，enter 检查工作区，保存与提交门禁核对各自 Git 对象中实际存在的结构、工作账与复看记录。需复看或延期显示提示；交付记录损坏、结构无效或仅写在工作区的复看记录会导致相应的交付检查失败。
 
 ## 进入和持续基线
 

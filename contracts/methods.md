@@ -1,6 +1,6 @@
 # 方法包发布、安装与回退
 
-Python 3.10+标准库。程序根是包含tools/norms/skills/contracts/VERSION的TOOL_ROOT；业务目标路径必须明确传入。以下命令会写对应路径，不会push或改全局安装。
+主要工具使用Python 3.10+标准库；远端记录监测另需Node 20+，详见[监测接入](coordination.md)。程序根是包含tools/norms/skills/contracts/VERSION的TOOL_ROOT；业务目标路径必须明确传入。以下命令会写对应路径，不会push或改全局安装。
 
 ```text
 python tools/methods.py build --root TOOL_ROOT --output NEW_PACKAGE_DIR

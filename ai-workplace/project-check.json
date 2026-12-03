@@ -15,7 +15,11 @@
   ],
   "methods": {
     "adoption": ".team-governance/adoption.json",
-    "expected_version": "0.3.0"
+    "expected_version": "0.6.0"
+  },
+  "backbone_review": {
+    "structure": "ai-workplace/map-structure.json",
+    "record": "ai-workplace/backbone-review.json"
   },
   "current_history_marker": "以下各节保留此前轮次原文，属于历史回查；当前停点以上方字段与本节为准。",
   "writer_checks": {

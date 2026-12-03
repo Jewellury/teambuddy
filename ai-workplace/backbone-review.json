@@ -1,0 +1,56 @@
+{
+  "basis": {
+    "activeItemIds": [
+      "GOV-NET-01",
+      "GOV-REVIEW-01",
+      "GOV-START-01"
+    ],
+    "fingerprint": "8e655d50c55ecdc9a0a5c29bc57071be8a2d8d70301009f3c9ed5364c5a92bd0",
+    "goalDigest": "7cbbf694f2a0e86bb827ec1d3d5763e13b7c5677ca96870aed3e1962b490a0e0",
+    "itemIds": [
+      "GOV-NET-01",
+      "GOV-REVIEW-01",
+      "GOV-START-01"
+    ],
+    "phaseDigest": "7f6a2655c2d0e0a5b8e6c5b97194b4ba1426bae893109ba720efef990e6cd836",
+    "phaseEventIds": [
+      "team-governance-backbone-review-0.5.0-adoption",
+      "team-governance-backbone-review-integration",
+      "team-governance-sensory-network-position-review"
+    ],
+    "projectId": "team-governance",
+    "structureDigest": "42139621420c1b3d106b8c60aeb8509c848ec0249f486b0ccd0dd2540454ae86",
+    "version": 1
+  },
+  "evidence": [
+    "ai-workplace/map-structure.json#startup-network-closure",
+    "ai-workplace/work.json#network-GOV-NET-01-sensory-platform-position",
+    "ai-workplace/work.json#network-GOV-NET-01-eight-breakpoint-follow-up",
+    "docs/design/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+    "docs/design/references/docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network"
+  ],
+  "priorRequests": [
+    {
+      "evidence": "docs/adoption/backbone-review-0.5.0.md",
+      "id": "team-governance-backbone-review-0.5.0-adoption",
+      "kind": "stage"
+    },
+    {
+      "evidence": "docs/adoption/backbone-review-0.5.0.md",
+      "id": "team-governance-backbone-review-integration",
+      "kind": "stage"
+    }
+  ],
+  "projectId": "team-governance",
+  "reason": "GOV-NET-01 继续沿 GOV-START-01 的包含关系承载共同方法和团队采用。GOV-REVIEW-01 继续从真实评审提炼方法。运行台是同一协作网络的管理界面，脚本实现尚未启动，父仓两条原有主干及包含关系足以承接此次定位。现有证据覆盖本机验证与一次固定源回读，持续运行和实际采用另验。",
+  "recordedAt": "2026-12-02T06:38:29.067Z",
+  "recordedBy": "zgq456/Codex",
+  "request": {
+    "evidence": "ai-workplace/work.json#network-GOV-NET-01-sensory-platform-position",
+    "id": "team-governance-sensory-network-position-review",
+    "kind": "change"
+  },
+  "resolution": "unchanged",
+  "responsibleHuman": "zgq456",
+  "schema": "team-backbone-review/v1"
+}

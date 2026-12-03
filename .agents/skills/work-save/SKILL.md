@@ -5,6 +5,6 @@ description: "在阶段成果、挂起、中断或收尾时保存可恢复状态
 
 # 已安装的团队方法入口
 
-版本：0.3.0。这是生成副本，修订回父项目维护源。
+版本：0.6.0。这是生成副本，修订回父项目维护源。
 
-先阅读[完整方法](../../../.team-governance/versions/0.3.0/skills/work-save/SKILL.md)。该链接所在版本包根就是 TOOL_ROOT；工具参数指向实际业务项目，不能把版本包当业务仓。不因为调用Skill扩大操作授权。
+先阅读[完整方法](../../../.team-governance/versions/0.6.0/skills/work-save/SKILL.md)。该链接所在版本包根就是 TOOL_ROOT；工具参数指向实际业务项目，不能把版本包当业务仓。不因为调用Skill扩大操作授权。

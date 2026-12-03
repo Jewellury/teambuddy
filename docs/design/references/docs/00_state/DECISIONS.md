@@ -1,8 +1,612 @@
-> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/36c88c8775e3025d75e435543ba76a86b3003dda/docs/00_state/DECISIONS.md)；不在此副本独立修订。
+> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源](https://gitee.com/jewel-lu/tase-006-agent-architecture/blob/a98f28af4a1e0827116be97d269c7d86afe07d21/docs/00_state/DECISIONS.md)；不在此副本独立修订。
 
 # DECISIONS
 project_id: TASE-006-agent-architecture
 record_schema: decision/v2
+
+<a id="dec-052"></a>
+
+## DEC-052
+
+```json
+{
+  "id": "DEC-052",
+  "subject": "teambuddy/model-independent-sensory-network",
+  "question": "传感神经网络如何随模型能力成长，并避免被当前模型的短板和实现绑住？",
+  "context": "用户在讨论网络会否被模型能力替代后明确确认：希望传感神经网络与模型能力正交，要求落盘并复审技术架构。总设计另从Thoth原贡献链给出责任与跨仓恢复建议。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "共同事实、权限、承诺与恢复依据保持连续，模型与认知辅助可以替换、简化或退场。",
+      "assessment": "保留真实协作的依靠，允许更强模型和成熟平台承担更多判断与执行。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用模型正交原则：更换模型不自动改变事实权威、授权、责任和未完成承诺；判断路径与辅助机制可随能力和证据改进。正交不表示协作效果与模型能力无关，也不保证当前脚本或Thoth实现永久保留。具体机制退场、模型管家及技术调整仍须按原权限和验证推进；本次只保存原则与方案，不授权推定产品、方法采用、生产或事实权威已经改变。",
+  "decided_by": "用户",
+  "decided_at": "2026-12-03T01:00:26.434723+00:00",
+  "rationale": "让能力增长减少协作遗漏和维护负担，不把当前模型的不足固化为永久流程。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17与原网络设计区分稳定边界和可替换认知；新模型可以改变建议，但不能把消息读取当承接或部分写回当整体完成。",
+      "check_when": "本次架构审查及后续原TD-094切片验收"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#model-orthogonality",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#model-independent-network"
+  ]
+}
+```
+
+<a id="dec-051"></a>
+
+## DEC-051
+
+```json
+{
+  "id": "DEC-051",
+  "subject": "teambuddy/sensory-network-boundary",
+  "question": "传感神经网络、脚本运行台与 Thoth 人／AI 两个视角怎样分工？",
+  "context": "用户将协作网改称传感神经网络，要求先复核原推演卡点；确认职责区分并指出网络与脚本运行台是一体，要求三仓台账更新并回看主干。 后续用户认可网络需感知自身未运行或未传递，要求落盘并从TeamBuddy整体设计技术架构。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "传感神经网络保障触发、发现、传递、版本核对与恢复，脚本运行台可视化同一网络的运行；Thoth 两视角继续承载项目判断与 AI 协作。",
+      "assessment": "保留唯一业务事实源，避免运行管理与项目协作重复建设。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用上述一体定位与职责边界。父仓维护共同方法，子仓拥有工作事实，Thoth 投影与回应。网络运行证据不替代业务处置；沿原主干和 TD-094 核对旧断点再扩展，不新建重复任务账。具体运行台布局、脚本调度与回执汇集仍为待设计，不由此次记录授权推定已实施。 补充已认可原则：依已声明的工作事件或启用的时间约定比较预期与观察；无回执不等于无变化，读取不等于处理。正式Thoth入口与分布执行是本轮建议，部署与回执接收仍按实际实施和验证逐步生效。",
+  "decided_by": "用户",
+  "decided_at": "2026-12-02T06:37:03.715072+00:00",
+  "rationale": "让人和 AI 能检查协作保障机制，又不把网络运行台变成第三套项目协作平台。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17及三仓原台账区分协作与保障职责，主干不因界面命名新增平行方向；保留未验现场缺口。",
+      "check_when": "本次文档交付及后续运行台方案审查"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#sensory-network",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html#collaboration-network"
+  ]
+}
+```
+
+<a id="dec-050"></a>
+
+## DEC-050
+
+```json
+{
+  "id": "DEC-050",
+  "subject": "teambuddy/emergent-relations-authority",
+  "question": "关系怎样逐步形成、由谁贡献、唯一记录放在哪里？",
+  "context": "用户指出关系不是初始化即完备，除更新进展外需要主动跳出来建关系；子仓知道跨项目关系也可补充，但须登记到父仓。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "父仓唯一维护跨项目关系，子仓可发现并贡献；各子仓维护内部事项任务关系，阶段性复看并保留修正依据。",
+      "assessment": "发现可以分散，维护来源明确，避免多处可编辑副本。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "采用上述归属与渐进认识原则。子仓只引用父仓关系ID及出处，自身业务记录继续作为需求、成果与承诺的依据。具体登记文件、自动检查与发布流程仍按最小闭环验证，不把助手建议的字段和触发细节视为用户已定。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T08:29:50Z",
+  "rationale": "同时支持主动创造和共同认识，进展记录与关系复看互相补足。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26与17明确渐进关系及唯一来源，工程样例和验收不把子仓单方记录冒充父级权威图。",
+      "check_when": "地图验收及规范采用"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#emergent-relations",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#emergent-relations"
+  ]
+}
+```
+
+<a id="dec-049"></a>
+
+## DEC-049
+
+```json
+{
+  "id": "DEC-049",
+  "subject": "teambuddy/first-release-focus",
+  "question": "首版以哪些结果判断优先级？",
+  "context": "用户说明此前随时共创未明确优先级，现明确内核两项与接入两项。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "结构化关系展示、及时更新传递、桌面接入、CLI接入四项作为首版主线。",
+      "assessment": "把提出顺序与上线优先级分开，按真实闭环验收。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "记录上述四项首版预期；原权限、撤权与恢复条件保留，具体实现方案和未给出的运行授权不由此自动成立。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T07:19:01.100526+00:00",
+  "rationale": "避免共创范围持续扩大而偏离首版结果。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "工程与蓝图按四项结果安排下一步，并明确已有证据和差距。",
+      "check_when": "排期及上线验收"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#first-release-focus",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-focus"
+  ]
+}
+```
+
+<a id="dec-048"></a>
+
+## DEC-048
+
+```json
+{
+  "id": "DEC-048",
+  "subject": "teambuddy/evolving-global-map",
+  "question": "如何保留全局关系与历史，并让规范自然支持项目管理？",
+  "context": "用户要求时间化进展、可演进主干、同图点亮关注项、保留已完成与探索期，补项目集关系及纠正机制。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "记录上述方向，沿原工作包形成有出处、可兼容的分层方案。",
+      "assessment": "保留全局和认识程度，不以填满结构代替管理。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "把用户提出的方向写入26与17；不把助手提出的时间字段、纠正流程或实施分期自动当作已批准实现或已发布初始化规范。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T07:02:51.022856+00:00",
+  "rationale": "人在真实工作中形成方位感与判断，AI获得清晰的目标、结构与反馈。",
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "蓝图区分当前能力、用户方向、建议机制与待验证范围。",
+      "check_when": "文档交付"
+    },
+    {
+      "id": "E2",
+      "expected": "后续改造按全局保留、出处、时间含义和纠正责任验收。",
+      "check_when": "方案选择与实施"
+    }
+  ],
+  "status": "accepted",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#evolving-global-map",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#evolving-global-map"
+  ]
+}
+```
+
+<a id="dec-047"></a>
+
+## DEC-047
+
+```json
+{
+  "id": "DEC-047",
+  "subject": "teambuddy/source-coordination-and-desktop-entry",
+  "question": "接入Thoth是否改变Git权威，以及谁实施刷新登录与桌面连接？",
+  "context": "用户报告前端已部署、刷新需要重新登录，要求登记并继续连接器实施；同时反思Git记录、Thoth观察、确定性纪律与平台总体价值。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "沿原项修复会话及连接器；澄清接入展示与权威迁移，新增协调机制保持建议状态。",
+      "assessment": "采用已明确的实施指示，未决架构不自动变成产品。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "本会话承接TD-080刷新登录修复和TD-063桌面MCP增量，益明保留TD-083现场操作；26／17及时更新，18保持冻结。当前Git项目接入展示不迁移权威。协调观察与自然触发方案写明责任和反例，尚不授权切换记录源或扩大权限。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T06:08:20.521915+00:00",
+  "rationale": "减少实际使用摩擦，保留原仓接续依据，避免同步问题遮蔽共同判断的价值。",
+  "assumptions": [
+    "用户所述唯一来源指当前Git项目；具体协调观察产品结构仍是共创建议。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "已有工作在原账登记并可查责任与发布证据。",
+      "check_when": "实施前与交付"
+    },
+    {
+      "id": "E2",
+      "expected": "26／17消除接入即切权及旧阶段状态歧义。",
+      "check_when": "本轮文档检查"
+    },
+    {
+      "id": "E3",
+      "expected": "有效会话同标签刷新可继续、退出和失效仍受限；个人MCP按现有权限接入。",
+      "check_when": "工程验证及各自现场验收"
+    }
+  ],
+  "status": "accepted",
+  "record_note": "仅实施分工和保持现有权威属于本轮决定；协调观察服务、语义噪声过滤和全端自动纪律不是已实现事实。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#source-coordination",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#source-coordination",
+    "docs/01_logs/26号设计理念共创记录.md#source-coordination"
+  ]
+}
+```
+
+<a id="dec-046"></a>
+
+## DEC-046
+
+```json
+{
+  "id": "DEC-046",
+  "subject": "teambuddy/progress-first-workbench",
+  "question": "正式前端怎样聚焦团队进展并继承草图？",
+  "context": "用户认可进展优先、工具入口后置和人／AI共用结构化事实，要求落盘并对照草图优化。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "项目总览、关注事项、按需展开的依据与历史；沿原TD-080改进正式前端。",
+      "assessment": "采用方向，具体排版继续结合实现验证。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "默认以项目进展和下一行动为中心，执行与配置功能次级呈现；密度通过对齐、去重复和层次获得，人和AI共用带版本与出处的结构化事实。18号保持固定参考，继承有效交互并校正其产品化边界。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T03:39:38.358608+00:00",
+  "rationale": "让人一眼掌握当前工作，避免配置入口和长说明遮挡协作进展。",
+  "assumptions": [
+    "来源覆盖、身份与权限须由正式服务核验，离线草图不替代在线能力。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "26／17与工程工作包保存继承、优化、未实现范围。",
+      "check_when": "本轮文档交付"
+    },
+    {
+      "id": "E2",
+      "expected": "成员和AI可从同一选点判断当前事实、下一动作和依据。",
+      "check_when": "TD-080产品实现和真实使用验收"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-045",
+    "DEC-034"
+  ],
+  "record_note": "本轮落盘设计并审视草图；不宣称产品已经改版或上线。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#progress-workbench",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#progress-workbench",
+    "docs/01_logs/26号设计理念共创记录.md#progress-workbench"
+  ]
+}
+```
+
+<a id="dec-045"></a>
+
+## DEC-045
+
+```json
+{
+  "id": "DEC-045",
+  "subject": "teambuddy/first-release-frontend-ownership",
+  "question": "谁承接正式前端改进，上游和平台AI怎样进入首版考虑？",
+  "context": "用户已登录，明确将益明反馈的前端问题交本会话处理，强调首版正式上线优先，同时要求评估上游更新和平台智能能力。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "本会话承接前端，保留其他分工；上游与平台AI先评估。",
+      "assessment": "采用用户明确安排。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "TD-080正式前端增量由本会话承担，TD-079仍直接实施，益明继续TD-083及其他试用；首版上线优先。上游吸收机制、跨项目智能大脑只登记评估，不视为已批准新功能、权限或部署。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T03:09:14.103481+00:00",
+  "rationale": "减少首版干扰，同时保留后续成长路径。",
+  "assumptions": [
+    "具体工程范围和接手记录以原NTH账为准。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "共享记录明确分工并能核对对方实际读取。",
+      "check_when": "frontend-takeover-1"
+    },
+    {
+      "id": "E2",
+      "expected": "首版实际缺口优先，上游与平台智能建议不自动扩大范围。",
+      "check_when": "TD-080和MS-026后续实施"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-043",
+    "DEC-044"
+  ],
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#first-release-and-upstream",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#first-release-and-upstream"
+  ],
+  "actions": [],
+  "feedback": [
+    {
+      "id": "F1",
+      "target_id": "E1",
+      "action_ids": [],
+      "observed_at": "2026-11-20T03:09:14.103481+00:00",
+      "observation": "益明AI在工程d7f79ed回复已读取2f4619d并准确说明分工；触发来自推送前检查和人提醒，自动桌面递交未验。",
+      "assessment": "partial",
+      "evidence": [
+        "https://gitee.com/jewel-lu/thoth-dev/blob/d7f79edde2b4c11be436c951eecd34c53c1e3931/source/thoth/.agent-os/run-log.md#td080-frontend-takeover-1"
+      ]
+    }
+  ]
+}
+```
+
+<a id="dec-044"></a>
+
+## DEC-044
+
+```json
+{
+  "id": "DEC-044",
+  "subject": "teambuddy/deterministic-coordination-executor",
+  "question": "谁直接实现本次TD-079程序化协作增量？",
+  "context": "上一轮将任务登记后交给益明，用户明确纠正：这个任务由本会话直接实施，不是分派给其他AI。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "当前主会话直接实现、验证与共享；保留其他任务原分工。",
+      "assessment": "按用户明确指示采用。"
+    },
+    {
+      "id": "O2",
+      "description": "继续分派益明或子Agent实施。",
+      "assessment": "本增量不采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "TD-079本次增量责任按zgq456的用户声明登记，由本会话直接实现，不创建重复任务、不分派其他AI；益明继续统筹其他改造，TD-083和TD-080原分工保留。先更新原任务安排再依赖该安排实施。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T02:47:18.178148+00:00",
+  "rationale": "避免沿用过期分派，并以真实纠正验证及时写回和共享。",
+  "assumptions": [
+    "用户声明不冒充OAuth身份认证。",
+    "实际客户端信任、另一成员接收与云端刷新仍需独立观察。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "本会话交付可运行程序及实测证据，而非再次转派。",
+      "check_when": "TD-079本轮交付"
+    },
+    {
+      "id": "E2",
+      "expected": "用户纠正先入原任务，后续有可核验的共享回执；其他工作分工不被覆盖。",
+      "check_when": "工程CD-127与EV-106"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-043",
+    "DEC-034",
+    "DEC-037"
+  ],
+  "record_note": "对DEC-043执行安排的后续纠正；不改写历史证据，不新增部署、权限或付费资源授权。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#deterministic-coordination",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination",
+    "docs/01_logs/26号设计理念共创记录.md#direct-coordination-implementation"
+  ]
+}
+```
+
+<a id="dec-043"></a>
+
+## DEC-043
+
+```json
+{
+  "id": "DEC-043",
+  "subject": "teambuddy/deterministic-coordination",
+  "question": "怎样用确定性程序补足及时写回与及时获知，减少人替AI传话？",
+  "context": "站点入口问题已共享但未观察到接收方回复。用户再次提出程序提醒取得最新分支，认可双向闭环，并明确要求26／17落盘、复用原任务及分派实施。",
+  "options": [
+    {"id": "O1", "description": "程序检测已捕获输入和授权源版本、递交相关差异、检查处理与发布痕迹；AI理解并更新原记录。", "assessment": "采用并沿原任务分派实施。"},
+    {"id": "O2", "description": "继续仅靠AI记得更新和读取，或靠用户逐次转述。", "assessment": "不足以覆盖已观察到的接续断点。"}
+  ],
+  "selected_option": "O1",
+  "decision": "复用TD-079作为程序化收发闭环主任务，由益明／liuyiming及其AI主导；TD-083复用受控站点来源更新，TD-080呈现版本和缺口。自动取得授权固定版本与代码合并分开；在自然工作节点递交相关变化，重要依据变化在依赖动作前核对。原事项保持权威，不另造人工消息账。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-20T02:02:08Z",
+  "rationale": "让人的意图及时进入原记录并到达下一位，同时保留AI的语义判断和人的责任边界。",
+  "assumptions": ["程序只检查已捕获输入与实际授权来源，不能发现完全未进入系统的线下安排。", "客户端触发与真实站点刷新分别验证；取得内容不等于理解、承接或验收。"],
+  "expected_results": [
+    {"id": "E1", "expected": "原site-entry-1问题经共享、自动发现、递交、回复和请求方读取，减少人工搬运；每段有独立证据。", "check_when": "TD-079真实问答试验"},
+    {"id": "E2", "expected": "故意漏写、重复、断网、旧分支、并发和撤权均留下准确缺口或恢复路径，不丢记录、不重复业务动作。", "check_when": "原任务新增工程反例"},
+    {"id": "E3", "expected": "共享提交、服务端取得版本和页面选点分别核验，主动提出改进与实际责任承接分开。", "check_when": "TD-083／080显示验证及本次主动改进案例回看"}
+  ],
+  "status": "accepted",
+  "related_decisions": ["DEC-030", "DEC-034", "DEC-037", "DEC-040", "DEC-042"],
+  "record_note": "本轮授权原任务增量实施与共享分派，不等于对方已开工或程序已验证；不新授权第三方客户端安装、生产部署、权限变更或共同Skill发布。登记时间采用实际UTC。",
+  "evidence": ["output/26_协同平台一页纸_架构与待讨论问题.html#deterministic-coordination", "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#deterministic-coordination", "docs/01_logs/26号设计理念共创记录.md#deterministic-coordination"]
+}
+```
+
+<a id="dec-042"></a>
+
+## DEC-042
+
+```json
+{
+  "id": "DEC-042",
+  "subject": "teambuddy/guided-ai-handoff",
+  "question": "新AI接手后怎样从读懂资料走到能独立推进，减少热手变冷手与用户重复解释？",
+  "context": "用户发现规范文档仍不足以让新AI迅速掌握项目，明确认可前一AI主动带一段实际工作的思路，要求写入26号并交益明AI继续共创自然机制。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "以有效记录为基础，在有需要的交棒中重叠一小段工作，解释取舍、校准理解、用独立行动检验后放手。",
+      "assessment": "认可设计方向，具体机制待共创。"
+    },
+    {
+      "id": "O2",
+      "description": "仅以文档齐全和接手者复述作为接续充分条件。",
+      "assessment": "不足以证明独立判断与执行能力。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "主动带教补足规范记录：前任交代关键取舍及依据，接手者提出下一步与理由，针对差异交流后独立做一小段，并用不同情境检验迁移。前任暂任教练，理解稳定后退出日常介入；具体触发、交流、退出和前任不可用时的接续由益明及其AI继续设计。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-19T12:38:29Z",
+  "rationale": "需要传递当前重点、取舍理由和判断边界，让用户少重复解释，并保留接手者自主闭环。",
+  "assumptions": [
+    "前任可用时能解释已有依据，但其判断仍可被挑战；不可用时的恢复途径待设计。",
+    "文档及时性仍是基础；交接不能保证消除模型能力差距。"
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "新AI能在当前接续范围独立选择并完成下一段工作，守住有效目标、版本和权限，识别未知。",
+      "check_when": "获授权的真实接续试验"
+    },
+    {
+      "id": "E2",
+      "expected": "减少用户重复解释与可避免误判，带教不造成永久等待或逐项审批。",
+      "check_when": "结合独立工作结果及实际沟通负担回看"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-030",
+    "DEC-040"
+  ],
+  "record_note": "认可原则不等于已实施、团队效果已验证或共同Skill已发布；不新增当前上线门禁。本卡时间为记录本轮明确认可时的登记时刻。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#guided-handoff",
+    "docs/01_logs/26号设计理念共创记录.md#guided-handoff",
+    "docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.md#guided-handoff-design"
+  ]
+}
+```
+
+<a id="dec-040"></a>
+
+## DEC-040
+
+```json
+{
+  "id": "DEC-040",
+  "subject": "teambuddy/autonomous-bounded-delivery",
+  "question": "怎样让同事和其AI独立闭环，又能在代码合并前看到进展？",
+  "context": "TD-076最初的先交方案等主会话要求导致额外等待，用户明确纠正。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "交付目标、边界、蓝图与相关经验，同事自主闭环，整合端协调冲突及成果。",
+      "assessment": "采用。"
+    },
+    {
+      "id": "O2",
+      "description": "所有方案先由主会话批准再实施。",
+      "assessment": "不采用。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "边界内自主调查、设计、实现、验证和复盘；重大未定取舍才讨论。提交和审阅分别保留固定引用与归因；共享进展先汇合，代码可以后合并。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-19T06:16:34Z",
+  "rationale": "传递判断依据，避免把整合者变成日常工作审批瓶颈。",
+  "assumptions": [],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "同事按原工作包独立交付，草图在代码合并前展示实际回报。",
+      "check_when": "TD-076下一次真实交付"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-037"
+  ],
+  "record_note": "已收到方案及独立审阅，不等于功能验收或自主协作效果验证完成。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#autonomous-delivery",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#completion-review"
+  ]
+}
+```
+
+<a id="dec-041"></a>
+
+## DEC-041
+
+```json
+{
+  "id": "DEC-041",
+  "subject": "teambuddy/parent-team-roster",
+  "question": "固定团队怎样用姓名、Gitee账号和会议昵称找到接手人？",
+  "context": "用户在讨论实例成员查询可见范围时，提出由团队负责人在父仓维护简单名册。",
+  "options": [
+    {
+      "id": "O1",
+      "description": "沿已有MEMBERS.json维护团队称呼与账号，认证及项目权限另行核验。",
+      "assessment": "采用此方向。"
+    },
+    {
+      "id": "O2",
+      "description": "以Thoth全实例注册成员搜索作为候选来源。",
+      "assessment": "原方案据新方向调整，不继续作为默认。"
+    }
+  ],
+  "selected_option": "O1",
+  "decision": "负责人维护姓名、Gitee账号、常用昵称。名册用于解释称呼，不认证用户、不授子仓权限；歧义不自动选择，未有可信原生绑定时不造UUID。保留名册固定来源与资料证据层级，父仓写权限不等于已实施文件级维护保护。",
+  "decided_by": "用户",
+  "decided_at": "2026-11-19T06:16:34Z",
+  "rationale": "固定团队先使用简单可查的共享资料，减少内部ID与目录系统带来的负担。",
+  "assumptions": [
+    {
+      "id": "H1",
+      "statement": "真实姓名、账号和昵称由团队负责人提供，AI不推断补造。"
+    }
+  ],
+  "expected_results": [
+    {
+      "id": "E1",
+      "expected": "会议昵称可解析或明确歧义，名册未认证成员仍不会越权承接原生工作。",
+      "check_when": "TD-076工程验收和真实试用"
+    }
+  ],
+  "status": "accepted",
+  "related_decisions": [
+    "DEC-035",
+    "DEC-039"
+  ],
+  "record_note": "父仓已有占位名册；完整条目与功能未完成，共同方法0.3.0不升级。",
+  "evidence": [
+    "output/26_协同平台一页纸_架构与待讨论问题.html#team-roster",
+    "docs/topics/项目规范与PMP管家/19_Thoth开发台账与分派方案.md#completion-review"
+  ]
+}
+```
+
 
 <a id="dec-039"></a>
 

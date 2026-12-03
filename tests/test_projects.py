@@ -123,6 +123,258 @@ class ProjectBehavior(unittest.TestCase):
         return self.projects.parser().parse_args(["init", "--parent", str(self.parent), "--id", pid,
                                             "--name", "新项目", "--owner", "member-a", "--apply"])
 
+    def prepare_full_release(self):
+        tools = SCRIPT.parent
+        for name in ("methods.py", "project_hook.py"):
+            shutil.copyfile(tools / name, self.script.with_name(name))
+        version = (tools.parent / "VERSION").read_text(encoding="utf-8").strip()
+        (self.package / "VERSION").write_text(version + "\n", encoding="utf-8")
+        release = self.base / "release"
+        subprocess.run([sys.executable, "-B", str(tools / "methods.py"), "build",
+                        "--root", str(tools.parent), "--output", str(release)],
+                       check=True, capture_output=True)
+        return version, release
+
+    def external_path(self, name):
+        workspace = tempfile.TemporaryDirectory(prefix="team-projects-external-")
+        self.addCleanup(workspace.cleanup)
+        return Path(workspace.name).resolve() / name
+
+    def test_external_init_applies_locked_method_and_ordinary_unborn_commit(self):
+        version, release = self.prepare_full_release()
+        child = self.external_path("external")
+        parent_remote, child_remote = self.base / "parent.git", self.base / "child.git"
+        self.git(self.base, "clone", "--bare", str(self.parent), str(parent_remote))
+        self.git(self.base, "init", "--bare", "--initial-branch=main", str(child_remote))
+        args = ["init", "--parent", self.parent, "--id", "external", "--name", "新项目",
+                "--owner", "member-a", "--path", child, "--package", release, "--baseline-backbone",
+                "--remote", child_remote.as_uri()]
+        preview = self.cli(*args)
+        wrong_pin = self.cli(*args, "--expect-package-sha256", "0" * 64, "--apply", ok=False)
+        self.assertEqual(wrong_pin["error"]["code"], "PACKAGE_CHANGED")
+        self.assertFalse(child.exists())
+        invocation = self.projects.parser().parse_args([*map(str, args), "--expect-package-sha256",
+                                                        preview["package"]["sha256"], "--apply"])
+        with mock.patch.object(self.projects, "ensure_initial_backbone_review",
+                               side_effect=OSError("injected initial base failure")):
+            with self.assertRaises(self.projects.ProjectError) as caught:
+                self.projects.cmd_init(invocation)
+        self.assertEqual(caught.exception.details["stage"], "initial_backbone_review")
+        self.assertEqual(self.projects.load_registry(self.parent)["projects"], [])
+        result = self.cli("recover", "--parent", self.parent, "--transaction",
+                          caught.exception.details["transaction_id"], "--apply")
+        self.assertIsNone(result["observation"]["head"])
+        self.assertEqual(result["methods"], {"status": "adopted", "version": version})
+        self.assertEqual(result["git_hook"]["status"], "installed")
+        self.assertEqual(result["backbone_baseline"], "recorded")
+        self.assertNotIn(str(child), (self.parent / "PROJECTS.json").read_text(encoding="utf-8"))
+        paths = [item.decode("utf-8") for item in self.git(
+            child, "ls-files", "-z", "--others", "--exclude-standard").stdout.split(b"\0") if item]
+        profile = "ai-workplace/project-check.json"
+        tool = child / ".team-governance/versions" / version / "tools/project_check.py"
+
+        def check(command, *args):
+            proc = subprocess.run([sys.executable, "-I", "-B", str(tool), command,
+                                   "--repo", str(child), "--profile", profile, *args], capture_output=True)
+            output = json.loads(proc.stdout)
+            self.assertEqual(proc.returncode, 0, output)
+            return output
+
+        report = check("enter", "--paths", *paths, "--available-method-package", str(release))
+        self.assertEqual(report["collaboration"]["methods"]["available_release"]["status"], "same_version")
+        self.assertEqual(report["collaboration"]["git_hook"]["status"], "installed")
+        self.assertEqual(report["collaboration"]["git_monitor"]["status"], "not_configured")
+        self.git(child, "add", "--", *paths)
+        rejected = self.git(child, "commit", "-m", "without index receipt", check=False)
+        self.assertNotEqual(rejected.returncode, 0)
+        check("save", "--paths", *paths, "--include-existing", *paths, "--delivery", "index")
+        self.git(child, "commit", "-m", "first ordinary commit")
+        head = self.git(child, "rev-parse", "HEAD").stdout.decode("ascii").strip()
+        check("save", "--paths", *paths, "--include-existing", *paths, "--delivery", "commit", "--commit", head)
+        self.git(child, "push", "origin", "main")
+        self.commit(self.parent, "PROJECTS.json")
+        self.git(self.parent, "push", parent_remote.as_uri(), "main")
+        verified = self.cli("verify-shared", "--parent", self.parent, "--id", "external",
+                            "--parent-remote", parent_remote.as_uri(), "--parent-ref", "refs/heads/main")
+        self.assertEqual(verified["child"]["commit"], head)
+        for name, expected in self.projects.OPTIONAL_ENTRIES.items():
+            self.assertEqual(verified["child"]["entries"][name]["path"], expected)
+
+    def test_external_recovery_reuses_adoption_and_preserves_post_scaffold_edits(self):
+        _, release = self.prepare_full_release()
+        child = self.external_path("external")
+        args = self.init_args("external")
+        args.path, args.package = str(child), str(release)
+        with mock.patch.object(self.projects, "ensure_git_hook", side_effect=OSError("injected hook failure")):
+            with self.assertRaises(self.projects.ProjectError) as caught:
+                self.projects.cmd_init(args)
+        failure = caught.exception.details
+        self.assertEqual(failure["stage"], "install_git_hook")
+        self.assertTrue(failure["registration_complete"])
+        adoption = child / ".team-governance/adoption.json"
+        before = adoption.read_bytes()
+        readme = child / "README.md"
+        readme.write_bytes(readme.read_bytes() + b"\nLater project text.\n")
+        self.cli("init", "--parent", self.parent, "--id", "another", "--name", "另一个项目", "--owner", "member-a", "--apply")
+        reply = self.cli("recover", "--parent", self.parent, "--transaction", failure["transaction_id"], "--apply")
+        self.assertEqual(reply["git_hook"]["status"], "installed")
+        self.assertEqual(adoption.read_bytes(), before)
+        self.assertIn(b"Later project text.", readme.read_bytes())
+        self.assertEqual([r["project_id"] for r in self.projects.load_registry(self.parent)["projects"]], ["external", "another"])
+
+    def test_external_obtain_preserves_reference_behavior_and_rejects_nested_target(self):
+        source, record = self.child("source")
+        remote = self.base / "origin.git"
+        self.git(self.base, "clone", "--bare", str(source), str(remote))
+        record["remote_url"] = remote.as_uri()
+        self.write_registry([record])
+        nested = self.cli("obtain", "--parent", self.parent, "--id", "source", "--path", source / "nested", "--apply", ok=False)
+        self.assertEqual(nested["error"]["code"], "TARGET_NESTED_REPOSITORY")
+        target = self.external_path("reference")
+        result = self.cli("obtain", "--parent", self.parent, "--id", "source", "--path", target, "--apply")
+        self.assertEqual(result["checkout"], str(target))
+        self.assertFalse((target / ".team-governance").exists())
+        self.assertFalse((target / ".git/hooks/pre-commit").exists())
+        self.assertEqual((target / "README.md").read_bytes(), (source / "README.md").read_bytes())
+
+    def test_shared_readback_handles_empty_work_and_independent_parent_and_child_publication(self):
+        parent_remote = self.base / "parent.git"
+        self.git(self.base, "clone", "--bare", str(self.parent), str(parent_remote))
+        for first in ("child", "parent"):
+            pid = first + "-first"
+            child = self.external_path(pid)
+            child_remote = self.base / (pid + ".git")
+            self.git(self.base, "init", "--bare", "--initial-branch=main", str(child_remote))
+            self.cli("init", "--parent", self.parent, "--id", pid, "--name", "新项目", "--owner", "member-a",
+                     "--path", child, "--remote", child_remote.as_uri(), "--apply")
+            self.commit(child, *[item.decode() for item in self.git(child, "ls-files", "-z", "--others", "--exclude-standard").stdout.split(b"\0") if item])
+            self.commit(self.parent, "PROJECTS.json")
+            repositories = {"parent": (self.parent, parent_remote), "child": (child, child_remote)}
+            args = ["verify-shared", "--parent", self.parent, "--id", pid, "--parent-remote", parent_remote.as_uri(),
+                    "--parent-ref", "refs/heads/main"]
+
+            def publish(side):
+                checkout, remote = repositories[side]
+                self.git(checkout, "push", remote.as_uri(), "refs/heads/main:refs/heads/main")
+
+            publish(first)
+            second = "parent" if first == "child" else "child"
+            partial = self.cli(*args, ok=False)
+            self.assertEqual(partial[first]["status"], "verified")
+            self.assertEqual(partial[second]["status"], "not_shared")
+            publish(second)
+            complete = self.cli(*args)
+            self.assertTrue(complete["shared_verified"])
+            self.assertIn("work", complete["child"]["entries"])
+            self.assertIn("structure", complete["child"]["entries"])
+            self.assertNotIn("backbone_review", complete["child"]["entries"])
+        self.assertEqual(self.cli(*args[:5], "--parent-remote", (self.base / "missing.git").as_uri(),
+                                  "--parent-ref", "refs/heads/main", ok=False)["parent"]["status"], "unknown")
+
+    def test_concurrent_parent_publication_preserves_other_registration(self):
+        remote = self.base / "parent.git"
+        self.git(self.base, "clone", "--bare", str(self.parent), str(remote))
+        peer = self.base / "peer"
+        self.git(self.base, "clone", str(remote), str(peer))
+        peer_record = self.record("peer-project", "https://gitee.com/member/peer-project.git")
+        original = json.loads((peer / "PROJECTS.json").read_bytes())
+        original["projects"].append(peer_record)
+        self.projects.atomic_json(peer / "PROJECTS.json", original)
+        self.commit(peer, "PROJECTS.json")
+        self.git(peer, "push", "origin", "main")
+
+        pid = "new-project"
+        candidate = self.record(pid, "git@gitee.com:member/other-project.git")
+        self.write_registry([candidate])
+        self.commit(self.parent, "PROJECTS.json")
+        rejected = self.git(self.parent, "push", remote.as_uri(), "main", check=False)
+        self.assertNotEqual(rejected.returncode, 0)
+        args = ["verify-shared", "--parent", self.parent, "--id", pid, "--parent-remote", remote.as_uri(),
+                "--parent-ref", "refs/heads/main"]
+        self.assertEqual(self.cli(*args, ok=False)["parent"]["reason"], "project_not_in_remote_registry")
+        self.git(self.parent, "fetch", remote.as_uri(), "refs/heads/main")
+        merge = self.git(self.parent, "merge", "--no-commit", "FETCH_HEAD", check=False)
+        self.assertNotEqual(merge.returncode, 0)  # Both sides edited the single registry.
+        latest = json.loads(self.git(self.parent, "show", "FETCH_HEAD:PROJECTS.json").stdout)
+        latest["projects"].append(candidate)
+        self.projects.atomic_json(self.parent / "PROJECTS.json", latest)
+        self.commit(self.parent, "PROJECTS.json")
+        self.git(self.parent, "push", remote.as_uri(), "main")
+        self.assertEqual(self.cli(*args, ok=False)["parent"]["status"], "verified")
+        shared = json.loads(self.git(remote, "show", "refs/heads/main:PROJECTS.json").stdout)
+        self.assertEqual(shared["projects"], [peer_record, candidate])
+
+    def test_offline_registration_later_shares_same_authority_and_preserves_work_history(self):
+        pid = "offline-project"
+        child = self.external_path(pid)
+        parent_remote, child_remote = self.base / "parent.git", self.base / "child.git"
+        self.git(self.base, "clone", "--bare", str(self.parent), str(parent_remote))
+        self.git(self.base, "init", "--bare", "--initial-branch=main", str(child_remote))
+        self.cli("init", "--parent", self.parent, "--id", pid, "--name", "Offline", "--owner", "member-a",
+                 "--path", child, "--apply")
+        args = ["verify-shared", "--parent", self.parent, "--id", pid, "--parent-remote", parent_remote.as_uri(),
+                "--parent-ref", "refs/heads/main"]
+        self.assertEqual("remote_not_configured", self.cli(*args, ok=False)["child"]["reason"])
+
+        ledger_path = child / "ai-workplace/work.json"
+        operation = self.base / "operation.json"
+        self.projects.atomic_json(operation, {
+            "operation_id": "create-W-1", "action": "create", "work_id": "W-1",
+            "authorization_ref": "fixture-offline-create", "expected_revision": 0,
+            "actor": {"member_id": "member-a", "kind": "human", "tool": "fixture", "run_id": "offline"},
+            "payload": {"title": "Existing work", "owner": "member-a", "requirement": "Preserve this history"},
+        })
+        subprocess.run([sys.executable, str(WORK_TOOL), "apply", "--file", str(ledger_path),
+                        "--operation", str(operation), "--apply"], check=True, capture_output=True)
+        original = json.loads(ledger_path.read_bytes())
+        paths = self.git(child, "ls-files", "-z", "--others", "--exclude-standard").stdout.split(b"\0")
+        self.commit(child, *[item.decode() for item in paths if item])
+
+        ref = "refs/heads/main"
+        self.git(child, "remote", "add", "origin", child_remote.as_uri())
+        record = self.projects.find_record(self.parent, pid)
+        record["remote_url"] = child_remote.as_uri()
+        record["authority"]["remote"] = "origin"
+        self.write_registry([record])
+        self.commit(self.parent, "PROJECTS.json")
+        self.git(self.parent, "push", parent_remote.as_uri(), "main")
+        self.git(child, "push", "origin", "main")
+        partial = self.cli(*args, ok=False)
+        self.assertEqual("verified", partial["parent"]["status"])
+        self.assertEqual("WORK_AUTHORITY_CONFLICT", partial["child"]["findings"][0]["code"])
+        missing_parent = self.cli(*args[:5], "--parent-ref", ref, ok=False)
+        self.assertEqual("remote_not_configured", missing_parent["parent"]["reason"])
+        self.assertEqual("conflict", missing_parent["child"]["status"])
+
+        self.projects.atomic_json(ledger_path, {})
+        self.commit(child, "ai-workplace/work.json")
+        self.git(child, "push", "origin", "main")
+        self.assertEqual("WORK_SCHEMA_CONFLICT", self.cli(*args, ok=False)["child"]["findings"][0]["code"])
+
+        new_work = {**original, "authority": {**original["authority"], "remote": child_remote.as_uri(), "ref": ref}}
+        self.projects.atomic_json(ledger_path, new_work)
+        self.commit(child, "ai-workplace/work.json")
+        self.git(child, "push", "origin", "main")
+        self.assertTrue(self.cli(*args)["shared_verified"])
+        restored = json.loads(self.git(child_remote, "show", ref + ":ai-workplace/work.json").stdout)
+        self.assertEqual({k: v for k, v in original.items() if k != "authority"},
+                         {k: v for k, v in restored.items() if k != "authority"})
+        replay = subprocess.run([sys.executable, str(WORK_TOOL), "verify-shared", "--file", str(ledger_path),
+                                 "--repo", str(child), "--operation-id", "create-W-1"],
+                                check=True, capture_output=True)
+        self.assertEqual("shared_verified", json.loads(replay.stdout)["status"])
+
+        peer = self.base / "peer"
+        self.git(self.base, "clone", str(parent_remote), str(peer))
+        reg = json.loads((peer / "PROJECTS.json").read_bytes())
+        reg["projects"][0]["authority"]["branch"] = "refs/heads/other"
+        self.projects.atomic_json(peer / "PROJECTS.json", reg)
+        self.commit(peer, "PROJECTS.json")
+        self.git(peer, "push", "origin", "main")
+        conflict = self.cli(*args, ok=False)
+        self.assertEqual("remote_registration_differs", conflict["parent"]["reason"])
+        self.assertEqual("verified", conflict["child"]["status"])
+
     def test_preview_changes_nothing(self):
         before = (self.parent / "PROJECTS.json").read_bytes()
         result = self.cli("init", "--parent", self.parent, "--id", "new-project", "--name", "项目", "--owner", "member-a")
@@ -148,7 +400,7 @@ class ProjectBehavior(unittest.TestCase):
         self.assertFalse(self.git(child, "rev-parse", "--verify", "HEAD", check=False).returncode == 0)
         self.commit(child, "README.md", "AGENTS.md", ".gitignore", "ai-workplace")
         snap = self.cli("snapshot", "--parent", self.parent, "--id", "new-project")
-        self.assertEqual(set(snap["projects"][0]["entries"]), set(self.projects.ENTRIES))
+        self.assertEqual(set(snap["projects"][0]["entries"]), {*self.projects.ENTRIES, "structure"})
 
     def test_unborn_snapshot_does_not_fall_back_to_working_tree(self):
         self.projects.cmd_init(self.init_args())
@@ -413,6 +665,13 @@ class ProjectBehavior(unittest.TestCase):
             self.projects.validate_record(record)
         self.assertEqual(caught.exception.code, "ENTRIES")
 
+        optional = self.record("planned")
+        optional["entries"].update(self.projects.OPTIONAL_ENTRIES)
+        self.assertEqual(self.projects.validate_record(optional), optional)
+        del optional["entries"]["structure"]
+        with self.assertRaises(self.projects.ProjectError):
+            self.projects.validate_record(optional)
+
     def test_scaffold_profile_matches_package_and_preserves_version_bytes(self):
         (self.parent / "VERSION").write_text("9.9.9\n", encoding="utf-8")
         self.projects.cmd_init(self.init_args())
@@ -433,6 +692,22 @@ class ProjectBehavior(unittest.TestCase):
         self.assertIn(": text: unset", result)
         self.assertFalse((child / ".git/hooks/pre-commit").exists())
         self.assertIn("首次在本机进入", (child / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_initializes_exploration_with_only_explicit_project_goal(self):
+        args = self.init_args()
+        args.goal = "Clarify who uses the report"
+        self.projects.cmd_init(args)
+        child = self.parent / "projects/new-project"
+        profile = self.projects.read_json(child / "ai-workplace/project-check.json")
+        review = profile["backbone_review"]
+        structure = self.projects.read_json(child / review["structure"])
+        self.assertEqual(structure["currentFocus"], args.goal)
+        self.assertEqual(structure["backbone"], {"mode": "exploring", "itemIds": []})
+        self.assertFalse((child / review["record"]).exists())
+        self.assertNotIn("currentFocus", json.loads(self.projects.scaffold({
+            "project_id": "another-project", "display_name": "Another project",
+            "entries": self.projects.ENTRIES, "adoption": {"version": "0.5.0"},
+        })[review["structure"]]))
 
     def test_registration_keeps_other_records_and_rejects_id_mismatch(self):
         a, ra = self.child("project-a")

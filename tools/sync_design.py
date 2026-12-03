@@ -2,6 +2,7 @@
 """One-way design document sync with provenance and protection for local edits."""
 import argparse
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,11 @@ from urllib.parse import quote, unquote, urlsplit
 SOURCE = 'output/26_协同平台一页纸_架构与待讨论问题.html'
 TARGET = 'docs/design/26_协同平台一页纸_架构与待讨论问题.html'
 MANIFEST = 'docs/design/SOURCE.json'
-HREF = re.compile(r'(href=[\"\x27])([^\"\x27]+)([\"\x27])')
+REFERENCES = 'docs/design/references'
+# Only this self-contained generated blueprint is an offline HTML dependency.
+# Other assets require an explicit rule; do not recursively mirror the research repo.
+HTML_REFERENCES = {'docs/topics/项目规范与PMP管家/17_teambuddy共创与建设台账.html'}
+HREF = re.compile(r'(\bhref\s*=\s*[\"\x27])([^\"\x27]+)([\"\x27])', re.I)
 MDLINK = re.compile(r'(\]\()([^\)]+)(\))')
 
 
@@ -96,7 +101,7 @@ def prepare(source_root):
         ref = source_rel(root, html_path, m.group(2))
         if ref is None: return m.group(0)
         rel, anchor = ref
-        if not rel.endswith('.md'):
+        if not rel.endswith('.md') and rel not in HTML_REFERENCES:
             raise SyncError('New local asset type needs an explicit sync rule: ' + rel)
         source = safe(root, rel)
         content = source.read_bytes()
@@ -107,10 +112,19 @@ def prepare(source_root):
             nested = source_rel(root, source, match.group(2).strip('<>'))
             if nested is None: return match.group(0)
             return match.group(1) + url_for(*nested) + match.group(3)
-        generated = ('> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源]('
-                     + url_for(rel) + ')；不在此副本独立修订。\n\n'
-                     + MDLINK.sub(nested_link, content.decode('utf-8-sig')))
-        out = 'docs/design/references/' + rel
+        if rel in HTML_REFERENCES:
+            def nested_html_link(match):
+                nested = source_rel(root, source, html.unescape(match.group(2)))
+                if nested is None: return match.group(0)
+                return match.group(1) + html.escape(url_for(*nested), quote=True) + match.group(3)
+            generated = HREF.sub(nested_html_link, content.decode('utf-8-sig'))
+            generated += ('\n<!-- Reading copy from ' + url_for(rel)
+                          + '; edit the source, then run sync_design.py. -->\n')
+        else:
+            generated = ('> 本文是26号阅读副本的来源摘存，维护与进一步引用回到[研究源]('
+                         + url_for(rel) + ')；不在此副本独立修订。\n\n'
+                         + MDLINK.sub(nested_link, content.decode('utf-8-sig')))
+        out = REFERENCES + '/' + rel
         outputs[out] = generated.encode('utf-8')
         replacement = 'references/' + rel + ('#' + anchor if anchor else '')
         return m.group(1) + replacement + m.group(3)
@@ -132,7 +146,33 @@ def prepare(source_root):
     return manifest, outputs
 
 
-def run(source_root, target_root, check=False, resume=False):
+def obsolete_reference_paths(target, obsolete, allow_missing=False):
+    """Preflight only manifest-owned, unchanged files inside the reference tree."""
+    reference_root = safe(target, REFERENCES)
+    paths = []
+    for name, expected in obsolete.items():
+        path = safe(target, name)
+        if path == reference_root or not path.is_relative_to(reference_root):
+            raise SyncError('Obsolete reference is outside the reading-copy directory: ' + name)
+        if not path.exists() and allow_missing:
+            continue  # A journal-authorized deletion may have completed before interruption.
+        if not path.is_file() or digest(path.read_bytes()) != expected:
+            raise SyncError('Obsolete reference changed locally; preserve and reconcile: ' + name)
+        paths.append((name, expected))
+    return paths
+
+
+def remove_obsolete_references(target, obsolete):
+    # Recheck immediately before each unlink: a change after the initial preflight
+    # must retain the journal and the independent edit, rather than silently remove it.
+    for name, expected in obsolete_reference_paths(target, obsolete, allow_missing=True):
+        obsolete_reference_paths(target, {name: expected})
+        safe(target, name).unlink()
+
+
+def run(source_root, target_root, check=False, resume=False, prune_obsolete_references=False):
+    if check and resume:
+        raise SyncError('Check cannot resume or modify an interrupted sync')
     target = Path(target_root).resolve()
     manifest_path = safe(target, MANIFEST)
     journal = safe(target, 'docs/design/SYNC_PENDING.json')
@@ -146,12 +186,17 @@ def run(source_root, target_root, check=False, resume=False):
         if current['source_files'] != wanted['source_files'] or current['generated_files'] != wanted['generated_files']:
             raise SyncError('Source changed since interruption; reconcile without overwriting the partial copy')
         before = (pending.get('previous_manifest') or {}).get('generated_files', {})
+        obsolete = {name: before[name] for name in before.keys() - wanted['generated_files'].keys()}
+        if obsolete != pending.get('obsolete_references', {}):
+            raise SyncError('Pending sync does not authorize this reference removal')
+        obsolete_reference_paths(target, obsolete, allow_missing=True)
         for name, after_hash in wanted['generated_files'].items():
             p = safe(target, name)
             found = digest(p.read_bytes()) if p.exists() else None
             if found not in {after_hash, before.get(name)}:
                 raise SyncError('Independent edit during interrupted sync: ' + name)
         for name, data in outputs.items(): atomic(safe(target, name), data)
+        remove_obsolete_references(target, obsolete)
         atomic(manifest_path, (json.dumps(wanted, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
         journal.unlink()
         return {'status': 'resumed', 'source_commit': wanted['source_commit']}
@@ -169,16 +214,20 @@ def run(source_root, target_root, check=False, resume=False):
         return {'status': 'current', 'source_commit': old['source_commit'], 'files': len(old['generated_files'])}
     if old and old['source_files'] == current['source_files']:
         return {'status': 'unchanged', 'source_commit': old['source_commit']}
-    if old and set(old['generated_files']) - set(outputs):
-        raise SyncError('Source dropped a reference; reconcile old mirror files explicitly')
+    obsolete = {name: value for name, value in (old or {}).get('generated_files', {}).items() if name not in outputs}
+    if obsolete and not prune_obsolete_references:
+        raise SyncError('Source dropped a reference; inspect and explicitly use --prune-obsolete-references')
+    obsolete_reference_paths(target, obsolete)
     for name in outputs:
         p = safe(target, name)
         if p.exists() and (not old or name not in old['generated_files']):
             raise SyncError('Unowned target exists: ' + name)
     # Stage all bytes before changing the reading set. A retained journal makes an
     # interrupted multi-file update explicit; it is never reported as successful.
-    atomic(journal, (json.dumps({'next_manifest': current, 'previous_manifest': old}, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+    atomic(journal, (json.dumps({'next_manifest': current, 'previous_manifest': old,
+                                'obsolete_references': obsolete}, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     for name, data in outputs.items(): atomic(safe(target, name), data)
+    remove_obsolete_references(target, obsolete)
     atomic(manifest_path, (json.dumps(current, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     journal.unlink()
     return {'status': 'synced', 'source_commit': current['source_commit'], 'files': len(outputs)}
@@ -189,9 +238,12 @@ def main(argv=None):
     p.add_argument('command', choices=['sync', 'check', 'resume'])
     p.add_argument('--source-root', required=True)
     p.add_argument('--target-root', required=True)
+    p.add_argument('--prune-obsolete-references', action='store_true',
+                   help='On sync, remove only unchanged references owned by the previous manifest; check never deletes')
     a = p.parse_args(argv)
     try:
-        result = run(a.source_root, a.target_root, a.command == 'check', a.command == 'resume')
+        result = run(a.source_root, a.target_root, a.command == 'check', a.command == 'resume',
+                     prune_obsolete_references=a.prune_obsolete_references)
         print(json.dumps(result, ensure_ascii=True))
         return 0
     except (OSError, ValueError, KeyError, SyncError) as e:
